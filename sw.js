@@ -1,4 +1,4 @@
-const CACHE="shattered-shell-v17";
+const CACHE="shattered-shell-v18";
 const ASSETS=[
   "./",
   "./index.html",
@@ -54,4 +54,19 @@ self.addEventListener("fetch",e=>{
       }).catch(()=>caches.match("./index.html"))
     )
   );
+});
+
+// Phone alerts for the administrator. The message itself is empty; the wording lives here.
+self.addEventListener("push",e=>e.waitUntil(self.registration.showNotification("New submission for your station",{
+  body:"Someone sent in something for TV. Tap to watch it and decide.",
+  icon:"./assets/icon.svg",tag:"submission",renotify:true
+})));
+self.addEventListener("notificationclick",e=>{
+  e.notification.close();
+  e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(pages=>{
+    const page=pages.find(p=>p.url.startsWith(self.registration.scope)&&!p.url.includes("login.html"));
+    if(!page)return self.clients.openWindow("./index.html?page=admin");
+    page.postMessage({open:"admin"});
+    return page.focus();
+  }));
 });

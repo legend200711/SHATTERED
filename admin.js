@@ -29,7 +29,19 @@ export function adminUploads(tracks, station, query = "") {
   return list.map(t => uploadRow(t, station)).join("") || `<div class="empty-state">${q ? "Nothing matches that search." : "Nothing has been uploaded yet."}</div>`;
 }
 
-export function adminView({ admin, tracks, myUid, query }) {
+const ALERTS = {
+  off: ["Get an alert on this device when someone submits something, even when the app is closed.", [["alerts-on", "Turn on alerts"]]],
+  on: ["Alerts are on for this device.", [["alerts-test", "Send a test"], ["alerts-off", "Turn off"]]],
+  blocked: ["Notifications are blocked for this app. Allow them in your device's settings, then come back here.", []],
+  install: ["To get alerts on an iPhone or iPad, add this app to your Home Screen first: tap Share, then Add to Home Screen. Open it from the new icon and come back to this page.", []],
+  unsupported: ["This browser can't receive alerts. Try Chrome on Android or a computer, or the Home Screen app on an iPhone.", []],
+};
+function alertsPanel(state) {
+  const [text, buttons] = ALERTS[state] || ALERTS.off;
+  return `<div class="admin-row" id="adminAlerts"><div class="admin-info"><b>Phone alerts</b><small>${text}</small></div><div class="admin-actions">${buttons.map(([act, label]) => `<button class="btn ${act === "alerts-on" ? "primary" : "outline"} btn-sm" data-admin="${act}">${label}</button>`).join("")}</div></div>`;
+}
+
+export function adminView({ admin, tracks, myUid, query, alerts }) {
   const head = `<div class="eyebrow">ADMINISTRATORS ONLY</div><h1 class="page-title">Station control</h1>`;
   if (admin?.verifyEmail) {
     return `${head}<div class="panel"><h2>Verify your email to unlock this page</h2><p class="page-intro">This keeps anyone else from signing up with your address and taking over the station. We'll email you a link. Open it, then come back here.</p><div class="hero-buttons"><button class="btn primary" data-admin="verify">Email me the link</button><button class="btn outline" data-admin="recheck">I've opened the link</button></div></div>`;
@@ -49,6 +61,7 @@ export function adminView({ admin, tracks, myUid, query }) {
 
   return `${head}<p class="page-intro">New submissions wait here until you approve them. Taking something off the air hides it from everyone and can be undone. Deleting is permanent.</p>
   <div class="stats-strip"><div><b>${live.length - offAir - waiting.length}</b><span>ON THE AIR</span></div><div><b>${offAir}</b><span>OFF THE AIR</span></div><div><b>${creators.size}</b><span>CREATORS</span></div><div><b>${size(admin.storageBytes)}</b><span>STORAGE USED</span></div></div>
+  ${admin.alerts?.key ? alertsPanel(alerts) : ""}
   <div class="section-head"><h2>Waiting for your OK (${waiting.length})</h2><button class="text-link" data-admin="refresh">Refresh</button></div>
   <div class="admin-list" id="adminWaiting">${waiting.map(t => uploadRow(t, station)).join("") || `<div class="empty-state">You're all caught up.</div>`}</div>
   <div class="section-head"><h2>Everything else</h2></div>

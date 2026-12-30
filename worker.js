@@ -18,6 +18,7 @@
  * Required Worker bindings (set in wrangler.jsonc + Cloudflare dashboard):
  *   env.BUCKET               — R2 bucket binding (name: BUCKET)
  *   env.FIREBASE_PROJECT_ID  — secret: your Firebase projectId (e.g. remix-studio-4bf8a)
+ *   env.VAPID_KEY            — secret: P-256 private key (JWK) that signs phone alerts
  *   env.ADMIN_EMAIL          — secret: the administrator's account email
  *
  * All R2 credentials stay server-side — never exposed to the browser.
@@ -246,7 +247,7 @@ async function handleAdmin(request, env, origin, action) {
         for (const o of page.objects) storageBytes += o.size;
         cursor = page.truncated ? page.cursor : undefined;
       } while (cursor);
-      return json({ ...status, storageBytes, station: (await readStation(env)).station }, 200, origin);
+      return json({ ...status, storageBytes, station: (await readStation(env)).station, alerts: { key: alertKey(env), endpoints: await readAlerts(env) } }, 200, origin);
     }
 
     if (!status.admin) return json({ error: "Only the administrator can do this" }, 403, origin);
@@ -292,13 +293,87 @@ async function handleAdmin(request, env, origin, action) {
   }
 }
 
+/* ── Phone alerts for the administrator (Web Push) ────────────────────────── */
+/**
+ * Devices that asked for alerts: { endpoints: [url] } in R2. Messages carry no
+ * content (sw.js holds the wording), so they need signing but not encryption.
+ */
+const ALERTS_KEY = "admin/alerts.json";
+const b64u = data => btoa(String.fromCharCode(...new Uint8Array(data))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+async function readAlerts(env) {
+  const object = await env.BUCKET.get(ALERTS_KEY);
+  return object ? (await object.json()).endpoints || [] : [];
+}
+const saveAlerts = (env, endpoints) => env.BUCKET.put(ALERTS_KEY, JSON.stringify({ endpoints }), { httpMetadata: { contentType: "application/json" } });
+
+/** The public half of the signing key, in the form browsers expect. */
+function alertKey(env) {
+  if (!env.VAPID_KEY) return null;
+  const { x, y } = JSON.parse(env.VAPID_KEY);
+  const raw = s => atob(s.replace(/-/g, "+").replace(/_/g, "/"));
+  return b64u(Uint8Array.from("\x04" + raw(x) + raw(y), c => c.charCodeAt(0)));
+}
+
+/** Alert every registered device. Returns how many push services accepted it. */
+async function sendAlerts(env) {
+  const endpoints = env.VAPID_KEY ? await readAlerts(env) : [];
+  if (!endpoints.length) return 0;
+  const { kty, crv, x, y, d } = JSON.parse(env.VAPID_KEY);
+  const key = await crypto.subtle.importKey("jwk", { kty, crv, x, y, d }, { name: "ECDSA", namedCurve: "P-256" }, false, ["sign"]);
+  const text = o => b64u(new TextEncoder().encode(JSON.stringify(o)));
+  const gone = [];
+  let sent = 0;
+  await Promise.all(endpoints.map(async endpoint => {
+    try {
+      const unsigned = `${text({ typ: "JWT", alg: "ES256" })}.${text({ aud: new URL(endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: SITE })}`;
+      const signature = b64u(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, key, new TextEncoder().encode(unsigned)));
+      const resp = await fetch(endpoint, { method: "POST", headers: { TTL: "259200", Urgency: "high", Authorization: `vapid t=${unsigned}.${signature}, k=${alertKey(env)}` } });
+      if (resp.ok) sent++;
+      else if (resp.status === 404 || resp.status === 410) gone.push(endpoint);
+      else console.error("Alert refused:", resp.status, (await resp.text()).slice(0, 200));
+    } catch (err) {
+      console.error("Alert error:", err);
+    }
+  }));
+  if (gone.length) await saveAlerts(env, (await readAlerts(env)).filter(e => !gone.includes(e)));
+  return sent;
+}
+
+/** Tell the administrator about a finished upload, without delaying or failing it. */
+function alertSubmission(env, ctx, uploader) {
+  if (!adminStatus(uploader, env).admin) ctx.waitUntil(sendAlerts(env).catch(err => console.error("Alert error:", err)));
+}
+
+async function handleAlerts(request, env, origin) {
+  let caller;
+  try {
+    caller = await requireAuth(request, env);
+  } catch (err) {
+    return json({ error: err.message }, err.status || 401, origin);
+  }
+  if (!adminStatus(caller, env).admin) return json({ error: "Only the administrator can do this" }, 403, origin);
+  try {
+    const { action, endpoint } = (await request.json()) || {};
+    if (action === "test") return json({ sent: await sendAlerts(env) }, 200, origin);
+    if (typeof endpoint !== "string" || endpoint.length > 2000 || !endpoint.startsWith("https://")) return json({ error: "Invalid device" }, 400, origin);
+    const others = (await readAlerts(env)).filter(e => e !== endpoint);
+    const endpoints = action === "on" ? [...others, endpoint].slice(-20) : others;
+    await saveAlerts(env, endpoints);
+    return json({ endpoints }, 200, origin);
+  } catch (err) {
+    console.error("Alerts error:", err);
+    return json({ error: "Alerts could not be changed. Try again." }, 502, origin);
+  }
+}
+
 /* ── R2 key helpers ───────────────────────────────────────────────────────── */
 function audioKey(ownerUid, trackId, ext) {
   return `audio/${ownerUid}/${trackId}.${ext}`;
 }
 
 /* ── POST /api/upload ─────────────────────────────────────────────────────── */
-async function handleUpload(request, env, origin) {
+async function handleUpload(request, env, origin, ctx) {
   // 1. Auth
   let payload;
   try {
@@ -374,6 +449,7 @@ async function handleUpload(request, env, origin) {
     url = `${workerBase}/api/media/${encodeURIComponent(key)}`;
   }
 
+  alertSubmission(env, ctx, payload);
   return json({ url, storagePath: key }, 200, origin);
 }
 
@@ -384,14 +460,15 @@ async function handleUpload(request, env, origin) {
  * token's UID, so a caller can only ever touch their own files. Uploads that
  * are never finished are discarded by R2 after 7 days.
  */
-async function handleVideo(request, env, origin, action, url) {
-  let ownerUid;
+async function handleVideo(request, env, origin, action, url, ctx) {
+  let uploader;
   try {
-    ownerUid = (await requireAuth(request, env)).sub;
+    uploader = await requireAuth(request, env);
   } catch (err) {
     return json({ error: err.message }, err.status || 401, origin);
   }
 
+  const ownerUid = uploader.sub;
   let body = {};
   if (action === "part") {
     body = Object.fromEntries(url.searchParams);
@@ -430,6 +507,7 @@ async function handleVideo(request, env, origin, action, url) {
     if (action === "finish") {
       if (!Array.isArray(body.parts) || !body.parts.length) return json({ error: "Missing chunks" }, 400, origin);
       await up.complete(body.parts.map(p => ({ partNumber: Number(p.partNumber), etag: String(p.etag) })));
+      alertSubmission(env, ctx, uploader);
       const base = env.BUCKET_PUBLIC_DOMAIN ? `https://${env.BUCKET_PUBLIC_DOMAIN}/${key}` : `${url.origin}/api/media/${encodeURIComponent(key)}`;
       return json({ url: base, storagePath: key }, 200, origin);
     }
@@ -671,7 +749,7 @@ async function handleMedia(request, env, origin, key) {
 
 /* ── Main fetch handler ───────────────────────────────────────────────────── */
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url    = new URL(request.url);
     const path   = url.pathname;
     const origin = request.headers.get("Origin") || "";
@@ -684,16 +762,17 @@ export default {
 
     // API routes
     if (path === "/api/upload" && method === "POST") {
-      return handleUpload(request, env, origin);
+      return handleUpload(request, env, origin, ctx);
     }
 
     const video = /^\/api\/video\/(start|part|finish|abort)$/.exec(path);
     if (video && method === (video[1] === "part" ? "PUT" : "POST")) {
-      return handleVideo(request, env, origin, video[1], url);
+      return handleVideo(request, env, origin, video[1], url, ctx);
     }
 
     if (path === "/api/station" && method === "GET") return handleStation(env, origin);
     if (path === "/api/admin/me" && method === "GET") return handleAdmin(request, env, origin, "me");
+    if (path === "/api/admin/alerts" && method === "POST") return handleAlerts(request, env, origin);
     if (path === "/api/admin/action" && method === "POST") return handleAdmin(request, env, origin, "action");
 
     // Full track delete (R2 + Firestore): DELETE /api/track/:trackId

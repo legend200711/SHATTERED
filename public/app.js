@@ -73,6 +73,7 @@ import {
   fetchStation,
   fetchAdmin,
   adminAction,
+  adminAlerts,
   deleteAudioFile,
   deleteTrackFromWorker,
   translateStorageError,
@@ -545,7 +546,7 @@ function setPage(page){
   $$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
   // Update drawer active highlights
   $$(".drawer-item[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  const views={home:homeView,music:musicView,videos:videosView,lyrics:lyricsView,collab:collabView,feed:feedView,messages:messagesView,notifications:notificationsView,upload:uploadView,profile:profileView,admin:()=>adminView({admin,tracks:allTracks,myUid:currentUser?.uid,query:adminQuery})};
+  const views={home:homeView,music:musicView,videos:videosView,lyrics:lyricsView,collab:collabView,feed:feedView,messages:messagesView,notifications:notificationsView,upload:uploadView,profile:profileView,admin:()=>adminView({admin,tracks:allTracks,myUid:currentUser?.uid,query:adminQuery,alerts:alertState})};
 
   // Do NOT null profileCache here. Nulling it on every profile navigation
   // caused an infinite re-render loop: setPage("profile") → null cache →
@@ -620,7 +621,7 @@ function redrawLists(){
   const view={music:musicView,videos:videosView}[page];
   if(view&&!$("#globalSearch")?.value.trim())$("#main").innerHTML=view();
 }
-function drawAdmin(){ $("#main").innerHTML=adminView({admin,tracks:allTracks,myUid:currentUser?.uid,query:adminQuery}); }
+function drawAdmin(){ $("#main").innerHTML=adminView({admin,tracks:allTracks,myUid:currentUser?.uid,query:adminQuery,alerts:alertState}); }
 /** The signed-in member's uploads and what happened to them. */
 function mySubmissions(){
   const mine=allTracks.filter(t=>t.ownerUid===currentUser?.uid);
@@ -651,8 +652,54 @@ async function loadAdmin(freshLogin=false){
   admin=answer&&(answer.admin||answer.verifyEmail)?answer:null;
   $$(".admin-only").forEach(el=>{el.hidden=!admin;});
   applyTracks();
+  refreshAlerts();
+  if(admin?.admin&&new URLSearchParams(location.search).get("page")==="admin"){   // opened from an alert
+    history.replaceState(null,"",location.pathname);
+    setPage("admin");
+  }
 }
+// ── Phone alerts (administrator) ─────────────────────────────────────────────
+let alertState="off";     // off | on | blocked | install | unsupported
+const pushDevice=async()=>(await navigator.serviceWorker.ready).pushManager;
+async function readAlertState(){
+  const iPhone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  if(!("serviceWorker" in navigator)||!("PushManager" in window)||!("Notification" in window))return iPhone&&!navigator.standalone?"install":"unsupported";
+  if(Notification.permission==="denied")return "blocked";
+  if(!await navigator.serviceWorker.getRegistration())return "off";
+  const sub=await (await pushDevice()).getSubscription();
+  return sub&&admin?.alerts?.endpoints.includes(sub.endpoint)?"on":"off";
+}
+async function refreshAlerts(){
+  if(!admin?.admin)return;
+  alertState=await readAlertState().catch(()=>"unsupported");
+  redrawLists();
+}
+async function setAlerts(on){
+  const save=async(action,endpoint)=>{ const {endpoints}=await adminAlerts(action,endpoint); if(admin?.alerts)admin.alerts.endpoints=endpoints; };
+  try{
+    if(on){
+      if(await Notification.requestPermission()!=="granted"){ toast("Alerts need your permission. Allow notifications for this app and try again."); return refreshAlerts(); }
+      const push=await pushDevice(), key=admin.alerts.key;
+      const bytes=Uint8Array.from(atob(key.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+      await (await push.getSubscription())?.unsubscribe();     // an old one may use a different key
+      const sub=await push.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
+      await save("on",sub.endpoint);
+      toast("Alerts are on for this device.");
+    }else{
+      const sub=await (await pushDevice()).getSubscription();
+      if(sub){ await save("off",sub.endpoint); await sub.unsubscribe(); }
+      toast("Alerts are off for this device.");
+    }
+  }catch(err){ console.warn("Alerts:",err); toast("Alerts could not be changed. Check your connection and try again."); }
+  return refreshAlerts();
+}
+
 async function runAdmin(act,id,name){
+  if(act==="alerts-on"||act==="alerts-off")return setAlerts(act==="alerts-on");
+  if(act==="alerts-test"){
+    try{ const {sent}=await adminAlerts("test"); toast(sent?"Test sent. It should arrive in a few seconds.":"No device received it. Turn alerts off and on again."); }catch(err){ toast(err.message); }
+    return;
+  }
   if(act==="verify"){
     try{ await sendVerificationEmail(); toast("Link sent. Check your email, and your spam folder."); }
     catch(err){ toast(err?.code==="auth/too-many-requests"?"A link was already sent. Wait a few minutes before asking again.":"The email could not be sent. Try again later."); }
@@ -1607,6 +1654,7 @@ function keepUpdated(){
     if(Date.now()-opened<15000)refresh();       // just opened, nothing to interrupt
     $("#updateBar").hidden=false;
   });
+  sw.addEventListener("message",e=>{ if(e.data?.open==="admin"&&admin?.admin&&!uploadState){ loadStation(); setPage("admin"); } });
   $("#updateNow").addEventListener("click",()=>{ if(uploadState)toast("Your upload is still running. Update when it finishes."); else location.reload(); });
   sw.register("./sw.js",{updateViaCache:"none"}).then(reg=>{
     const check=()=>reg.update().catch(()=>{});
