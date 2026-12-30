@@ -6,3 +6,4 @@ studio/node_modules/
 studio/*.wav
 studio/*.mp4
 studio/ticket.txt
+studio/*.cache

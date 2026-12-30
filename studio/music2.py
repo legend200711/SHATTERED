@@ -212,24 +212,14 @@ for a in(504,506.6,509.2,512): [put(fx,note('bell',m,.8),a+i*.08,.35) for i,m in
 sweep(524.4,200,900,1,.14);boom(525.4,.8,1.4);cheer(525.6,5,.4)
 cheer(541,5,.25);cheer(569.5,5,.36)
 t=tt(.12);put(fx,noise(.12,2000,9000)*np.exp(-t*40),573.4,.9)
-# ── voices: a blip for every other letter
-V={'CHRIS':(235,.9),'SHADOW':(128,1.1),'CACTUS':(310,.7),'ALIEN':(520,.6),'GATOR':(100,1.15),'SIS':(300,.85),'ROSA':(265,.85),'TIMBER':(92,1.2),'ACE':(210,.95),'POLO':(480,.65)}
+# ── voices: made beforehand by voice.py; the music steps back while someone talks
+vox+=wavfile.read('voice2.wav')[1][:N]/32768
 duck=np.ones(N)
-for w,s,d,x in st['lines']:
-    i0,i1=int((s-.1)*SR),int((s+min(d,len(x)*.045+.3))*SR); duck[i0:i1]=.42
-    if w not in V: continue
-    F,g=V[w]; up=x.endswith('?'); L=len(x)
-    for i in range(0,L,2):
-        c=x[i].lower()
-        if not c.isalnum(): continue
-        k=ord(c); p=F*2**(((k*7)%7-3)/12)*(1.0+(.22*max(0,(i/L-.6)/.4) if up else -.08*i/L)); t=tt(.085); fm=(500+(k*37)%700)
-        y=sum(np.sin(2*np.pi*p*h*t)*np.exp(-((p*h-fm)/500)**2)+np.sin(2*np.pi*p*h*t)*.18/h for h in range(1,16))
-        if w=='ALIEN': y*=np.sin(2*np.pi*70*t)
-        put(vox,y*env(.085,.008,.03),s+i*.045,.24*g)
+for (w,s,d,x),v in zip(st['lines'],json.load(open('voice2.json'))): duck[int((s-.1)*SR):int((s+(v['dur'] if v else 1)+.15)*SR)]=.24
 k=int(.12*SR); duck=np.convolve(duck,np.ones(k)/k,'same') if False else sosfilt(butter(1,4,fs=SR,output='sos'),duck)
-mus*=duck
+mus*=duck; fx*=1-(1-duck)*.85   # effects too, so cheers don't cover a line
 ir=rng.normal(0,1,(2,int(1.3*SR)))*np.exp(-np.arange(int(1.3*SR))/SR*4.5); ir/=np.sqrt((ir**2).sum(1,keepdims=True))
 wet=np.stack([fftconvolve((mus+fx*.6)[c],ir[c])[:N] for c in(0,1)])
-out=mus*.75+wet*.16+fx*.85+vox*1.15; out=np.tanh(out*.95); fade=np.minimum(1,np.minimum(np.arange(N)/SR/.3,(N-np.arange(N))/SR/1.6)); out*=fade
+out=mus*.75+wet*.16+fx*.85+vox*1.7; out=np.tanh(out*.95); fade=np.minimum(1,np.minimum(np.arange(N)/SR/.3,(N-np.arange(N))/SR/1.6)); out*=fade
 out*=.89/np.abs(out).max(); wavfile.write('audio2.wav',SR,(out.T*32767).astype(np.int16))
 lev=[round(20*np.log10(np.sqrt((out[:,i*10*SR:(i+1)*10*SR]**2).mean())+1e-9)) for i in range(60)]; print('dB per 10s',lev)

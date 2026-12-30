@@ -1,20 +1,34 @@
 # Studio: how Shadow & Chris is made
 
-Everything is drawn and composed in code; there are no outside images, voices or music.
+Everything is drawn and composed in code; there are no outside images or music. The spoken
+voices come from Kokoro, a free open-source voice model (Apache 2.0) that runs offline.
 Files without a number are episode 1, files ending in `2` are episode 2.
 
 - `story*.js`: dialogue `[who, start, seconds, text]`, collected items, saved phone numbers
 - `draw*.js`: characters, props and scenes; `frame(t)` paints one 960x720 picture
-- `music*.py`: soundtrack, sound effects and character voices (numpy, scipy)
+- `voice.py`: who has which voice (`CAST`), and the spoken lines; `voice*.json` holds their timing
+  and mouth movement, which `draw*.js` and `music*.py` read
+- `music*.py`: soundtrack and sound effects, mixed with the voices (numpy, scipy)
 - `sheet*.js out.png t1 t2 ...`: contact sheet for checking scenes
 - `render*.js from to out.mp4`: renders a stretch of video (24 fps)
 
 Work in a copy outside the repository, or delete `node_modules`, audio and video files afterwards.
 
     npm install
+    python voice.py 2 MODEL_DIR                # writes voice2.wav and voice2.json, about 2 minutes
     python3 music2.py                          # writes audio2.wav
     node render2.js 0 150 q0.mp4               # run four stretches side by side, up to 600
     # join the parts with ffmpeg concat, add audio2.wav as 160k AAC, use -movflags +faststart
+
+The voice model comes from two npm packages, unpacked with `npm pack --ignore-scripts`:
+
+    pip install kokoro-onnx scipy              # in a virtual environment
+    cat kokoro-q8-shards/package/kokoro-q8.part?.bin > MODEL_DIR/kokoro.onnx
+    # sha256 fbae9257e1e05ffc727e951ef9b9c98418e6d79f1c9b6b13bd59f5c9028a1478
+    # voices.npz: each kokoro-js/package/voices/NAME.bin as float32, shaped (510, 1, 256), under NAME
+
+Keep the voice a character already has. Check the lines with a speech recogniser (pocketsphinx),
+also in the finished mix. The cow has no voice: its moo is a sound effect.
 
 ## Putting an episode on the air
 

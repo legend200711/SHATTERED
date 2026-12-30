@@ -14,6 +14,6 @@ const episode = name => mediaUrl(`video/programs/${name}.mp4`);
 const backup = name => `https://ttslrlrdsyxfjgqhruue.supabase.co/storage/v1/object/public/programs/${name}.mp4`;
 
 export const PROGRAMS = [
-  { id: "station-road-to-new-york", series: "Shadow & Chris", season: 1, episode: 1, title: "Road to New York", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 300, createdAt: "2026-12-30T18:00:00Z", downloadURL: episode("road-to-new-york"), backupURL: backup("road-to-new-york") },
-  { id: "station-great-texas-hunt", series: "Shadow & Chris", season: 1, episode: 2, title: "The Great Texas Hunt", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 600, createdAt: "2026-12-30T21:00:00Z", downloadURL: episode("great-texas-hunt"), backupURL: backup("great-texas-hunt") },
+  { id: "station-road-to-new-york", series: "Shadow & Chris", season: 1, episode: 1, title: "Road to New York", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 300, createdAt: "2026-12-30T18:00:00Z", downloadURL: episode("road-to-new-york-voices"), backupURL: backup("road-to-new-york-voices") },
+  { id: "station-great-texas-hunt", series: "Shadow & Chris", season: 1, episode: 2, title: "The Great Texas Hunt", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 600, createdAt: "2026-12-30T21:00:00Z", downloadURL: episode("great-texas-hunt-voices"), backupURL: backup("great-texas-hunt-voices") },
 ].map(p => ({ ...p, artist: `${p.series} · Season ${p.season}, Episode ${p.episode}`, program: true, mediaType: "video", publicationStatus: "published" }));

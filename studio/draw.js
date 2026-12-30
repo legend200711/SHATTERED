@@ -1,5 +1,5 @@
 const {createCanvas,GlobalFonts}=require('@napi-rs/canvas');const {LINES,GETS}=require('./story.js');
-GlobalFonts.registerFromPath(__dirname+'/../assets/fonts/vt323.woff2','VT');
+if(!GlobalFonts.registerFromPath(__dirname+'/../assets/fonts/vt323.woff2','VT'))throw Error('Font missing: copy assets/fonts next to the studio folder');
 const W=960,H=720,C=createCanvas(W,H),g=C.getContext('2d');const P=Math.PI,{sin,cos,abs,floor,min,max}=Math;
 const R=i=>{const v=sin(i*127.1+11.7)*43758.5453;return v-floor(v)};const cl=(v,a=0,b=1)=>min(b,max(a,v));const seg=(t,a,b)=>cl((t-a)/(b-a));const ez=v=>v*v*(3-2*v);const lp=(a,b,v)=>a+(b-a)*v;const mod=(a,b)=>((a%b)+b)%b;
 const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};const rr=(x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
@@ -16,7 +16,7 @@ const sun=(x,y,r,a='#ffe066',b='#ff3d81',stripes=true)=>{glow(x,y,r*2.1,b.slice(
 const hills=(off,base,amp,c,seed,w=160,sharp=false)=>{g.fillStyle=c;g.beginPath();g.moveTo(-10,H);const s=floor(off/w)-1;for(let i=s;i<s+W/w+4;i++){const x=i*w-off,y=base-R(i+seed)*amp;if(sharp)g.lineTo(x,y),g.lineTo(x+w*.45,y+(R(i+seed+9)*.1)*amp),g.lineTo(x+w*.6,base);else{const y2=base-R(i+1+seed)*amp;if(i===s)g.lineTo(x,y);g.bezierCurveTo(x+w/2,y,x+w/2,y2,x+w,y2)}}g.lineTo(W+10,H);g.fill()};
 const each=(off,gap,seed,f)=>{const s=floor(off/gap)-1;for(let i=s;i<s+W/gap+4;i++)f(i*gap-off+R(i+seed)*gap*.4,i)};
 // ── who is talking
-const said=(t)=>LINES.find(l=>t>=l[1]&&t<l[1]+l[2]);const talk=(t,who)=>{const l=said(t);return l&&l[0]===who&&t<l[1]+l[3].length*.05+.2?abs(sin(t*17)):0};
+const said=(t)=>LINES.find(l=>t>=l[1]&&t<l[1]+l[2]);const VOICE=require('./voice1.json');const talk=(t,who)=>{const l=said(t);if(!l||l[0]!==who)return 0;const v=VOICE[LINES.indexOf(l)];return v?(v.mouth[floor((t-l[1])*24+.01)]||0)/9:0};
 // ── props
 const ITEM={
 boombox(t){rr(-70,-44,140,88,9,'#aeb4b8');rr(-70,-44,140,14,7,'#e3e6e8');line([[-48,-44],[-48,-62],[48,-62],[48,-44]],7,'#c9ced1');const b=1+.07*abs(sin(t*P*2));for(const x of[-42,42]){circ(x,6,25,'#191817');circ(x,6,18*b,'#514d49');circ(x,6,7*b,'#111')}rr(-16,-8,32,24,3,'#251f1b');circ(-7,4,5,'#f3e7cf');circ(7,4,5,'#f3e7cf');for(let i=0;i<6;i++)rect(-16+i*5.6,24,4,8,i<3+2*sin(t*9)?'#5dff6e':'#26402a')},
