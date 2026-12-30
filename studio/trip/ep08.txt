@@ -1,0 +1,101 @@
+TITLE THE MOOSE AND THE CABIN
+NEXT THE GREAT CANOE RACE
+@map 4
+@road forest | | ride
+M: One whole week on the bus. We made it!
+C: Look for a moose with a mailbox!
+S: Tree. Tree. Tree. MOOSE!
+@cabin | CHRIS 300 SHADOW 190 MARIA 420 SALEM 110 / ROSA 50 ACE 520 MAPLE 730,628,.94 BEAU 870,640,1.1 | reel
+L: You made it! Welcome to Canada!
+~L wave 4
+C: Maple! You're taller than your letters!
+L: And you're cuter than your photos!
+S: You really CAN write!
+L: I can also drive a tractor.
+L: This is Beau. He builds everything.
+B: Built the dock. Built the cabin, eh.
+C: Did you build the lake?
+B: Working on it.
+M: This is Salem. She goes everywhere with us.
+L: Hello, little one!
+X: Meow.
+@cabinin | CHRIS 200 SHADOW 330 MARIA 460 SALEM 570 / TIMBER 90 MAPLE 780,628,.86 BEAU 660 | calm
+L: Everybody gets a bunk bed!
+S: I call the top!
+*cactus2 1.4 pop
+K: Already took it.
+S: HOW? You don't even have legs!
+B: Built that bed extra strong, eh.
+T: For me? Nobody ever built me a bed.
+*bed 3 thump
+T: It holds! It HOLDS!
+B: Course it does. I'm a beaver.
+T: I am not crying. My fur is just wet.
+@cabin morning | CHRIS 300 SHADOW 190 MARIA 420 SALEM 110 / TIMBER 600 MAPLE 760,628,.94 | bounce
+L: Good morning! Time for pancakes!
+L: With REAL maple syrup!
+*pancakes 3 ding
+C: It comes from TREES?
+L: Yes! Sweet water from maple trees.
+L: We boil it, and boil it, and boil it.
+S: I'm going to hug a tree.
+*hug 3 ding
+T: I live here now.
+M: You said that about the motel.
+T: I live in many places.
+@sugar | CHRIS 180 SHADOW 310 MARIA 440 SALEM 550 / MAPLE 730,628,.9 BEAU 880 | reel
+L: You came in summer. Syrup comes in spring!
+B: But I saved the machine. I built it, eh.
+C: What does the red button do?
+B: Don't push the red button.
+S: What does he mean, don't push the...
+*button 1.2 click
+X: Meow.
+C: SALEM!
+*syrup 7 splat
+M: It's raining SYRUP!
+S: Everybody open your mouths!
+B: Turn it off! Turn it off!
+L: Which button is off?
+B: Also the red one!
+*off 1.4 click
+C: I am so sticky.
+S: I can't lift my foot.
+M: Chris, we are stuck together!
+C: We go everywhere together. Now we HAVE to!
+L: The lake is that way, my friends!
+@swim | CHRIS 300 SHADOW 440 MARIA 580 POLO 720 / TIMBER 860 | splash
+*jumpin 3 splash
+C: Brrr! It's COLD!
+P: It is perfect. You are just not ducks.
+T: No more syrup! But now I smell like lake.
+M: That's better than before, Timber.
+S: Look, a fish! Hello, fish!
+*fish 3 ding
+C: Did that fish just wave at you?
+S: We're best friends now. His name is Kevin.
+P: Kevin owes me a sandwich.
+M: Everybody out! Time to dry off!
+T: Stand back. I am going to shake.
+C: Timber, NO!
+*shakeoff 3 splash
+@porch night | CHRIS 180 SHADOW 310 MAPLE 700,628,.9 BEAU 850 SALEM 540 MARIA 1080 / TIMBER 580 | calm
+C: Maple, can you keep a secret?
+L: I'm a moose. We hardly ever talk.
+C: Maria's birthday is July 9th!
+S: We're making a surprise party.
+L: Then I have just the thing.
++syrup|MAPLE SYRUP|from Maple and Beau
+B: Built the bottle, eh.
+C: Please come! It's in San Antonio.
+L: We wouldn't miss it!
+#MAPLE 555-0167
+>M 440
+M: There you are! What did I miss?
+C: Stars! We're counting stars!
+M: How many did you count?
+S: Four.
+M: There are a million up there!
+S: We are slow counters.
+*star 4 ding
+M: A shooting star! I love it here.

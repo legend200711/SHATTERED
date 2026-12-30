@@ -1,0 +1,104 @@
+TITLE THE BIG SPLASH
+NEXT THE MOOSE AND THE CABIN
+@motel MOON MOTEL | | night
+M: Six days on the road. Six motels!
+C: This one has a moon on it!
+S: Every place has a moon on it.
+@businside day | BUS | ride
+M: Listen. Do you hear that?
+C: It sounds like a giant bathtub!
+P: Did somebody say bathtub?
+R: It's Niagara Falls!
+A: Is that the biggest waterfall in the world?
+M: Not the tallest. But so much water!
+T: I spent all morning on my hair.
+C: Your hair is all of you.
+T: Yes. It took ALL morning.
+@map 3
+@fallsview | CHRIS 170 SHADOW 300 MARIA 430 SALEM 540 / TIMBER 860 ROSA 740 ACE 650 POLO 940 | wonder
+C: WOW! Look at that!
+S: Is it supposed to be this LOUD?
+M: One side is the U.S.A.
+M: And the other side is Canada!
+A: So I can throw a ball to Canada?
+M: Let's just wave to Canada.
+*wave 3 cheer
+T: Somebody over there waved back!
+R: And there's a boat that goes really close!
+P: Finally. My people.
+@boat | TIMBER 150,594,.74 SHADOW 290,594,.86 CHRIS 420,594,.88 MARIA 550,594,.84 ROSA 670,594,.8 ACE 780,594,.8 POLO 842,548,.7 CACTUS 912,566,.55 SALEM 356,540,.9 | splash
+M: Life jackets on? Ponchos on?
+E: YES!
+T: I do not need a poncho. I am waterproof.
+C: Are you sure?
+T: Bigfoots are ALWAYS sure.
+S: We're getting closer!
+R: I can feel the mist!
+P: Closer. CLOSER.
+C: Hold on! Here comes the splash!
+*splash 3.4 splash
+M: Is everybody okay?
+C: That was AMAZING!
+*puff 2.4 boing
+T: My hair took me HOURS.
+S: You look like a giant puffball.
+A: You look like a dandelion!
+T: Please do not blow on me.
+X: Meow.
+M: Salem, you're the only dry one!
+K: I drank all of it. I am so happy.
+*rainbow 5 ding
+C: Look! A rainbow!
+M: It's beautiful. Everybody make a wish!
+S: I wished for a dry hat.
+T: I wished for a comb.
+P: I wished for this. I am done wishing.
+C: I can't tell you mine.
+M: Is it about a secret?
+C: What? No! Who said secret?
+@falls_shop | CHRIS 200 SHADOW 330 ROSA 470 SALEM 590 / TIMBER 830 | sneaky
+C: Quick, before Maria comes back.
+R: How about some rainbow water?
+S: It has a tiny rainbow inside!
+C: That's perfect!
++bottle|RAINBOW WATER|from Niagara Falls
+S: Where do we hide it?
+C: In Timber's fur! There's lots of room now.
+T: I found three snacks in here already.
+@border | CHRIS 180 SHADOW 310 MARIA 440 SALEM 550 / GUS 760 TIMBER 60 | bounce
+*honkgoose 1.4 honkg
+U: HALT! Welcome to the border!
+M: Good morning, officer!
+U: I am Gus. I check everybody. HONK.
+U: Name?
+C: Chris!
+U: Name?
+S: Shadow.
+U: Whose shadow?
+S: My own, thank you.
+U: What's in the big bag?
+T: Snacks.
+U: And under the snacks?
+T: More snacks.
+U: And what is in your FUR?
+T: That is a sec... a SANDWICH.
+*look 3 hush
+U: Hmm. I see. It's a very nice sandwich.
+S: He knows. He winked at us.
+U: And the cat?
+X: Meow.
+U: Oh, that is the cutest thing I ever saw.
+U: You may all pass! Welcome to CANADA!
+E: CANADA!
+~C cheer 4
+~S cheer 4
+~M cheer 4
+*party 4 cheer
+M: Thank you, Gus! Can we be friends?
+U: I would like that very much. Honk.
+#GUS 555-0152
+@road forest | | ride
+C: We did it! We're in CANADA!
+S: It looks like trees.
+M: It's a LOT of trees.
+C: Next stop, Maple's cabin!

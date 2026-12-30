@@ -1,0 +1,116 @@
+TITLE A LETTER FROM CANADA
+NEXT WAFFLES IN MEMPHIS
+@yard | CHRIS 130 SHADOW 250 MARIA 390 | happy
+C: What a perfect lazy morning.
+S: Nothing to do. Nowhere to go.
+M: Mail's here! And it came a LONG way!
+*mail 2.2 ding
+C: It has a maple leaf on it!
+S: Is it a pizza coupon?
+M: It's from Maple! Our pen pal in Canada!
+S: The moose? She can WRITE?
+M: Moose are very good at writing, Shadow.
+*letter 6 whoosh
+C: She wants us to come for Canada Day!
+M: That's July 1st. And today is June 11th.
+C: How far away is Canada?
+M: One week on the bus. Four weeks in all!
+S: Four WEEKS? I call the window seat!
+*cactus 1.6 pop
+K: Already took it.
+S: Every single time.
+>X 520
+C: Can Salem come too?
+M: Salem goes everywhere with us.
+X: Meow.
+@house | CHRIS 150 SHADOW 300 MARIA 700 SALEM 520 | bounce
+M: Pack only what you really need!
+C: Headphones. Tapes. More tapes.
+S: I packed my shadow.
+C: You ARE a shadow.
+S: Then I'm done. Packing is easy!
+M: Has anybody seen my yellow socks?
+*socks 3 boing
+C: Uh, Maria? Look at the suitcase.
+X: Meow.
+M: Salem! That is not a bed!
+S: She has packed herself. Smart cat.
+M: I'll go check the bus. Two minutes!
+>M 1080
+C: Quick, Shadow. Come here. It's important!
+S: Why are you whispering?
+C: We get home on July 9th. What day is that?
+S: Thursday? Taco day? Bath day?
+C: It's Maria's BIRTHDAY!
+S: OH! I should have known that.
+C: Let's give her the best surprise party ever.
+S: With a souvenir from every stop!
+C: Yes! And Maria can't find out.
+S: I am a shadow. Secrets are what I do.
+*drop 1.6 crash
+S: That was not me.
+X: Meow.
++list|THE SECRET PARTY LIST|do not show Maria!
+@map 0
+@road desert | | ride
+M: Seat belts on, everybody?
+C: Click!
+S: Click!
+K: I do not bend. But click!
+M: First, we pick up our friends!
+@arcade | CHRIS 170 SHADOW 300 MARIA 430 SALEM 540 / ROSA 660 ACE 860 | bounce
+R: Road trip? I was BORN ready!
+A: I brought three basketballs!
+M: For four weeks? Why three?
+A: In case Shadow pops two.
+S: That was ONE time.
+R: I packed tools, in case the bus breaks.
+C: In case?
+R: Okay. For WHEN the bus breaks.
+@woods | CHRIS 130 SHADOW 250 MARIA 380 SALEM 480 / TIMBER 760 POLO 610 | bounce
+T: Friends! I missed you!
+~T wave 3
+C: Timber! Did you pack light?
+T: Yes. I only brought ONE small bag.
+*bag 4.4 thump
+S: That bag is bigger than the bus!
+T: It is snacks. Just snacks.
+M: Polo, how did you get here?
+P: I flew. I am a duck.
+M: And your suitcase?
+P: Ducks do not need pants.
+S: He makes a good point.
+@businside day | BUS | ride
+C: Rosa! Ace! Timber! Polo! Everybody in?
+E: YES!
+M: Then we're off to CANADA!
+~C cheer 3
+~R cheer 3
+~A cheer 3
+*honk 1.4 honk
+M: We just have to be home by July 9th.
+A: Why? What's July 9th?
+M: Oh, nothing. Just a day.
+*dim 2 hush
+C: Guess what? It's her birthday!
+R: Ooh! We're throwing her a party?
+C: Yes. But it's a SECRET.
+A: I'm great at secrets!
+T: I am NOT great at secrets.
+S: Timber, what did you have for lunch?
+T: I promised not to say.
+S: See? You're great at it.
+C: Nobody tell Maria. Deal?
+E: DEAL!
+M: What are you all whispering about?
+C: Nothing!
+S: Tacos!
+T: BIRTH... birds! We saw birds.
+M: You are all very strange. I love it.
+X: Meow.
+S: That means you too, Salem.
+@road sunset | | calm
+M: Next stop, Memphis!
+C: Shadow, are we there yet?
+S: We are four minutes from home.
+C: How about now?

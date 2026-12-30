@@ -6,7 +6,8 @@
  * in Station control, like any upload.
  *
  * The VHS library groups them by series and season, so a new episode only needs its
- * own series, season and episode here. `kids: true` marks a show made for children.
+ * own series, season and episode here. With a `releaseAt` time it stays hidden until then
+ * and comes on by itself: at most two new episodes a day. `kids: true` marks a show made for children.
  */
 import { mediaUrl } from "./storage-service.js";
 const episode = name => mediaUrl(`video/programs/${name}.mp4`);
@@ -16,4 +17,18 @@ const backup = name => `https://ttslrlrdsyxfjgqhruue.supabase.co/storage/v1/obje
 export const PROGRAMS = [
   { id: "station-road-to-new-york", series: "Shadow & Chris", season: 1, episode: 1, title: "Road to New York", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 300, createdAt: "2026-12-30T18:00:00Z", downloadURL: episode("road-to-new-york-voices"), backupURL: backup("road-to-new-york-voices") },
   { id: "station-great-texas-hunt", series: "Shadow & Chris", season: 1, episode: 2, title: "The Great Texas Hunt", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 600, createdAt: "2026-12-30T21:00:00Z", downloadURL: episode("great-texas-hunt-voices"), backupURL: backup("great-texas-hunt-voices") },
-].map(p => ({ ...p, artist: `${p.series} · Season ${p.season}, Episode ${p.episode}`, program: true, mediaType: "video", publicationStatus: "published" }));
+  // The four-week trip to Canada. 22:00Z is 4 PM and 16:00Z is 10 AM in San Antonio (winter time).
+  { id: "station-a-letter-from-canada", series: "Shadow & Chris", season: 1, episode: 3, title: "A Letter from Canada", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 330, releaseAt: "2026-12-31T22:00:00Z", downloadURL: episode("a-letter-from-canada"), backupURL: backup("a-letter-from-canada") },
+  { id: "station-waffles-in-memphis", series: "Shadow & Chris", season: 1, episode: 4, title: "Waffles in Memphis", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 326, releaseAt: "2027-01-01T22:00:00Z", downloadURL: episode("waffles-in-memphis"), backupURL: backup("waffles-in-memphis") },
+  { id: "station-the-giant-arch", series: "Shadow & Chris", season: 1, episode: 5, title: "The Giant Arch", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 305, releaseAt: "2027-01-02T16:00:00Z", downloadURL: episode("the-giant-arch"), backupURL: backup("the-giant-arch") },
+  { id: "station-pizza-in-chicago", series: "Shadow & Chris", season: 1, episode: 6, title: "Pizza in Chicago", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 315, releaseAt: "2027-01-02T22:00:00Z", downloadURL: episode("pizza-in-chicago"), backupURL: backup("pizza-in-chicago") },
+  { id: "station-the-big-splash", series: "Shadow & Chris", season: 1, episode: 7, title: "The Big Splash", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 304, releaseAt: "2027-01-03T16:00:00Z", downloadURL: episode("the-big-splash"), backupURL: backup("the-big-splash") },
+  { id: "station-the-moose-and-the-cabin", series: "Shadow & Chris", season: 1, episode: 8, title: "The Moose and the Cabin", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 309, releaseAt: "2027-01-03T22:00:00Z", downloadURL: episode("the-moose-and-the-cabin"), backupURL: backup("the-moose-and-the-cabin") },
+  { id: "station-the-great-canoe-race", series: "Shadow & Chris", season: 1, episode: 9, title: "The Great Canoe Race", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 328, releaseAt: "2027-01-04T22:00:00Z", downloadURL: episode("the-great-canoe-race"), backupURL: backup("the-great-canoe-race") },
+  { id: "station-canada-day", series: "Shadow & Chris", season: 1, episode: 10, title: "Canada Day", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 318, releaseAt: "2027-01-05T22:00:00Z", downloadURL: episode("canada-day"), backupURL: backup("canada-day") },
+  { id: "station-the-big-concert", series: "Shadow & Chris", season: 1, episode: 11, title: "The Big Concert", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 349, releaseAt: "2027-01-06T22:00:00Z", downloadURL: episode("the-big-concert"), backupURL: backup("the-big-concert") },
+  { id: "station-marias-surprise", series: "Shadow & Chris", season: 1, episode: 12, title: "Maria's Surprise", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 385, releaseAt: "2027-01-07T22:00:00Z", downloadURL: episode("marias-surprise"), backupURL: backup("marias-surprise") },
+].map(p => ({ createdAt: p.releaseAt, ...p, artist: `${p.series} · Season ${p.season}, Episode ${p.episode}`, program: true, mediaType: "video", publicationStatus: "published" }));
+
+/** Has its release time come? */
+export const isReleased = p => !p.releaseAt || Date.parse(p.releaseAt) <= Date.now();

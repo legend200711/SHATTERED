@@ -1,0 +1,97 @@
+TITLE CANADA DAY
+NEXT THE BIG CONCERT
+@cabin morning | CHRIS 300 SHADOW 190 MARIA 420 SALEM 110 / ROSA 50 ACE 520 MAPLE 740,628,.94 BEAU 870,640,1.1 | reel
+L: Happy July 1st! Happy Canada Day!
+C: It's here! It's finally here!
+S: What do we do on Canada Day?
+L: We eat. We dance. We light up the sky!
+B: And we wear RED, eh.
+M: Then let's find something red!
+@cabinin | CHRIS 200 SHADOW 330 MARIA 460 SALEM 570 ROSA 660 / TIMBER 90 MAPLE 810,628,.86 | bounce
+L: Time to paint our faces!
+*paint 4 ding
+C: I have a maple leaf on my cheek!
+T: I have one too. Can you see it?
+R: Timber, it's lost in the fur.
+S: Paint doesn't stick to me.
+M: Hold still, Shadow. I have an idea!
+*scarf 3 ding
+S: A red scarf! I look like a super hero!
+X: Meow.
+M: You too, Salem. A little red bow.
+@fair | CHRIS 170 SHADOW 300 MARIA 430 SALEM 540 / ROSA 640 ACE 740 MAPLE 880,628,.86 TIMBER 60 | reel
+C: Look at all the people! And the flags!
+A: And a game! Ring the moose antlers!
+L: Those are MY antlers.
+A: Can I try anyway?
+L: Go ahead. I love this game.
+*rings 6 whoop
+A: Three in a row!
+L: You win a hug from a moose!
+M: Look! A pie contest!
+T: Did somebody say pie?
+@pies | TIMBER 200 GUS 480 CHRIS 640 MARIA 770 SALEM 880 | bounce
+C: Gus! You came!
+U: It's my day off. HONK.
+T: I will win this. I have trained all my life.
+U: You have never met a hungry goose.
+M: Ready? Set? PIE!
+*pie 8 drum
+M: Time's up! Let's count!
+C: Timber, twelve pies!
+C: Gus, twelve pies!
+M: It's a TIE!
+T: You are a great goose.
+U: You are a great foot. HONK.
+@fair | CHRIS 170 SHADOW 300 MARIA 430 SALEM 540 / BEAU 700 MAPLE 860,628,.86 | dance
+L: Now everybody dances!
+*dance 11 cheer
+S: I'm dancing in five directions!
+M: Chris, where did you learn that?
+C: From a gator in Louisiana!
+B: Built these dancing shoes, eh.
+@hill | CHRIS 170 SHADOW 300 MARIA 430 SALEM 540 / ROSA 90 ACE 640 | calm
+M: The sun is going down.
+C: Now we wait for the big show.
+S: I'm a little scared of loud noises.
+M: You are, Shadow?
+S: Don't tell anybody. I'm a cool shadow.
+C: Remember what Mo said? One breath.
+M: And you can hold my hand.
+S: One breath. Okay. I'm ready.
+@fireworks | CHRIS 400 SHADOW 520 MARIA 640 SALEM 750 / MAPLE 110,646,.8 BEAU 214,660,.95 ROSA 310 TIMBER 890 | wonder
+*first 4 bigboom
+S: Oh! It's loud. But it's PRETTY!
+C: Look at the red one!
+M: Look at the gold one!
+*show 9 bigboom
+T: The sky is having a birthday!
+S: Somebody ELSE has a birthday soon...
+C: SHADOW!
+M: What? Who has a birthday?
+S: Canada! Canada has a birthday! Today!
+M: Oh. Of course. Happy birthday, Canada!
+E: HAPPY CANADA DAY!
+*finale 7 bigboom
+@porch night | CHRIS 180 SHADOW 310 MAPLE 700,628,.9 BEAU 850 SALEM 430 | calm
+C: That was too close, Shadow.
+S: I'm sorry! It just popped out!
+L: For your sister's party. A little pin.
++pin|A GOLD LEAF PIN|from Canada Day
+C: Thank you, Maple. We leave in the morning.
+L: I'm going to miss you, my friends.
+B: Built you a card, eh.
+*card 4 ding
+S: Now MY eyes are wet.
+C: Only eight days left. Not a word!
+S: I'll be quiet as a shadow.
+@cabin morning | CHRIS 300 SHADOW 190 MARIA 420 SALEM 110 / MAPLE 740,628,.94 BEAU 870,640,1.1 | calm
+M: Goodbye, Maple! Goodbye, Beau!
+L: Goodbye! Write to me!
+C: I'll write you every week!
+B: See you... I mean. Never mind, eh.
+M: See us WHEN, Beau?
+B: Nothing! Got to build something!
+>B 1080
+M: Everybody is acting so strange.
+X: Meow.

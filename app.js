@@ -79,7 +79,7 @@ import {
   translateStorageError,
 } from "./storage-service.js";
 import { createBoombox } from "./boombox.js";
-import { PROGRAMS } from "./programs.js";
+import { PROGRAMS, isReleased } from "./programs.js";
 import { createTV, isVideo, probeDuration, probeVideo } from "./tv.js";
 import { adminView, adminUploads } from "./admin.js";
 
@@ -612,7 +612,7 @@ function applyTracks(){
   const removed=new Set(station.removed), blocked=new Set(station.blocked);
   // Only approved uploads air, and exactly as they were approved
   const next=allTracks.filter(t=>station.approved[t.id]&&!removed.has(t.id)&&!blocked.has(t.ownerUid)).map(t=>asApproved(t,station.approved[t.id])), ids=new Set(next.map(t=>t.id));
-  for(const p of PROGRAMS)if(!removed.has(p.id)){ next.push(p); ids.add(p.id); }
+  for(const p of PROGRAMS)if(isReleased(p)&&!removed.has(p.id)){ next.push(p); ids.add(p.id); }
   const dropped=tracks.filter(t=>!ids.has(t.id));
   tracks=next;
   dropped.forEach(t=>{tv.removeTrack(t.id);boom.removeTrack(t.id);});
@@ -1784,6 +1784,9 @@ async function init(){
     );
 
     setInterval(() => { if (!document.hidden) loadStation(); }, 5 * 60 * 1000);
+    // A scheduled episode comes on by itself, also in an app that has been open for days
+    let released = PROGRAMS.filter(isReleased).length;
+    setInterval(() => { const n = PROGRAMS.filter(isReleased).length; if (n !== released) { released = n; applyTracks(); } }, 15 * 1000);
 
     // The first paint happened before we knew who was signed in
     if (currentUser) setPage($$("[data-page].active")[0]?.dataset.page || "home");

@@ -1,0 +1,104 @@
+TITLE PIZZA IN CHICAGO
+NEXT THE BIG SPLASH
+@map 2
+@road city | | ride
+M: Chicago! Look at all those tall buildings!
+C: I can't see the tops!
+S: I can. I'm very stretchy.
+@chi | CHRIS 300 SHADOW 420 MARIA 180 SALEM 90 / TIMBER 860 ROSA 740 ACE 650 POLO 940 PIDGE 1060,650,1.3 | city
+M: Stay together, everybody. Hold hands!
+T: I am holding a street light.
+R: That works too.
+C: Which way is the pizza?
+S: That way. No, that way. ALL the ways?
+>G 570
+*fly 1.6 flap
+G: Hey! You tourists? You need a guide!
+C: You're a pigeon.
+G: I'm not A pigeon. I'm PIDGE!
+G: Best guide in the whole city!
+P: I could also be a guide. I am a duck.
+G: Do you know where the pizza is?
+P: No.
+G: Then follow me! Keep up!
+@train | CHRIS 200 SHADOW 330 MARIA 460 SALEM 80 PIDGE 620,650,1.3 / TIMBER 830 | city
+G: First, the train! It is LOUD!
+*train 4.6 train
+C: WHAT DID YOU SAY?
+G: I SAID IT IS LOUD!
+S: WHAT?
+G: NEVER MIND!
+M: Is it always like that?
+G: Every six minutes. I love it!
+X: Meow!
+S: Salem does not love it.
+@bean | CHRIS 250 SHADOW 380 MARIA 510 SALEM 620 PIDGE 130,650,1.2 / TIMBER 860 ROSA 740 | wonder
+G: And this is the big shiny bean!
+C: It's like a giant mirror!
+S: Look! I'm tall! Now I'm short!
+*wobble 6 boing
+T: That Bigfoot is very handsome.
+R: Timber, that's YOU.
+T: I KNOW.
+M: Everybody make a silly face!
+*flash 1.6 camera
+C: Best picture ever!
+@businside parked | BUS PIDGE 735,430,.8 | bounce
+G: Who's hungry?
+E: ME!
+G: Then you need DEEP DISH PIZZA.
+A: How deep is it?
+G: You'll need a ladder.
+@pizza | MARIA 110,590,.9 CHRIS 240,594,.96 SHADOW 700,594,.94 PIDGE 772,488,.72 / TIMBER 886,590,.76 | bounce
+G: THIS is deep dish pizza!
+T: It is not a pizza. It is a POOL.
+P: Can I swim in it?
+M: No swimming in the pizza!
+S: The cheese goes on forever!
+*cheese 5 boing
+C: Shadow, you're all tangled up!
+S: I live here now. In the cheese.
+C: There's one slice left.
+S: You take it.
+C: No, YOU take it.
+M: Let's share it. One bite each!
+*steal 5 sneak
+C: Hey! Where did the slice go?
+S: It has legs! It's running!
+M: SALEM!
+X: Meow.
+@chase | CHRIS -80 SHADOW -200 MARIA -330 | funk
+*chase 10 drum
+C: Come back with our pizza!
+S: She is very fast for a cat!
+M: Salem, that's too spicy for you!
+@chi evening | CHRIS 300 SHADOW 420 MARIA 180 SALEM 540 PIDGE 700,650,1.3 / TIMBER 880 | calm
+C: There you are, Salem!
+S: Wait. Who are you sharing with?
+*kitten 3 ding
+M: Oh! A little kitten! He was hungry!
+G: That's Button. He lives at the pizza shop.
+C: Salem didn't steal it. She shared it.
+X: Meow.
+M: Good girl, Salem. You have a big heart.
+S: And tomato on your nose.
+G: You folks are all right. Here, take this!
++feather|A LUCKY FEATHER|from Pidge in Chicago
+M: Thank you, Pidge! Can we save your number?
+#PIDGE 555-0145
+>M 1080
+C: Pidge, there's a secret party. July 9th!
+G: In Texas? I'll FLY there!
+P: Flying is my thing.
+G: Race you.
+P: You are on.
+@road night | | night
+M: What did Pidge give you, Chris?
+C: A feather. For luck.
+M: Is it for somebody special?
+C: Nope! Nobody! Just a feather!
+S: Smooth.
+M: Next stop is very, VERY wet.
+T: How wet?
+M: How do you feel about waterfalls?
+T: My hair feels bad about them.

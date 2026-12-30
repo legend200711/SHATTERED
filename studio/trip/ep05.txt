@@ -1,0 +1,104 @@
+TITLE THE GIANT ARCH
+NEXT PIZZA IN CHICAGO
+@map 1
+@businside day | BUS | ride
+C: Let's play a road game! I spy...
+C: I spy with my little eye, something GREEN.
+S: Grass.
+C: Yes.
+A: I spy something green!
+S: More grass.
+P: I spy something green.
+S: Is it grass?
+P: No. It is Cactus.
+K: Finally. Somebody noticed me.
+M: I spy something SILVER. And really tall!
+@archpark | CHRIS 170 SHADOW 300 MARIA 430 SALEM 540 / TIMBER 650 ROSA 740 ACE 880 POLO 820 CACTUS 60 | wonder
+C: Whoa! St. Louis! Look at that arch!
+A: World's biggest basketball hoop.
+P: World's biggest duck door.
+T: World's biggest macaroni.
+M: You can ride all the way to the top!
+T: The top? The TOP top?
+S: What's wrong, Timber?
+T: I am a ground Bigfoot. I like the ground.
+C: We'll hold your hand. Both of them.
+T: They are very big hands.
+C: We have a lot of friends.
+@tramhall | CHRIS 170 SHADOW 300 MARIA 420 SALEM 530 / TIMBER 90 ROSA 640 MO 800 | bounce
+O: Hello. I... am... Mo.
+C: Hi, Mo! Are you the elevator guy?
+O: Yes. I run... the fastest ride... in town.
+S: YOU run the fastest ride?
+O: I like... a surprise.
+M: Mo, our friend is a little scared.
+O: Me too... the first time.
+T: Really? What did you do?
+O: I took... one breath. Then one step.
+T: One breath. One step.
+*breath 3 whoosh
+T: Okay. I am ready!
+O: Then hold on... to your fur.
+@capsule | CHRIS 200 SHADOW 330 MARIA 460 SALEM 570 / TIMBER 760 | wonder
+*zoom 6 whoop
+C: WOOOOW! It IS fast!
+S: My ears went pop!
+T: Tell me when it is over!
+M: Open your eyes, Timber. We made it.
+@archtop | MARIA 250 SHADOW 420 CHRIS 560 SALEM 130 / TIMBER 790 ROSA 330 ACE 660 | wonder
+S: I can see the whole world from here!
+R: The cars look like tiny toys!
+A: I could make a basket from up here!
+M: Do NOT try it, Ace.
+C: Come look, Timber. One step.
+T: One breath. One step.
+>T 700
+T: Oh. OH! It is beautiful!
+C: You did it, Timber!
+E: HOORAY!
+~C cheer 3
+~S cheer 3
+~M cheer 3
+*cheers 2.4 cheer
+T: I was scared AND I did it.
+M: That's exactly what brave means.
+T: Can we go again?
+S: Oh no. What have we done?
+*again 4 whoop
+@shop | ROSA 200 CHRIS 340 SHADOW 480 SALEM 620 / MARIA 820 | sneaky
+R: Look! They sell snow globes!
+C: Maria loves snow globes!
+S: Quick! While she's not looking!
+M: What are you looking at?
+C: Nothing! Socks! We love socks!
+M: This is a snow globe shop.
+S: Snow socks!
+*shake 3 ding
+R: Psst. I'll keep her busy.
+R: Maria! Come see this giant spoon!
+>M 1080
+C: We'll take one snow globe, please!
++globe|A SNOW GLOBE|from St. Louis
+X: Meow!
+C: Salem, don't push it off the... NO!
+*save 3.4 whoop
+S: Caught it! Shadow arms are LONG.
+C: That was close.
+@archpark sunset | CHRIS 170 SHADOW 300 MARIA 430 SALEM 540 / TIMBER 860 MO 700 | calm
+T: Mo, you helped me be brave.
+O: You did it... yourself.
+M: Can we save your number, Mo?
+O: Yes. But I answer... very slowly.
+#MO 555-0139
+C: Come to San Antonio on July 9th!
+O: I will start walking... now.
+*walkoff 4 step
+S: He'll be there by next year.
+@road night | | night
+M: What did you all buy in the shop?
+C: Snow socks.
+M: Hmm. You're up to something.
+S: Us? Never.
+M: I'm going to find out, you know.
+X: Meow.
+C: Drive faster, please.

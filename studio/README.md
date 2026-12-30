@@ -3,9 +3,7 @@
 Everything is drawn and composed in code; there are no outside images or music. The spoken
 voices come from Kokoro, a free open-source voice model (Apache 2.0) that runs offline.
 Files without a number are episode 1, files ending in `2` are episode 2.
-The `3` files are the four-week Canada trip in one 10-minute preview. It isn't on the air: the owner wants the story
-told in parts, as episodes 3 to 12. They reuse episode 2's characters: `draw3.js` loads the top half of `draw2.js`, then `scenes3.js`.
-In `story3.js` the lines space themselves out inside each scene.
+Episodes 3 to 12, the four-week trip to Canada, are in `trip/` and work differently, see below.
 
 - `story*.js`: dialogue `[who, start, seconds, text]`, collected items, saved phone numbers
 - `draw*.js`: characters, props and scenes; `frame(t)` paints one 960x720 picture
@@ -33,6 +31,23 @@ The voice model comes from two npm packages, unpacked with `npm pack --ignore-sc
 Keep the voice a character already has. Check the lines with a speech recogniser (pocketsphinx),
 also in the finished mix. The cow has no voice: its moo is a sound effect.
 
+## Episodes 3 to 12: `trip/`
+
+One small text file per episode, `trip/epNN.txt`, holds the whole story: places, who stands where, lines,
+gags, souvenirs. The top of `trip/story.js` explains how to write one. Lines space themselves out, so the
+length follows from the text.
+
+- `trip/story.js N`: prints what happens when, and the length (`len`)
+- `trip/draw.js`: borrows episode 2's characters from `draw2.js`; `props.js` has the new characters and things,
+  `sets.js` the places, `gags.js` the acting and everything that happens
+- `trip/music.py N`: each scene's mood picks its music, each event's sound word its effect
+
+      python voice.py 3 MODEL_DIR                          # voice3.wav, voice3.json
+      python trip/music.py 3                               # audio3.wav
+      EP=3 node trip/render.js sheet check.png 5 20 60     # look at a few moments first
+      EP=3 node -e "console.log(require('./trip/draw.js').check())"   # speakers missing from a scene
+      EP=3 node trip/render.js 0 110 q0.mp4                # draw it in parts, then join as above
+
 ## Putting an episode on the air
 
 1. Length must be 300 to 600 seconds (`ffprobe`), under 50 MB (the backup's limit), with no decode errors.
@@ -40,7 +55,7 @@ also in the finished mix. The cow has no voice: its moo is a sound effect.
    `admin/program-ticket.json` in the R2 bucket `shattered-audio`. It works once, for 30 minutes.
 3. Upload with the `curl` line in `ticket.sh`, then download it again and compare.
    Then make the second copy, see below.
-4. Add the episode to `programs.js` (with `backupURL` if it has a second copy), bump `CACHE` in `sw.js`, copy both to `public/`, test, and push
+4. Add the episode to `programs.js` (with `backupURL` if it has a second copy, and `releaseAt` to let it come on by itself later; at most two a day), bump `CACHE` in `sw.js`, copy both to `public/`, test, and push
    to the working branch. It airs only after the owner says yes and it is merged into `main`.
 
 An uploaded file is not listed anywhere until step 4 is merged, and it can never be overwritten:

@@ -1,0 +1,130 @@
+TITLE MARIA'S SURPRISE
+NEXT 
+@map 6
+@businside sunset | BUS | sad
+M: Four weeks! We're home in San Antonio!
+M: So, today is July 9th.
+C: Is it? Huh.
+S: Never heard of it.
+R: Is that a Thursday?
+M: It's just a day I kind of like.
+A: Cool. Anyway! Nice weather!
+M: Never mind.
+~M sad 9
+*sigh 2.4 sadh
+X: Meow.
+M: At least YOU remembered, Salem.
+C: She's so sad. I feel terrible!
+S: Stay strong. Three more hours.
+@yard | MARIA 390 SALEM 510 CHRIS 130 SHADOW 250 | calm
+M: Well, I'm going to take a nap.
+C: Good idea! A LONG nap!
+S: The longest nap in the world!
+>M 1080
+>X 1080
+C: Is she gone? Okay. GO GO GO!
+@riverday | CHRIS 150 SHADOW 270 ROSA 385 ACE 500 POLO 50 / TIMBER 890 | funk
+C: Team, we have three hours!
+C: Rosa, you're on lights!
+R: Got it!
+C: Ace, balloons! Timber, the cake!
+T: I will guard the cake with my life.
+C: You will not EAT the cake.
+T: That is a different promise.
+C: Shadow, call everybody!
+S: Everybody EVERYBODY?
+C: Every friend we ever made!
+@phones | | ride
+*calls 14 ring
+@riverday | CHRIS 150 SHADOW 270 ROSA 385 ACE 500 DOT 1080 POLO 50 / TIMBER 890 | bounce
+A: These balloons are really big!
+*balloon 6 whoop
+S: Ace is flying! ACE IS FLYING!
+R: I'll get the ladder!
+P: I will get her. I am a duck.
+*landed 2 thump
+A: Again! Can we do that again?
+C: Lights? Check! Balloons? Check!
+C: Timber? The cake?
+T: The cake is fine.
+S: Why is there frosting on your nose?
+T: I was checking it. For safety.
+*cakefix 4 boing
+D: Did somebody call for waffles?
+>D 765
+C: DOT! You came!
+D: I brought two hundred, sugar.
+C: Waffle cake! You saved the party!
+@riverday sunset | CHRIS 155 SHADOW 270 DOT 385 MAPLE 845,628,.86 GUS 735 BEAU 935,664,.9 MO 1080 POLO 50 / PIDGE 470,288,.85 | bounce
+G: I WON! I beat the duck!
+P: I was already here.
+G: Aw, man.
+L: Hello, hello! We drove the tractor!
+U: I checked everybody. HONK.
+S: Where's Mo?
+C: He said he was walking.
+O: I am... right... here.
+>O 500
+S: MO! You made it!
+O: I took... a plane.
+C: Everybody hide! Here she comes!
+*hide 3 drum
+@riverdark | MARIA -80 SALEM -190 | sneaky
+>M 470
+>X 340
+M: Salem, why did you bring me here?
+X: Meow.
+M: It's so dark. Hello? Chris?
+*wait 2 hush
+@riverparty surprise | MARIA 500 CHRIS 268 SHADOW 378 SALEM 600 | party
+E: SURPRISE!
+*confetti 4 cheer
+M: You REMEMBERED!
+C: We planned it the whole way!
+S: Four WEEKS of secrets! I almost popped!
+M: The whispers! The snow socks!
+C: All for you.
+*gifts 5 ding
+S: A souvenir from every stop.
+D: A key chain, from Memphis!
+O: A snow globe... from St. Louis.
+G: My lucky feather! From Chicago!
+S: Rainbow water, from the falls!
+L: Syrup, from our trees!
+A: A gold paddle, for being kind!
+B: A leaf pin. I built the box, eh.
+J: And a shirt, for a superstar!
+M: I don't know what to say.
+T: Say cake. Please say cake.
+@riverparty cake | MARIA 660 CHRIS 268 SHADOW 378 SALEM 446,606,.8 | party
+E: Happy birthday, Maria!
+*song 9 birthday
+C: Make a wish!
+M: I don't need to. It already came true.
+~M up 2
+*blow 4 cheer
+N: Let's hear some music, sweethearts!
+@riverparty dance | MARIA 500 CHRIS 268 SHADOW 378 SALEM 600 | funkshow
+*dance 14 cheer
+M: Chris? This is my best birthday ever.
+C: You're the best sister ever.
+S: Best trip ever.
+T: Best cake ever. All of it.
+C: TIMBER!
+@riverparty photo | MARIA 500 CHRIS 268 SHADOW 378 | party
+S: Everybody squeeze in!
+C: Say SHATTERED!
+E: SHATTERED!
+*photo 5 camera
+M: Salem! You're in front of everybody!
+X: Meow.
+@road night | | calm
+C: Home at last.
+S: So, where do we go next?
+M: I have an idea. It's a BIG one.
+C: How big?
+M: Movie big.
+S: Wait. If we're all back here...
+S: Who's driving the bus?
+*driver 4 honk
+X: Meow.

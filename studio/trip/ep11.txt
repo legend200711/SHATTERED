@@ -1,0 +1,106 @@
+TITLE THE BIG CONCERT
+NEXT MARIA'S SURPRISE
+@map 5
+@businside day | BUS | ride
+M: Week four! We're on the way home!
+C: Turn up the boombox!
+*boombox 7 cheer
+A: I love this song!
+R: Everybody clap!
+*sputter 3 rumble
+M: Uh oh. What was that noise?
+R: That was the bus. Not a good noise.
+T: That was not my tummy. For once.
+@roadside | CHRIS 90 SHADOW 200 MARIA 320 SALEM 425 / TIMBER 640 ROSA 510 | sneaky
+*smoke 3 whoosh
+M: The bus broke down.
+C: Can you fix it, Rosa?
+R: I packed my tools. For WHEN the bus breaks!
+S: She knew. She always knew.
+R: Hmm. The fan belt snapped.
+R: I need something long and stretchy.
+*stare 3 hush
+S: Why is everybody looking at me?
+C: You ARE long and stretchy.
+S: I'm a shadow, not a fan belt!
+M: Only until the next town. Please?
+S: Fine. But I get the window seat. FOREVER.
+K: We'll see about that.
+*fix 5 drum
+R: Start her up, Maria!
+*start 2.4 honk
+E: HOORAY!
+S: I'm sooo diiizzzyyy!
+@road fields | | funk
+C: Hang on, Shadow! Almost there!
+S: Wheeee! This is kind of fun!
+M: I see the lights of Nashville!
+@nashville | CHRIS 170 SHADOW 300 MARIA 430 SALEM 540 / ROSA 650 ACE 750 TIMBER 880 | city
+C: Nashville! Music City!
+S: The buildings are still spinning.
+R: New belt is in. The bus is all better!
+A: Look at that poster!
+*poster 5 ding
+M: The Swamp Stars? Playing TONIGHT?
+C: I know that hat. That's GATOR!
+S: From our very first road trip!
+M: But the sign says SOLD OUT.
+C: Oh no. We came so far.
+~M sad 4
+X: Meow.
+S: Where is Salem going?
+>X 1080
+C: Follow that cat!
+@backstage | CHRIS 170 SHADOW 300 MARIA 430 SALEM 540 / GATOR 760,628,.9 | bounce
+J: Well, look who it is! Chris! Shadow!
+C: Gator! You're famous!
+J: I'm still just me, with a bigger hat.
+C: This is my sister, Maria.
+M: I'm your biggest fan!
+J: Then you're my guests tonight!
+E: YES!
+J: But I have a problem. Our singer lost his voice.
+*croak 3 croak
+C: A frog lost his croak?
+J: The show can't start without a song.
+S: Maria sings in the bus all the time!
+M: In the BUS! Not in front of people!
+C: You're really good, Maria.
+M: What if I mess up?
+C: Then we mess up together.
+@backstage | CHRIS 170 SHADOW 300 MARIA 430 SALEM 540 / GATOR 640,628,.9 | sneaky
+>J 1080
+C: Hey Gator! One more thing!
+S: It's Maria's birthday on July 9th.
+J: Say no more. I have just the thing.
+@stage | CHRIS 170,690,.94 SHADOW 60,694,.92 SALEM 440,612 POLO 540,612,.7 / ROSA 740,690,.8 ACE 640,694,.8 TIMBER 860,690,.7 | funkshow
+J: Good evening, Nashville! Ready to dance?
+*band 8 cheer
+Z: HELLO! I BROUGHT THE LIGHTS.
+S: It's Zorb! The alien from episode one!
+*lights 4 whoop
+J: Now, please welcome a very special singer.
+J: All the way from San Antonio. MARIA!
+*enter 3.4 cheer
+C: Go, Maria, go!
+M: Hi. I'm a little nervous.
+M: One breath. One step.
+*song 16 cheer
+S: She's AMAZING!
+C: That's my sister!
+T: I am not crying. It is the glitter.
+J: You earned this, superstar!
++tee|A CONCERT T-SHIRT|from Gator in Nashville
+E: MARIA! MARIA! MARIA!
+*encore 9 cheer
+@businside night | BUS | calm
+M: I can't believe I did that.
+C: I can. You're the bravest sister ever.
+M: You were right there in the front row.
+C: We go everywhere together. Remember?
+M: Chris? Thanks for this trip.
+C: It's not over yet.
+M: What do you mean?
+C: Nothing! Good night!
+S: Two days left. Hang in there.
+X: Meow.

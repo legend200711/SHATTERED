@@ -1,0 +1,105 @@
+TITLE WAFFLES IN MEMPHIS
+NEXT THE GIANT ARCH
+@map 0
+@road sunset | | ride
+C: Are we there yet?
+M: Almost! I can see the lights of Memphis!
+S: And I can hear Timber's tummy.
+*rumble 1.6 rumble
+T: Sorry. I only had nine sandwiches.
+@motel SLEEPY OWL | | night
+M: The Sleepy Owl Motel. It's perfect!
+C: It has a sign that blinks!
+S: Everything good has a sign that blinks.
+@lobby | CHRIS 170 SHADOW 300 MARIA 420 SALEM 540 / DOT 760 TIMBER 60 ACE 500 | calm
+D: Well, hello there! I'm Dot!
+D: Welcome to the Sleepy Owl!
+M: Hi, Dot! Do you have a room for nine?
+D: Nine people?
+C: Three kids, a big sister, a shadow...
+S: A Bigfoot, a duck, a cactus and a cat.
+D: Honey, that's a normal Tuesday here.
+D: Just one rule. No jumping on the beds.
+A: What about a LITTLE jumping?
+D: Hmm. One jump. For good luck.
+*bell 1.4 ding
+S: Salem! Stop ringing the bell!
+X: Meow.
+@room | CHRIS 110,556,.78 SHADOW 224,556,.78 POLO 306,520,.6 MARIA 700,556,.72 ROSA 790,556,.72 ACE 876,556,.72 CACTUS 620,520,.5 SALEM 900,424,.95 / TIMBER 480,700,.86 | night
+C: Two beds. Nine of us.
+A: One jump for good luck! Ready?
+*jump 4.4 boing
+M: Okay, okay! That was a lot of luck.
+T: I will take the floor.
+*floor 2 thump
+R: The whole motel felt that.
+M: Lights out! Good night, everybody!
+C: Good night, Maria.
+R: Good night, Ace.
+A: Good night, Timber.
+T: Good night, sandwich.
+S: Who is he talking to?
+*dark1 2 click
+*light1 1.6 click
+S: Okay, who turned the light on?
+C: Not me.
+*dark2 2 click
+*light2 1.6 click
+S: Who keeps doing that?
+P: A ghost. Or a cat. Probably a cat.
+X: Meow.
+C: Good night, Salem.
+*dark3 4 click
+@breakfast | TIMBER 96,600,.76 CHRIS 262,560,.86 SHADOW 400,560,.88 MARIA 540,560,.84 ROSA 650,560,.8 ACE 740,574,.86 DOT 870,560,.96 POLO 180,520,.55 CACTUS 334,520,.5 SALEM 470,520,.85 | bounce
+D: Good morning! Who wants waffles?
+E: ME!
+T: I would like ALL the waffles.
+D: How many is all?
+T: How many do you have?
+K: Just water for me. A LOT of water.
+P: Do you have bread? Asking for a duck.
+C: Dot, these are the best waffles ever!
+D: The secret is a spoon of love.
+R: And a spoon of cinnamon. I can taste it!
+D: Shh now! That's the OTHER secret.
+A: Hey everybody, watch this! Waffle flip!
+~A up 2.6
+*flip 3 whoop
+S: Who put a hat on me?
+C: It looks good on you!
+S: It smells good on me.
+M: Best breakfast EVER.
+T: Contest! Who can stack the highest?
+M: Timber against Ace. Ready? GO!
+*stack 7 drum
+T: Twenty waffles! I win!
+*topple 2.4 crash
+P: I win. I am eating the floor waffles.
+M: Everybody helps clean up. Teamwork!
+@beale | CHRIS 150 SHADOW 280 MARIA 420 SALEM 540 / TIMBER 860 ROSA 740 ACE 650 | funk
+C: Dot says Memphis is made of music!
+S: I can feel it in my feet!
+*dance 9 cheer
+M: Shadow, you're stretching again!
+S: My feet are in charge now!
+R: Look, a man selling tapes for our boombox!
+C: This town is awesome!
+@lobby morning | CHRIS 170 SHADOW 300 MARIA 420 SALEM 540 / DOT 760 | calm
+M: Dot, thank you for everything.
+D: Come back any time, sugar.
+>M 1080
+C: Quick! Dot, we need a souvenir. It's for...
+S: It's a secret for Maria. Her birthday!
+D: Oh, I love a surprise! Take this.
++key|A MOTEL KEY CHAIN|from Dot in Memphis
+C: Will you come to the party? July 9th!
+D: Honey, I'll bring the waffles.
+#DOT 555-0131
+@road fields | | ride
+M: Why does the bus smell like syrup?
+S: No reason!
+T: I have a waffle in my pocket.
+M: Timber, you don't HAVE pockets.
+T: Then where is my waffle?
+X: Meow.
+C: Mystery solved.

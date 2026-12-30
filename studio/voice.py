@@ -11,12 +11,13 @@ CAST={'CHRIS':('am_puck',1.03,.93,'en-us'),'SHADOW':('am_onyx',.95,.92,'en-us'),
  'CACTUS':('bm_george',1.26,.95,'en-gb'),'ALIEN':('am_echo',1.3,.95,'en-us'),'GATOR':('am_fenrir',.88,.95,'en-us'),
  'GRANNY':('bf_isabella',.98,.92,'en-gb'),'ROSA':('af_nova',1.0,.95,'en-us'),'TIMBER':('am_michael',.91,.93,'en-us'),
  'DOT':('bf_lily',1.0,.92,'en-gb'),'PIDGE':('am_eric',1.22,.98,'en-us'),'MAPLE':('af_sarah',.9,.93,'en-us'),'BEAU':('bm_fable',1.2,.93,'en-gb'),
- 'ACE':('am_liam',1.0,.96,'en-us'),'POLO':('am_adam',1.4,.9,'en-us')}
+ 'ACE':('am_liam',1.0,.96,'en-us'),'POLO':('am_adam',1.4,.9,'en-us'),
+ 'MO':('am_santa',.95,.8,'en-us'),'GUS':('bm_lewis',1.18,.95,'en-gb')}
 CAST['MARIA']=CAST['SIS']                                # she gets her name in episode 3
 CROWD=['CHRIS','SHADOW','ROSA','ACE','TIMBER','DOT','PIDGE','MAPLE']   # EVERYONE
-SAY={"Pokémon":"Pokeymon","2,800":"twenty eight hundred","Evenin'":"Evening","St. Louis":"Saint Louis","Beau":"Bo","y'all":"yall","Y'all":"Yall"}
-st=json.loads(subprocess.check_output(['node','story.js' if n=='1' else f'story{n}.js'])); L=st['lines']
-END=300 if n=='1' else 600
+SAY={"Pokémon":"Pokeymon","2,800":"twenty eight hundred","Evenin'":"Evening","St. Louis":"Saint Louis","Beau":"Bo","U.S.A.":"you ess ay","sooo diiizzzyyy":"so dizzy","WOOOOW":"Wow","AAAAH":"Aah","Shh now":"Hush now","BIRTH...":"Birth.","sec... a SANDWICH":"seck, a sandwich","I... am... Mo":"I, am, Mo","H-":"H","y'all":"yall","Y'all":"Yall"}
+st=json.loads(subprocess.check_output(['node','story.js'] if n=='1' else ['node','story2.js'] if n=='2' else ['node','trip/story.js',n])); L=st['lines']
+END={'1':300,'2':600}.get(n) or st['len']
 tts=Kokoro(where+'/kokoro.onnx',where+'/voices.npz')
 def words(x):
     for a,b in SAY.items(): x=x.replace(a,b)

@@ -1,0 +1,5 @@
+// EP=3 node trip/render.js FROM TO out.mp4      (seconds)      EP=3 node trip/render.js sheet out.png 5 12 20 …
+const {spawn}=require('child_process');const {frame,W,H,LEN}=require('./draw.js');const a=process.argv.slice(2);
+if(a[0]==='sheet'){const {createCanvas}=require('@napi-rs/canvas');const ts=a.slice(2).map(Number),n=6,w=400,h=300,c=createCanvas(n*w,Math.ceil(ts.length/n)*h),x=c.getContext('2d');ts.forEach((t,i)=>x.drawImage(frame(t),(i%n)*w,Math.floor(i/n)*h,w,h));require('fs').writeFileSync(a[1],c.toBuffer('image/png'))}
+else{const F=24;const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s',`${W}x${H}`,'-r',F,'-i','-','-an','-c:v','libx264','-preset','medium','-threads','1','-crf','24','-pix_fmt','yuv420p','-g',F*2,'-x264-params','scenecut=0',a[2]],{stdio:['pipe','inherit','inherit']});
+(async()=>{for(let i=Math.round(a[0]*F);i<Math.round(Math.min(a[1],LEN)*F);i++){const d=Buffer.from(frame(i/F).getContext('2d').getImageData(0,0,W,H).data.buffer);if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end()})();ff.on('close',c=>process.exit(c))}

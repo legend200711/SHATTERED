@@ -1,0 +1,112 @@
+TITLE THE GREAT CANOE RACE
+NEXT CANADA DAY
+@lakeside | CHRIS 180 SHADOW 310 MARIA 440 SALEM 550 BEAU 940,660,1 / ROSA 640 ACE 740 MAPLE 850,618,.86 TIMBER 60 | reel
+L: Welcome to week two, everybody!
+A: What should we do today?
+L: See those canoes? Once a year, we race!
+A: Did somebody say RACE?
+S: What does the winner get?
+L: The Golden Paddle!
+*paddle 3.4 ding
+C: Whoa!
+L: And the losers wash the dishes.
+S: We HAVE to win.
+M: Safety first! Life jackets, everybody.
+C: Teams! Me, Maria and Salem!
+A: Me, Shadow and Rosa!
+T: What about me?
+B: Built you a big one, eh.
+*bigcanoe 3 thump
+@lakeside practice | CHRIS 250 MARIA 390 SALEM 510 / MAPLE 740,628,.9 | bounce
+L: First, a lesson. Hold the paddle like this.
+~C paddle 5
+~M paddle 5
+C: Like this?
+L: That's upside down.
+C: Like THIS?
+L: That's a fishing pole.
+M: Paddle on this side to turn that way.
+C: And that side to turn this way!
+L: Now you've got it. Work TOGETHER.
+C: Left! Right! Left! Right!
+X: Meow.
+M: Salem says she's the captain.
+@canoes start | | reel
+A: You're going DOWN, Chris!
+C: Canoes shouldn't go down, Ace!
+S: Please don't say down. I can't swim up!
+L: On your marks! Get set!
+*go 1.4 honkg
+L: PADDLE!
+@canoes race | | funk
+M: Paddle! Paddle! PADDLE!
+C: Left! Right! Left! Right!
+A: Faster, Shadow! Use all your arms!
+S: I only have two! Wait, let me stretch!
+*stretch 5 whoop
+R: We're winning!
+M: They're cheating with arms!
+C: Keep going, Maria! Together!
+X: MEOW!
+M: Captain Salem says FASTER!
+*neck 5 drum
+C: We're catching up!
+@canoes trouble | | sneaky
+A: Uh oh. We're going in circles.
+*spin 5 boing
+S: My arms got tangled!
+R: Ace, we're stuck in the reeds!
+A: Go on without us!
+C: We can win! It's right there!
+M: Chris, look. They need help.
+C: The finish line is so close...
+M: What do you think we should do?
+C: Friends first. Turn around!
+~C paddle 4
+*rescue 5 whoosh
+A: You came BACK for us?
+C: Of course. We go everywhere together.
+R: Grab the rope! One, two, three, PULL!
+*pull 4 whoop
+S: We're free!
+P: Excuse me. Coming through.
+*polowin 4 quack
+C: Did POLO just win?
+P: I win. I am a duck.
+@lakeside sunset | CHRIS 180 SHADOW 310 MARIA 440 SALEM 550 / ACE 640 MAPLE 850,628,.86 POLO 740 | calm
+L: The winner of the race is Polo!
+P: I would like to thank my feet.
+E: HOORAY FOR POLO!
+*cheers 3 cheer
+L: But there is one more prize.
+L: You stopped to help your friends.
+L: That's worth more than winning.
++paddle|A TINY GOLD PADDLE|from the great canoe race
+A: Sorry I said you were going down.
+C: Sorry I laughed at your circles.
+S: So who washes the dishes?
+P: Not me. I am the champion.
+@kitchen | CHRIS 200 SHADOW 340 ACE 480 MARIA 620 SALEM 730 | bounce
+*suds 5 bubble
+C: Dishes are fun with friends!
+S: I made a bubble beard!
+M: You look very wise, Shadow.
+A: Bubble basketball! I shoot!
+*bubbleball 3.4 pop
+X: Meow.
+@camp | CHRIS 170 SHADOW 290 MARIA 650 SALEM 750 / TIMBER 860 ROSA 90 ACE 400 | camp
+M: This was a really good day.
+T: Marshmallows are ready!
+*mallow 3 ding
+C: Hey Maria? Are you having fun?
+M: I'm having the BEST time.
+M: It's nice to be all together.
+S: Want to hear a scary story?
+T: How scary?
+S: Once there was a bus with NO snacks.
+T: AAAAH! Stop! STOP!
+~T scared 3
+*laugh 3 cheer
+M: Good night, everybody.
+C: Good night, captain Salem.
+X: Meow.

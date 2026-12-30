@@ -4,6 +4,8 @@
  * Only draws the page. Whether someone is an administrator is decided by the
  * Worker (ADMIN_EMAIL secret + a verified email), never by the browser.
  */
+import { isReleased } from "./programs.js";
+
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const size = b => b >= 1e9 ? `${(b / 1e9).toFixed(1)} GB` : `${Math.round(b / 1e6)} MB`;
 
@@ -24,8 +26,9 @@ function uploadRow(t, station) {
 
 /** Shows made by the station itself (programs.js). They can be taken off the air, not deleted. */
 function programRow(p, station) {
-  const off = !!station.tracks[p.id];
-  return `<article class="admin-row"><div class="admin-info"><b>${esc(p.title)}</b><small>${esc(p.artist)} · <span class="${off ? "off" : "on"}">${off ? "Off the air" : "On the air"}</span></small></div><div class="admin-actions"><button class="btn outline btn-sm" data-admin="play" data-id="${esc(p.id)}">Play</button><button class="btn ${off ? "primary" : "outline"} btn-sm" data-admin="${off ? "show" : "hide"}" data-id="${esc(p.id)}">${off ? "Put back on" : "Take off air"}</button></div></article>`;
+  const off = !!station.tracks[p.id], soon = !off && !isReleased(p);
+  const when = soon && new Date(p.releaseAt).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  return `<article class="admin-row"><div class="admin-info"><b>${esc(p.title)}</b><small>${esc(p.artist)} · <span class="${off || soon ? "off" : "on"}">${off ? "Off the air" : soon ? `Comes on ${esc(when)}` : "On the air"}</span></small></div><div class="admin-actions"><button class="btn outline btn-sm" data-admin="play" data-id="${esc(p.id)}">Play</button><button class="btn ${off ? "primary" : "outline"} btn-sm" data-admin="${off ? "show" : "hide"}" data-id="${esc(p.id)}">${off ? "Put back on" : "Take off air"}</button></div></article>`;
 }
 
 /** Rows for the uploads list, filtered by the search box. */
