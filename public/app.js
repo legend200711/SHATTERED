@@ -743,7 +743,7 @@ function shelves(videos){
   for(const t of videos)if(t.series){ const k=`${t.series}: Season ${t.season}`; seasons.set(k,[...(seasons.get(k)||[]),t]); }
   if(!seasons.size)return tapeGrid(rest);
   const shows=[...seasons].sort(([a],[b])=>a.localeCompare(b,undefined,{numeric:true}));
-  return shows.map(([name,list])=>`<div class="section-head"><h2>${esc(name)}</h2></div>${tapeGrid(list.sort((a,b)=>a.episode-b.episode))}`).join("")
+  return shows.map(([name,list])=>`<div class="section-head"><h2>${esc(name)}${list[0].kids?` <span class="kids">KIDS SHOW</span>`:""}</h2></div>${tapeGrid(list.sort((a,b)=>a.episode-b.episode))}`).join("")
     +(rest.length?`<div class="section-head"><h2>More videos</h2></div>${tapeGrid(rest)}`:"");
 }
 function musicView(){

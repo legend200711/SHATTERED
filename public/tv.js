@@ -530,7 +530,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
   function renderShelf() {
     const list = getTracks().filter(isVideo);     // songs are on cassette, over at the boombox
     $("#tapeRow").innerHTML = list.length
-      ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play video tape: ${esc(t.title)} by ${esc(t.artist)}"><span class="tape-label"><b>${esc(t.title)}</b><small>${t.series ? `Season ${t.season} · Episode ${t.episode}` : esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em aria-hidden="true">VHS</em></button>`).join("")
+      ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play video tape: ${esc(t.title)} by ${esc(t.artist)}${t.kids ? ", kids show" : ""}"><span class="tape-label"><b>${esc(t.title)}</b><small>${t.series ? `Season ${t.season} · Episode ${t.episode}` : esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em${t.kids ? ` class="kids">KIDS SHOW` : ` aria-hidden="true">VHS`}</em></button>`).join("")
       : `<div class="empty-state"><b>No videos on the shelf yet.</b>Approved videos show up here. The songs are on cassette. <button class="text-link" data-page="boombox">Open the boombox ↗</button></div>`;
     markShelf();
   }
