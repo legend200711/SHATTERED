@@ -65,8 +65,8 @@ h1,.page-title{font-size:clamp(38px,5vw,60px);line-height:.95}
 .player-track small{font-size:12px}
 .player-timeline{font-size:11px}
 .player-timeline input:disabled{opacity:.35}
-body[data-view=home] .player{display:none}
-body[data-view=home].player-open .app-shell{padding-bottom:20px}
+body[data-machine=tv][data-view=home] .player,body[data-machine=boom][data-view=boombox] .player{display:none}
+body[data-machine=tv][data-view=home].player-open .app-shell,body[data-machine=boom][data-view=boombox].player-open .app-shell{padding-bottom:20px}
 @media(max-width:760px){
   .player-end{grid-column:3;grid-row:1}
   .player-timeline{grid-column:1/-1}

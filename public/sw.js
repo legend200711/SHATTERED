@@ -1,4 +1,4 @@
-const CACHE="shattered-shell-v19";
+const CACHE="shattered-shell-v20";
 const ASSETS=[
   "./",
   "./index.html",
@@ -6,9 +6,11 @@ const ASSETS=[
   "./styles.css",
   "./retro.css",
   "./tv.css",
+  "./boombox.css",
   "./login.css",
   "./app.js",
   "./tv.js",
+  "./boombox.js",
   "./admin.js",
   "./login.js",
   "./auth-guard.js",

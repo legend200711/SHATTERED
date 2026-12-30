@@ -78,6 +78,7 @@ import {
   deleteTrackFromWorker,
   translateStorageError,
 } from "./storage-service.js";
+import { createBoombox } from "./boombox.js";
 import { createTV, isVideo, probeDuration, probeVideo } from "./tv.js";
 import { adminView, adminUploads } from "./admin.js";
 
@@ -86,7 +87,9 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const DB_NAME = "shattered-music-v1";
 let db, tracks=[], lyrics=[], collabs=[], posts=[], messages=[], notifications=[], currentTrackId=null, objectUrls=new Map(), toastTimer;
-let tv = null;            // the television (tv.js) — owns all playback
+let tv = null;            // the television (tv.js)
+let boom = null;          // the boombox (boombox.js)
+let active = "tv";        // which of the two is playing; only one ever does
 let allTracks = [];       // every published upload; `tracks` leaves out what the administrator removed
 let station = { removed: [], blocked: [], approved: {} };
 let admin = null;         // the server's answer about station control, or null
@@ -535,7 +538,7 @@ function showUploadError(msg, onRetry) {
   }
 }
 
-const PUBLIC_PAGES=["home","music"];   // everything else needs an account
+const PUBLIC_PAGES=["home","boombox","music"];   // everything else needs an account
 function setPage(page){
   if(!currentUser&&!PUBLIC_PAGES.includes(page))page="home";
   // If an upload is in progress, block navigation to the upload page
@@ -546,7 +549,7 @@ function setPage(page){
   $$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
   // Update drawer active highlights
   $$(".drawer-item[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  const views={home:homeView,music:musicView,videos:videosView,lyrics:lyricsView,collab:collabView,feed:feedView,messages:messagesView,notifications:notificationsView,upload:uploadView,profile:profileView,admin:()=>adminView({admin,tracks:allTracks,myUid:currentUser?.uid,query:adminQuery,alerts:alertState})};
+  const views={home:homeView,boombox:()=>"",music:musicView,videos:videosView,lyrics:lyricsView,collab:collabView,feed:feedView,messages:messagesView,notifications:notificationsView,upload:uploadView,profile:profileView,admin:()=>adminView({admin,tracks:allTracks,myUid:currentUser?.uid,query:adminQuery,alerts:alertState})};
 
   // Do NOT null profileCache here. Nulling it on every profile navigation
   // caused an infinite re-render loop: setPage("profile") → null cache →
@@ -580,6 +583,7 @@ function setPage(page){
   const onTV = !views[page] || page === "home";
   document.body.dataset.view = onTV ? "home" : page;
   tv?.setVisible(onTV);
+  boom?.setVisible(page==="boombox");
   bindForms();
   // If entering messages page, subscribe to live conversations
   if (page === "messages" && currentUser && !convUnsub) {
@@ -608,8 +612,8 @@ function applyTracks(){
   const next=allTracks.filter(t=>station.approved[t.id]&&!removed.has(t.id)&&!blocked.has(t.ownerUid)).map(t=>asApproved(t,station.approved[t.id])), ids=new Set(next.map(t=>t.id));
   const dropped=tracks.filter(t=>!ids.has(t.id));
   tracks=next;
-  dropped.forEach(t=>tv.removeTrack(t.id));
-  updateCounts(); tv.dataChanged(); redrawLists();
+  dropped.forEach(t=>{tv.removeTrack(t.id);boom.removeTrack(t.id);});
+  updateCounts(); tv.dataChanged(); boom.dataChanged(); redrawLists();
   const waiting=admin?.admin?allTracks.filter(isPending).length:0;
   $$(".admin-count").forEach(el=>{el.textContent=waiting||"";el.hidden=!waiting;});
 }
@@ -1301,14 +1305,24 @@ function trackSrc(t){
 function playTrack(id,el){
   const t=tracks.find(x=>x.id===id);
   if(!t)return;
-  if(tv.isVcr()&&currentTrackId===id)return tv.toggle();
+  if(active==="tv"&&tv.isVcr()&&currentTrackId===id)return tv.toggle();
   // Go to the TV so you can see the tape go in
   const from=(el?.closest(".track-card")?.querySelector(".cover")||el)?.getBoundingClientRect();
   if(document.body.dataset.view!=="home")setPage("home");
   tv.insert(t,from);
 }
-/** Mirror the TV into the mini player shown on every page except the TV itself. */
+const machine=()=>active==="boom"?boom:tv;
+/** Switching one machine on switches the other off. */
+function machineState(which,st){
+  if(st.power&&active!==which){ const other=machine(); active=which; other?.powerOff(); }
+  if(active===which)showPlayerState(st);
+}
+/** Mirror whatever is on into the mini player, shown on every page except that machine's own. */
 function showPlayerState(st){
+  document.body.dataset.machine=active;
+  const go=$("#openMachine"), onBoom=active==="boom";
+  if(go){ go.dataset.page=onBoom?"boombox":"home"; go.textContent=onBoom?"Open boombox":"Watch on TV"; }
+  $("#closePlayer")?.setAttribute("aria-label",onBoom?"Turn off the boombox":"Turn off the TV");
   currentTrackId=st.trackId;
   const pl=$("#player");if(!pl)return;
   pl.hidden=!st.power;
@@ -1325,8 +1339,12 @@ function showProgress(at,length){
 }
 function initTV(){
   tv=createTV({
-    root:$("#tvRoom"), audio:$("#audio"), srcOf:trackSrc, toast, onState:showPlayerState, onProgress:showProgress,
+    root:$("#tvRoom"), audio:$("#audio"), srcOf:trackSrc, toast, onState:st=>machineState("tv",st), onProgress:(a,l)=>{if(active==="tv")showProgress(a,l);},
     getTracks:()=>tracks, getLyrics:()=>lyrics, getPosts:()=>posts, getCollabs:()=>collabs,
+  });
+  boom=createBoombox({
+    root:$("#boomRoom"), audio:$("#boomAudio"), srcOf:trackSrc, toast, getTracks:()=>tracks,
+    onState:st=>machineState("boom",st), onProgress:(a,l)=>{if(active==="boom")showProgress(a,l);},
   });
 }
 
@@ -1376,7 +1394,7 @@ document.addEventListener("click",async e=>{
       tracks = tracks.filter(x => x.id !== trackId);
       allTracks = allTracks.filter(x => x.id !== trackId);
       try { await remove("tracks", trackId); } catch (_) {}
-      tv.removeTrack(trackId);
+      tv.removeTrack(trackId); boom.removeTrack(trackId);
       const card = document.getElementById("track-card-" + trackId);
       if (card) card.remove();
       applyTracks();
@@ -1636,11 +1654,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ── Audio player controls ────────────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", () => {
-  $("#togglePlay")?.addEventListener("click",()=>tv?.toggle());
-  $("#prevTrack")?.addEventListener("click",()=>tv?.skip(-1));
-  $("#nextTrack")?.addEventListener("click",()=>tv?.skip(1));
-  $("#closePlayer")?.addEventListener("click",()=>tv?.powerOff());
-  $("#seek")?.addEventListener("input",e=>tv?.seek(Number(e.target.value)/100));
+  $("#togglePlay")?.addEventListener("click",()=>machine()?.toggle());
+  $("#prevTrack")?.addEventListener("click",()=>machine()?.skip(-1));
+  $("#nextTrack")?.addEventListener("click",()=>machine()?.skip(1));
+  $("#closePlayer")?.addEventListener("click",()=>machine()?.powerOff());
+  $("#seek")?.addEventListener("input",e=>machine()?.seek(Number(e.target.value)/100));
 });
 
 // ── Boot ─────────────────────────────────────────────────────────────────────

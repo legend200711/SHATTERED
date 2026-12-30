@@ -93,6 +93,34 @@ export function probeVideo(src, timeout = 20000) {
   });
 }
 
+/**
+ * Fly a copy of a tape from where it was picked up into a machine.
+ * Calls onDone once when it is in. Returns a function that cancels it.
+ */
+export function glide({ el, from, target, cx = .5, scale, tilt = 0, isVisible, onDone }) {
+  document.body.append(el);
+  let over = false;
+  const stop = () => { over = true; clearTimeout(timer); el.remove(); };
+  const done = () => { if (!over) { stop(); onDone(); } };
+  const timer = setTimeout(done, 1500);                        // even if the page can't animate
+  const began = performance.now(), w = el.offsetWidth, h = el.offsetHeight;
+  const x0 = from.left + from.width / 2, y0 = from.top + from.height / 2, s0 = from.width / w;
+  const step = now => {
+    if (over) return;
+    if (!isVisible()) return done();
+    const t = Math.max(0, now - began), go = Math.min(1, t / 800), push = Math.min(1, Math.max(0, (t - 800) / 260));
+    const ease = go < .5 ? 4 * go ** 3 : 1 - (2 - 2 * go) ** 3 / 2, lean = Math.max(0, (go - .55) / .45);
+    const r = target(), s1 = scale(r, w, h);                   // read each frame: the page may be scrolling
+    const x = x0 + (r.left + r.width * cx - x0) * ease, y = y0 + (r.top + r.height / 2 - y0) * ease - Math.sin(Math.PI * ease) * 40;
+    el.style.transform = `translate(${x - w / 2}px,${y - h / 2}px) perspective(700px) scale(${(s0 + (s1 - s0) * ease) * (1 - push * .12)}) rotateX(${-lean * tilt}deg)`;
+    if (tilt) { el.style.opacity = 1 - push * .85; el.style.filter = `brightness(${1 - push * .5})`; }
+    push < 1 ? requestAnimationFrame(step) : done();
+  };
+  requestAnimationFrame(step);
+  step(began);
+  return stop;
+}
+
 // ── Markup ───────────────────────────────────────────────────────────────────
 const btn = (act, label, aria, cls = "") => `<button type="button" class="${cls}" data-tv="${act}" aria-label="${aria}">${label}</button>`;
 function markup() {
@@ -345,7 +373,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     if (from && visible && !calm.matches) return fly(track, from);
     land(track);
   }
-  function stopFlight() { if (flight) { flight.el.remove(); clearTimeout(flight.timer); $("#vcrSlot").classList.remove("open"); flight = null; } }
+  function stopFlight() { if (flight) { flight.stop(); $("#vcrSlot").classList.remove("open"); flight = null; } }
   function fly(track, from) {
     const onShelf = [...root.querySelectorAll("[data-tape]")].find(t => t.dataset.tape === track.id);
     if (!onShelf) return land(track);
@@ -355,24 +383,9 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     player.src = SILENT_WAV; player.play().catch(() => {});
     const el = document.createElement("div");
     el.className = onShelf.className.replace("out", "") + " tape-flying"; el.innerHTML = onShelf.innerHTML; el.setAttribute("aria-hidden", "true");
-    document.body.append(el);
-    const slot = $("#vcrSlot"), began = performance.now(), mine = flight = { track, el, timer: 0 };
-    const done = () => { if (flight === mine) { stopFlight(); land(track); } };
-    mine.timer = setTimeout(done, 1500);                        // even if the page can't animate
-    slot.classList.add("open");
-    const w = el.offsetWidth, h = el.offsetHeight, x0 = from.left + from.width / 2, y0 = from.top + from.height / 2, s0 = from.width / w;
-    const step = now => {
-      if (flight !== mine) return;
-      if (!visible) return done();
-      const t = Math.max(0, now - began), go = Math.min(1, t / 800), push = Math.min(1, Math.max(0, (t - 800) / 260));
-      const ease = go < .5 ? 4 * go ** 3 : 1 - (2 - 2 * go) ** 3 / 2, tilt = Math.max(0, (go - .55) / .45);
-      const r = slot.getBoundingClientRect(), s1 = r.width * .86 / w;       // read each frame: the page may be scrolling
-      const x = x0 + (r.left + r.width * .47 - x0) * ease, y = y0 + (r.top + r.height / 2 - y0) * ease - Math.sin(Math.PI * ease) * 40;
-      el.style.transform = `translate(${x - w / 2}px,${y - h / 2}px) perspective(700px) scale(${(s0 + (s1 - s0) * ease) * (1 - push * .12)}) rotateX(${-tilt * 72}deg)`;
-      el.style.opacity = 1 - push * .85; el.style.filter = `brightness(${1 - push * .5})`;
-      push < 1 ? requestAnimationFrame(step) : done();
-    };
-    step(began); requestAnimationFrame(step); announce();
+    $("#vcrSlot").classList.add("open");
+    flight = { track, stop: glide({ el, from, target: () => $("#vcrSlot").getBoundingClientRect(), cx: .47, scale: (r, w) => r.width * .86 / w, tilt: 72, isVisible: () => visible, onDone: () => { stopFlight(); land(track); } }) };
+    announce();
   }
   function land(track) {
     mode = "vcr"; tape = track; tapePos = 0; deck = "play";

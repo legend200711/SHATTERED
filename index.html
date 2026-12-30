@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="./styles.css">
 <link rel="stylesheet" href="./retro.css">
 <link rel="stylesheet" href="./tv.css">
+<link rel="stylesheet" href="./boombox.css">
 <title>SHATTERED — Retro music television</title>
 </head>
 <body data-auth-state="loading" data-view="home">
@@ -53,6 +54,7 @@
   </div>
   <div class="drawer-section-label">EXPLORE</div>
   <button class="drawer-item" data-drawer-nav data-page="home">▣ Watch TV</button>
+  <button class="drawer-item" data-drawer-nav data-page="boombox">◉ Boombox</button>
   <button class="drawer-item" data-drawer-nav data-page="music">♫ VHS Library</button>
   <button class="drawer-item members-only" data-drawer-nav data-page="videos" hidden>▷ Music Videos</button>
   <div class="drawer-section-label drawer-creator-section" id="drawerCreatorLabel">YOUR ACCOUNT</div>
@@ -77,6 +79,7 @@
 <aside class="sidebar">
   <div class="side-label">EXPLORE</div>
   <button class="nav-item active" data-page="home"><span>▣</span> Watch TV</button>
+  <button class="nav-item" data-page="boombox"><span>◉</span> Boombox</button>
   <button class="nav-item" data-page="music"><span>♫</span> VHS library</button>
   <button class="nav-item members-only" data-page="videos" hidden><span>▷</span> Music videos</button>
   <div class="sidebar-creator side-label side-gap">YOUR ACCOUNT</div>
@@ -90,12 +93,14 @@
 </aside>
 <div class="content-col">
 <section id="tvRoom" aria-label="SHATTERED TV"></section>
+<section id="boomRoom" aria-label="Boombox" hidden></section>
+<audio id="boomAudio" preload="metadata"></audio>
 <div class="update-bar" id="updateBar" role="status" hidden><span>A new version is ready.</span><button class="btn primary btn-sm" id="updateNow">Update now</button></div>
 <main id="main" tabindex="-1">
 </main>
 </div>
 </div>
-<div class="player" id="player" hidden><div class="player-track"><div class="mini-cover" id="playerCover">S/</div><div><b id="playerTitle">No track selected</b><small id="playerArtist">Choose a track to play</small></div></div><div class="player-controls"><button id="prevTrack" aria-label="Previous track">|◀</button><button id="togglePlay" class="play-round" aria-label="Play or pause">▶</button><button id="nextTrack" aria-label="Next track">▶|</button></div><div class="player-timeline"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Seek"><span id="duration">0:00</span></div><div class="player-end"><button class="btn outline btn-sm" data-page="home">Watch on TV</button><button class="icon-btn" id="closePlayer" aria-label="Turn off the TV">×</button></div><audio id="audio" preload="metadata"></audio></div>
+<div class="player" id="player" hidden><div class="player-track"><div class="mini-cover" id="playerCover">S/</div><div><b id="playerTitle">No track selected</b><small id="playerArtist">Choose a track to play</small></div></div><div class="player-controls"><button id="prevTrack" aria-label="Previous track">|◀</button><button id="togglePlay" class="play-round" aria-label="Play or pause">▶</button><button id="nextTrack" aria-label="Next track">▶|</button></div><div class="player-timeline"><span id="currentTime">0:00</span><input id="seek" type="range" min="0" max="100" value="0" aria-label="Seek"><span id="duration">0:00</span></div><div class="player-end"><button class="btn outline btn-sm" id="openMachine" data-page="home">Watch on TV</button><button class="icon-btn" id="closePlayer" aria-label="Turn off the TV">×</button></div><audio id="audio" preload="metadata"></audio></div>
 <div id="toast" role="status" aria-live="polite"></div>
 </div>
 <!-- Auth guard + app — loaded as ES module so import/export works -->
