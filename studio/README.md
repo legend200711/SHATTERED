@@ -3,6 +3,9 @@
 Everything is drawn and composed in code; there are no outside images or music. The spoken
 voices come from Kokoro, a free open-source voice model (Apache 2.0) that runs offline.
 Files without a number are episode 1, files ending in `2` are episode 2.
+The `3` files are the four-week Canada trip in one 10-minute preview. It isn't on the air: the owner wants the story
+told in parts, as episodes 3 to 12. They reuse episode 2's characters: `draw3.js` loads the top half of `draw2.js`, then `scenes3.js`.
+In `story3.js` the lines space themselves out inside each scene.
 
 - `story*.js`: dialogue `[who, start, seconds, text]`, collected items, saved phone numbers
 - `draw*.js`: characters, props and scenes; `frame(t)` paints one 960x720 picture

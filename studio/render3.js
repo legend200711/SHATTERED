@@ -1,0 +1,3 @@
+const {spawn}=require('child_process');const {frame,W,H}=require('./draw3.js');const [,,a,b,out]=process.argv;const F=24;
+const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s',`${W}x${H}`,'-r',F,'-i','-','-an','-c:v','libx264','-preset','medium','-threads','1','-crf','24','-pix_fmt','yuv420p','-g',F*2,'-x264-params','scenecut=0',out],{stdio:['pipe','inherit','inherit']});
+(async()=>{for(let i=+a*F;i<+b*F;i++){const d=Buffer.from(frame(i/F).getContext('2d').getImageData(0,0,W,H).data.buffer);if(!ff.stdin.write(d))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end()})();ff.on('close',c=>process.exit(c));

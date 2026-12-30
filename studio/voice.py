@@ -1,5 +1,5 @@
 """Speaks every line of an episode with Kokoro, a free open-source voice model (Apache 2.0).
-Usage: python voice.py 1|2 MODEL_DIR   -> voice<n>.wav (speech only), voice<n>.json (timing and mouth movement)
+Usage: python voice.py EPISODE MODEL_DIR   -> voice<n>.wav (speech only), voice<n>.json (timing and mouth movement)
 MODEL_DIR holds kokoro.onnx and voices.npz, see README.md."""
 import sys,json,subprocess,os,pickle,numpy as np
 from scipy.io import wavfile
@@ -10,9 +10,12 @@ n,where=sys.argv[1],sys.argv[2]; SR,FPS=44100,24
 CAST={'CHRIS':('am_puck',1.03,.93,'en-us'),'SHADOW':('am_onyx',.95,.92,'en-us'),'SIS':('af_bella',1.05,.95,'en-us'),
  'CACTUS':('bm_george',1.26,.95,'en-gb'),'ALIEN':('am_echo',1.3,.95,'en-us'),'GATOR':('am_fenrir',.88,.95,'en-us'),
  'GRANNY':('bf_isabella',.98,.92,'en-gb'),'ROSA':('af_nova',1.0,.95,'en-us'),'TIMBER':('am_michael',.91,.93,'en-us'),
+ 'DOT':('bf_lily',1.0,.92,'en-gb'),'PIDGE':('am_eric',1.22,.98,'en-us'),'MAPLE':('af_sarah',.9,.93,'en-us'),'BEAU':('bm_fable',1.2,.93,'en-gb'),
  'ACE':('am_liam',1.0,.96,'en-us'),'POLO':('am_adam',1.4,.9,'en-us')}
-SAY={"Pokémon":"Pokeymon","2,800":"twenty eight hundred","Evenin'!":"Evening!","y'all":"yall","Y'all":"Yall"}
-st=json.loads(subprocess.check_output(['node','story.js' if n=='1' else 'story2.js'])); L=st['lines']
+CAST['MARIA']=CAST['SIS']                                # she gets her name in episode 3
+CROWD=['CHRIS','SHADOW','ROSA','ACE','TIMBER','DOT','PIDGE','MAPLE']   # EVERYONE
+SAY={"Pokémon":"Pokeymon","2,800":"twenty eight hundred","Evenin'":"Evening","St. Louis":"Saint Louis","Beau":"Bo","y'all":"yall","Y'all":"Yall"}
+st=json.loads(subprocess.check_output(['node','story.js' if n=='1' else f'story{n}.js'])); L=st['lines']
 END=300 if n=='1' else 600
 tts=Kokoro(where+'/kokoro.onnx',where+'/voices.npz')
 def words(x):
@@ -24,6 +27,10 @@ def trim(a):
     e=np.convolve(np.abs(a),np.ones(480)/480,'same'); k=np.where(e>.012*max(1,e.max()/.1))[0]
     return a[max(0,k[0]-480):k[-1]+1400]
 def speak(w,x,room):
+    if w=='EVERYONE':
+        P=[speak(q,x,room)[0] for q in CROWD]; a=np.zeros(max(map(len,P))+2600)
+        for i,p in enumerate(P): a[i*300:i*300+len(p)]+=p*.42
+        return np.tanh(a*1.3)/1.3,1
     v,p,pace,lang=CAST[w]; speed=pace/p
     for _ in range(4):
         a,sr=tts.create(words(x),voice=v,speed=float(np.clip(speed,.5,2)),lang=lang); a=trim(np.asarray(a,float))
@@ -40,9 +47,9 @@ def speak(w,x,room):
 CACHE=f'voice{n}.cache'; done=pickle.load(open(CACHE,'rb')) if os.path.exists(CACHE) else {}   # finished lines are kept, so a change is quick
 track=np.zeros(END*SR); info=[]
 for i,(w,s,d,x) in enumerate(L):
-    if w not in CAST: info.append(None); continue          # the cow's moo is a sound effect
+    if w not in CAST and w!='EVERYONE': info.append(None); continue          # moos and meows are sound effects
     room=min(d+.15,(L[i+1][1] if i+1<len(L) else END)-s-.08)
-    key=repr((CAST[w],words(x),round(room,2)))
+    key=repr((CAST.get(w,CROWD),words(x),round(room,2)))
     if key not in done: done[key]=speak(w,x,room); pickle.dump(done,open(CACHE,'wb'))
     a,rush=done[key]; k=int(s*SR); track[k:k+len(a)]+=a
     m=int(np.ceil(len(a)/SR*FPS)); e=np.array([np.sqrt((a[int(j*SR/FPS):int((j+1)*SR/FPS)+1]**2).mean()) for j in range(m)])
