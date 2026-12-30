@@ -69,12 +69,14 @@ import {
   deleteTrackFromWorker,
   translateStorageError,
 } from "./storage-service.js";
+import { createTV, probeDuration } from "./tv.js";
 
 "use strict";
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const DB_NAME = "shattered-music-v1";
 let db, tracks=[], lyrics=[], collabs=[], posts=[], messages=[], notifications=[], currentTrackId=null, objectUrls=new Map(), toastTimer;
+let tv = null;            // the television (tv.js) — owns all playback
 let currentUser = null;   // Firebase Auth user, null for public visitors
 let firestoreUnsubscribes = [];
 // ── Messaging state ──────────────────────────────────────────────────────────
@@ -379,10 +381,10 @@ async function refresh(){
 }
 function updateCounts(){
   const tc=$("#trackCount");if(tc)tc.textContent=tracks.length;
-  const cc=$("#creatorCount");if(cc)cc.textContent=new Set(tracks.map(t=>t.artist)).size||1;
+  const cc=$("#creatorCount");if(cc)cc.textContent=new Set(tracks.map(t=>t.artist)).size;
   const nd=$("#notificationDot");if(nd)nd.style.display=notifications.some(n=>!n.read)?"block":"none";
 }
-function coverMarkup(t,i=0){return `<div class="cover ${palettes[i%palettes.length]}"><div class="cover-mark">S<span>/</span></div></div>`;}
+function coverMarkup(t,i=0){return `<div class="cover cassette ${palettes[i%palettes.length]}" aria-hidden="true"><div class="cassette-label">${esc(t.title)}</div><div class="cassette-window"><i></i><i></i></div></div>`;}
 
 function trackCard(t,i=0) {
   const isOwner = currentUser && t.ownerUid === currentUser.uid;
@@ -394,7 +396,7 @@ function trackCard(t,i=0) {
          </div>
        </div>`
     : "";
-  return `<article class="track-card" id="track-card-${esc(t.id)}">${coverMarkup(t,i)}${ownerMenu}<h3 title="${esc(t.title)}">${esc(t.title)}</h3><p>${esc(t.artist)} · ${esc(t.genre||"Independent")}</p><div class="track-meta"><small>${esc(t.origin||"Creator upload")}</small><button class="play-btn" data-play="${esc(t.id)}" aria-label="Play ${esc(t.title)}">▶</button></div></article>`;
+  return `<article class="track-card" id="track-card-${esc(t.id)}">${coverMarkup(t,i)}${ownerMenu}<h3 title="${esc(t.title)}">${esc(t.title)}</h3><p>${esc(t.artist)} · ${esc(t.genre||"Independent")}</p><div class="track-meta"><small>${esc(t.origin||"Creator upload")}</small><button class="play-btn" data-play="${esc(t.id)}" aria-label="Play ${esc(t.title)} in the VCR">▶</button></div></article>`;
 }
 
 function showDeleteTrackConfirm(track, onConfirm) {
@@ -450,8 +452,6 @@ function showDeleteTrackConfirm(track, onConfirm) {
 }
 
 function renderHome(){
-  const featured=$("#featuredTracks");
-  if(featured)featured.innerHTML=tracks.length?tracks.slice(0,8).map(trackCard).join(""):`<div class="empty-state" style="grid-column:1/-1"><b>Your next favorite could start here.</b>${currentUser?'Be the first to share a track. Upload music to build the SHATTERED community.<br><br><button class="btn primary" data-page="upload">＋ Upload the first track</button>':'Be the first to share a track. <a href="./login.html" class="text-link">Create an account</a> to upload music.</div>'}</div>`;
   const ly=$("#latestLyrics");if(ly)ly.innerHTML=lyrics.length?lyrics.slice(0,3).map(l=>`<article class="list-card"><div class="list-icon">≋</div><div><h3>${esc(l.title)}</h3><p>${esc(l.artist)} · ${esc(l.genre||"Lyrics")} · ${esc(l.body?.slice(0,80))}${(l.body?.length||0)>80?"…":""}</p></div></article>`).join(""):`<div class="empty-state"><b>Put your words out there.</b>Publish lyrics, drafts, and songwriting ideas.</div>`;
   const co=$("#latestCollabs");if(co)co.innerHTML=collabs.length?collabs.slice(0,3).map(c=>`<article class="list-card"><div class="list-icon">✳</div><div><h3>${esc(c.title)}</h3><p>${esc(c.creator)} · ${esc(c.kind)} · ${esc(c.description?.slice(0,72))}</p></div><button class="text-link" data-join="${esc(c.id)}">Connect</button></article>`).join(""):`<div class="empty-state"><b>Find your next collaborator.</b>Post an open call for vocals, production, lyrics, visuals, or co-writing.</div>`;
 }
@@ -564,6 +564,10 @@ function setPage(page){
   }
 
   main.innerHTML=(views[page]||homeView)();
+  const onTV = !views[page] || page === "home";
+  document.body.dataset.view = onTV ? "home" : page;
+  tv?.setVisible(onTV);
+  if (onTV) renderHome();
   bindForms();
   // If entering messages page, subscribe to live conversations
   if (page === "messages" && currentUser && !convUnsub) {
@@ -584,18 +588,20 @@ function setPage(page){
 
 // ── Page views ────────────────────────────────────────────────────────────────
 
+// The TV itself lives in #tvRoom, outside #main, so changing pages never
+// rebuilds it or interrupts what is playing. This is what sits below the set.
 function homeView(){
   const uploadCTA = currentUser
-    ? `<button class="btn primary" data-page="upload">＋ Upload your music</button>`
-    : `<a href="./login.html" class="btn primary">＋ Share your music</a>`;
-  return `<section class="hero"><div class="hero-content"><div class="eyebrow"><span class="pulse"></span> INDEPENDENT MUSIC COMMUNITY</div><h1>YOUR SOUND.<br><em>YOUR RULES.</em></h1><p>A home for independent musicians and AI music creators. Listen free — no account needed. Share tracks, publish lyrics, find collaborators, and be discovered on your terms.</p><div class="hero-buttons">${uploadCTA}<button class="btn outline" data-page="music">Explore music ↗</button></div></div><div class="hero-art"><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="sound-bars">${Array.from({length:15},()=>"<i></i>").join("")}</div><div class="art-core">S<span>/</span></div><div class="art-caption">BREAK THE<br>EXPECTED</div></div></section><div class="stats-strip"><div><b>${tracks.length}</b><span>TRACKS SHARED</span></div><div><b>${new Set(tracks.map(t=>t.artist)).size||1}</b><span>CREATORS</span></div><div><b>ALL</b><span>GENRES WELCOME</span></div><div><b>NO</b><span>AI MUSIC DISCRIMINATION</span></div></div><section class="section-head"><div><div class="eyebrow">FRESH FREQUENCIES</div><h2>Recently shared</h2></div><button class="text-link" data-page="music">Browse all ↗</button></section><div class="track-grid">${tracks.length?tracks.slice(0,8).map(trackCard).join(""):`<div class="empty-state" style="grid-column:1/-1"><b>Your next favorite could start here.</b>Be the first to share a track.</div>`}</div><div class="split-sections"><div><section class="section-head"><div><div class="eyebrow">WORDS THAT MATTER</div><h2>Latest lyrics</h2></div><button class="text-link" data-page="lyrics">View all ↗</button></section><div class="stack-list">${lyrics.length?lyrics.slice(0,3).map(l=>`<article class="list-card"><div class="list-icon">≋</div><div><h3>${esc(l.title)}</h3><p>${esc(l.artist)} · ${esc(l.body?.slice(0,75))}</p></div></article>`).join(""):`<div class="empty-state"><b>No lyrics yet.</b></div>`}</div></div><div><section class="section-head"><div><div class="eyebrow">MAKE SOMETHING TOGETHER</div><h2>Open collaborations</h2></div><button class="text-link" data-page="collab">Explore ↗</button></section><div class="stack-list">${collabs.length?collabs.slice(0,3).map(c=>`<article class="list-card"><div class="list-icon">✳</div><div><h3>${esc(c.title)}</h3><p>${esc(c.creator)} · ${esc(c.kind)}</p></div><button class="text-link" data-join="${esc(c.id)}">Connect</button></article>`).join(""):`<div class="empty-state"><b>No open calls yet.</b></div>`}</div></div></div><section class="manifesto"><div class="manifesto-symbol">S<span>/</span></div><div><div class="eyebrow">THE SHATTERED PROMISE</div><h2>Creation comes in many forms.</h2><p>We welcome music made by people, with AI, and through AI. We focus on clear credits, respect for rights, and consistent community standards—not gatekeeping based on creative method.</p></div></section>`;
+    ? `<button class="btn primary" data-page="upload">＋ Put your song on the air</button>`
+    : `<a href="./login.html" class="btn primary">＋ Put your song on the air</a>`;
+  return `<section class="station-id"><div><div class="eyebrow">YOUR SOUND. YOUR RULES. YOUR STATION.</div><h1>Got a song? Get on TV.</h1><p>Upload a track and it joins the broadcast, with its own VHS tape on the shelf. Watching is free, no account needed.</p></div>${uploadCTA}</section><div class="stats-strip"><div><b id="trackCount">${tracks.length}</b><span>TAPES ON THE SHELF</span></div><div><b id="creatorCount">${new Set(tracks.map(t=>t.artist)).size}</b><span>CREATORS</span></div><div><b>ALL</b><span>GENRES WELCOME</span></div><div><b>NO</b><span>AI MUSIC DISCRIMINATION</span></div></div><div class="split-sections"><div><section class="section-head"><div><div class="eyebrow">LYRIC THEATER · CH 07</div><h2>Latest lyrics</h2></div><button class="text-link" data-page="lyrics">View all ↗</button></section><div id="latestLyrics" class="stack-list"></div></div><div><section class="section-head"><div><div class="eyebrow">COMMUNITY BOARD · CH 08</div><h2>Open collaborations</h2></div><button class="text-link" data-page="collab">Explore ↗</button></section><div id="latestCollabs" class="stack-list"></div></div></div><section class="manifesto"><div class="manifesto-symbol">S<span>/</span></div><div><div class="eyebrow">THE SHATTERED PROMISE</div><h2>Creation comes in many forms.</h2><p>We welcome music made by people, with AI, and through AI. We focus on clear credits, respect for rights, and consistent community standards—not gatekeeping based on creative method.</p></div></section>`;
 }
 
 function musicView(){
   const uploadBtn = currentUser
     ? `<button class="btn primary" data-page="upload">＋ Upload music</button>`
     : `<a href="./login.html" class="btn primary">＋ Share music</a>`;
-  return `<div class="eyebrow">FIND YOUR FREQUENCY</div><h1 class="page-title">Music library</h1><p class="page-intro">Listen to tracks shared by the community. No account needed to play. ${currentUser?'Upload your own track above.':'<a href="./login.html" class="text-link">Create an account</a> to upload your own tracks.'}</p><div class="section-head"><h2>All tracks (${tracks.length})</h2>${uploadBtn}</div><div class="track-grid">${tracks.length?tracks.map(trackCard).join(""):`<div class="empty-state" style="grid-column:1/-1"><b>No tracks yet</b>Upload an audio file to start the SHATTERED music library.</div>`}</div>`;
+  return `<div class="eyebrow">BE KIND, REWIND</div><h1 class="page-title">VHS library</h1><p class="page-intro">Every song is a tape. Press play to put it in the VCR. ${currentUser?'Upload your own track below.':'<a href="./login.html" class="text-link">Create an account</a> to upload your own tracks.'}</p><div class="section-head"><h2>All tapes (${tracks.length})</h2>${uploadBtn}</div><div class="track-grid">${tracks.length?tracks.map(trackCard).join(""):`<div class="empty-state" style="grid-column:1/-1"><b>No tracks yet</b>Upload an audio file to start the SHATTERED music library.</div>`}</div>`;
 }
 
 function uploadView(){
@@ -996,6 +1002,11 @@ function bindForms(){
       downloadURL:       storageResult.url,
       publicationStatus: "published",
     };
+    // Every viewer needs the same song length for the live TV schedule.
+    const lengthUrl = URL.createObjectURL(file);
+    const durationSec = await probeDuration(lengthUrl);
+    URL.revokeObjectURL(lengthUrl);
+    if (durationSec) firestoreMeta.durationSec = durationSec;
 
     try {
       await saveTrackMeta(firestoreMeta, currentUser.uid);
@@ -1140,62 +1151,37 @@ function bindForms(){
 
 // ── Audio playback ───────────────────────────────────────────────────────────
 // Public visitors can play any track with a downloadURL — no sign-in needed.
-async function playTrack(id){
+function trackSrc(t){
+  // Prefer the local copy (uploader on the same device); else the Worker/R2 URL
+  if(t.blob){
+    if(!objectUrls.has(t.id))objectUrls.set(t.id,URL.createObjectURL(t.blob));
+    return objectUrls.get(t.id);
+  }
+  return t.downloadURL || null;
+}
+/** Put a song in the VCR. Pressing play on the tape that is already in pauses it. */
+function playTrack(id){
   const t=tracks.find(x=>x.id===id);
   if(!t)return;
-  const audio=$("#audio");
-  if(currentTrackId===id&&!audio.paused){audio.pause();$("#togglePlay").textContent="▶";return;}
-
-  // Prefer local blob (uploader on same device); fall back to Worker/R2 download URL
-  if(t.blob){
-    if(!objectUrls.has(id))objectUrls.set(id,URL.createObjectURL(t.blob));
-    audio.src=objectUrls.get(id);
-  } else if (t.downloadURL) {
-    audio.src = t.downloadURL;
-  } else {
-    toast("Audio is not yet available for streaming. The owner may still be uploading.");
-    return;
-  }
-
-  currentTrackId=id;
-  const playerEl=$("#player");
-  playerEl.hidden=false;
-  document.body.classList.add("player-open");
-  $("#playerTitle").textContent=t.title;
-  $("#playerArtist").textContent=t.artist;
-  $("#playerCover").textContent="S/";
-
-  // Remove any previous error listener to avoid stacking handlers
-  audio._shatteredErrorHandler && audio.removeEventListener("error", audio._shatteredErrorHandler);
-  audio._shatteredErrorHandler = function(){
-    const err = audio.error;
-    const codes = {1:"ABORTED",2:"NETWORK",3:"DECODE",4:"SRC_NOT_SUPPORTED"};
-    const label = err ? (codes[err.code] || "UNKNOWN") : "UNKNOWN";
-    const msg = err?.message || "";
-    console.error(`[SHATTERED] Audio error for "${t.title}": MediaError code=${err?.code} (${label}) ${msg} src=${audio.src}`);
-    const userMsg = err?.code === 4
-      ? "This audio format is not supported by your browser."
-      : err?.code === 2
-      ? "Network error — check your connection and try again."
-      : "Playback could not start. Try selecting the track again.";
-    toast(userMsg);
-    $("#togglePlay").textContent="▶";
-  };
-  audio.addEventListener("error", audio._shatteredErrorHandler);
-
-  try {
-    await audio.play();
-  } catch(err) {
-    console.error(`[SHATTERED] play() rejected for "${t.title}":`, err.name, err.message, "src:", audio.src);
-    if (err.name !== "AbortError") {
-      // AbortError is a normal race (track changed before play settled); silence it
-      toast("Playback could not start. Try selecting the track again.");
-    }
-  }
-  $("#togglePlay").textContent=audio.paused?"▶":"Ⅱ";
+  if(tv.isVcr()&&currentTrackId===id)tv.toggle();else tv.insert(t);
 }
-function findIndex(){return tracks.findIndex(t=>t.id===currentTrackId);}
-function nextTrack(dir){if(!tracks.length)return;let i=findIndex();i=(i+dir+tracks.length)%tracks.length;playTrack(tracks[i].id);}
+/** Mirror the TV into the mini player shown on every page except the TV itself. */
+function showPlayerState(st){
+  currentTrackId=st.trackId;
+  const pl=$("#player");if(!pl)return;
+  pl.hidden=!st.power;
+  document.body.classList.toggle("player-open",st.power);
+  $("#playerTitle").textContent=st.title;
+  $("#playerArtist").textContent=st.artist;
+  $("#togglePlay").textContent=st.playing?"Ⅱ":"▶";
+  $("#seek").disabled=st.mode!=="vcr";   // live channels cannot be scrubbed
+}
+function initTV(){
+  tv=createTV({
+    root:$("#tvRoom"), audio:$("#audio"), srcOf:trackSrc, toast, onState:showPlayerState,
+    getTracks:()=>tracks, getLyrics:()=>lyrics, getPosts:()=>posts, getCollabs:()=>collabs,
+  });
+}
 
 function downloadData(){
   const payload={exportedAt:new Date().toISOString(),lyrics,collabs,posts,messages};
@@ -1236,16 +1222,12 @@ document.addEventListener("click",async e=>{
       const result = await deleteTrackFromWorker(trackId);
       tracks = tracks.filter(x => x.id !== trackId);
       try { await remove("tracks", trackId); } catch (_) {}
-      if (currentTrackId === trackId) {
-        const audio = $("#audio"); if (audio) { audio.pause(); audio.src = ""; }
-        const player = $("#player"); if (player) player.hidden = true;
-        currentTrackId = null;
-      }
+      tv.removeTrack(trackId);
       const card = document.getElementById("track-card-" + trackId);
       if (card) card.remove();
       updateCounts();
       const heading = document.querySelector("#main .section-head h2");
-      if (heading && heading.textContent.startsWith("All tracks")) heading.textContent = `All tracks (${tracks.length})`;
+      if (heading && heading.textContent.startsWith("All tapes")) heading.textContent = `All tapes (${tracks.length})`;
       if (result.partial) {
         const parts = [];
         if (!result.r2Deleted) parts.push("audio file may remain in storage");
@@ -1494,22 +1476,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ── Audio player controls ────────────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", () => {
-  const tp = $("#togglePlay"); if(tp) tp.addEventListener("click",()=>{const a=$("#audio");if(!a.src)return;if(a.paused)a.play();else a.pause();tp.textContent=a.paused?"▶":"Ⅱ";});
-  const pt = $("#prevTrack");  if(pt) pt.addEventListener("click",()=>nextTrack(-1));
-  const nt = $("#nextTrack");  if(nt) nt.addEventListener("click",()=>nextTrack(1));
-  const cp = $("#closePlayer");if(cp) cp.addEventListener("click",()=>{$("#audio")?.pause();const pl=$("#player");if(pl){pl.hidden=true;document.body.classList.remove("player-open");}});
+  $("#togglePlay")?.addEventListener("click",()=>tv?.toggle());
+  $("#prevTrack")?.addEventListener("click",()=>tv?.skip(-1));
+  $("#nextTrack")?.addEventListener("click",()=>tv?.skip(1));
+  $("#closePlayer")?.addEventListener("click",()=>tv?.powerOff());
   const au = $("#audio");
   if(au){
     au.addEventListener("timeupdate",()=>{const a=au;const ct=$("#currentTime");const du=$("#duration");const sk=$("#seek");if(ct)ct.textContent=time(a.currentTime);if(du)du.textContent=time(a.duration);if(sk)sk.value=a.duration?a.currentTime/a.duration*100:0;});
     au.addEventListener("loadedmetadata",()=>{const du=$("#duration");if(du)du.textContent=time(au.duration);});
-    au.addEventListener("play",()=>{const tp2=$("#togglePlay");if(tp2)tp2.textContent="Ⅱ";});
-    au.addEventListener("pause",()=>{const tp2=$("#togglePlay");if(tp2)tp2.textContent="▶";});
   }
-  const sk = $("#seek"); if(sk) sk.addEventListener("input",e=>{const a=$("#audio");if(a&&a.duration)a.currentTime=a.duration*(Number(e.target.value)/100);});
+  $("#seek")?.addEventListener("input",e=>tv?.seek(Number(e.target.value)/100));
 });
 
 // ── Boot ─────────────────────────────────────────────────────────────────────
 async function init(){
+  initTV();   // the set works even while accounts and data are still loading
+  setPage("home");
   if(!("indexedDB" in window)){toast("This browser does not support local storage features.");return;}
   try{
     db = await openDB();
@@ -1565,13 +1547,15 @@ async function init(){
         // Don't re-render while an upload overlay is active (the overlay
         // is attached to document.body and is safe, but renderHome() would
         // replace #main content the user might be reading)
-        renderHome(); updateCounts();
+        renderHome(); updateCounts(); tv.dataChanged();
       }),
       subscribeCollection("lyrics",  arr => { lyrics  = arr; renderHome(); }),
       subscribeCollection("collabs", arr => { collabs = arr; renderHome(); }),
       subscribeCollection("posts",   arr => { posts   = arr; })
     );
 
+    // The first paint happened before we knew who was signed in
+    if (currentUser) setPage($$("[data-page].active")[0]?.dataset.page || "home");
     renderHome(); updateCounts(); bindForms();
 
     // Watch for sign-in / sign-out events AFTER the initial render.

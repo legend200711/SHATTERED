@@ -1,0 +1,75 @@
+/* retro.css — 1970s living-room theme, shared by the app and the login page.
+   Loaded after styles.css / login.css so it can restyle them. */
+@font-face{font-family:VT323;src:url("./assets/fonts/vt323.woff2") format("woff2");font-display:swap}
+:root{
+  --bg:#1b110a;--panel:#2a1b11;--panel2:#33210f;--line:#5a3d24;--text:#f7ead0;--muted:#c9ae88;
+  --blue:#ffb33e;--green:#7dff8a;--purple:#d8572a;
+  --stripes:linear-gradient(#d8572a 0 33%,#e9a92b 33% 66%,#2b8a80 66%);
+}
+body{background:
+  repeating-linear-gradient(90deg,#0000 0 58px,#ffb33e08 58px 60px),
+  radial-gradient(ellipse at 50% 0,#4a2d18 0,transparent 60%),var(--bg)}
+h1,.page-title,.section-head h2,.manifesto h2,.auth-gate-box h2,.auth-brand h1{font-family:VT323,"Courier New",monospace;font-weight:400;letter-spacing:.01em;text-transform:uppercase}
+h1,.page-title{font-size:clamp(38px,5vw,60px);line-height:.95}
+.section-head h2{font-size:30px}.manifesto h2{font-size:26px}
+.auth-brand h1{font-size:44px;letter-spacing:.06em}
+.eyebrow{font-size:11px;letter-spacing:.14em}
+.brand-mark,.auth-brand .brand-mark,.auth-gate-icon{text-shadow:3px 2px 0 #8a3414}
+.topbar{background:#21140bf2;border-bottom:0}
+.topbar:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:var(--stripes)}
+.brand small{font-size:9px;letter-spacing:.1em}
+.search,.field input,.field textarea,.field select{background:#160d07;border-color:var(--line)}
+.search input::placeholder,.field input::placeholder,.field textarea::placeholder{color:#a98d68}
+.avatar{border-color:#8a6236;background:linear-gradient(145deg,#4a2d18,#1b110a)}
+.side-label,.drawer-section-label{color:#b8966a;font-size:10px}
+.nav-item{color:#dcc6a2}.nav-item span{color:#b8966a}
+.nav-item:hover,.nav-item.active,.drawer-item:hover,.drawer-item.active{background:linear-gradient(90deg,#5a2f14,#33210f);border-color:#8a5226;color:#fff}
+.mobile-drawer{background:#21140b;border-color:var(--line)}
+.sidebar-note,.manifesto{background:linear-gradient(125deg,#33210f,#21140b);border-color:var(--line)}
+.stats-strip,.list-card,.panel,.track-card{background:#2a1b11;border-color:var(--line)}
+.stats-strip span{font-size:10px;letter-spacing:.08em}
+.list-card h3{font-size:14px}.list-card p{font-size:12px}
+.empty-state{border-color:#7a5632}
+.field label{color:#e2cda9}.field small{color:#b8966a}
+.btn.outline{background:#33210f;border-color:#7a5632}
+.primary,.btn-primary{color:#231204}
+.play-btn{border-color:#a8702a;background:#3d2410}
+.track-meta small,.track-card p{color:var(--muted)}
+.btn-google{background:#33210f;border-color:#7a5632}
+.auth-tabs{background:#160d07}
+.auth-panel{position:relative;overflow:hidden;padding-top:38px}
+.auth-panel:before{content:"";position:absolute;inset:0 0 auto;height:9px;background:var(--stripes)}
+.progress-bar-wrap{background:#160d07}
+
+/* Station intro under the TV */
+.station-id{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:26px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(125deg,#5a2f14,#2a1b11 65%)}
+.station-id h1{margin:10px 0 6px;font-size:clamp(34px,4vw,50px)}
+.station-id p{margin:0;color:var(--muted);font-size:14px;line-height:1.6;max-width:560px}
+.station-id a{text-decoration:none}
+
+/* Song covers become VHS cassettes */
+.cover.cassette{flex-direction:column;justify-content:space-between;padding:12px;background:linear-gradient(#2b2723,#14110f);border:1px solid #000;border-radius:7px;box-shadow:inset 0 1px #ffffff22;--label:#d8572a}
+.cover.cassette.purple{--label:#2b8a80}.cover.cassette.green{--label:#e9a92b}.cover.cassette.orange{--label:#6b4bd8}
+.cover.cassette:before,.cover.cassette:after{display:none}
+.cassette-label{width:100%;flex-shrink:0;background:linear-gradient(var(--label) 0 7px,#f3e7cf 7px);color:#1c120b;font:20px/1 VT323,monospace;padding:11px 8px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:2px;text-align:center}
+.cassette-window{display:flex;justify-content:space-between;width:58%;padding:5px 9px;background:#050403;border:1px solid #4a433b;border-radius:4px}
+.cassette-window i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#050403 0 22%,#f3e7cf 24% 42%,#3a2a1e 44%)}
+
+/* Mini player = VCR front */
+.player{background:linear-gradient(#2c2a28,#131211);border-top:1px solid #55504a}
+.player-end{display:flex;align-items:center;gap:12px}
+.mini-cover{background:#5a2f14}
+.player-track b{font:20px/1 VT323,monospace;color:var(--green)}
+.player-track small{font-size:12px}
+.player-timeline{font-size:11px}
+.player-timeline input:disabled{opacity:.35}
+body[data-view=home] .player{display:none}
+body[data-view=home].player-open .app-shell{padding-bottom:20px}
+@media(max-width:760px){
+  .player-end{grid-column:3;grid-row:1}
+  .player-timeline{grid-column:1/-1}
+  .brand small{font-size:8px}
+  .station-id{padding:18px}
+}
+@media(max-width:400px){.player .mini-cover{display:none}.player-end{gap:4px}.player-end .btn-sm{padding:8px 9px}}
+@media(max-width:760px){.cassette-window{padding:3px 9px}.cover.cassette{padding:9px}}

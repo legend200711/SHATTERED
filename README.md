@@ -1,8 +1,31 @@
-# SHATTERED PWA — v1.2.0 Public Access
+# SHATTERED — Retro Music Television (v2.0.0)
 
 An original, mobile-first music community PWA. Independent musicians and AI music creators can share and promote music without discrimination based on how it was created.
 
 **No account is required to browse and listen.** Visitors can discover, search, and play published tracks without signing in. An account is only needed to upload music, manage an artist profile, or participate in community features.
+
+---
+
+## The TV (v2.0.0)
+
+The home page is a wooden television with a VCR and a remote. All playback goes through it.
+
+| Channel | What's on |
+|---|---|
+| 2 | TV guide (tap a row to tune in) |
+| 3 | SHATTERED MUSIC — every published track |
+| 4 | FRESH TAPES — the 10 newest |
+| 5 | A.I. AFTER DARK — AI-assisted and AI-generated tracks |
+| 6 | HUMAN TOUCH — human-made tracks |
+| 7 | LYRIC THEATER — published lyrics |
+| 8 | COMMUNITY BOARD — collab calls and posts |
+| 9 | MUSIC VIDEOS — coming soon (needs video uploads) |
+| 13 | Test pattern |
+
+- Music channels follow the clock (UTC day), so viewers join the same song at about the same point. New uploads store `durationSec`; older tracks are measured in the browser.
+- Any track can be played on demand as a tape in the VCR.
+- `tv.js` / `tv.css` hold the TV, `retro.css` the site-wide theme. Channels are defined at the top of `tv.js`.
+- The site is served from both the repository root and `public/`; keep the two copies identical.
 
 ---
 

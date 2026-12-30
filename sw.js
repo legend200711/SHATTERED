@@ -1,11 +1,14 @@
-const CACHE="shattered-shell-v10";
+const CACHE="shattered-shell-v11";
 const ASSETS=[
   "./",
   "./index.html",
   "./login.html",
   "./styles.css",
+  "./retro.css",
+  "./tv.css",
   "./login.css",
   "./app.js",
+  "./tv.js",
   "./login.js",
   "./auth-guard.js",
   "./firestore-service.js",
@@ -13,7 +16,8 @@ const ASSETS=[
   "./firebase-config.js",
   "./worker-config.js",
   "./manifest.webmanifest",
-  "./assets/icon.svg"
+  "./assets/icon.svg",
+  "./assets/fonts/vt323.woff2"
 ];
 self.addEventListener("install",e=>e.waitUntil(
   caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())
@@ -31,6 +35,8 @@ self.addEventListener("fetch",e=>{
     return;
   }
   if(url.origin!==location.origin)return;
+  // Songs are streamed in byte ranges; a cached copy would break tuning in mid-song
+  if(url.pathname.startsWith("/api/"))return;
   e.respondWith(
     caches.match(e.request).then(hit=>
       hit||fetch(e.request).then(resp=>{

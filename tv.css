@@ -1,0 +1,107 @@
+/* tv.css — the television, VCR, remote and tape shelf (markup built by tv.js) */
+.content-col{min-width:0}
+#tvRoom{padding:28px 34px 0}
+.tv-room{display:grid;grid-template-columns:minmax(0,820px) 170px;gap:34px;justify-content:center;align-items:end}
+.tv-stack{min-width:0;--wood:
+  repeating-linear-gradient(91deg,#0000 0 9px,#2a120530 9px 11px,#0000 11px 23px,#ffcf9010 23px 25px),
+  repeating-linear-gradient(88.6deg,#0000 0 37px,#1f0c0440 37px 40px,#0000 40px 71px),
+  linear-gradient(#8f5428,#6a3a18 55%,#4b270f)}
+.tv-stack button,.remote button{font-family:inherit;touch-action:manipulation}
+
+/* Antenna */
+.tv-antenna{height:74px;position:relative;overflow:hidden}
+.tv-antenna i{position:absolute;bottom:8px;left:50%;width:4px;height:120px;border-radius:3px;background:linear-gradient(90deg,#777,#eee,#777);transform-origin:bottom;transform:rotate(-58deg)}
+.tv-antenna i+i{transform:rotate(52deg)}
+.tv-antenna b{position:absolute;bottom:0;left:calc(50% - 38px);width:80px;height:17px;border-radius:40px 40px 0 0;background:#1c1613}
+
+/* Cabinet */
+.tv-cabinet{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:16px;padding:20px;border-radius:16px;background:var(--wood);border:2px solid #351a09;box-shadow:inset 0 2px #ffd9a055,inset 0 -8px 18px #0008,0 22px 45px #000a;scroll-margin:90px}
+.tv-bezel{align-self:center;padding:18px;border-radius:26px;background:linear-gradient(145deg,#2e2925,#0c0a09);box-shadow:inset 0 0 0 2px #000,inset 0 3px 8px #ffffff22}
+.tv-tube{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0b0d0c;border-radius:9% / 11%;box-shadow:0 0 0 5px #050505;outline-offset:8px}
+.tv-tube canvas{display:block;width:100%;height:100%;transform:scale(1,.004);opacity:0;filter:brightness(5);transition:transform .22s ease-in,opacity .18s .2s,filter .22s}
+.tv-is-on .tv-tube canvas{transform:none;opacity:1;filter:contrast(1.06) saturate(1.12);transition:transform .28s ease-out,opacity .05s,filter .5s}
+.tv-is-on .tv-tube{box-shadow:0 0 0 5px #050505,0 0 40px #8fc8ff3a}
+.tv-glass{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:
+  radial-gradient(ellipse at 24% 12%,#ffffff2b,transparent 34%),
+  repeating-linear-gradient(#0000 0 2px,#0003 2px 4px);
+  box-shadow:inset 0 0 70px #000b,inset 0 0 12px #000}
+.tv-on{position:absolute;inset:0;width:100%;border:0;background:none;color:#cbbfa9;font:26px/1.2 VT323,monospace!important}
+.tv-on b{display:block;font-size:44px;font-weight:400;color:#ff6a3d}
+.tv-is-on .tv-on{display:none}
+
+/* Control panel */
+.tv-controls{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 10px;border-radius:10px;background:linear-gradient(#26201b,#14100d);box-shadow:inset 0 0 0 2px #0a0705,inset 0 0 0 3px #b08d5530}
+.tv-knob-group{text-align:center}
+.tv-knob{width:82px;height:82px;border:3px solid #7d7468;border-radius:50%;padding:0;background:repeating-conic-gradient(#4b443c 0 6deg,#221d18 6deg 12deg);box-shadow:0 4px 9px #000}
+.tv-knob.small{width:62px;height:62px}
+.tv-knob i{display:block;position:relative;width:64%;height:64%;margin:auto;border-radius:50%;background:linear-gradient(145deg,#efe6d6,#8c8070);transform:rotate(var(--turn,0deg));transition:transform .18s}
+.tv-knob i:after{content:"";position:absolute;left:calc(50% - 2px);top:3px;width:4px;height:38%;border-radius:2px;background:#d8361f}
+.tv-knob-row{display:flex;align-items:center;gap:4px;margin-top:7px;font-size:10px;letter-spacing:.05em;color:#d9c6a4}
+.tv-knob-row button{width:32px;height:32px;border:1px solid #6b5c49;border-radius:6px;background:#332a22;color:#f7ead0;font-size:18px;line-height:1}
+.tv-grille{flex:1;min-height:40px;width:100%;border-radius:5px;background:repeating-linear-gradient(#0a0705 0 4px,#4a3d30 4px 7px)}
+.tv-plate{font:24px/1 VT323,monospace;color:#f3e7cf;text-align:center}.tv-plate span{color:#ff8a4d}.tv-plate small{display:block;font-size:13px;color:#c9ae88}
+.tv-power{display:flex;align-items:center;gap:8px;min-height:36px;padding:6px 12px;border:1px solid #6b5c49;border-radius:6px;background:#332a22;color:#f7ead0;font-size:11px}
+.tv-power i{width:9px;height:9px;border-radius:50%;background:#4d1a12}.tv-is-on .tv-power i{background:#ff4a2b;box-shadow:0 0 9px #ff4a2b}
+
+/* VCR */
+.vcr{display:grid;grid-template-columns:minmax(120px,1fr) auto auto;gap:14px;align-items:center;margin:0 3%;padding:14px 18px;border-radius:0 0 8px 8px;background:linear-gradient(#3a3836,#191817);border:1px solid #000;box-shadow:inset 0 1px #ffffff26,0 16px 26px #0009}
+.vcr-slot{position:relative;height:44px;border-radius:4px;overflow:hidden;background:#050505;box-shadow:inset 0 5px 9px #000,0 0 0 2px #4d4a46}
+.vcr-slot>span{position:absolute;right:8px;bottom:3px;font:15px VT323,monospace;color:#8d877f}
+.vcr-tape{position:absolute;inset:6px 42px 6px 8px;padding:0 8px;background:linear-gradient(#d8572a 0 5px,#f3e7cf 5px);color:#1c120b;font:19px/34px VT323,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:2px;filter:brightness(.8)}
+.vcr-tape.in{animation:tape-in .7s ease-out}
+@keyframes tape-in{from{transform:translateY(46px) scale(1.12);filter:brightness(1.2)}}
+.vcr-display{min-width:92px;padding:5px 10px;border-radius:4px;background:#02100a;color:#4dffb0;font:30px/1.1 VT323,monospace;text-align:center;text-shadow:0 0 9px #4dffb0aa}
+.vcr-display.blink{animation:vcr-blink 1.2s steps(2,jump-none) infinite}
+@keyframes vcr-blink{to{color:#0b3a28;text-shadow:none}}
+.vcr-buttons{display:flex;gap:5px}
+.vcr-buttons button{min-width:38px;height:38px;border:1px solid #000;border-radius:4px;background:linear-gradient(#57534f,#2b2927);color:#f3e7cf;font-size:12px;box-shadow:inset 0 1px #ffffff30}
+.vcr-buttons button:active,.remote button:active,.tv-knob-row button:active{transform:translateY(1px);filter:brightness(1.35)}
+.tv-status{min-height:22px;margin:16px 4px 0;text-align:center;font-size:14px;color:var(--text);overflow-wrap:anywhere}
+
+/* Remote */
+.remote{display:flex;flex-direction:column;gap:14px;padding:18px 14px;border-radius:20px;background:linear-gradient(100deg,#2b2724,#171412);border:1px solid #000;box-shadow:inset 0 1px #ffffff2e,0 16px 30px #000a}
+.remote button{min-height:42px;border:1px solid #000;border-radius:8px;background:linear-gradient(#5a5048,#332c27);color:#f7ead0;font-size:16px;font-weight:700}
+.remote-top{display:grid;grid-template-columns:1fr 1fr;gap:7px}.remote-top button{font-size:11px}
+.remote .r-power{grid-column:1/-1;background:linear-gradient(#e4532f,#a32c12);font-size:18px}
+.remote-rock{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.remote-rock div{display:grid;text-align:center;border-radius:12px;background:#0d0b0a;padding:4px}.remote-rock span{font-size:11px;padding:6px 0;color:#d9c6a4}
+.remote-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.remote .r-small{font-size:10px;padding:0}
+.remote-brand{text-align:center;font:20px VT323,monospace;color:#b8966a;letter-spacing:.08em}
+
+/* Tape shelf */
+.tape-shelf{margin-top:12px}
+.tape-row{display:flex;gap:14px;overflow-x:auto;padding:14px 16px 20px;background:var(--shelf,linear-gradient(#170d06 0 calc(100% - 14px),#8f5428 calc(100% - 14px)));border-radius:6px;scrollbar-color:#8a6236 #170d06}
+.tape-row .empty-state{flex:1}
+.tape{position:relative;flex:0 0 210px;width:210px;min-width:0;height:118px;padding:10px;border:1px solid #000;border-radius:6px;background:linear-gradient(#37322d,#15120f);box-shadow:inset 0 1px #ffffff2e,0 5px 9px #000a;text-align:center;transition:transform .15s;--c:#d8572a}
+.tape.c1{--c:#2b8a80}.tape.c2{--c:#e9a92b}.tape.c3{--c:#6b4bd8}.tape.c4{--c:#c43a5e}
+.tape:hover,.tape:focus-visible{transform:translateY(-6px)}
+.tape-label{display:block;overflow:hidden;padding:11px 8px 5px;border-radius:2px;background:linear-gradient(var(--c) 0 7px,#f3e7cf 7px);color:#1c120b}
+.tape-label b,.tape-label small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tape-label b{font:22px/1 VT323,monospace}.tape-label small{font-size:11px;margin-top:2px}
+.tape-window{display:flex;justify-content:space-between;width:112px;margin:9px auto 0;padding:4px 9px;border-radius:4px;background:#050403;border:1px solid #4a433b}
+.tape-window i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#050403 0 22%,#f3e7cf 24% 42%,#3a2a1e 44%)}
+.tape em{position:absolute;right:10px;bottom:9px;font:16px VT323,monospace;color:#b8966a}
+
+/* Narrower: remote moves under the set */
+@media(max-width:1180px){
+  .tv-room{grid-template-columns:minmax(0,820px)}
+  .remote{display:grid;grid-template-columns:1fr 1fr 1.2fr;align-items:center;max-width:560px;width:100%;justify-self:center}
+  .remote-brand{display:none}
+}
+@media(max-width:760px){
+  #tvRoom{padding:16px 10px 0}
+  .tv-antenna{height:44px}
+  .tv-cabinet{grid-template-columns:1fr;gap:10px;padding:10px;scroll-margin:76px}
+  .tv-bezel{padding:10px;border-radius:18px}
+  .tv-controls{flex-direction:row;justify-content:space-between;gap:8px;padding:9px}
+  .tv-knob{width:52px;height:52px}.tv-knob.small{width:52px;height:52px}
+  .tv-knob-row{font-size:0;justify-content:center}.tv-knob-row button{width:36px;height:36px}
+  .tv-grille{display:none}.tv-plate{font-size:18px}.tv-plate small{font-size:11px}
+  .tv-power{padding:6px 9px;font-size:10px}
+  .vcr{grid-template-columns:1fr auto;gap:10px;padding:11px;margin:0 2%}
+  .vcr-buttons{grid-column:1/-1}.vcr-buttons button{flex:1;min-width:0;height:44px}
+  .remote{grid-template-columns:1fr 1fr;gap:12px}
+  .remote-top{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}.remote .r-power{grid-column:auto}
+  .remote-rock button{min-height:56px}
+}
+@media(prefers-reduced-motion:reduce){.vcr-display.blink,.vcr-tape.in{animation:none}.tape:hover{transform:none}}

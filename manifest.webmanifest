@@ -1,12 +1,12 @@
 {
-  "name": "SHATTERED \u2014 Music Without Limits",
+  "name": "SHATTERED \u2014 Retro Music Television",
   "short_name": "SHATTERED",
-  "description": "An independent music community for every creator.",
+  "description": "A retro TV station for independent music.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090b10",
-  "theme_color": "#090b10",
+  "background_color": "#1b110a",
+  "theme_color": "#1b110a",
   "orientation": "portrait-primary",
   "icons": [
     {
