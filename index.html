@@ -37,6 +37,7 @@
         <hr class="profile-dropdown-line">
         <button class="profile-dropdown-item" data-page="profile">◌ My profile</button>
         <button class="profile-dropdown-item" data-page="upload">＋ Upload</button>
+        <button class="profile-dropdown-item admin-only" data-page="admin" hidden>⚙ Station control</button>
         <hr class="profile-dropdown-line">
         <button class="profile-dropdown-item danger" id="signOutBtn">⎋ Sign out</button>
       </div>
@@ -89,6 +90,7 @@
 </aside>
 <div class="content-col">
 <section id="tvRoom" aria-label="SHATTERED TV"></section>
+<div class="update-bar" id="updateBar" role="status" hidden><span>A new version is ready.</span><button class="btn primary btn-sm" id="updateNow">Update now</button></div>
 <main id="main" tabindex="-1">
 </main>
 </div>

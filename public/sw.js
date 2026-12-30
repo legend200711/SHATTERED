@@ -1,4 +1,4 @@
-const CACHE="shattered-shell-v14";
+const CACHE="shattered-shell-v15";
 const ASSETS=[
   "./",
   "./index.html",
@@ -21,12 +21,20 @@ const ASSETS=[
   "./assets/fonts/vt323.woff2"
 ];
 self.addEventListener("install",e=>e.waitUntil(
-  caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting())
+  // "reload" skips the browser's own saved copies, which can be from the previous version
+  caches.open(CACHE).then(c=>c.addAll(ASSETS.map(a=>new Request(a,{cache:"reload"})))).then(()=>self.skipWaiting())
 ));
 self.addEventListener("activate",e=>e.waitUntil(
-  caches.keys()
-    .then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k))))
-    .then(()=>self.clients.claim())
+  caches.keys().then(async keys=>{
+    const old=keys.filter(k=>k!==CACHE);
+    await Promise.all(old.map(k=>caches.delete(k)));
+    await self.clients.claim();
+    // Versions before 15 can't refresh themselves, so refresh them from here
+    if(old.some(k=>Number(k.split("-v")[1])<15)){
+      const pages=await self.clients.matchAll({type:"window"});
+      pages.forEach(p=>p.navigate(p.url).catch(()=>{}));
+    }
+  })
 ));
 self.addEventListener("fetch",e=>{
   if(e.request.method!=="GET")return;
@@ -39,7 +47,7 @@ self.addEventListener("fetch",e=>{
   // Songs are streamed in byte ranges; a cached copy would break tuning in mid-song
   if(url.pathname.startsWith("/api/"))return;
   e.respondWith(
-    caches.match(e.request).then(hit=>
+    caches.match(e.request,{ignoreSearch:e.request.mode==="navigate"}).then(hit=>
       hit||fetch(e.request).then(resp=>{
         if(resp.ok){const copy=resp.clone();caches.open(CACHE).then(c=>c.put(e.request,copy));}
         return resp;

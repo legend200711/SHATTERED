@@ -91,3 +91,6 @@ body[data-view=home].player-open .app-shell{padding-bottom:20px}
 .admin-actions{display:flex;gap:8px;flex-wrap:wrap}
 .admin-danger{background:#6b1f12;border-color:#a8402c;color:#fff}
 .panel h2{margin-top:0}
+
+/* New version notice */
+.update-bar{position:fixed;z-index:400;left:50%;top:76px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#3a2414;font-size:13px;box-shadow:0 8px 24px #0009}

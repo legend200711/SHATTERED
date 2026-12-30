@@ -153,6 +153,29 @@ async function requireAuth(request, env) {
   }
 }
 
+/* ── Website ──────────────────────────────────────────────────────────────── */
+/**
+ * This address shows the same website that GitHub Pages publishes from `main`,
+ * so one merge updates both addresses. Needs assets.run_worker_first.
+ */
+const SITE = "https://legend200711.github.io/SHATTERED";
+
+async function handleSite(request, url) {
+  if (request.method !== "GET" && request.method !== "HEAD") return new Response("Method not allowed", { status: 405 });
+  let page;
+  try {
+    page = await fetch(SITE + url.pathname, { method: request.method, cache: "no-store" });
+  } catch (err) {
+    console.error("Website fetch error:", err);
+  }
+  // Never pass on an error page as if it were a site file: devices would save it
+  if (!page || page.status >= 500) return new Response("The station is briefly off the air. Try again in a minute.", { status: 502 });
+  return new Response(page.body, {
+    status: page.status,
+    headers: { "Content-Type": page.headers.get("Content-Type") || "application/octet-stream", "Cache-Control": "no-cache" },
+  });
+}
+
 /* ── Station control (administrator) ──────────────────────────────────────── */
 /**
  * Moderation state lives in one JSON file in R2:
@@ -670,10 +693,6 @@ export default {
     }
 
     // Static assets (Cloudflare Pages / Worker Assets)
-    if (env.ASSETS) {
-      return env.ASSETS.fetch(request);
-    }
-
-    return new Response("Not found", { status: 404 });
+    return handleSite(request, url);
   },
 };

@@ -622,7 +622,10 @@ async function loadStation(){
 }
 async function loadAdmin(freshLogin=false){
   const user=currentUser?.uid; let answer=null;
-  if(user)try{ answer=await fetchAdmin(freshLogin); }catch(err){ console.warn("Station control unavailable:",err.message); if(freshLogin)toast(err.message); }
+  for(let tries=0;user&&!answer&&tries<3&&user===currentUser?.uid;tries++){
+    if(tries)await new Promise(r=>setTimeout(r,tries*3000));
+    try{ answer=await fetchAdmin(freshLogin); }catch(err){ console.warn("Station control unavailable:",err.message); if(freshLogin&&!tries)toast(err.message); }
+  }
   if(user!==currentUser?.uid)return;            // signed out or switched account meanwhile
   admin=answer&&(answer.admin||answer.verifyEmail)?answer:null;
   $$(".admin-only").forEach(el=>{el.hidden=!admin;});
@@ -1584,7 +1587,30 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 // ── Boot ─────────────────────────────────────────────────────────────────────
+// ── Updates ──────────────────────────────────────────────────────────────────
+/** Keep this device on the newest version without interrupting an upload or a tape. */
+function keepUpdated(){
+  if(!("serviceWorker" in navigator)||location.protocol==="file:")return;
+  const sw=navigator.serviceWorker, hadVersion=!!sw.controller, opened=Date.now();
+  let waiting=false;
+  const busy=()=>!!uploadState||document.body.dataset.view==="upload"||$$("audio,video").some(m=>!m.paused);
+  const refresh=()=>{ if(waiting&&!busy())location.reload(); };
+  sw.addEventListener("controllerchange",()=>{
+    if(!hadVersion||waiting)return;             // first visit: already the newest
+    waiting=true;
+    if(Date.now()-opened<15000)refresh();       // just opened, nothing to interrupt
+    $("#updateBar").hidden=false;
+  });
+  $("#updateNow").addEventListener("click",()=>{ if(uploadState)toast("Your upload is still running. Update when it finishes."); else location.reload(); });
+  sw.register("./sw.js",{updateViaCache:"none"}).then(reg=>{
+    const check=()=>reg.update().catch(()=>{});
+    setInterval(check,30*60*1000);
+    document.addEventListener("visibilitychange",()=>{ if(document.hidden)refresh(); else check(); });
+  }).catch(err=>console.warn("PWA offline cache unavailable",err));
+}
+
 async function init(){
+  keepUpdated();   // first, so a problem further down can't leave a device stuck on an old version
   try { station = JSON.parse(localStorage.getItem("shattered-station")) || station; } catch (_) {}
   initTV();   // the set works even while accounts and data are still loading
   setPage("home");
@@ -1616,6 +1642,7 @@ async function init(){
     updateHeader(currentUser, { authSettled: false });
     bindProfileMenu();
     bindDrawer();
+    loadAdmin();
 
     if (currentUser) {
       // Signed-in: upsert Firestore profile (creates if new, updates timestamps)
@@ -1647,7 +1674,6 @@ async function init(){
     );
 
     loadStation();
-    loadAdmin();
     setInterval(() => { if (!document.hidden) loadStation(); }, 5 * 60 * 1000);
 
     // The first paint happened before we knew who was signed in
@@ -1708,9 +1734,6 @@ async function init(){
         }
       }
     });
-
-    if("serviceWorker" in navigator && location.protocol !== "file:")
-      navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("PWA offline cache unavailable",err));
 
   }catch(e){console.error(e);toast("Could not initialize. Check console for details.");}
 }
