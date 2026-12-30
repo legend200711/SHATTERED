@@ -33,6 +33,7 @@ export const CHANNELS = [
   { n: 4,  name: "FRESH TAPES",     kind: "music", pick: LINEUPS.newest },
   { n: 5,  name: "A.I. AFTER DARK", kind: "music", pick: LINEUPS.ai },
   { n: 6,  name: "HUMAN TOUCH",     kind: "music", pick: LINEUPS.human },
+  { n: 7,  name: "KIDS TV",         kind: "music", pick: LINEUPS.all, kids: true },
   { n: 9,  name: "MUSIC VIDEOS",    kind: "music", pick: LINEUPS.all, empty: "No videos yet. Submit the first one!" },
   { n: 13, name: "TEST PATTERN",    kind: "bars" },
 ];
@@ -208,9 +209,10 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
 
   // ── Schedule ───────────────────────────────────────────────────────────────
   function lineup(c) {
-    return c.pick(getTracks().filter(isVideo))
+    // Kids shows air on the kids channel and nowhere else, and nothing else airs there
+    return c.pick(getTracks().filter(t => isVideo(t) && !!t.kids === !!c.kids))
       .filter(t => durOf(t) && !bad.has(t.id))
-      .sort((a, b) => (a.id < b.id ? -1 : 1))
+      .sort((a, b) => (a.season || 0) - (b.season || 0) || (a.episode || 0) - (b.episode || 0) || (a.id < b.id ? -1 : 1))
       .map(track => ({ track, dur: durOf(track) }));
   }
   const onAir = (c = channel()) => c?.kind === "music" ? scheduleAt(lineup(c), dayClock(), c.n * 97) : null;
@@ -442,7 +444,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
   }
   function skip(dir) {
     if (mode !== "vcr" || !tape) return step(dir);
-    const list = getTracks().filter(isVideo); if (!list.length) return;
+    const list = getTracks().filter(t => isVideo(t) && !!t.kids === !!tape.kids); if (!list.length) return;   // a kids tape is followed by another kids tape
     const i = list.findIndex(t => t.id === tape.id);
     insert(list[(i + dir + list.length) % list.length]);
   }
@@ -660,6 +662,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     fill(["#b5451f", "#17605a", "#c98a17", "#3a1f52"][n]);
     ["#f3e7cf", "#e9a92b", "#d8572a"].forEach((c, i) => { g.fillStyle = c; g.fillRect(0, 330 + i * 18, W, 18); });
     if (n === 1 && air?.next) { text("UP NEXT", W / 2, 90, 60, "#ffd34d", "center"); wrap(air.next.title, 44, 560).slice(0, 2).forEach((l, i) => text(l, W / 2, 165 + i * 44, 44, "#fff", "center")); text(fit(air.next.artist, 30, 560), W / 2, 265, 30, "#f3e7cf", "center"); }
+    else if (channel()?.kids && n !== 3) { text("KIDS TV", W / 2, 90, 110, "#ffd34d", "center"); text("More fun is on the way!", W / 2, 215, 36, "#fff", "center"); }
     else if (n === 2) { text("GOT A VIDEO?", W / 2, 110, 72, "#fff", "center"); text("Put it on the air. Submit it today.", W / 2, 200, 32, "#fff", "center"); }
     else if (n === 3) { text("BE KIND.", W / 2, 90, 80, "#fff", "center"); text("REWIND.", W / 2, 170, 80, "#ffd34d", "center"); }
     else { text("SHATTERED", W / 2, 90, 96, "#fff", "center"); text("YOUR SOUND. YOUR RULES. YOUR STATION.", W / 2, 200, 32, "#f3e7cf", "center"); }

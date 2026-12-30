@@ -17,6 +17,7 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 | 4 | FRESH TAPES — the 10 newest |
 | 5 | A.I. AFTER DARK — AI-assisted and AI-generated videos |
 | 6 | HUMAN TOUCH — human-made videos |
+| 7 | KIDS TV — only shows marked `kids: true` in `programs.js`; they air on no other channel |
 | 9 | MUSIC VIDEOS — every video, at a different point in the loop |
 | 13 | Test pattern |
 

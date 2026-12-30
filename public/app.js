@@ -604,7 +604,8 @@ function setPage(page){
 }
 
 // ── Station control ───────────────────────────────────────────────────────────
-const asApproved=(t,a)=>({...t,title:a.title,artist:a.artist,storagePath:a.path,downloadURL:mediaUrl(a.path),mediaType:a.path.startsWith("video/")?"video":"audio"});
+// Only programs.js can make something a kids show or an episode, never an upload
+const asApproved=(t,a)=>({...t,program:false,kids:false,series:null,title:a.title,artist:a.artist,storagePath:a.path,downloadURL:mediaUrl(a.path),mediaType:a.path.startsWith("video/")?"video":"audio"});
 const isPending=t=>!station.approved[t.id]&&!station.removed.includes(t.id)&&!station.blocked.includes(t.ownerUid);
 /** Recompute what viewers can see and refresh whatever is showing it. */
 function applyTracks(){
