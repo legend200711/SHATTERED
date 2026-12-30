@@ -7,7 +7,7 @@
  *   PUT  /api/video/part       — authenticated: store one chunk
  *   POST /api/video/finish     — authenticated: assemble the chunks
  *   POST /api/video/abort      — authenticated: throw the chunks away
- *   GET  /api/station          — public: which uploads and creators are off the air
+ *   GET  /api/station          — public: which uploads are approved, and what is off the air
  *   GET  /api/admin/me         — is the caller the administrator? (+ station overview)
  *   POST /api/admin/action     — administrator only: hide/show/delete/block/unblock
  *   DELETE /api/track/:trackId — authenticated full track delete: R2 + Firestore
@@ -179,14 +179,16 @@ async function handleSite(request, url) {
 /* ── Station control (administrator) ──────────────────────────────────────── */
 /**
  * Moderation state lives in one JSON file in R2:
- *   { tracks: { [trackId]: "hidden" | "deleted" }, blocked: { [uid]: name } }
+ *   { approved: { [trackId]: { path, title, artist } }, tracks: { [trackId]: "hidden" | "deleted" }, blocked: { [uid]: name } }
+ * Nothing airs until it is approved. The approved file and name are copied here
+ * because creators can still edit their own database record afterwards.
  */
 const STATION_KEY = "admin/station.json";
 
 async function readStation(env) {
   const object = await env.BUCKET.get(STATION_KEY);
   const saved = object ? await object.json() : {};
-  return { station: { tracks: saved.tracks || {}, blocked: saved.blocked || {} }, etag: object?.etag };
+  return { station: { tracks: saved.tracks || {}, blocked: saved.blocked || {}, approved: saved.approved || {} }, etag: object?.etag };
 }
 
 /** Apply a change, retrying if another change was saved at the same moment. */
@@ -203,6 +205,11 @@ async function updateStation(env, change) {
   throw new Error("The station list is busy. Try again.");
 }
 
+/** An approved file can't be swapped for another one. */
+async function isApprovedFile(env, key) {
+  return Object.values((await readStation(env)).station.approved).some(a => a.path === key);
+}
+
 async function isBlocked(env, uid) {
   return Object.hasOwn((await readStation(env)).station.blocked, uid);
 }
@@ -216,7 +223,7 @@ function adminStatus(payload, env) {
 
 async function handleStation(env, origin) {
   const { station } = await readStation(env);
-  const res = json({ removed: Object.keys(station.tracks), blocked: Object.keys(station.blocked) }, 200, origin);
+  const res = json({ removed: Object.keys(station.tracks), blocked: Object.keys(station.blocked), approved: station.approved }, 200, origin);
   res.headers.set("Cache-Control", "no-cache");
   return res;
 }
@@ -249,7 +256,18 @@ async function handleAdmin(request, env, origin, action) {
     if (typeof id !== "string" || !/^[\w-]{1,128}$/.test(id) || id === "__proto__") return json({ error: "Invalid ID" }, 400, origin);
 
     let station;
-    if (body.action === "hide") station = await updateStation(env, s => { s.tracks[id] ||= "hidden"; });
+    if (body.action === "approve") {
+      const resp = await fetch(`https://firestore.googleapis.com/v1/projects/${env.FIREBASE_PROJECT_ID}/databases/(default)/documents/tracks/${encodeURIComponent(id)}`, { headers: { Authorization: request.headers.get("Authorization") } });
+      if (!resp.ok) return json({ error: "Could not look up that upload. Try again." }, 502, origin);
+      const fields = (await resp.json()).fields || {}, text = k => fields[k]?.stringValue || "";
+      const path = text("storagePath");
+      if (!ownsKey(path, text("ownerUid")) || !(await env.BUCKET.head(path))) return json({ error: "The file for that upload is missing." }, 400, origin);
+      station = await updateStation(env, s => {
+        if (s.tracks[id] === "deleted") return;
+        delete s.tracks[id];
+        s.approved[id] = { path, title: text("title").slice(0, 100), artist: text("artist").slice(0, 80) };
+      });
+    } else if (body.action === "hide") station = await updateStation(env, s => { s.tracks[id] ||= "hidden"; });
     else if (body.action === "show") station = await updateStation(env, s => { if (s.tracks[id] === "hidden") delete s.tracks[id]; });
     else if (body.action === "block") {
       if (id === caller.sub) return json({ error: "You can't block yourself" }, 400, origin);
@@ -263,7 +281,7 @@ async function handleAdmin(request, env, origin, action) {
       const fields = resp.ok ? (await resp.json()).fields || {} : {};
       const owner = fields.ownerUid?.stringValue || "", path = fields.storagePath?.stringValue || "";
       if (owner && ownsKey(path, owner)) await env.BUCKET.delete(path);
-      station = await updateStation(env, s => { s.tracks[id] = "deleted"; });
+      station = await updateStation(env, s => { s.tracks[id] = "deleted"; delete s.approved[id]; });
       // Database rules only let the owner remove the record; for anyone else's it stays, hidden for good
       if (owner === caller.sub) await fetch(docUrl, { method: "DELETE", headers: auth });
     } else return json({ error: "Unknown action" }, 400, origin);
@@ -326,6 +344,7 @@ async function handleUpload(request, env, origin) {
   // 4. Derive storage key
   const ext = (file.name || "track").split(".").pop().toLowerCase() || "mp3";
   const key = audioKey(ownerUid, trackId, ext);
+  if (await isApprovedFile(env, key)) return json({ error: "That upload is already on the station." }, 409, origin);
 
   // 5. Upload to R2
   try {
@@ -385,6 +404,7 @@ async function handleVideo(request, env, origin, action, url) {
   const key = `video/${ownerUid}/${trackId}.${ext}`;
 
   try {
+    if ((action === "start" || action === "finish") && await isApprovedFile(env, key)) return json({ error: "That upload is already on the station." }, 409, origin);
     if (action === "start") {
       const size = Number(body.size);
       if (!(size > 0)) return json({ error: "Missing file size" }, 400, origin);

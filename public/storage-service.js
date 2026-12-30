@@ -119,6 +119,8 @@ async function stationCall(path, { method = "GET", body, token } = {}) {
   if (!resp.ok || !data) throw new Error(data?.error || `Server error (HTTP ${resp.status})`);
   return data;
 }
+/** Address of a stored song or video. */
+export const mediaUrl = path => `${workerConfig.workerBaseUrl}/api/media/${encodeURIComponent(path)}`;
 /** Public list of uploads and creators the administrator took off the air. */
 export const fetchStation = () => stationCall("station");
 /** Ask the server whether the signed-in user is the administrator. */

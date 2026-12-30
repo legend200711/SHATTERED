@@ -9,12 +9,15 @@ const size = b => b >= 1e9 ? `${(b / 1e9).toFixed(1)} GB` : `${Math.round(b / 1e
 
 function uploadRow(t, station) {
   const hidden = station.tracks[t.id] === "hidden", blocked = !!station.blocked[t.ownerUid];
-  const state = hidden ? "Off the air" : blocked ? "Creator blocked" : "On the air";
+  const shown = station.approved[t.id] || t;   // the name viewers see
+  const pending = !station.approved[t.id] && !hidden && !blocked;
+  const state = pending ? "Waiting for your OK" : hidden ? "Off the air" : blocked ? "Creator blocked" : "On the air";
   return `<article class="admin-row">
-    <div class="admin-info"><b>${esc(t.title)}</b><small>${esc(t.artist)} · ${t.mediaType === "video" ? "Video" : "Song"} · <span class="${hidden || blocked ? "off" : "on"}">${state}</span></small></div>
+    <div class="admin-info"><b>${esc(shown.title)}</b><small>${esc(shown.artist)} · ${t.mediaType === "video" ? "Video" : "Song"} · <span class="${pending ? "wait" : hidden || blocked ? "off" : "on"}">${state}</span></small></div>
     <div class="admin-actions">
       <button class="btn outline btn-sm" data-admin="play" data-id="${esc(t.id)}">Play</button>
-      <button class="btn outline btn-sm" data-admin="${hidden ? "show" : "hide"}" data-id="${esc(t.id)}">${hidden ? "Put back on" : "Take off air"}</button>
+      ${pending || hidden || !station.approved[t.id] ? `<button class="btn primary btn-sm" data-admin="approve" data-id="${esc(t.id)}">${pending ? "Approve" : "Put back on"}</button>` : ""}
+      ${hidden ? "" : `<button class="btn outline btn-sm" data-admin="${pending ? "decline" : "hide"}" data-id="${esc(t.id)}">${pending ? "Decline" : "Take off air"}</button>`}
       <button class="btn btn-sm admin-danger" data-admin="delete" data-id="${esc(t.id)}">Delete forever</button>
     </div></article>`;
 }
@@ -22,7 +25,7 @@ function uploadRow(t, station) {
 /** Rows for the uploads list, filtered by the search box. */
 export function adminUploads(tracks, station, query = "") {
   const q = query.trim().toLowerCase();
-  const list = tracks.filter(t => station.tracks[t.id] !== "deleted" && (!q || `${t.title} ${t.artist}`.toLowerCase().includes(q)));
+  const list = tracks.filter(t => (station.approved[t.id] || station.tracks[t.id] || station.blocked[t.ownerUid]) && station.tracks[t.id] !== "deleted" && (!q || `${t.title} ${t.artist}`.toLowerCase().includes(q)));
   return list.map(t => uploadRow(t, station)).join("") || `<div class="empty-state">${q ? "Nothing matches that search." : "Nothing has been uploaded yet."}</div>`;
 }
 
@@ -42,10 +45,13 @@ export function adminView({ admin, tracks, myUid, query }) {
   }
   for (const [uid, name] of Object.entries(station.blocked)) if (!creators.has(uid)) creators.set(uid, { name, count: 0 });
   const offAir = live.filter(t => station.tracks[t.id] || station.blocked[t.ownerUid]).length;
+  const waiting = live.filter(t => !station.approved[t.id] && !station.tracks[t.id] && !station.blocked[t.ownerUid]);
 
-  return `${head}<p class="page-intro">Taking something off the air hides it from everyone and can be undone. Deleting is permanent.</p>
-  <div class="stats-strip"><div><b>${live.length - offAir}</b><span>ON THE AIR</span></div><div><b>${offAir}</b><span>OFF THE AIR</span></div><div><b>${creators.size}</b><span>CREATORS</span></div><div><b>${size(admin.storageBytes)}</b><span>STORAGE USED</span></div></div>
-  <div class="section-head"><h2>Uploads</h2><button class="text-link" data-admin="refresh">Refresh</button></div>
+  return `${head}<p class="page-intro">New submissions wait here until you approve them. Taking something off the air hides it from everyone and can be undone. Deleting is permanent.</p>
+  <div class="stats-strip"><div><b>${live.length - offAir - waiting.length}</b><span>ON THE AIR</span></div><div><b>${offAir}</b><span>OFF THE AIR</span></div><div><b>${creators.size}</b><span>CREATORS</span></div><div><b>${size(admin.storageBytes)}</b><span>STORAGE USED</span></div></div>
+  <div class="section-head"><h2>Waiting for your OK (${waiting.length})</h2><button class="text-link" data-admin="refresh">Refresh</button></div>
+  <div class="admin-list" id="adminWaiting">${waiting.map(t => uploadRow(t, station)).join("") || `<div class="empty-state">You're all caught up.</div>`}</div>
+  <div class="section-head"><h2>Everything else</h2></div>
   <div class="field"><label for="adminSearch">Search uploads</label><input id="adminSearch" type="search" value="${esc(query)}" placeholder="Title or artist" autocomplete="off"></div>
   <div class="admin-list" id="adminUploads">${adminUploads(tracks, station, query)}</div>
   <div class="section-head"><h2>Creators</h2></div>

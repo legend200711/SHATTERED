@@ -29,7 +29,7 @@ export const CHANNELS = [
   { n: 4,  name: "FRESH TAPES",     kind: "music", pick: newest },
   { n: 5,  name: "A.I. AFTER DARK", kind: "music", pick: byOrigin(/^AI-/i) },
   { n: 6,  name: "HUMAN TOUCH",     kind: "music", pick: byOrigin(/^Human/i) },
-  { n: 9,  name: "MUSIC VIDEOS",    kind: "music", pick: list => list.filter(isVideo), empty: "No videos yet. Upload the first one!" },
+  { n: 9,  name: "MUSIC VIDEOS",    kind: "music", pick: list => list.filter(isVideo), empty: "No videos yet. Submit the first one!" },
   { n: 13, name: "TEST PATTERN",    kind: "bars" },
 ];
 
@@ -471,7 +471,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     const list = getTracks();
     $("#tapeRow").innerHTML = list.length
       ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play ${isVideo(t) ? "video " : ""}tape: ${esc(t.title)} by ${esc(t.artist)}"><span class="tape-label"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em aria-hidden="true">${isVideo(t) ? "VIDEO" : "VHS"}</em></button>`).join("")
-      : `<div class="empty-state"><b>The shelf is empty.</b>Upload a song or video and it becomes the first tape.</div>`;
+      : `<div class="empty-state"><b>The shelf is empty.</b>Approved songs and videos show up here.</div>`;
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────────

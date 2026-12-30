@@ -94,3 +94,7 @@ body[data-view=home].player-open .app-shell{padding-bottom:20px}
 
 /* New version notice */
 .update-bar{position:fixed;z-index:400;left:50%;top:76px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100vw - 24px);padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#3a2414;font-size:13px;box-shadow:0 8px 24px #0009}
+
+.admin-info .wait{color:var(--blue)}
+.admin-count{display:inline-block;min-width:20px;padding:1px 6px;border-radius:10px;background:#c8402a;color:#fff;font:700 11px/18px inherit;font-style:normal;text-align:center}
+#main:focus,#main:focus-visible{outline:none}

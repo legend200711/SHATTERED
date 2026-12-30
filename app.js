@@ -69,6 +69,7 @@ import {
   isVideoFile,
   validateVideoFile,
   uploadVideoFile,
+  mediaUrl,
   fetchStation,
   fetchAdmin,
   adminAction,
@@ -86,7 +87,7 @@ const DB_NAME = "shattered-music-v1";
 let db, tracks=[], lyrics=[], collabs=[], posts=[], messages=[], notifications=[], currentTrackId=null, objectUrls=new Map(), toastTimer;
 let tv = null;            // the television (tv.js) — owns all playback
 let allTracks = [];       // every published upload; `tracks` leaves out what the administrator removed
-let station = { removed: [], blocked: [] };
+let station = { removed: [], blocked: [], approved: {} };
 let admin = null;         // the server's answer about station control, or null
 let adminQuery = "";
 let currentUser = null;   // Firebase Auth user, null for public visitors
@@ -231,7 +232,7 @@ function updateHeader(user, { authSettled = false } = {}) {
   }
 
   // Show/hide CREATOR TOOLS section for signed-in users
-  $$(".sidebar-creator").forEach(el => { el.hidden = !user; });
+  $$(".sidebar-creator, .members-only").forEach(el => { el.hidden = !user; });
 
   // Update mobile drawer auth sections
   updateDrawerAuth(user);
@@ -533,7 +534,9 @@ function showUploadError(msg, onRetry) {
   }
 }
 
+const PUBLIC_PAGES=["home","music"];   // everything else needs an account
 function setPage(page){
+  if(!currentUser&&!PUBLIC_PAGES.includes(page))page="home";
   // If an upload is in progress, block navigation to the upload page
   // (Firestore listeners call setPage when they re-render) but allow
   // navigating away from upload to other pages if the user explicitly
@@ -595,30 +598,48 @@ function setPage(page){
 }
 
 // ── Station control ───────────────────────────────────────────────────────────
+const asApproved=(t,a)=>({...t,title:a.title,artist:a.artist,storagePath:a.path,downloadURL:mediaUrl(a.path),mediaType:a.path.startsWith("video/")?"video":"audio"});
+const isPending=t=>!station.approved[t.id]&&!station.removed.includes(t.id)&&!station.blocked.includes(t.ownerUid);
 /** Recompute what viewers can see and refresh whatever is showing it. */
 function applyTracks(){
   const removed=new Set(station.removed), blocked=new Set(station.blocked);
-  const next=allTracks.filter(t=>!removed.has(t.id)&&!blocked.has(t.ownerUid)), ids=new Set(next.map(t=>t.id));
+  // Only approved uploads air, and exactly as they were approved
+  const next=allTracks.filter(t=>station.approved[t.id]&&!removed.has(t.id)&&!blocked.has(t.ownerUid)).map(t=>asApproved(t,station.approved[t.id])), ids=new Set(next.map(t=>t.id));
   const dropped=tracks.filter(t=>!ids.has(t.id));
   tracks=next;
   dropped.forEach(t=>tv.removeTrack(t.id));
   updateCounts(); tv.dataChanged(); redrawLists();
+  const waiting=admin?.admin?allTracks.filter(isPending).length:0;
+  $$(".admin-count").forEach(el=>{el.textContent=waiting||"";el.hidden=!waiting;});
 }
 /** Refresh an open list page in place, unless the library is showing search results. */
 function redrawLists(){
   const page=document.body.dataset.view;
+  const mine=$("#mySubmissions"); if(mine)mine.innerHTML=mySubmissions();
   if(page==="admin"){ if(document.activeElement?.id!=="adminSearch")drawAdmin(); return; }
   const view={music:musicView,videos:videosView}[page];
   if(view&&!$("#globalSearch")?.value.trim())$("#main").innerHTML=view();
 }
 function drawAdmin(){ $("#main").innerHTML=adminView({admin,tracks:allTracks,myUid:currentUser?.uid,query:adminQuery}); }
+/** The signed-in member's uploads and what happened to them. */
+function mySubmissions(){
+  const mine=allTracks.filter(t=>t.ownerUid===currentUser?.uid);
+  return mine.map(t=>{
+    const live=tracks.some(x=>x.id===t.id);
+    const [cls,label]=live?["on","On the air"]:isPending(t)?["wait","Waiting for approval"]:["off","Not on the air"];
+    return `<article class="admin-row"><div class="admin-info"><b>${esc(t.title)}</b><small>${esc(t.artist)} · ${isVideo(t)?"Video":"Song"} · <span class="${cls}">${label}</span></small></div><div class="admin-actions"><button class="btn outline btn-sm" data-delete-track="${esc(t.id)}">Delete</button></div></article>`;
+  }).join("")||`<div class="empty-state">Nothing yet. What you send will show up here.</div>`;
+}
 function setStation(next){
-  station=next;
+  station={removed:[],blocked:[],approved:{},...next};
   try{localStorage.setItem("shattered-station",JSON.stringify(next));}catch(_){}
   applyTracks();
 }
 async function loadStation(){
-  try{ setStation(await fetchStation()); }catch(err){ console.warn("Station list unavailable:",err.message); }
+  for(let tries=0;tries<3;tries++){
+    if(tries)await new Promise(r=>setTimeout(r,tries*4000));
+    try{ return setStation(await fetchStation()); }catch(err){ console.warn("Station list unavailable:",err.message); }
+  }
 }
 async function loadAdmin(freshLogin=false){
   const user=currentUser?.uid; let answer=null;
@@ -629,7 +650,7 @@ async function loadAdmin(freshLogin=false){
   if(user!==currentUser?.uid)return;            // signed out or switched account meanwhile
   admin=answer&&(answer.admin||answer.verifyEmail)?answer:null;
   $$(".admin-only").forEach(el=>{el.hidden=!admin;});
-  redrawLists();
+  applyTracks();
 }
 async function runAdmin(act,id,name){
   if(act==="verify"){
@@ -640,17 +661,18 @@ async function runAdmin(act,id,name){
   if(act==="recheck"){ await loadAdmin(true); if(admin?.verifyEmail)toast("Not verified yet. Open the link in the email first."); return; }
   if(act==="refresh"){ await Promise.all([loadStation(),loadAdmin()]); toast("Up to date."); return; }
   const track=allTracks.find(t=>t.id===id);
-  if(act==="play"){ if(track){ tv.insert(track); toast(`Playing "${track.title}" in the VCR.`); } return; }
+  if(act==="play"){ if(track){ tv.insert(track.storagePath?{...track,blob:null,downloadURL:mediaUrl(track.storagePath)}:track);   // play the real stored file
+     toast(`Playing "${track.title}" in the VCR.`); } return; }
   const go=async()=>{
-    const {station:s}=await adminAction(act,id,name);
+    const {station:s}=await adminAction(act==="decline"?"hide":act,id,name);
     if(admin?.admin)admin.station=s;
-    setStation({removed:Object.keys(s.tracks),blocked:Object.keys(s.blocked)});
-    toast({hide:"Taken off the air.",show:"Back on the air.",delete:"Deleted.",block:"Creator blocked.",unblock:"Creator unblocked."}[act]);
+    setStation({removed:Object.keys(s.tracks),blocked:Object.keys(s.blocked),approved:s.approved});
+    toast({approve:"Approved. It's on the air.",decline:"Declined. It won't air.",hide:"Taken off the air.",show:"Back on the air.",delete:"Deleted.",block:"Creator blocked.",unblock:"Creator unblocked."}[act]);
     if(act==="delete")loadAdmin();              // storage total changed
   };
   if(act==="delete")return showDeleteTrackConfirm(track||{title:"This upload",artist:"unknown"},go);
   if(act==="block"&&!confirm(`Block ${name||"this creator"}? They won't be able to upload, and everything they uploaded goes off the air. You can undo this.`))return;
-  try{ await go(); }catch(err){ toast(err.message); }
+  try{ await go(); return true; }catch(err){ toast(err.message); }
 }
 
 // ── Page views ────────────────────────────────────────────────────────────────
@@ -658,34 +680,16 @@ async function runAdmin(act,id,name){
 // The TV itself lives in #tvRoom, outside #main, so changing pages never
 // rebuilds it or interrupts what is playing. This is what sits below the set.
 function homeView(){
-  const uploadCTA = currentUser
-    ? `<button class="btn primary" data-page="upload">＋ Put your song on the air</button>`
-    : `<a href="./login.html" class="btn primary">＋ Put your song on the air</a>`;
-  return `<section class="station-id"><div><div class="eyebrow">YOUR SOUND. YOUR RULES. YOUR STATION.</div><h1>Got a song? Get on TV.</h1><p>Upload a track and it joins the broadcast, with its own VHS tape on the shelf. Got a video? Channel 9 is yours. Watching is free, no account needed.</p></div>${uploadCTA}</section><div class="stats-strip"><div><b id="trackCount">${tracks.length}</b><span>TAPES ON THE SHELF</span></div><div><b id="creatorCount">${new Set(tracks.map(t=>t.artist)).size}</b><span>CREATORS</span></div><div><b>ALL</b><span>GENRES WELCOME</span></div><div><b>NO</b><span>AI MUSIC DISCRIMINATION</span></div></div><section class="manifesto"><div class="manifesto-symbol">S<span>/</span></div><div><div class="eyebrow">THE SHATTERED PROMISE</div><h2>Creation comes in many forms.</h2><p>We welcome music made by people, with AI, and through AI. We focus on clear credits, respect for rights, and consistent community standards—not gatekeeping based on creative method.</p></div></section>`;
+  if(!currentUser)return `<section class="station-id"><div><div class="eyebrow">YOUR STATION</div><h1>What do you want to see on TV?</h1><p>Watching is free. Create an account to submit your songs and videos.</p></div><a href="./login.html" class="btn primary">Create a free account</a></section>`;
+  return `<section class="station-id"><div><div class="eyebrow">YOUR STATION</div><h1>What do you want to see on TV?</h1><p>Send in a song or a video. Once the station approves it, it joins the broadcast and gets its own VHS tape.</p></div><button class="btn primary" data-page="upload">＋ Submit to TV</button></section><div class="stats-strip"><div><b id="trackCount">${tracks.length}</b><span>TAPES ON THE SHELF</span></div><div><b id="creatorCount">${new Set(tracks.map(t=>t.artist)).size}</b><span>CREATORS</span></div><div><b>ALL</b><span>GENRES WELCOME</span></div><div><b>NO</b><span>AI MUSIC DISCRIMINATION</span></div></div><section class="manifesto"><div class="manifesto-symbol">S<span>/</span></div><div><div class="eyebrow">THE SHATTERED PROMISE</div><h2>Creation comes in many forms.</h2><p>We welcome music made by people, with AI, and through AI. We focus on clear credits, respect for rights, and consistent community standards—not gatekeeping based on creative method.</p></div></section>`;
 }
-
 function musicView(){
-  const uploadBtn = currentUser
-    ? `<button class="btn primary" data-page="upload">＋ Upload music</button>`
-    : `<a href="./login.html" class="btn primary">＋ Share music</a>`;
-  return `<div class="eyebrow">BE KIND, REWIND</div><h1 class="page-title">VHS library</h1><p class="page-intro">Every song is a tape. Press play to put it in the VCR. ${currentUser?'Upload your own track below.':'<a href="./login.html" class="text-link">Create an account</a> to upload your own tracks.'}</p><div class="section-head"><h2>All tapes (${tracks.length})</h2>${uploadBtn}</div><div class="track-grid">${tracks.length?tracks.map(trackCard).join(""):`<div class="empty-state" style="grid-column:1/-1"><b>No tracks yet</b>Upload an audio file to start the SHATTERED music library.</div>`}</div>`;
+  const submit = currentUser ? `<button class="btn primary" data-page="upload">＋ Submit to TV</button>` : "";
+  return `<div class="eyebrow">BE KIND, REWIND</div><h1 class="page-title">VHS library</h1><p class="page-intro">Everything on the station is on tape. Press play to put one in the VCR.</p><div class="section-head"><h2>All tapes (${tracks.length})</h2>${submit}</div><div class="track-grid">${tracks.length?tracks.map(trackCard).join(""):`<div class="empty-state" style="grid-column:1/-1"><b>No tapes yet</b>Approved songs and videos show up here.</div>`}</div>`;
 }
-
 function uploadView(){
-  if (!currentUser) {
-    return `<div class="eyebrow">PUT YOUR SOUND INTO THE WORLD</div><h1 class="page-title">Upload music</h1>
-    <div class="panel auth-required-panel">
-      <div class="auth-gate-icon">S<span>/</span></div>
-      <h2>Create a free account to upload music</h2>
-      <p>Uploading and publishing music requires a SHATTERED account. Listening to music is always free and never requires sign-in.</p>
-      <div class="hero-buttons">
-        <a href="./login.html" class="btn primary">Sign in or create account</a>
-        <button class="btn outline" data-page="music">Browse music instead</button>
-      </div>
-    </div>`;
-  }
   const defaultArtist = esc(currentUser?.displayName || currentUser?.email?.split("@")[0] || "");
-  return `<div class="eyebrow">PUT YOUR SOUND INTO THE WORLD</div><h1 class="page-title">Upload a song or video</h1><p class="page-intro">Songs go on the music channels. Videos go on channel 9. Both get a VHS tape anyone can play.</p><form id="uploadForm" class="panel"><div class="form-grid"><div class="field"><label for="trackTitle">Title *</label><input id="trackTitle" name="title" required maxlength="100" placeholder="Give it a name"></div><div class="field"><label for="artist">Artist / creator name *</label><input id="artist" name="artist" required maxlength="80" placeholder="Your artist name" value="${defaultArtist}"></div><div class="field"><label for="genre">Genre</label><input id="genre" name="genre" maxlength="60" placeholder="Electronic, rock, ambient…"></div><div class="field"><label for="origin">Creation method</label><select id="origin" name="origin"><option>Human-made</option><option>AI-assisted</option><option>AI-generated</option><option>Hybrid / collaborative</option><option>Prefer not to say</option></select></div><div class="field full"><label for="audioFile">Song or video file *</label><input id="audioFile" name="audio" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.flac,.m4a,.ogg,.mp4,.mov,.webm" required><small>Songs: MP3, WAV, OGG, M4A or FLAC, up to 80 MB. Videos: MP4 (works on the most devices), MOV or WebM, up to 500 MB. Keep a backup of your originals.</small></div><div class="field full" id="uploadProgressWrap" hidden><label>Upload progress</label><div class="progress-bar-wrap"><div class="progress-bar" id="uploadProgressBar" style="width:0%"></div></div><small id="uploadProgressLabel">0%</small></div><div class="field full"><label for="trackDescription">Description / credits</label><textarea id="trackDescription" name="description" maxlength="2000" placeholder="Tell viewers about it. Credit writers, performers, producers, and contributors."></textarea></div><div class="field full"><label class="check-row"><input type="checkbox" id="rightsCheck" required> I have the right to share this and I accept responsibility for its content.</label></div><div class="field full"><button class="btn primary" id="uploadBtn">＋ Put it on the air</button></div></div></form>`;
+  return `<div class="eyebrow">GET IT ON THE AIR</div><h1 class="page-title">Submit to TV</h1><p class="page-intro">Send in what you want to see on TV. ${admin?.admin?"You run the station, so yours go on the air right away.":"The station checks every submission before it airs."} Songs play on the music channels and videos on channel 9.</p><form id="uploadForm" class="panel"><div class="form-grid"><div class="field"><label for="trackTitle">Title *</label><input id="trackTitle" name="title" required maxlength="100" placeholder="Give it a name"></div><div class="field"><label for="artist">Artist / creator name *</label><input id="artist" name="artist" required maxlength="80" placeholder="Your artist name" value="${defaultArtist}"></div><div class="field"><label for="genre">Genre</label><input id="genre" name="genre" maxlength="60" placeholder="Electronic, rock, ambient…"></div><div class="field"><label for="origin">Creation method</label><select id="origin" name="origin"><option>Human-made</option><option>AI-assisted</option><option>AI-generated</option><option>Hybrid / collaborative</option><option>Prefer not to say</option></select></div><div class="field full"><label for="audioFile">Song or video file *</label><input id="audioFile" name="audio" type="file" accept="audio/*,video/mp4,video/webm,video/quicktime,.mp3,.wav,.flac,.m4a,.ogg,.mp4,.mov,.webm" required><small>Songs: MP3, WAV, OGG, M4A or FLAC, up to 80 MB. Videos: MP4 (works on the most devices), MOV or WebM, up to 500 MB. Keep a backup of your originals.</small></div><div class="field full" id="uploadProgressWrap" hidden><label>Upload progress</label><div class="progress-bar-wrap"><div class="progress-bar" id="uploadProgressBar" style="width:0%"></div></div><small id="uploadProgressLabel">0%</small></div><div class="field full"><label for="trackDescription">Description / credits</label><textarea id="trackDescription" name="description" maxlength="2000" placeholder="Tell viewers about it. Credit writers, performers, producers, and contributors."></textarea></div><div class="field full"><label class="check-row"><input type="checkbox" id="rightsCheck" required> I have the right to share this and I accept responsibility for its content.</label></div><div class="field full"><button class="btn primary" id="uploadBtn">${admin?.admin?"＋ Put it on the air":"Send to the station"}</button></div></div></form><div class="section-head"><h2>Your submissions</h2></div><div class="admin-list" id="mySubmissions">${mySubmissions()}</div>`;
 }
 
 // Lyrics, collabs, feed, messages and notifications are switched off: nothing in
@@ -743,17 +747,15 @@ function profileView(){
   const name     = profileCache.displayName || "Creator";
   const bio      = profileCache.bio || "";
   const email    = currentUser?.email || "";
-  const myTracks = tracks.filter(t => t.ownerUid === currentUser?.uid);
-  const myLyrics = lyrics.filter(l => l.ownerUid === currentUser?.uid);
-  return `<div class="eyebrow">YOUR CREATOR IDENTITY</div><h1 class="page-title">My profile</h1><div class="profile-banner"><div class="profile-big">${esc(name.slice(0,1).toUpperCase())}</div><div><h2 id="profileBannerName">${esc(name)}</h2><p style="color:var(--muted);font-size:13px">${esc(email)}</p><p id="profileBannerBio">${esc(bio)}</p><p style="margin-top:9px">${myTracks.length} tracks · ${myLyrics.length} lyric sheets</p></div></div><form id="profileForm" class="panel"><h2>Edit your profile</h2><div class="form-grid"><div class="field"><label>Artist / creator name</label><input id="profileNameInput" name="name" required maxlength="80" value="${esc(name)}"></div><div class="field full"><label>Bio</label><textarea id="profileBioInput" name="bio" maxlength="500">${esc(bio)}</textarea></div><div class="field full" id="profileSaveError" style="color:#ff7070;font-size:13px;display:none"></div><div class="field full"><button class="btn primary" id="profileSaveBtn">Save profile</button></div></div></form><div class="panel"><h3>Your music</h3><div class="track-grid">${myTracks.length?myTracks.map(trackCard).join(""):`<p class="page-intro">Your uploaded tracks will appear here.</p>`}</div></div><div class="panel"><h3>Privacy & storage</h3><p class="page-intro">Track metadata, lyrics, collabs, and posts are stored in the SHATTERED community cloud. Audio is uploaded to secure cloud storage. Export your text data at any time.</p><button class="btn outline" id="exportData">Export my text data</button> <button class="btn outline" id="clearData">Clear local data</button></div>`;
+  const myTracks = allTracks.filter(t => t.ownerUid === currentUser?.uid);
+  return `<div class="eyebrow">YOUR CREATOR IDENTITY</div><h1 class="page-title">My profile</h1><div class="profile-banner"><div class="profile-big">${esc(name.slice(0,1).toUpperCase())}</div><div><h2 id="profileBannerName">${esc(name)}</h2><p style="color:var(--muted);font-size:13px">${esc(email)}</p><p id="profileBannerBio">${esc(bio)}</p><p style="margin-top:9px">${myTracks.length} submission${myTracks.length===1?"":"s"}</p></div></div><form id="profileForm" class="panel"><h2>Edit your profile</h2><div class="form-grid"><div class="field"><label>Artist / creator name</label><input id="profileNameInput" name="name" required maxlength="80" value="${esc(name)}"></div><div class="field full"><label>Bio</label><textarea id="profileBioInput" name="bio" maxlength="500">${esc(bio)}</textarea></div><div class="field full" id="profileSaveError" style="color:#ff7070;font-size:13px;display:none"></div><div class="field full"><button class="btn primary" id="profileSaveBtn">Save profile</button></div></div></form><div class="panel"><h3>Your submissions</h3><div class="admin-list" id="mySubmissions">${mySubmissions()}</div></div><div class="panel"><h3>Privacy & storage</h3><p class="page-intro">Track metadata, lyrics, collabs, and posts are stored in the SHATTERED community cloud. Audio is uploaded to secure cloud storage. Export your text data at any time.</p><button class="btn outline" id="exportData">Export my text data</button> <button class="btn outline" id="clearData">Clear local data</button></div>`;
 }
 
 function videosView(){
   const videos = tracks.filter(isVideo);
   const uploadBtn = currentUser
-    ? `<button class="btn primary" data-page="upload">＋ Upload a video</button>`
-    : `<a href="./login.html" class="btn primary">＋ Upload a video</a>`;
-  return `<div class="eyebrow">ON CHANNEL 9, AROUND THE CLOCK</div><h1 class="page-title">Music videos</h1><p class="page-intro">Press play to put a video in the VCR, or turn to channel 9 to watch along with everyone else. AI-generated visuals are welcome. Please don't upload videos that make it look like a real or made-up person is actually singing when they aren't.</p><div class="section-head"><h2>All videos (${videos.length})</h2>${uploadBtn}</div><div class="track-grid">${videos.length?videos.map(trackCard).join(""):`<div class="empty-state" style="grid-column:1/-1"><b>No videos yet</b>Upload the first one and channel 9 goes on the air.</div>`}</div>`;
+    ? `<button class="btn primary" data-page="upload">＋ Submit a video</button>` : "";
+  return `<div class="eyebrow">ON CHANNEL 9, AROUND THE CLOCK</div><h1 class="page-title">Music videos</h1><p class="page-intro">Press play to put a video in the VCR, or turn to channel 9 to watch along with everyone else. AI-generated visuals are welcome. Please don't submit videos that make it look like a real or made-up person is actually singing when they aren't.</p><div class="section-head"><h2>All videos (${videos.length})</h2>${uploadBtn}</div><div class="track-grid">${videos.length?videos.map(trackCard).join(""):`<div class="empty-state" style="grid-column:1/-1"><b>No videos yet</b>Submit the first one and channel 9 goes on the air.</div>`}</div>`;
 }
 
 function messagesView(){
@@ -1111,15 +1113,19 @@ function bindForms(){
       return;
     }
 
+    // The administrator's own uploads don't need to wait
+    let onAir = false;
+    if (admin?.admin) onAir = !!(await runAdmin("approve", trackId));
+
     // ── 4. Success ────────────────────────────────────────────────────────
     uploadState = null;
-    await addNotice("Track uploaded", `${meta.title} was shared with the community.`);
+    await addNotice("Submission sent", `${meta.title} was sent to the station.`);
     setUploadStatus("Upload complete!");
     setUploadProgress(100);
     setTimeout(() => {
       removeUploadOverlay();
-      toast(`"${meta.title}" is now on the air.`);
-      setPage(video ? "videos" : "music");
+      toast(onAir ? `"${meta.title}" is now on the air.` : `"${meta.title}" was sent. It goes on TV once the station approves it.`);
+      setPage("upload");
     }, 1200);
   };
 
@@ -1311,7 +1317,7 @@ document.addEventListener("click",async e=>{
     document.querySelectorAll("[data-track-menu]").forEach(b => b.setAttribute("aria-expanded","false"));
     if (!currentUser) { showAuthGate("Deleting songs requires a SHATTERED account."); return; }
     const trackId = dt.dataset.deleteTrack;
-    const track   = tracks.find(x => x.id === trackId);
+    const track   = allTracks.find(x => x.id === trackId);
     if (!track) { toast("Track not found."); return; }
     if (track.ownerUid !== currentUser.uid) { toast("You can only delete your own uploads."); return; }
     showDeleteTrackConfirm(track, async () => {
@@ -1322,7 +1328,7 @@ document.addEventListener("click",async e=>{
       tv.removeTrack(trackId);
       const card = document.getElementById("track-card-" + trackId);
       if (card) card.remove();
-      updateCounts();
+      applyTracks();
       const heading = document.querySelector("#main .section-head h2");
       if (heading && heading.textContent.startsWith("All tapes")) heading.textContent = `All tapes (${tracks.length})`;
       if (result.partial) {
@@ -1629,7 +1635,8 @@ function keepScreenOn(){
 async function init(){
   keepScreenOn();
   keepUpdated();   // first, so a problem further down can't leave a device stuck on an old version
-  try { station = JSON.parse(localStorage.getItem("shattered-station")) || station; } catch (_) {}
+  try { station = { ...station, ...JSON.parse(localStorage.getItem("shattered-station")) }; } catch (_) {}
+  loadStation();
   initTV();   // the set works even while accounts and data are still loading
   setPage("home");
   if(!("indexedDB" in window)){toast("This browser does not support local storage features.");return;}
@@ -1691,7 +1698,6 @@ async function init(){
       subscribeCollection("posts",   arr => { posts   = arr; })
     );
 
-    loadStation();
     setInterval(() => { if (!document.hidden) loadStation(); }, 5 * 60 * 1000);
 
     // The first paint happened before we knew who was signed in

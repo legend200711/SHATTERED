@@ -19,7 +19,7 @@
     <span class="hamburger-line"></span>
   </button>
   <button class="brand" data-page="home" aria-label="SHATTERED home"><span class="brand-mark">S<span>/</span></span><span>SHATTERED<small>RETRO MUSIC TELEVISION</small></span></button>
-  <label class="search"><span>⌕</span><input id="globalSearch" placeholder="Search tracks and creators…" autocomplete="off"></label>
+  <label class="search members-only" hidden><span>⌕</span><input id="globalSearch" placeholder="Search tracks and creators…" autocomplete="off"></label>
   <div class="top-actions">
     <!-- Guest actions (shown when signed out; hidden while auth loads) -->
     <div class="guest-actions" id="guestActions" hidden>
@@ -36,8 +36,8 @@
         </div>
         <hr class="profile-dropdown-line">
         <button class="profile-dropdown-item" data-page="profile">◌ My profile</button>
-        <button class="profile-dropdown-item" data-page="upload">＋ Upload</button>
-        <button class="profile-dropdown-item admin-only" data-page="admin" hidden>⚙ Station control</button>
+        <button class="profile-dropdown-item" data-page="upload">＋ Submit to TV</button>
+        <button class="profile-dropdown-item admin-only" data-page="admin" hidden>⚙ Station control <em class="admin-count" hidden></em></button>
         <hr class="profile-dropdown-line">
         <button class="profile-dropdown-item danger" id="signOutBtn">⎋ Sign out</button>
       </div>
@@ -54,13 +54,13 @@
   <div class="drawer-section-label">EXPLORE</div>
   <button class="drawer-item" data-drawer-nav data-page="home">▣ Watch TV</button>
   <button class="drawer-item" data-drawer-nav data-page="music">♫ VHS Library</button>
-  <button class="drawer-item" data-drawer-nav data-page="videos">▷ Music Videos</button>
-  <div class="drawer-section-label drawer-creator-section" id="drawerCreatorLabel">CREATOR TOOLS</div>
+  <button class="drawer-item members-only" data-drawer-nav data-page="videos" hidden>▷ Music Videos</button>
+  <div class="drawer-section-label drawer-creator-section" id="drawerCreatorLabel">YOUR ACCOUNT</div>
   <div class="drawer-creator-section" id="drawerCreatorItems">
-    <button class="drawer-item" data-drawer-nav data-page="upload">＋ Upload</button>
+    <button class="drawer-item" data-drawer-nav data-page="upload">＋ Submit to TV</button>
     <button class="drawer-item" data-drawer-nav data-page="profile">◌ My Profile</button>
     <button class="drawer-item" data-drawer-nav data-page="profile">⚙ Account Settings</button>
-    <button class="drawer-item admin-only" data-drawer-nav data-page="admin" hidden>⚙ Station control</button>
+    <button class="drawer-item admin-only" data-drawer-nav data-page="admin" hidden>⚙ Station control <em class="admin-count" hidden></em></button>
   </div>
   <div class="drawer-auth-section">
     <div class="drawer-signout-section" id="drawerSignoutSection" hidden>
@@ -78,15 +78,15 @@
   <div class="side-label">EXPLORE</div>
   <button class="nav-item active" data-page="home"><span>▣</span> Watch TV</button>
   <button class="nav-item" data-page="music"><span>♫</span> VHS library</button>
-  <button class="nav-item" data-page="videos"><span>▷</span> Music videos</button>
-  <div class="sidebar-creator side-label side-gap">CREATOR TOOLS</div>
+  <button class="nav-item members-only" data-page="videos" hidden><span>▷</span> Music videos</button>
+  <div class="sidebar-creator side-label side-gap">YOUR ACCOUNT</div>
   <div class="sidebar-creator">
-    <button class="nav-item" data-page="upload"><span>＋</span> Upload</button>
+    <button class="nav-item" data-page="upload"><span>＋</span> Submit to TV</button>
     <button class="nav-item" data-page="profile"><span>◌</span> My profile</button>
-    <button class="nav-item admin-only" data-page="admin" hidden><span>⚙</span> Station control</button>
+    <button class="nav-item admin-only" data-page="admin" hidden><span>⚙</span> Station control <em class="admin-count" hidden></em></button>
   </div>
-  <div class="sidebar-note"><b>Every creator belongs.</b><p>Human-made, AI-assisted, and AI-generated music are welcome. Respect rights and credit collaborators.</p></div>
-  <div class="sidebar-signin" id="sidebarSignin" hidden><a href="./login.html" class="btn primary" style="display:block;text-align:center;margin:0 0 8px;font-size:12px">Sign in / Join free</a><p>Create an account to upload music and build your artist profile.</p></div>
+  <div class="sidebar-note members-only" hidden><b>Every creator belongs.</b><p>Human-made, AI-assisted, and AI-generated music are welcome. Respect rights and credit collaborators.</p></div>
+  <div class="sidebar-signin" id="sidebarSignin" hidden><a href="./login.html" class="btn primary" style="display:block;text-align:center;margin:0 0 8px;font-size:12px">Sign in / Join free</a><p>Create an account to submit what you want to see on TV.</p></div>
 </aside>
 <div class="content-col">
 <section id="tvRoom" aria-label="SHATTERED TV"></section>
