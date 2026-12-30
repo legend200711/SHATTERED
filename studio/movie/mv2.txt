@@ -1,0 +1,221 @@
+CHAPTER THE SEARCH PARTY
+%lost
+@yard | CHRIS 250 MARIA 390 CACTUS 560,600,.66 | sad
+~C sad 12
+~M sad 12
+C: Shadow! SHADOW! Are you out here?
+M: Salem! Here, kitty kitty!
+K: Nobody here but us plants.
+C: They're really not here.
+M: Okay. Deep breath. In. And out.
+*breathe 4 hush
+M: When something goes wrong, what do we do?
+C: Panic?
+M: We stop. We think. Then we make a plan.
+C: Can we panic a LITTLE?
+M: Three seconds. Go.
+~C scared 3
+~M scared 3
+!AAAAH! 3 whoosh
+M: Okay. Done. Let's think.
+@house | CHRIS 200 MARIA 400 | calm
+M: Where did we see them last?
+C: On the bus! Under the blanket!
+M: But that was pillows, Chris.
+C: Then before that, at the doughnut stop!
+M: The River Walk! They must have hopped off!
+C: Shadow smelled doughnuts. It all makes sense!
+M: So they're at the River Walk. All alone.
+C: Is Shadow scared, do you think?
+M: He's with Salem. Salem isn't scared of anything.
+C: Except vacuums.
+M: Except vacuums.
+C: We should call Ray! Ray can look!
+M: Great idea! What's Ray's number?
+C: ...
+M: You did ASK for Ray's number?
+C: I gave Ray OURS.
+M: So Ray can call us.
+C: And we can't call Ray.
+M: Oh, Chris.
+C: Every friend on the whole trip! And I forgot ONE!
+M: It's okay. We'll go find them ourselves.
+C: San Antonio is really, really big.
+M: Then we'll need some really good friends.
+C: I know exactly who to call.
+@phones | | ride
+*calls 14 ring
+D: Lost? I'm putting on my shoes, sugar!
+G: I'll check every rooftop!
+L: We just got home. We're turning around!
+U: Lost cat? HONK! That's an emergency!
+J: Gator's on the way, friends!
+O: I have not... left... yet.
+C: You haven't left San Antonio, Mo?
+O: I am... at... the corner.
+M: That was YESTERDAY, Mo!
+O: It is... a long... corner.
+@yard | CHRIS 180 MARIA 390 CACTUS 560,600,.66 | bounce
+C: Everybody's coming!
+M: Flashlights?
+C: Check!
+M: Tuna for Salem? Pizza for Shadow?
+C: Check and check!
+M: Brave faces?
+C: Check. Almost.
+M: We're going to find them. I promise.
+C: Cactus! Are you coming?
+K: Something is STILL itching me.
+C: We'll scratch it later! Let's GO!
+%lost
+@road sunset | | ride
+H: This is Radio Raccoon with a special report!
+H: Two best friends are lost in San Antonio!
+H: One is a cat. She's black. She says "meow."
+H: One is a shadow. He is also black.
+H: He does NOT say "meow." Usually.
+H: If you see them, tell a grown-up!
+C: They're talking about us on the radio!
+M: Good! Now the whole city can help.
+C: Drive fast, Maria!
+M: I'll drive SAFE, Chris. Safe gets there.
+@rayhouse sunset | CHRIS 200 MARIA 340 CACTUS 850 | sneaky
+C: Ray's house! Ray will help us!
+!KNOCK KNOCK! 1.6 thump
+C: Ray? RAY! It's Chris and Maria!
+M: Nobody's home. But there's a sign.
+=sign 480,250,1.15 5 ding
+C: "Gone boating." Aw, no.
+M: Ray must be away on a trip.
+C: So Ray can't help us look.
+M: Then we'll do it ourselves. Come on.
+*signdrop 5 whoop
+@homephone 1 | | night
+!RING! RING! 3 ring1
+Y: Hello! It's Ray! You're not home?
+Y: Just so you know, Shadow and Salem are at MY house!
+Y: They said you know all about it.
+Y: But I like to double-check. Call me!
+!BEEP! 1.6 ding
+@riverquiet night | CHRIS 170 MARIA 300 CACTUS 420,600,.6 / ROSA 560 ACE 660 TIMBER 860 POLO 760 | calm
+R: Chris! Maria! We came right away!
+A: I ran the whole way here!
+T: I walked. There was a taco truck.
+P: I am on the case. Quack.
+C: You guys are the best friends ever.
+A: When did you see them last?
+M: Right here. At the doughnut stop.
+R: Then we start right here.
+C: SHADOW! SALEM!
+!SHADOW... SHADOW... SHADOW... 3 hush
+T: The river says he isn't here.
+P: That was an echo, bear.
+T: The echo says he isn't here.
+@riverquiet night | CHRIS 170 MARIA 290 DOT 410 GATOR 560,630,.72 GRANNY 700,636,.8 / PIDGE 470,288,.85 GUS 800 MAPLE 1100,628,.8 BEAU 1120,650,.9 | bounce
+D: I brought waffles for the whole search!
+N: And I brought my good eyes, sweethearts.
+J: They don't call me a swamp star for nothing!
+G: I flew over! I saw three cats!
+M: Was one of them Salem?
+G: One was a hat.
+U: I made a checklist. HONK. Line up!
+C: Where are Maple and Beau?
+!RUMBLE RUMBLE! 2.4 rumble
+L: Sorry we're late! We hit moose traffic!
+>L 900
+B: I'm the traffic, eh. She drives slow.
+>B 800
+C: Everybody came. EVERYBODY.
+M: Everybody but two.
+~C sad 4
+@hq | CHRIS 160 MARIA 290 ROSA 830 / GUS 420,600,.8 DOT 700 | bounce
+R: Welcome to Search Headquarters!
+C: You built this in ONE NIGHT?
+R: I had tape. Tape can do anything.
+U: Rule number one! Nobody searches alone.
+U: Rule number two! Always hold hands or wings.
+U: Rule number three! Drink your water. HONK!
+M: Those are really good rules, Gus.
+C: Rule number four. Don't stop till we find them.
+R: This is the whole city. We'll mark every place.
+C: The river. The market. The tower.
+R: The cave. The zoo. The giant boots.
+C: Boots! Shadow couldn't stop talking about the boots!
+M: Then he must be somewhere on this map.
+D: We need teams, sugar!
+@hq | ACE 160 TIMBER 330 POLO 470 GATOR 620,630,.72 MAPLE 830,642,.86 | funk
+A: Team Fast! That's me and Polo!
+P: I am very fast. For a duck.
+T: Team Snack! That's me!
+A: That isn't a search team, Timber.
+T: I will search for snacks. And ALSO friends.
+L: Team Tall! I can see over everything!
+J: Team Loud! SHAAADOOOW!
+!WHOOOOSH! 1.8 whoosh
+A: My ears! It works!
+P: Team Loud is very loud.
+@hq | CHRIS 200 MARIA 330 GRANNY 500,636,.8 ALIEN 660 MO 840 | bounce
+Z: Greetings! Team Space is here!
+C: Zorb! Can you find them from up there?
+Z: I looked with my space telescope.
+Z: I saw one thousand cats.
+M: Oh no.
+Z: They were all very cute.
+N: Team Music! We'll sing, and they'll follow it!
+O: Team... Slow.
+C: What does Team Slow do, Mo?
+O: We look... at everything... twice.
+M: You know what? That's perfect.
+@hq night | CHRIS 200 MARIA 340 TIMBER 860 ROSA 700 | bounce
+C: And I made posters!
+=poster 480,215,1.15 5 ding
+R: Chris? It's just a black square.
+C: It's Shadow! In the dark!
+T: It looks just like him.
+M: Maybe we add some eyes?
+=poster2 480,215,1.15 4 pop
+C: Oh. Yeah. That's better.
+M: And here's Salem's.
+=poster3 480,215,1.15 4 ding
+R: "Answers to MEOW. And tuna."
+C: Let's hang them EVERYWHERE!
+@posterwall | CHRIS 160 ROSA 800 ACE 680 POLO 300 TIMBER 1090,642,.84 | funk
+*posters 9 step
+A: One on this wall!
+R: One on that wall!
+P: One on Timber.
+T: Hey!
+>T 540
+C: That's a hundred posters!
+A: A hundred and ONE!
+@rayhouse night | RAY 640 | night
+Y: Hmm. What's this? A new poster?
+=poster 480,215,1.15 4
+Y: It's a black square.
+Y: What a nice picture of nighttime!
+Y: I'll put it on my fridge.
+@motel River Bend | | night
+M: It's late, Chris. We'll start at sunrise.
+C: What if they're cold?
+M: It's July. In Texas.
+C: What if they're too HOT?
+@room | CHRIS 190,560,.98 MARIA 770,560,.98 | calm
+C: Maria? Are you asleep?
+M: No. Are you?
+C: No. It's too quiet.
+M: No snoring. No purring.
+C: Shadow always says good night to the moon.
+M: Then you do it for him.
+C: Good night, moon.
+C: If you can see Shadow, tell him we're coming.
+M: That was really nice, Chris.
+@rooftop | SHADOW 420 SALEM 540 | night
+S: Good night, moon!
+X: Meow.
+S: Tonight the moon looked at me funny.
+S: Like it wanted to tell me something.
+X: Meow.
+S: You're right. Probably just gas.
+S: Tomorrow, Salem. The BOAT!
+X: Meow!
+@fadeout | | calm

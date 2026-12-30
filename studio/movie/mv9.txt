@@ -1,0 +1,191 @@
+CHAPTER ALL ABOARD!
+@rayroom morning | CHRIS 190 SHADOW 320 MARIA 450 SALEM 570 RAY 760 | calm
+C: Suitcases?
+S: Packed! I packed my shadow!
+C: You ARE a shadow.
+S: Works every time.
+M: It's really time to go home now.
+S: I know. I'm sad. But the good kind.
+C: What's the good kind?
+S: The kind you only get if it was really fun.
+Y: Before you go, I've got something for you.
+=keyring 480,280,1.5 4.6 ding
+C: A key! To the pancake house!
+Y: So you never have to sneak in. Or sneak OUT.
+S: That was a joke about me.
+Y: It sure was, buddy.
+@rayhouse day | CHRIS 170 SHADOW 280 MARIA 390 SALEM 490 RAY 610 CACTUS 850 | bounce
+Y: All right, crew. Nobody moves till I COUNT.
+Y: I am not making that mistake again!
+!RAY'S BIG COUNT 2 ding
+Y: Chris?
+C: Here!
+Y: Maria?
+M: Here!
+Y: Cactus?
+K: Here. No notes on me. I checked.
+>X 1150
+Y: Shadow? The REAL Shadow?
+S: Here! See? No pillow!
+*poke 3 boing
+Y: Okay. That's him.
+Y: And Salem?
+!... 2 hush
+M: Salem?
+C: Salem?!
+S: It wasn't me this time! I SWEAR!
+@rayhouse day | CHRIS 170 SHADOW 280 MARIA 390 RAY 610 CACTUS 850 | sneaky
+M: She was RIGHT here!
+Y: Check the boat!
+C: Not in the boat!
+Y: Check the flowerpots!
+S: Not in the flowerpots!
+K: Not on the plant.
+M: Think, everybody. We stop. We think.
+C: Where would a cat go when it's time to leave?
+S: If I were Salem...
+S: I wouldn't want to be LATE.
+!HONK HONK! 2 honk
+C: Was that the bus?
+@businside parked | SALEM 714,600,1.05 CHRIS 150,600,.95 SHADOW 290,600,.95 MARIA 430,600,.95 | bounce
+X: Meow.
+M: She's in the DRIVER'S seat!
+C: She was the FIRST one on!
+S: She even has her seat belt on!
+X: Meow.
+M: She says, "What took you so long?"
+M: Move over, captain. My turn to drive.
+@riverday | CHRIS 180 SHADOW 300 MARIA 420 SALEM 530 RAY 650 / TIMBER 860 ROSA 770 DOT 80 | calm
+C: Bye, everybody!
+R: Take my tape! You never know!
+T: I made you a sandwich for the road.
+T: I ate it. But I MADE it.
+D: Call me when you get home, sugar!
+C: We will! We have EVERYBODY'S number!
+S: Ray? Thank you for taking care of me.
+Y: Anytime, Shadow. But next time...
+S: I'll ask first.
+C: And wait for the answer.
+Y: That's my crew.
+C: Say "San Antonio"!
+E: SAN ANTONIO!
+&THE WHOLE CREW - ALL REALLY HERE|5.5
+@riverday | RAY 500 | calm
+~Y wave 20
+Y: Bye, Chris! Bye, Maria! Bye, Cactus!
+Y: Bye, Salem! Bye, Shadow!
+Y: ...
+Y: And they are ON the bus. I checked TWICE.
+@road desert | | ride
+C: One hour to home! Seat belts?
+C: Click!
+S: Click!
+K: Click!
+X: Meow!
+H: Good morning, San Antonio! This is Radio Raccoon!
+H: The shadow is FOUND! The cat is FOUND!
+H: The whole city says hooray!
+S: We're FAMOUS!
+M: You're also grounded from sneaking.
+S: We're famous and GROUNDED!
+@businside | CHRIS 385,600,.98 SHADOW 175,600,.98 CACTUS 570,604,.88 SALEM 714,600,1.05 MARIA 850,596,1 | calm
+C: Knock, knock, Shadow!
+S: Who's there?
+C: YOU are!
+S: You are who?
+C: You're HERE! That's the whole joke!
+S: That's the best one you ever told.
+K: I didn't get it.
+C: Hey, Shadow? Talk to me. The whole way home.
+S: Really? The WHOLE way?
+C: The whole way. I missed it.
+S: Okay! So! One time! I was a wall! And then!
+!ONE HOUR LATER 2 step
+S: ...and THAT'S why I don't trust spoons.
+C: Wow.
+M: Wow.
+K: I take it back. Bring back the pillow.
+@road fields | | ride
+M: There's our water tower!
+C: There's our school!
+S: There's my favorite wall!
+M: And there's OUR HOUSE!
+!HONK HONK! 1.8 honk
+@yard | CHRIS 130 SHADOW 250 MARIA 390 SALEM 510 CACTUS 600,560,.6 | happy
+C: Home. All of us.
+M: Let me count one more time.
+M: One, two, three, four... and a cactus. Five!
+S: What a trip!
+C: Four weeks to Canada and back.
+M: One birthday party.
+C: Ten days of looking.
+S: One week of the best fun EVER.
+M: That's almost seven weeks of vacation!
+K: My pot has a tan.
+@house | CHRIS 180 SHADOW 310 MARIA 450 SALEM 560 | bounce
+S: Somebody left the message machine on!
+C: There are TEN messages!
+!BEEP! 1.4 ding
+Y: Hello! It's Ray! You're not home?
+C: That's day one!
+!BEEP! 1.4 ding
+Y: The cat is wearing my hat now.
+M: That's day seven!
+!BEEP! 1.4 ding
+Y: Hi, crew! It's Ray! I'm calling from TODAY!
+Y: I just want to know if everybody got home.
+Y: Everybody. ALL of you. Call me!
+S: Let's call Ray right now!
+C: I know the number by heart!
+@phonesplit | CHRIS 130 SHADOW 230 MARIA 330 SALEM 420 RAY 720 | happy
+!RING! RING! 2.4 ring1
+Y: Ray's house! Pancakes and boats!
+E: WE'RE HOME!
+Y: All of you? Let me hear it!
+C: Chris!
+M: Maria!
+S: Shadow!
+X: Meow!
+Y: That's the best sound in the world.
+Y: Good night, crew. Come back soon.
+S: We'll ASK first!
+@porchnight | CHRIS 250 SHADOW 380 MARIA 510 SALEM 620 | night
+C: Look at all those stars.
+S: Good night, moon.
+C: Good night, moon.
+S: Hey, Chris? Thanks for looking for me.
+C: I'd look for you forever.
+S: Even in the fish?
+C: ESPECIALLY in the fish.
+M: So. What's next for this team?
+C: Something small. A nap, maybe.
+S: Something with a volcano!
+M: How about something with SEAT BELTS?
+X: Meow.
+C: What did Salem say?
+M: She says she already packed.
+*salemmap 5 ding
+S: Is that a map of the MOON?
+C: Salem. Where did you get that?
+X: Meow.
+M: "Till next time," she says.
+E: TILL NEXT TIME!
+@credits | | credits
+@rayhouse night | RAY 500 TIMBER 150,540,.62 | sneaky
+!ONE MORE THING... 2.4 ding
+Y: Ahh. Nice and quiet.
+Y: Everybody home safe. Every pancake eaten.
+Y: Good night, river.
+!SNORE... 2 rumble
+Y: Who's THERE?
+*timberboat 5 whoop
+T: Is it breakfast yet?
+Y: TIMBER! Does anybody know you're here?
+T: I left a note.
+Y: WHERE?
+T: On a sandwich.
+Y: And where's the sandwich?
+T: ...
+T: Uh oh.
+!THE END 4 crash
+@fadeout | | party

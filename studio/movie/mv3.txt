@@ -1,0 +1,191 @@
+CHAPTER CLUES ON THE RIVER
+%lost
+@riverday | CHRIS 170 MARIA 290 ROSA 410 GUS 560 TIMBER 860,642,.8 | bounce
+!DAY 2 2 ding
+U: Good morning, searchers! HONK! Line up!
+U: Water bottles? Sunscreen? Buddy?
+C: Check, check, and check!
+R: I built us a clue finder!
+=glass 480,300,1.4 4 pop
+C: That's a magnifying glass.
+R: With TAPE on it.
+T: I found a clue already!
+C: Really? Where?
+T: Right here. It's a taco.
+M: That isn't a clue, Timber. That's your lunch.
+T: It WAS a clue. Now it's lunch.
+C: Wait! Look at the ground!
+=paws 480,240,1.25 5 ding
+M: Paw prints! Little ones!
+C: And next to them, giant spiky footprints!
+R: Salem and Shadow walked right here!
+C: Follow those feet!
+@riverday | CHRIS -80 MARIA -190 ROSA -300 | sneaky
+>C 640
+>M 500
+>R 360
+C: The trail goes this way!
+M: Now it goes that way.
+R: Now it goes around in a circle.
+M: Why would they walk in a circle?
+C: That's Shadow's happy dance!
+R: And now the trail stops at the water.
+M: Oh no. The water?
+C: Shadow can't swim!
+R: Look! A ticket on the ground!
+=ticket 480,280,1.4 4.5 ding
+C: "One bear size. One cat size."
+M: They took a BOAT!
+@barge | CHRIS 230 MARIA 350 ROSA 480 POLO 600 TIMBER 780,620,.74 | splash
+C: Ahoy, river! We're coming, Shadow!
+P: This is my kind of car.
+R: Look at both sides, everybody!
+M: Ducks. Bridge. Ducks. Restaurant.
+P: Hello, cousin. Hello, cousin. Hello, Steve.
+C: Wait, that one's just Steve?
+P: Steve is not family.
+T: Everybody lean left! I see tacos!
+!WOBBLE WOBBLE! 2.4 boing
+M: Timber! Do NOT lean left!
+T: Everybody lean right! I see MORE tacos!
+!WOBBLE WOBBLE! 2.4 boing
+R: The boat's going to tip!
+M: Timber, sit in the middle, please!
+T: The middle has no tacos.
+@barge pass | CHRIS 230 MARIA 350 ROSA 480 POLO 600 TIMBER 780,620,.74 | sneaky
+*boatpass 8 sneak
+C: I don't see them anywhere.
+M: Keep looking, Chris.
+P: I saw a cat with sunglasses.
+C: Where?
+P: On that other boat.
+M: Polo! WHY didn't you say so?
+P: I just did.
+C: Turn the boat around!
+R: It's a river. We have to go to the end first.
+C: SHADOOOW! SALEEEM!
+!SPLOOSH! 2.2 splash
+M: Who fell in?
+T: The tacos.
+@riverday | CHRIS 180 MARIA 310 ROSA 440 POLO 560 TIMBER 860,642,.8 | calm
+C: We missed them. By ONE boat!
+M: But they're okay! They're having fun!
+C: They're having a boat ride without us.
+R: That means they aren't scared.
+C: I guess that's good.
+T: They left this on their seat!
+=shades 480,300,1.6 4.4 ding
+M: Cat sunglasses!
+C: And they smell like chili and lime.
+R: Chili and lime? That's the market!
+@market | CHRIS 180 MARIA 310 ACE 450 DOT 590 / MAPLE 830,628,.86 | city
+!DAY 3 2 ding
+D: Would you look at all these colors!
+M: This is Market Square. Isn't it pretty?
+C: Dresses! Drums! Dancing skeleton puppets!
+A: Focus, team! Cat and shadow. Go!
+L: From up here I see hats, hats and hats.
+C: Excuse me! Have you seen this shadow?
+D: Sugar, you're asking a pinata.
+C: Oh. Sorry, sir.
+M: Look! Somebody got their picture made here!
+=sketch 480,225,1.2 5 ding
+C: It's THEM! Shadow's flexing!
+M: And Salem's wearing a tiny sombrero!
+C: This is from YESTERDAY! We're so close!
+@market | TIMBER 200 GATOR 380,630,.72 CHRIS 530 MARIA 660 ACE 800 | funk
+T: What is this wonderful horse?
+C: That's a pinata, Timber. It has candy inside.
+T: The horse is full of CANDY?
+J: Put on the blindfold and swing, big fella!
+A: And don't peek!
+*pinata 8 drum
+M: To the left! Your OTHER left!
+!WHACK! 1.4 thump
+*candy 4 cheer
+E: CANDY!
+C: Take some for Shadow, too.
+M: That's sweet of you, Chris.
+C: Shadow likes the red ones.
+@market | CHRIS 250 MARIA 380 ACE 660 / SHADOW -90 SALEM -180 | sneaky
+C: He could be anywhere, Maria.
+>S 1100
+>X 1100
+A: Did you feel a breeze?
+M: What breeze?
+C: I smell chili and lime.
+A: That's just the market.
+C: No. That's SHADOW'S chili and lime!
+M: Behind us! LOOK!
+C: He was RIGHT THERE!
+A: Team Fast! RUN!
+>A 1100
+>C 1100
+>M 1100
+@raspa | CHRIS -80 MARIA -180 ACE -300 LUPE 700 | bounce
+>C 380
+>M 260
+>A 140
+C: Excuse me! Did a shadow run by here?
+F: Shadow! Yes! Funny guy. Very pointy hair.
+M: And a cat?
+F: The cat paid. With a very nice button.
+C: What did they get?
+F: One mango raspa. Extra chili. Extra lime.
+A: What's a raspa?
+F: You don't know RASPAS? Sit! Sit!
+=raspa 480,280,1.5 5 ding
+F: Shaved ice! With every color of syrup!
+C: Oh wow. It tastes like a rainbow.
+A: It tastes like a snowball had a birthday!
+M: Thank you! It's so hot today.
+F: They sat here a long time and laughed a lot.
+F: The pointy one saved a seat.
+C: Saved a seat? For who?
+F: He said, "This one is for Chris."
+~C sad 6
+C: He saved me a seat.
+M: He misses you, too.
+F: They went to see something very tall.
+C: The TOWER!
+@homephone 3 | | night
+!RING! RING! 3 ring1
+Y: Hello again! It's Ray! Still not home?
+Y: Your shadow ate eleven pancakes today.
+Y: Your cat ate the twelfth.
+Y: They're doing just fine. Call me!
+!BEEP! 1.6 ding
+@hq night | CHRIS 170 MARIA 300 ROSA 830 ACE 690 / MO 430 GUS 560,600,.8 | calm
+R: River, check. Market, check.
+C: We found glasses, a ticket and a drawing.
+U: That's three clues in three days! HONK!
+A: And we almost had them. TWICE.
+M: So where will they go next?
+C: Lupe said "something very tall."
+O: I found... a clue.
+C: Really, Mo? What?
+O: They were... at... the River Walk.
+M: That was two days ago, Mo.
+O: I know. I found it... two days ago.
+O: I just... got here.
+C: You did great, Mo.
+@room | CHRIS 190,560,.98 MARIA 770,560,.98 | calm
+C: Maria? Are you mad at them?
+M: A little. Mostly I'm worried.
+C: Me too. Both at the same time.
+M: That's what it feels like when you love somebody.
+C: It's kind of a stomachache.
+M: That part might be the candy.
+C: Yeah. That part's the candy.
+@rooftop | SHADOW 400 SALEM 530 BIBI 640,430,1 | night
+S: Tower tomorrow, Salem. All the way UP!
+X: Meow.
+I: Is it high up there?
+S: Super high! You should come, Bibi!
+I: I'm a bat who's scared of high.
+S: Hey. I'm a shadow who's scared of the dark.
+I: You ARE?
+S: Only when nobody's holding my hand.
+X: Meow.
+S: Salem says we'll practice again tomorrow.
+@fadeout | | night

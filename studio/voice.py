@@ -13,9 +13,10 @@ CAST={'CHRIS':('am_puck',1.03,.93,'en-us'),'SHADOW':('am_onyx',.95,.92,'en-us'),
  'DOT':('bf_lily',1.0,.92,'en-gb'),'PIDGE':('am_eric',1.22,.98,'en-us'),'MAPLE':('af_sarah',.9,.93,'en-us'),'BEAU':('bm_fable',1.2,.93,'en-gb'),
  'ACE':('am_liam',1.0,.96,'en-us'),'POLO':('am_adam',1.4,.9,'en-us'),
  'MO':('am_santa',.95,.8,'en-us'),'GUS':('bm_lewis',1.18,.95,'en-gb')}
+CAST.update({'RAY':('bm_daniel',1.0,.93,'en-gb'),'BIBI':('af_sky',1.27,.95,'en-us'),'LUPE':('af_kore',1.0,.95,'en-us'),'RADIO':('am_adam',.93,.98,'en-us')})   # the movie
 CAST['MARIA']=CAST['SIS']                                # she gets her name in episode 3
 CROWD=['CHRIS','SHADOW','ROSA','ACE','TIMBER','DOT','PIDGE','MAPLE']   # EVERYONE
-SAY={"Brrr":"Burr","Pokémon":"Pokeymon","2,800":"twenty eight hundred","Evenin'":"Evening","St. Louis":"Saint Louis","Beau":"Bo","U.S.A.":"you ess ay","sooo diiizzzyyy":"so dizzy","WOOOOW":"Wow","AAAAH":"Aah","Shh now":"Hush now","BIRTH...":"Birth.","sec... a SANDWICH":"seck, a sandwich","I... am... Mo":"I, am, Mo","H-":"H","y'all":"yall","Y'all":"Yall"}
+SAY={"Brrr":"Burr","Zzzzz. ":"","Zzzzz.":"","AAAAAH":"Aah","SHADOOOW":"Shadow","SALEEEM":"Salem","Shhh":"Hush","Shh!":"Hush!","Psst. Salem":"Hey, Salem","Aaaand":"And","Chriiis":"Chris","Pokémon":"Pokeymon","2,800":"twenty eight hundred","Evenin'":"Evening","St. Louis":"Saint Louis","Beau":"Bo","U.S.A.":"you ess ay","sooo diiizzzyyy":"so dizzy","WOOOOW":"Wow","AAAAH":"Aah","Shh now":"Hush now","BIRTH...":"Birth.","sec... a SANDWICH":"seck, a sandwich","I... am... Mo":"I, am, Mo","H-":"H","y'all":"yall","Y'all":"Yall"}
 st=json.loads(subprocess.check_output(['node','story.js'] if n=='1' else ['node','story2.js'] if n=='2' else ['node','trip/story.js',n])); L=st['lines']
 END={'1':300,'2':600}.get(n) or st['len']
 tts=Kokoro(where+'/kokoro.onnx',where+'/voices.npz')
@@ -27,7 +28,11 @@ def words(x):
 def trim(a):
     e=np.convolve(np.abs(a),np.ones(480)/480,'same'); k=np.where(e>.012*max(1,e.max()/.1))[0]
     return a[max(0,k[0]-480):k[-1]+1400]
-def speak(w,x,room):
+def crowd(s):                                            # in the movie only the friends who are there call out
+    if int(n)<21: return CROWD
+    q=[c['n'] for z in st['SCENES'] if z['a']<=s<z['b'] for c in z['cast'] if c['n'] in CAST][:8]
+    return q if len(q)>1 else [c for c in CROWD if c!='SHADOW']
+def speak(w,x,room,CROWD=CROWD):
     if w=='EVERYONE':
         P=[speak(q,x,room)[0] for q in CROWD]; a=np.zeros(max(map(len,P))+2600)
         for i,p in enumerate(P): a[i*300:i*300+len(p)]+=p*.42
@@ -48,10 +53,10 @@ def speak(w,x,room):
 CACHE=f'voice{n}.cache'; done=pickle.load(open(CACHE,'rb')) if os.path.exists(CACHE) else {}   # finished lines are kept, so a change is quick
 track=np.zeros(END*SR); info=[]
 for i,(w,s,d,x) in enumerate(L):
-    if w not in CAST and w!='EVERYONE': info.append(None); continue          # moos and meows are sound effects
+    if w not in CAST and w!='EVERYONE' or not x.strip('. '): info.append(None); continue          # moos and meows are sound effects, and … is silence
     room=min(d+.15,(L[i+1][1] if i+1<len(L) else END)-s-.08)
-    key=repr((CAST.get(w,CROWD),words(x),round(room,2)))
-    if key not in done: done[key]=speak(w,x,room); pickle.dump(done,open(CACHE,'wb'))
+    key=repr((CAST.get(w,crowd(s)),words(x),round(room,2)))
+    if key not in done: done[key]=speak(w,x,room,crowd(s)); pickle.dump(done,open(CACHE,'wb'))
     a,rush=done[key]; k=int(s*SR); track[k:k+len(a)]+=a
     m=int(np.ceil(len(a)/SR*FPS)); e=np.array([np.sqrt((a[int(j*SR/FPS):int((j+1)*SR/FPS)+1]**2).mean()) for j in range(m)])
     info.append({'dur':round(len(a)/SR,2),'mouth':[int(q) for q in np.clip(e/.17,0,1)*9]})

@@ -1,0 +1,190 @@
+CHAPTER THE BEST WEEK EVER
+@raykitchen | CHRIS 180 SHADOW 310 MARIA 440 SALEM 560 RAY 720 | happy
+!SUNDAY 2 ding
+Y: Pancakes for five! What shape today?
+S: Boots!
+C: A boat!
+M: A heart!
+X: Meow.
+Y: One boot, one boat, one heart, one tuna.
+C: So what's first, Ray?
+Y: Whatever you want. But we go TOGETHER.
+S: And we count everybody! One!
+C: Two!
+M: Three!
+X: Meow!
+Y: Five! The whole crew! Let's go!
+@barge | CHRIS 230 SHADOW 350 MARIA 470 SALEM 565 POLO 660 RAY 800 | splash
+Y: Welcome back aboard, everybody!
+C: This time we're all on the SAME boat!
+S: Chris! You sit on this side! It's the good side!
+C: What's good about it?
+S: I'm on it.
+M: Look at the flowers! And the little bridges!
+Y: This river has been here for thousands of years.
+Y: People have always come here to be together.
+S: Hi, Steve!
+C: Hi, Steve!
+P: Steve STILL isn't family.
+@riverday | CHRIS 180 SHADOW 310 MARIA 440 SALEM 560 | funk
+C: Race you to the big tree!
+S: You're on!
+>C 850
+>S 700
+C: I WIN!
+S: I let you. I owed you one.
+C: You owe me ten.
+S: Deal. You win the next nine.
+@tacos | CHRIS 170 SHADOW 290 MARIA 410 RAY 540 TIMBER 830 | city
+!MONDAY 2 ding
+Y: You can't leave without a puffy taco!
+C: What makes it puffy?
+Y: The shell! It puffs up like a pillow!
+=taco 480,290,1.5 4 pop
+T: A taco. That is ALSO a pillow.
+T: I have been waiting for this my whole life.
+M: He's crying again.
+*tacocontest 9 drum
+C: He ate TWENTY-TWO!
+S: I ate two. I'm so full I'm round.
+T: Is there dessert?
+@boots | CHRIS 170 SHADOW 300 MARIA 430 SALEM 550 RAY 680 | wonder
+!TUESDAY 2 ding
+S: ...
+C: Shadow? Are you okay?
+S: They're so BIG.
+S: They're so BEAUTIFUL.
+M: Is he crying, too?
+Y: The boots do that to people.
+S: Chris. I want to share them with you.
+S: You get the left one.
+C: And you get the right one!
+*bootwave 6 whoop
+C: HELLO, SAN ANTONIO!
+S: HELLO, TINY PEOPLE!
+M: Say BOOTS!
+&TWO BEST FRIENDS, TWO BIG BOOTS|5
+@boots | MARIA 300 SALEM 430 | calm
+X: Meow.
+M: Yes, that's where the kittens live. Go say hi!
+*kittens 6 pop
+M: Aww. They think you're their auntie.
+X: Meow.
+M: You ARE a good auntie.
+@zoo gate | CHRIS 170 SHADOW 290 MARIA 410 SALEM 520 ACE 640 POLO 740 | bounce
+!WEDNESDAY 2 ding
+C: The zoo! Again! But for FUN!
+S: I need to give back a flamingo costume.
+A: Where did you even GET that?
+S: I made it. From a pink towel and a dream.
+P: I need to see my hippo.
+M: Your hippo?
+P: We write letters.
+@zoo hippo | POLO 200 SHADOW 420 CHRIS 560 | bounce
+!BLUB. 1.6 bubble
+P: He says he missed me.
+S: What else does he say?
+!BLUB BLUB BLUB. 2 bubble
+P: He says you owe him a pickle.
+S: That's true. I do.
+@zoo lion | MARIA 180 SALEM 320 CHRIS 440 | calm
+!ROAR! 2 rumble
+X: Meow.
+!PURRRRR. 2.4 rumble
+C: Did that lion just PURR at Salem?
+M: She has that effect on people.
+X: Meow.
+M: No, we can't take him home.
+@zootrain | CHRIS 210 SHADOW 330 MARIA 460 / RAY 650 | ride
+S: Now THIS is how you ride a train!
+C: In the SAME car!
+Y: All aboard for the garden!
+!CHOO CHOO! 2 honk
+*tunnel 4 train
+S: It's dark!
+C: I've got your hand.
+S: I know. It's a good hand.
+@garden | CHRIS 180 SHADOW 310 MARIA 440 RAY 680 | calm
+S: This is where you fell in the fish.
+C: It was a very nice fish.
+S: I'm sorry I ran away.
+C: I know. You already said it.
+S: I'm saying it again. It's a big sorry.
+S: It doesn't all fit in one time.
+C: Want to feed the koi with me?
+S: Yeah. I really do.
+*feedfish 6 bubble
+@cavern | CHRIS 170 SHADOW 290 MARIA 410 SALEM 520 RAY 640 BEAU 780 | wonder
+!THURSDAY 2 ding
+C: Shadow, say something to the echo!
+S: I AM SHADOW!
+!SHADOW... SHADOW... SHADOW... 2.6 hush
+C: BEST FRIENDS!
+!FRIENDS... FRIENDS... FRIENDS... 2.6 hush
+X: MEOW!
+!MEOW... MEOW... WOOF... 2.6 hush
+M: Did it just say WOOF?
+B: I'm not going to ask any questions, eh.
+@towertop sunset | CHRIS 170 SHADOW 290 MARIA 410 SALEM 520 RAY 660 | wonder
+!FRIDAY 2 ding
+C: There's the whole city.
+S: There's the boots! There's the zoo!
+M: There's Ray's house, right there by the river.
+Y: You can see everywhere you've been.
+C: We looked at all of it for ten days.
+C: It looks so different now.
+M: It's the same city, Chris.
+C: I know. But now Shadow's in it.
+S: ...
+S: Now I'VE got something in my eye.
+Y: Cinnamon?
+S: Probably.
+@rooftop | SHADOW 300 CHRIS 180 MARIA 420 SALEM 530 BIBI 660,430,1.1 | night
+!SATURDAY 2 ding
+I: Tonight's the night.
+C: What night, Bibi?
+I: The night I go FIRST. Not last.
+S: We've been practicing all week!
+I: But what if I fall?
+S: Then I'll stretch really, really tall and catch you.
+C: And we'll all be right there.
+I: What if I'm still scared?
+C: Then be scared, and flap anyway.
+M: That's called being brave, Bibi.
+@bridge sunset | CHRIS 170 SHADOW 290 MARIA 410 SALEM 520 BIBI 640,380,1.2 RAY 760 / DOT 860,600,.74 MO 80,600,.7 PIDGE 480,226,.8 | sneaky
+C: Everybody's here! They came to see you!
+D: You can do it, sugar bat!
+G: Flap from the shoulder, kid!
+O: You are... faster... than me!
+I: Okay. Okay. One.
+S: Two.
+C: Three.
+I: Three and a HALF.
+S: Bibi.
+I: FLAP!
+*bibifly 7 whoop
+E: SHE'S FLYING!
+I: I'M FLYING! I'M GOING FIRST!
+@bridge bats | CHRIS 170 SHADOW 290 MARIA 410 SALEM 520 RAY 760 TIMBER 880,600,.7 | wonder
+*bats 10 cheer
+S: LOOK at her! She's leading them ALL!
+C: You helped her do that, Shadow.
+S: She helped me, too.
+S: I'm not scared of the dark tonight.
+M: How come?
+S: Because look what's IN it.
+Y: Fifty years on this river. That's the best one yet.
+@riverparty | CHRIS 268 SHADOW 378 MARIA 500 SALEM 600 | party
+D: Who's ready for a PARTY?
+E: WE ARE!
+J: This one is called "Found You"!
+N: And a one, and a two!
+*dance 16 cheer
+T: Best. Week. Ever.
+S: Can we do this EVERY summer?
+M: Did you just ASK?
+S: I did! I asked!
+M: Then yes. Every summer. With everybody.
+E: HOORAY!
+*confetti 5 cheer
+@fadeout | | party

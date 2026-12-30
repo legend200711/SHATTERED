@@ -92,7 +92,7 @@ let tv = null;            // the television (tv.js)
 let boom = null;          // the boombox (boombox.js)
 let active = "tv";        // which of the two is playing; only one ever does
 let allTracks = [];       // every published upload; `tracks` leaves out what the administrator removed
-let station = { removed: [], blocked: [], approved: {} };
+let station = { removed: [], blocked: [], approved: {}, released: [] };
 let admin = null;         // the server's answer about station control, or null
 let adminQuery = "";
 let currentUser = null;   // Firebase Auth user, null for public visitors
@@ -612,7 +612,7 @@ function applyTracks(){
   const removed=new Set(station.removed), blocked=new Set(station.blocked);
   // Only approved uploads air, and exactly as they were approved
   const next=allTracks.filter(t=>station.approved[t.id]&&!removed.has(t.id)&&!blocked.has(t.ownerUid)).map(t=>asApproved(t,station.approved[t.id])), ids=new Set(next.map(t=>t.id));
-  for(const p of PROGRAMS)if(isReleased(p)&&!removed.has(p.id)){ next.push(p); ids.add(p.id); }
+  for(const p of PROGRAMS)if(isReleased(p,station.released)&&!removed.has(p.id)){ next.push(p); ids.add(p.id); }
   const dropped=tracks.filter(t=>!ids.has(t.id));
   tracks=next;
   dropped.forEach(t=>{tv.removeTrack(t.id);boom.removeTrack(t.id);});
@@ -639,7 +639,7 @@ function mySubmissions(){
   }).join("")||`<div class="empty-state">Nothing yet. What you send will show up here.</div>`;
 }
 function setStation(next){
-  station={removed:[],blocked:[],approved:{},...next};
+  station={removed:[],blocked:[],approved:{},released:[],...next};
   try{localStorage.setItem("shattered-station",JSON.stringify(next));}catch(_){}
   applyTracks();
 }
@@ -720,11 +720,12 @@ async function runAdmin(act,id,name){
   const go=async()=>{
     const {station:s}=await adminAction(act==="decline"?"hide":act,id,name);
     if(admin?.admin)admin.station=s;
-    setStation({removed:Object.keys(s.tracks),blocked:Object.keys(s.blocked),approved:s.approved});
-    toast({approve:"Approved. It's on the air.",decline:"Declined. It won't air.",hide:"Taken off the air.",show:"Back on the air.",delete:"Deleted.",block:"Creator blocked.",unblock:"Creator unblocked."}[act]);
+    setStation({removed:Object.keys(s.tracks),blocked:Object.keys(s.blocked),approved:s.approved,released:Object.keys(s.released||{})});
+    toast({approve:"Approved. It's on the air.",decline:"Declined. It won't air.",hide:"Taken off the air.",show:"Back on the air.",release:"Released! It's on the air for everyone.",delete:"Deleted.",block:"Creator blocked.",unblock:"Creator unblocked."}[act]);
     if(act==="delete")loadAdmin();              // storage total changed
   };
   if(act==="delete")return showDeleteTrackConfirm(track||{title:"This upload",artist:"unknown"},go);
+  if(act==="release"&&!confirm(`Release "${track?.title||"this show"}" to everyone now?`))return;
   if(act==="block"&&!confirm(`Block ${name||"this creator"}? They won't be able to upload, and everything they uploaded goes off the air. You can undo this.`))return;
   try{ await go(); return true; }catch(err){ toast(err.message); }
 }
@@ -741,7 +742,7 @@ const tapeGrid=list=>`<div class="track-grid">${list.map(trackCard).join("")}</d
 /** Series come first, one section per season with episodes in order, then everything else. */
 function shelves(videos){
   const seasons=new Map(), rest=videos.filter(t=>!t.series);
-  for(const t of videos)if(t.series){ const k=`${t.series}: Season ${t.season}`; seasons.set(k,[...(seasons.get(k)||[]),t]); }
+  for(const t of videos)if(t.series){ const k=t.season?`${t.series}: Season ${t.season}`:`${t.series}: The Movie`; seasons.set(k,[...(seasons.get(k)||[]),t]); }
   if(!seasons.size)return tapeGrid(rest);
   const shows=[...seasons].sort(([a],[b])=>a.localeCompare(b,undefined,{numeric:true}));
   return shows.map(([name,list])=>`<div class="section-head"><h2>${esc(name)}${list[0].kids?` <span class="kids">KIDS SHOW</span>`:""}</h2></div>${tapeGrid(list.sort((a,b)=>a.episode-b.episode))}`).join("")
@@ -1785,8 +1786,8 @@ async function init(){
 
     setInterval(() => { if (!document.hidden) loadStation(); }, 5 * 60 * 1000);
     // A scheduled episode comes on by itself, also in an app that has been open for days
-    let released = PROGRAMS.filter(isReleased).length;
-    setInterval(() => { const n = PROGRAMS.filter(isReleased).length; if (n !== released) { released = n; applyTracks(); } }, 15 * 1000);
+    let released = PROGRAMS.filter(p => isReleased(p)).length;
+    setInterval(() => { const n = PROGRAMS.filter(p => isReleased(p)).length; if (n !== released) { released = n; applyTracks(); } }, 15 * 1000);
 
     // The first paint happened before we knew who was signed in
     if (currentUser) setPage($$("[data-page].active")[0]?.dataset.page || "home");

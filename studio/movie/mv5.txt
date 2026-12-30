@@ -1,0 +1,180 @@
+CHAPTER WILD AT THE ZOO
+%lost
+@zoo gate | CHRIS 170 MARIA 290 ACE 410 TIMBER 860 POLO 540 GUS 660 | bounce
+!DAY 8 2 ding
+C: Lions! Giraffes! Hippos! The ZOO!
+M: Remember, we're here to look for Shadow.
+C: And Salem. And maybe one hippo.
+U: Zoo rules! Don't feed the animals!
+T: Am I an animal?
+U: Hmm. HONK. That's a good question.
+A: Somebody saw a black cat by the big cats!
+C: Salem would TOTALLY do that.
+M: Teams of two! Let's find them!
+@zoo lion | CHRIS 170 MARIA 290 | wonder
+!ROAR! 2 rumble
+C: Whoa. He's loud.
+M: You can hear a lion from five miles away!
+C: Excuse me, Mr. Lion? Have you seen a small black cat?
+!ROAR! 2 rumble
+C: What did he say?
+M: I think he said, "She stole my nap spot."
+C: Look! On the rock!
+=button 480,300,1.4 4 ding
+C: A very nice button! Salem was here!
+M: She took a nap next to a LION?
+C: She isn't scared of anything.
+M: Except vacuums.
+@zoo giraffe | ACE 170 TIMBER 330 | bounce
+A: Excuse me! Up there! Hello!
+A: Have you seen a shadow with pointy hair?
+*munch 4 boing
+T: He ate my hat.
+A: You weren't wearing a hat.
+T: He ate my leaves.
+A: Why do you have leaves?
+T: I was being a tree. Remember?
+A: Did you know giraffes have purple tongues?
+*tongue 4 whoop
+T: Now I know. Now my whole FACE knows.
+@zoo hippo | POLO 180 GUS 310 CHRIS 450 MARIA 570 | bounce
+P: I have questions for the round one.
+C: That's a hippo, Polo.
+P: Sir. Where were you last night?
+!BLUB BLUB. 2 bubble
+P: He says he was underwater.
+M: Hippos can hold their breath for five minutes!
+U: So can I! Watch! HONK!
+*holdbreath 5 hush
+U: PHEW! How long was that?
+C: Four seconds.
+P: Sir, did you see a cat and a shadow?
+!BLUB. 1.6 bubble
+P: He says they went to the birds.
+M: You speak HIPPO?
+P: I speak pond.
+@zoo birds | CHRIS 170 MARIA 290 GUS 410 PIDGE 540 | funk
+C: They're so PINK!
+M: Flamingos are pink because of their food!
+C: So if I ate only broccoli?
+M: You'd turn into a very healthy Chris.
+G: Look at them. One leg. Show-offs.
+U: I can do that! HONK!
+*oneleg 5 boing
+!THUMP! 1.4 thump
+G: That was one leg AND one face.
+C: Wait. Count the flamingos!
+M: One, two, three, four...
+C: That last one has pointy HAIR!
+*flamingo 5 whoosh
+M: SHADOW! He's dressed up like a flamingo!
+C: HEY! SHADOW!
+@zoo birds | CHRIS 170 MARIA 290 GUS 410 PIDGE 540 | splash
+C: He ran away! Why did he run?
+M: Maybe he thinks we're playing!
+C: Hide and seek! He thinks it's HIDE AND SEEK!
+G: He's getting on the train!
+!CHOO CHOO! 2 honk
+C: Follow that train!
+@zootrain | CHRIS 250 MARIA 380 / ACE 640 | ride
+M: This is the slowest chase in history.
+C: Can't it go any faster?
+A: Ma'am! Can you step on it?
+M: It's a little train for little kids, Ace.
+C: I can see his hair! Three cars ahead!
+!TUNNEL! 2 whoosh
+*tunnel 5 train
+C: Where did he go?
+M: He got off! At the garden!
+C: STOP THE TRAIN!
+!CHOO. 1.6 honk
+@garden | CHRIS 180 MARIA 310 ACE 440 | calm
+C: Whoa. It's so quiet here.
+M: This is the Japanese Tea Garden.
+M: A long, long time ago it was just a hole.
+C: A HOLE?
+M: They dug up all the rock to build the city.
+M: Then people planted flowers in the empty place.
+C: They took something sad and made it pretty.
+A: Look at the fish! They're like orange boats!
+M: Those are koi. They can live for a very long time.
+C: Shhh. Somebody's humming.
+!HMM HMM HMMM... 2.6 ding
+C: That's Shadow's song.
+@garden | CHRIS 180 MARIA 310 SHADOW 860 | sneaky
+>C 480
+~S wave 3
+C: Shadow?
+S: Chris?
+C: SHADOW!
+S: You FOUND me! Good job! Now it's my turn!
+C: What?
+S: Count to one hundred! No peeking!
+>S 1100
+C: No! Wait! This isn't a GAME!
+*splashfall 3 splash
+M: Chris! Are you okay?
+C: I fell in the fish.
+@garden rain | CHRIS 330 MARIA 480 | sad
+!RUMBLE... 2 rumble
+~C sad 60
+C: He was right there. I almost had his hand.
+M: I know.
+C: And he just LEFT.
+M: He didn't know, Chris. He thought it was a game.
+C: Why doesn't he want to come home?
+M: I think he does. I think he got mixed up.
+C: What if I'm not a good best friend?
+M: You've looked for him for eight days.
+M: You slept on a lumpy bed. You fell in the fish.
+M: That's what a best friend looks like.
+C: Wet?
+M: Very wet.
+C: Can I have a hug?
+M: You can have ALL the hugs.
+*hug2 5 ding
+@motel River Bend | | night
+!RAIN, RAIN, RAIN 3 splat
+@room | CHRIS 190,560,.98 MARIA 770,560,.98 CACTUS 480,430,.5 | calm
+M: Your clothes are dry. Mostly.
+C: They smell like koi.
+K: I love the rain.
+K: But I STILL itch.
+C: Where does it itch, Cactus?
+K: On my back. Where I can't look.
+M: You're covered in needles, Cactus.
+K: This is a square itch.
+C: A square itch? That's silly.
+K: It's been a very square week.
+!KNOCK KNOCK! 1.8 thump
+C: Who's there?
+@motelparty | CHRIS 90 MARIA 205 DOT 320 GRANNY 450,642,.85 ROSA 580 ACE 700 TIMBER 860 / MAPLE 775,560,.78 GATOR 390,470,.74 | camp
+D: Pajama party, sugar! We brought cocoa!
+R: Nobody has to be sad alone. That's rule five.
+T: I brought my pillow. It is also a sandwich.
+C: You guys.
+L: In Canada, when it rains, we sing.
+J: In the swamp, when it rains, we sing LOUDER.
+N: One, two, one two three four!
+*dance 14 cheer
+C: That made my stomachache go away.
+M: Mine, too.
+A: Tomorrow's a new day!
+D: And tomorrow we'll find them. I can feel it.
+@rayroom night | SHADOW 250 SALEM 380 RAY 780 BIBI 560,430,1 | night
+Y: You're all wet, Shadow! Where were you?
+S: Playing hide and seek with Chris!
+Y: Chris is HERE? In San Antonio?
+S: Yeah! He came back to play!
+S: But he looked kind of funny.
+Y: Funny ha-ha?
+S: Funny sad.
+X: Meow.
+I: Maybe he wasn't playing.
+S: ...
+S: Bibi? I think I messed up.
+Y: Well now. When we mess up, what do we do?
+S: Hide?
+Y: Nope. We go and make it right.
+S: First thing tomorrow. I promise.
+@fadeout | | calm

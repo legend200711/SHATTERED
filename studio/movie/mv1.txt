@@ -1,0 +1,221 @@
+@mtitle | | mtitle
+CHAPTER ONE LAST PANCAKE
+@road night | | calm
+C: Wait. Salem is driving the bus?
+S: She's really good at it!
+M: Salem! You are a CAT!
+X: Meow.
+M: She says she has nine licenses.
+C: Where is she taking us?
+X: Meow.
+S: She's turning around!
+!SCREEEECH! 1.6 whoosh
+@riverquiet night | CHRIS 180 SHADOW 310 MARIA 450 SALEM 570 RAY 1090 | calm
+M: Salem drove us right back to the River Walk!
+S: The party is over. Everybody went home.
+C: But look at all the lights. It's so pretty.
+X: Meow.
+M: Salem says she isn't done partying.
+S: I like how that cat thinks.
+Y: Ahoy there! Is somebody lost?
+>Y 760
+C: Whoa! A boat captain!
+Y: I'm Ray. I drive the river boats.
+Y: And I sweep up the confetti. So much confetti.
+C: Uh, that was us. Sorry, Ray!
+S: I threw most of it.
+Y: Best party this river ever had!
+M: We should really be driving home now.
+Y: It's midnight, friends! Sleepy driving isn't safe.
+Y: My house is right around the bend.
+Y: I've got a big couch and a bigger pancake pan.
+S: Did Ray say PANCAKE pan?
+C: Can we, Maria? Please?
+M: Okay. One night. Thank you, Ray!
+@rayhouse night | CHRIS 200 SHADOW 320 MARIA 440 SALEM 550 RAY 680 | night
+Y: Here she is! Home sweet river home.
+C: Your house has a boat parked at it!
+Y: Doesn't everybody's?
+S: This is the best house I've ever seen.
+S: And I've lived INSIDE a wall.
+M: You did what?
+S: Shadows live on walls, Maria. Keep up.
+X: Meow.
+Y: Ha! That cat has already picked a chair.
+@rayroom night | CHRIS 150 SHADOW 290 MARIA 430 RAY 800 SALEM 600 | night
+Y: Blankets are here. Snacks are there.
+Y: The river sings you to sleep for free.
+C: So what's fun to do in San Antonio, Ray?
+Y: Oh, boy. Do you have a couple of weeks?
+Y: There's the zoo! There's the tall, tall tower!
+=towerpic 480,250,1.3 3 ding
+Y: There's a cave you can walk inside!
+Y: And boots as big as a house!
+S: Boots? As big as a HOUSE?
+Y: And every night, there's the big surprise.
+S: What big surprise?
+Y: Can't tell you. It wouldn't be a surprise!
+C: Aw! Can we see it?
+M: Sorry, guys. We go home in the morning.
+M: We've been on vacation for four whole weeks!
+S: But Maria! BOOTS! As big as a HOUSE!
+M: Next time, Shadow. I promise.
+~S sad 5
+S: Next time. Right.
+X: Meow.
+M: Good night, everybody!
+@rayroom dark | SHADOW 360 SALEM 520 | sneaky
+!TICK... TOCK... 2 step
+S: Psst. Salem. Are you asleep?
+X: Meow.
+S: Me neither. I can't stop thinking.
+S: The zoo. The tower. The cave.
+S: The boots, Salem. THE BOOTS.
+X: Meow!
+S: Four weeks went by so fast.
+S: I wish we had just a couple more.
+X: Meow. Meow.
+S: What do you mean, "what if"?
+X: Meow.
+S: Oh. OH. Salem. You sneaky, sneaky cat!
+S: But we would have to tell them.
+S: I'll write a note! A note is telling.
+=note 480,280,1.5 5 ding
+S: "Dear Chris and Maria. We are staying."
+S: "We'll be home in two weeks. Don't worry."
+S: "Love, Shadow and Salem." Perfect!
+S: I'll put it somewhere they can't miss it.
+@yardpot | SHADOW -80 SALEM -170 CACTUS 700 | sneaky
+>S 560
+>X 440
+K: Zzzzz. Water, please. Zzzzz.
+S: Shh! Cactus is asleep.
+S: Everybody looks at Cactus.
+S: So I'll stick the note right here!
+*stick 2 pop
+S: There. Nobody could miss that.
+X: Meow.
+S: I know. We're geniuses.
+@rayroom morning | CHRIS 200 MARIA 340 RAY 700 | happy
+Y: Good morning! Who wants pancakes?
+C: ME! Oh wow, they're shaped like Texas!
+=texascake 480,300,1.5 3.4 pop
+Y: Everything here is shaped like Texas.
+M: Where are Shadow and Salem?
+C: Still sleeping. Look, under the blanket!
+=lumps 540,535,.72 5
+M: Aww. They stayed up too late.
+C: Shadow never says no to pancakes.
+M: They must be SO tired. Let them sleep.
+Y: You eat. I'll pack you a snack bag.
+C: Ray, these are the best pancakes in the world.
+Y: The secret is a little bit of river.
+C: What?
+Y: Kidding! It's cinnamon.
+@rayhouse day | CHRIS 380 MARIA 250 RAY 700 CACTUS 850 | calm
+M: Okay, bus time! I've got Salem.
+C: And I've got Shadow!
+*carry 6 step
+M: She's so soft this morning.
+C: And Shadow's so LIGHT!
+Y: Did everybody get a pancake?
+M: Everybody but the sleepyheads.
+C: Thanks for everything, Ray!
+Y: Call me when you get home!
+C: We will! Here's our home number, too.
+=homenum 480,280,1.4 3.6 ding
+Y: Got it! I'll hang on to this.
+M: Everybody on the bus?
+C: Me! You! Cactus! And two sleepy lumps!
+K: Something is itching me.
+M: You're a cactus. You're always itchy.
+K: That is fair.
+Y: Come back and see me anytime!
+C: Bye, Ray! Bye, river! Bye, boat!
+%lost
+@riverday | CHRIS 180 MARIA 310 CACTUS 800 | bounce
+M: One last stop. Doughnuts for the road!
+C: And one last picture at the River Walk!
+C: Say "San Antonio"!
+M: San Antonio!
+K: San Antonio!
+&LAST DAY IN SAN ANTONIO|4.5
+C: Should we wake up Shadow for the picture?
+M: Let them sleep. We'll save them a doughnut.
+C: TWO doughnuts. Shadow eats like a bear.
+@road desert | | ride
+M: One hour to home! Seat belts?
+C: Click!
+K: Click!
+C: Shadow? Seat belt?
+C: He's still asleep. I'll buckle him in.
+H: Good morning, San Antonio! It's July tenth!
+H: You're listening to Radio Raccoon!
+H: It's going to be hot, hot, HOT today!
+C: Turn it up! I love this song!
+*radio 9 cheer
+@businside | CHRIS 385,600,.98 CACTUS 570,604,.88 MARIA 850,596,1 | calm
+=lumps 170,640,.9 58
+C: Knock, knock, Shadow!
+C: He isn't answering.
+M: You need to say "who's there."
+C: No, HE needs to say "who's there."
+K: Who's there?
+C: Cactus! It isn't your turn!
+K: Cactus isn't your turn who?
+M: Ha! He got you, Chris.
+C: It's so quiet back there.
+M: I know. It's kind of nice.
+C: Shadow NEVER stops talking.
+C: One time he talked for a whole movie.
+K: He talked in MY sleep.
+M: He had a big, big trip. Let him rest.
+C: I guess so. Sweet dreams, buddy.
+@road fields | | ride
+M: Look! There's our water tower!
+C: There's our school!
+K: There's my favorite rock!
+C: And there's OUR HOUSE!
+!HONK HONK! 1.8 honk
+@yard | CHRIS 180 MARIA 390 CACTUS 560,600,.66 | happy
+C: Home at last! Really, truly home!
+M: Four weeks and one party later.
+K: Ground! Sweet, sweet ground.
+M: Okay, everybody grab a bag.
+C: I've got the tapes!
+M: I've got the souvenirs!
+C: Who's got Shadow and Salem?
+M: Let's let them sleep a little longer.
+M: They look so cozy back there.
+@house | CHRIS 180 MARIA 330 | bounce
+M: Laundry! So much laundry!
+C: Why are there nineteen socks?
+M: Why do ALL of them smell like syrup?
+C: I'll put the snow globe right here.
+C: And the paddle here. And the pin here.
+M: It's been an hour. They're STILL asleep?
+C: That's a new record. Even for Shadow.
+M: Salem has never missed lunch.
+C: Shadow has never missed ANYTHING.
+M: ...
+C: ...
+M: Let's go wake them up.
+@businside parked | CHRIS 385,600,.98 MARIA 640,600,1 | sneaky
+=lumps 170,640,.9 22
+C: Shadow! Wake up, sleepyhead!
+M: Salem! I opened the good tuna!
+C: They aren't moving, Maria.
+M: I'm going to lift the blanket. Ready?
+C: One. Two. THREE!
+*unveil 4 whoop
+=pillows 170,600,1.2 30
+C: That isn't Shadow.
+M: That isn't Salem.
+C: That's a pillow with a face drawn on it!
+M: That's a sack of tortillas with EARS!
+C: Then where's SHADOW?
+M: Then where's SALEM?
+E: AAAAAH!
+!TO BE CONTINUED... JUST KIDDING! 2.6 crash
+C: We left them in SAN ANTONIO!
+@fadeout | | sad

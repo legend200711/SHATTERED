@@ -1,0 +1,185 @@
+CHAPTER THE GIANT SHADOW
+%lost
+@hq | CHRIS 170 MARIA 300 ROSA 830 GUS 560 ACE 690 | bounce
+!DAY 10 2 ding
+R: Okay, team. Let's look at the whole map.
+R: The boat. The market. The tower. The boots.
+C: The cave. The zoo. The garden.
+U: Every single clue is close to the river! HONK!
+M: So they're staying somewhere NEAR the river.
+A: But we searched the river TWICE!
+C: And there's still the giant shadow.
+M: We saw it at sunset. By a bridge.
+C: Then tonight, at sunset, we ALL go there.
+R: All of us?
+C: Every friend we ever made.
+@street | SHADOW 300 SALEM 180 | bounce
+S: Okay, Salem. We'll find Chris and say sorry.
+S: He'll be at the River Walk. Let's go!
+X: Meow.
+S: You're right. Flowers first.
+=flowers 480,300,1.4 3.6 pop
+S: And a sorry card.
+=sorry 480,250,1.15 4.6 ding
+X: Meow.
+S: "Sorree" has TWO E's?
+S: It's how you know I really mean it.
+@riverday | SHADOW 250 SALEM 380 | sneaky
+S: Chris? Chriiis! It's your turn to be found!
+S: He isn't here.
+X: Meow.
+S: He isn't at the boots. He isn't at the zoo.
+S: Salem, is THIS what it feels like?
+S: Looking and looking for somebody?
+X: Meow.
+S: It feels awful.
+~S sad 6
+S: He did this for TEN DAYS.
+@riverday sunset | SHADOW 250 SALEM 380 / CHRIS 1080 MARIA 1180 ACE 1290 | sneaky
+S: Come on, Salem. Let's go back to Ray's.
+S: We'll ask Ray to help us.
+>S -300
+>X -300
+!ONE SECOND LATER 1.8 step
+>C 640
+>M 760
+>A 880
+C: I smell chili and lime.
+M: Me too! They were JUST here!
+A: Look! Flowers!
+=flowers 480,560,1 3 ding
+C: Everybody! To the BRIDGE!
+@parade | CHRIS 700 MARIA 590 ACE 480 POLO 385 TIMBER 260 DOT 130 / MAPLE 60,600,.8 | funk
+*march 6 drum
+D: Flashlights on, everybody!
+P: I am shining very hard.
+T: Is this a parade?
+A: It's a search party!
+T: Same thing. Better snacks.
+L: The sun's going down!
+C: There! That's the bridge!
+@bridge sunset | CHRIS 170 MARIA 290 ROSA 410 GUS 540 PIDGE 650 TIMBER 870 | sneaky
+C: Okay, everybody. Quiet as a mouse.
+T: I'm quiet as a moose.
+!SHHHH! 1.6 hush
+M: I hear something. Under the bridge.
+!SQUEAK SQUEAK SQUEAK! 2.6 pop
+G: That's a lot of squeaks.
+R: That's about a THOUSAND squeaks.
+C: Shadow? Is that you?
+!FLAP FLAP FLAP FLAP! 2.6 flap
+U: Something's coming! HONK! HONK!
+C: Hold hands, everybody! HERE IT COMES!
+@bridge bats | CHRIS 170 MARIA 290 ROSA 410 GUS 540 PIDGE 650 TIMBER 870 | wonder
+*bats 9 flap
+E: WOOOOW!
+C: It isn't one giant shadow!
+M: It's BATS! Thousands and thousands of BATS!
+R: They look like smoke! Like a river in the sky!
+M: They sleep under the bridge all day.
+M: And every summer night, they fly out for dinner!
+C: What do they eat?
+M: Bugs! Tons and tons of bugs!
+T: No tacos?
+M: No tacos, Timber.
+G: They're very polite flyers. I take back my nope.
+C: "Every summer night, the sky wakes up."
+M: That's what Granny's grandmother meant!
+C: It's the big surprise.
+M: What big surprise?
+C: Somebody told us. "Every night, there's a big surprise."
+M: Who told us that?
+C: I can't remember. I was full of pancakes.
+@bridge bats | CHRIS 300 MARIA 430 BIBI 640,400,1.2 TIMBER 880 | calm
+!BUMP! 1.4 pop
+I: Oops! Sorry! Sorry!
+C: Hey, little guy! Did you get lost?
+I: I'm Bibi. I'm not lost. I'm slow.
+M: Hi, Bibi. You're so tiny!
+I: I'm scared of flying. So I go last.
+C: You're a bat who's scared of flying?
+I: My friend says it's okay to be scared.
+I: He's a shadow who's scared of the dark.
+C: ...
+M: ...
+C: What did you say your friend is?
+I: A shadow! With pointy hair!
+I: And he has a cat who's a captain.
+E: WHAT?!
+C: BIBI! Do you know where they ARE?
+I: Sure! They live at the pancake house!
+M: What pancake house?
+I: With the boat! And the captain! Around the bend!
+C: Pancakes...
+M: A boat...
+C: Around the bend...
+!OHHHHHH! 2 ding
+C: RAY'S HOUSE!
+M: But Ray's gone boating! There was a sign!
+I: Ray goes boating every DAY!
+I: And comes home every NIGHT. For supper.
+C: We only knocked ONE time!
+M: It was the last place we ALL were together.
+C: And we never went back! Everybody, RUN!
+@parade fast | BIBI 860,430,1.1 CHRIS 700 MARIA 590 ACE 480 POLO 385 TIMBER 260 DOT 130 / MAPLE 60,600,.8 | splash
+*march 5 drum
+C: Follow that bat!
+I: I'm going as fast as I can!
+A: We were at the wrong place for TEN DAYS!
+T: But the snacks were at the right place.
+@road night | | ride
+O: Wait... for... me.
+@rayhouse night | CHRIS -80 MARIA -180 RAY 700 | wonder
+>C 420
+>M 300
+C: RAY! RAY! RAY!
+Y: Well, look who's here! Chris! Maria!
+Y: I've called your house TEN times!
+M: We weren't home! We were HERE! Looking!
+C: Your sign said you were gone boating!
+Y: Did you read the WHOLE sign?
+=sign2 480,250,1.15 4.6 ding
+M: "Back at supper time." Oh, no.
+C: There was a flowerpot in the way!
+Y: Looking for what, though?
+C: For SHADOW! And SALEM!
+Y: Oh, no. You didn't know?
+Y: They're in the kitchen. Right through that door.
+C: ...
+@rayroom night | SHADOW 640 SALEM 770 CHRIS -80 MARIA -200 | calm
+S: And then I'll say, "I'm sorry, Chris."
+S: And then he'll say...
+>C 380
+C: Shadow?
+S: ...
+S: That's a really good Chris voice, Salem.
+X: Meow.
+S: What do you mean, turn around?
+C: SHADOW!
+S: CHRIS!
+>S 480
+*bighug 6 cheer
+>M 250
+M: SALEM!
+X: MEOW!
+C: You're okay! You're really okay!
+S: I looked for you ALL DAY!
+C: I looked for you for TEN DAYS!
+S: Ten days? The whole time?
+C: The whole time.
+S: But I left a note!
+C: What note?
+@rayroom night | CHRIS 230 MARIA 110 SHADOW 360 SALEM 480 RAY 640 CACTUS 850 | sneaky
+S: I put it where nobody could miss it!
+M: Where, Shadow?
+S: On CACTUS!
+K: Hello. Did somebody say my name?
+C: Cactus. Turn around.
+K: Is it about the itch?
+*cactusnote 6 ding
+M: The NOTE! It was on his BACK!
+C: For TEN DAYS!
+K: I TOLD you it was a square itch.
+!IT WAS SQUARE! 2 crash
+K: Nobody listens to a plant.
+@fadeout | | wonder

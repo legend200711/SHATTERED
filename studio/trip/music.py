@@ -16,7 +16,7 @@ def tt(d): return np.arange(int(d*SR))/SR
 def env(d,a=.01,r=.08): 
     t=tt(d); return np.minimum(1,t/a)*np.minimum(1,np.maximum(0,(d-t)/r))
 cache={}
-KEY={3:0,4:-2,5:3,6:0,7:2,8:-3,9:-1,10:2,11:0,12:3}[EP]   # every episode sits in its own key
+KEY={3:0,4:-2,5:3,6:0,7:2,8:-3,9:-1,10:2,11:0,12:3,21:0,22:-3,23:2,24:3,25:0,26:-2,27:-1,28:2,29:0}[EP]   # every episode sits in its own key
 nt=lambda k,m,d:note(k,m+KEY,d)
 def note(k,m,d):
     key=(k,m,round(d,3))
@@ -119,6 +119,9 @@ for i,c in enumerate(st['SCENES']):
     if c['set']=='map': comp(a,a+6,['F','G','C'],['strum','bass2','hat','half'],.9);mel(a,'pluck',.6,3,2,12)
     elif m=='title': comp(0,a+9.4,S(0,2),['pad','bass8','arp']);comp(2,b,S(0,2),['four','back','hat']);mel(2,'lead',.4,4,0,limit=b-.3)
     elif m=='end': comp(a,b-2,['F','G','C'],drive,.85);mel(a,'lead',.4,3,2);[put(mus,nt('pad',q,2.5),b-2.6,.5) for q in(55,60,64,72)]
+    elif m=='chapter': comp(a,b,S(0,2),['pad','arp','bass2']);mel(a+1,'bell',.35,2,0,12)
+    elif m=='mtitle': comp(a,b,S(0),['pad','bass8','arp']);comp(a+4,b,S(0,2),['four','back','hat']);mel(a+4,'lead',.4,5,0,limit=b-.3);mel(a+4,'brass',.3,5,0,limit=b-.3);cheer(a+4,3,.2)
+    elif m=='credits': funk(a,b,lambda s:s>a+16);tune(a+4,b,'brass',.42,0,0,0);tune(a+20,b,'lead',.22,0,12,0);cheer(a+.5,5,.25)
     elif m=='happy': comp(a,b,['F','C','G','Am'],['pick','bass2'],.75);comp(a+8,b,['F','C','G','Am'],['hat','half'],.5);tune(a,b,'bell' if alt else 'flute',.22,o,12 if alt else 0)
     elif m=='bounce': comp(a,b,['C','F','G','C'] if alt else ['C','Am','F','G'],['walk','strum','hat'],.8);comp(a+8,b,['C','F'],['half','clap'],.45);tune(a,b,'flute' if alt else 'pluck',.24 if alt else .5,o,0 if alt else 12)
     elif m=='ride': comp(a,b,S(0,o),drive,.75);tune(a,b,'lead' if alt else 'brass',.27,o)
@@ -176,7 +179,7 @@ SND={'ding':lambda q,d:ding(q),'whoosh':lambda q,d:whoosh(q,.7,.35),'pop':lambda
  'step':lambda q,d:[put(fx,wood,q+i*.4,.45) for i in range(int(d/.4))],'flap':lambda q,d:[whoosh(q+i*.16,.14,.3) for i in range(7)],'train':lambda q,d:(put(fx,noise(d,60,700)*env(d,.4,.6)*(1+.5*np.sign(np.sin(2*np.pi*7*tt(d)))),q,.55),[put(fx,wood,q+.2+i*.16+(i%2)*.05,.5) for i in range(int(d/.17))]),
  'camera':lambda q,d:(boom(q+.15,.35,.12,2000,9000),click(q+.15)),'sneak':lambda q,d:[put(fx,wood,q+i*.18,.4) for i in range(8)],'splash':lambda q,d:(splash(q+.3,.9),splash(q+.9,.6)),'honkg':lambda q,d:goose(q),'splat':lambda q,d:[splash(q+i*.6,.25) for i in range(int(d/.6))],
  'quack':lambda q,d:[quack(q+i*.35) for i in range(3)],'bubble':lambda q,d:[sweep(q+rng.uniform(0,d),400+300*rng.random(),1000+500*rng.random(),.08,.1) for _ in range(24)],'bigboom':lambda q,d:[firework(q+.5+i*.7) for i in range(int(d/.7))],
- 'sadh':lambda q,d:sweep(q,420,250,.7,.12),'ring':lambda q,d:ring(q+.4,8),'birthday':lambda q,d:None,'croak':lambda q,d:[put(fx,filt(np.sign(np.sin(2*np.pi*75*tt(.25))),[200,900],'band')*env(.25),q+i*.4,.5) for i in range(2)]}
+ 'sadh':lambda q,d:sweep(q,420,250,.7,.12),'ring':lambda q,d:ring(q+.4,8),'birthday':lambda q,d:None,'ring1':lambda q,d:[put(fx,(np.sin(2*np.pi*880*tt(.9))+np.sin(2*np.pi*1108*tt(.9)))*(np.sin(2*np.pi*16*tt(.9))>0)*env(.9,.01,.05),q+i*1.4,.1) for i in range(2)],'croak':lambda q,d:[put(fx,filt(np.sign(np.sin(2*np.pi*75*tt(.25))),[200,900],'band')*env(.25),q+i*.4,.5) for i in range(2)]}
 for e in st['EV']:
     if e['fx']: SND[e['fx']](e['t'],e['d'])
 for i,l in enumerate(l for l in st['lines'] if l[0]=='SALEM'): meow(l[1]+.1,.55,1 if i%2 else 1.2)

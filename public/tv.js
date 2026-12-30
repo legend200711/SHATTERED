@@ -209,10 +209,10 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
 
   // ── Schedule ───────────────────────────────────────────────────────────────
   function lineup(c) {
-    // Kids shows air on the kids channel and nowhere else, and nothing else airs there
+    // Kids shows air on the kids channel and nowhere else, and nothing else airs there. The movie follows the episodes
     return c.pick(getTracks().filter(t => isVideo(t) && !!t.kids === !!c.kids))
       .filter(t => durOf(t) && !bad.has(t.id))
-      .sort((a, b) => (a.season || 0) - (b.season || 0) || (a.episode || 0) - (b.episode || 0) || (a.id < b.id ? -1 : 1))
+      .sort((a, b) => (a.season || 99) - (b.season || 99) || (a.episode || 0) - (b.episode || 0) || (a.id < b.id ? -1 : 1))
       .map(track => ({ track, dur: durOf(track) }));
   }
   const onAir = (c = channel()) => c?.kind === "music" ? scheduleAt(lineup(c), dayClock(), c.n * 97) : null;
@@ -546,7 +546,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
   function renderShelf() {
     const list = getTracks().filter(isVideo);     // songs are on cassette, over at the boombox
     $("#tapeRow").innerHTML = list.length
-      ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play video tape: ${esc(t.title)} by ${esc(t.artist)}${t.kids ? ", kids show" : ""}"><span class="tape-label"><b>${esc(t.title)}</b><small>${t.series ? `Season ${t.season} · Episode ${t.episode}` : esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em${t.kids ? ` class="kids">KIDS SHOW` : ` aria-hidden="true">VHS`}</em></button>`).join("")
+      ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play video tape: ${esc(t.title)} by ${esc(t.artist)}${t.kids ? ", kids show" : ""}"><span class="tape-label"><b>${esc(t.title)}</b><small>${t.season ? `Season ${t.season} · Episode ${t.episode}` : t.series ? "The Movie" : esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em${t.kids ? ` class="kids">KIDS SHOW` : ` aria-hidden="true">VHS`}</em></button>`).join("")
       : `<div class="empty-state"><b>No videos on the shelf yet.</b>Approved videos show up here. The songs are on cassette. <button class="text-link" data-page="boombox">Open the boombox ↗</button></div>`;
     markShelf();
   }

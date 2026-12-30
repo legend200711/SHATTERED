@@ -24,9 +24,12 @@ function uploadRow(t, station) {
     </div></article>`;
 }
 
-/** Shows made by the station itself (programs.js). They can be taken off the air, not deleted. */
+/** Shows made by the station itself (programs.js). They can be taken off the air, not deleted.
+ *  One that needs approval stays hidden until the administrator presses Release. */
 function programRow(p, station) {
-  const off = !!station.tracks[p.id], soon = !off && !isReleased(p);
+  const off = !!station.tracks[p.id];
+  if (!off && p.needsApproval && !station.released?.[p.id]) return `<article class="admin-row"><div class="admin-info"><b>${esc(p.title)}</b><small>${esc(p.artist)} · <span class="wait">Hidden until you release it</span></small></div><div class="admin-actions"><button class="btn outline btn-sm" data-admin="play" data-id="${esc(p.id)}">Watch it first</button><button class="btn primary btn-sm" data-admin="release" data-id="${esc(p.id)}">Release</button></div></article>`;
+  const soon = !off && !isReleased(p, Object.keys(station.released || {}));
   const when = soon && new Date(p.releaseAt).toLocaleString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   return `<article class="admin-row"><div class="admin-info"><b>${esc(p.title)}</b><small>${esc(p.artist)} · <span class="${off || soon ? "off" : "on"}">${off ? "Off the air" : soon ? `Comes on ${esc(when)}` : "On the air"}</span></small></div><div class="admin-actions"><button class="btn outline btn-sm" data-admin="play" data-id="${esc(p.id)}">Play</button><button class="btn ${off ? "primary" : "outline"} btn-sm" data-admin="${off ? "show" : "hide"}" data-id="${esc(p.id)}">${off ? "Put back on" : "Take off air"}</button></div></article>`;
 }

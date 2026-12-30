@@ -32,7 +32,7 @@ feather(t){at(0,0,1,()=>{ell(0,-10,22,58,'#8793ab');ell(5,-6,12,50,'#a9b5cc');li
 syrup(t){rr(-38,-34,76,92,16,'#8a3d12');rr(-15,-60,30,30,5,'#8a3d12');rr(-19,-70,38,15,5,'#d8262c');g.strokeStyle='#8a3d12';g.lineWidth=8;g.beginPath();g.arc(37,-12,17,-1.4,1.6);g.stroke();rr(-31,-16,62,54,6,'#fff4d6');leaf(0,8,.52);g.globalAlpha=.3;rr(-31,-30,9,82,5,'#fff');g.globalAlpha=1},
 tee(t){poly([[-34,-46],[-78,-20],[-62,12],[-42,2],[-42,58],[42,58],[42,2],[62,12],[78,-20],[34,-46],[14,-36],[-14,-36]],'#2a1a55');text('SWAMP',0,-12,28,'#7dff8a');text('STARS',0,12,28,'#7dff8a');text('★',0,38,26,'#ffd34d')}});
 // the bus always has Salem riding up front
-const tbus=(x,y,s,t,o={})=>{bus(x,y,s,t,{crew:['MARIA','CHRIS','SHADOW','CACTUS'],...o});if(!o.nocat)at(x,y+sin(t*10)*2.5*(o.speed??1)*s,s,()=>{if(o.tilt)g.rotate(o.tilt);cat(138,-162,.5,t,{flip:1,edge:'#6d64a8'})})};
+const tbus=(x,y,s,t,o={})=>{bus(x,y,s,t,{crew:['MARIA','CHRIS',SCN&&SCN.lost?null:'SHADOW','CACTUS'],...o});if(!o.nocat&&!(SCN&&SCN.lost))at(x,y+sin(t*10)*2.5*(o.speed??1)*s,s,()=>{if(o.tilt)g.rotate(o.tilt);cat(138,-162,.5,t,{flip:1,edge:'#6d64a8'})})};
 const rays=(cx,cy,a=.18,c='#fff',t=0)=>{for(let i=0;i<18;i++){const q=i*P/9+t*.12;g.globalAlpha=a;poly([[cx,cy],[cx+cos(q)*1100,cy+sin(q)*1100],[cx+cos(q+.17)*1100,cy+sin(q+.17)*1100]],c)}g.globalAlpha=1};
 const confetti=(t,n=50)=>{for(let i=0;i<n;i++)rect(mod(R(i)*W+sin(t*2+i)*30,W),mod(R(i+7)*H+t*170,H),9,13,['#ff5fc0','#ffd34d','#4de3ff','#7dff8a'][i%4])};
 const clouds=(t,y=90,n=4)=>{for(let i=0;i<n;i++)for(const q of[0,40,80])ell(mod(i*290+t*8,1200)-100+q,y+i%2*46,48,24,'#ffffffcc')};

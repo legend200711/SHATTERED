@@ -1,0 +1,215 @@
+CHAPTER UP, DOWN AND ALL AROUND
+%lost
+@tower | CHRIS 180 MARIA 310 PIDGE 450 GUS 580 MO 860,642,.84 | wonder
+!DAY 5 2 ding
+C: WOW. That's the tallest thing I've ever seen!
+M: The Tower of the Americas. 750 feet tall!
+G: How many pigeons is that?
+M: About seven hundred pigeons, standing on each other.
+G: Those poor pigeons at the bottom.
+U: It was built for a World's Fair, in 1968. HONK.
+C: If Shadow's anywhere, he's at the top!
+M: And if he isn't, we can see the whole city!
+C: Everybody in the elevator!
+O: Go ahead. I will take... the stairs.
+M: Mo. There are 952 stairs.
+O: See you... Thursday.
+@towerlift | CHRIS 250 MARIA 390 PIDGE 520 GUS 660 | bounce
+!GOING UP! 2.4 whoop
+G: Why are we in a box?
+M: It's an elevator, Pidge.
+G: I have WINGS. I could just... GO.
+C: Then why don't you?
+G: I like the music.
+*jump 4 boing
+C: My ears went POP!
+U: Mine too! And I don't even have ears! HONK!
+@towertop | CHRIS 210 MARIA 340 PIDGE 480 GUS 640 | wonder
+C: You can see EVERYTHING!
+M: There's the river! It looks like a ribbon!
+G: There's my cousin! Hi, Gary!
+U: I count fourteen bridges and one parade.
+C: But where's Shadow?
+M: Use the big binoculars!
+=scope 480,300,1.3 4 pop
+C: I see a dog. I see a bus. I see a taco truck.
+M: Do you see Timber AT the taco truck?
+C: Yep. Eating.
+C: Wait. WAIT! Look at that roof!
+*peek 6 whoosh
+M: Is that... a shadow and a cat? DANCING?
+C: They're on a ROOFTOP! With a tiny umbrella!
+M: Which roof? Where?
+C: It's by the river! It's the one with the...
+!CLICK! 1.4 click
+C: NO! The binoculars ran out!
+M: Quick! Does anybody have a quarter?
+G: I have a button.
+U: I have a feather. HONK.
+C: Aaaand now there's a cloud.
+@towertop sunset | CHRIS 210 MARIA 340 PIDGE 480 GUS 640 | sneaky
+M: We stayed till sunset, and no more dancing.
+C: Hey. What's THAT?
+*bigshadow 6 rumble
+M: Down there. By the river. Something huge!
+C: It's a giant SHADOW!
+G: Nope. Nope, nope, nope. Bye!
+>G 1100
+U: It has no feet! It has no face! HONK!
+C: It moves like smoke.
+M: And now it's gone.
+C: Maria. Did Shadow get BIG?
+M: I don't think that's how it works, Chris.
+C: But we don't KNOW that!
+@tower night | CHRIS 180 MARIA 310 GUS 450 / MO 800 | calm
+O: Hello... friends.
+C: Mo! How far did you get?
+O: Step... number... nine.
+M: That's really good, Mo!
+O: Did I miss... anything?
+C: We saw them dancing! And a giant shadow!
+O: I saw... a very nice... ant.
+@hq night | CHRIS 170 MARIA 300 ROSA 830 ALIEN 660 / GRANNY 500,600,.8 | sneaky
+R: A giant shadow? Over the river?
+C: As big as a football field!
+Z: It was not my spaceship. I parked.
+N: My grandmother told me about that shadow!
+N: "Every summer night," she said, "the sky wakes up."
+C: What does that mean?
+N: I don't know, sweetheart. I fell asleep.
+M: Let's put it on the map with a big question mark.
+!? ? ? 2 ding
+@road desert | | ride
+!DAY 6 2 ding
+H: Radio Raccoon with your shadow report!
+H: A lady saw them at the bakery. They bought pie!
+H: A man saw them at the library. They were loud!
+H: And a kid saw them going to THE CAVE!
+C: The CAVE!
+M: Turn the bus around!
+!SCREEEECH! 1.6 whoosh
+@cavedoor | CHRIS 180 MARIA 310 BEAU 470 GRANNY 610 MAPLE 850,628,.84 | bounce
+M: Rules for a cave. Stay on the path.
+M: Don't touch the rocks. And stay together.
+B: I've built a lot of doors, eh. Nature built this one.
+L: I may be a little tall for this.
+!BONK! 1.4 thump
+L: Found the ceiling!
+C: Is it dark in there?
+N: That's why I brought my light-up guitar.
+@cavern | CHRIS 180 MARIA 310 BEAU 460 GRANNY 610 MAPLE 850,628,.84 | wonder
+C: It's like a castle! Made of ice cream!
+M: It took thousands and thousands of years to make.
+M: One tiny drip at a time.
+!DRIP. DRIP. DRIP. 2.4 pop
+B: That's a very slow builder. I respect it.
+C: What are the pointy ones called?
+M: The ones on top are stalactites.
+M: They hold on TIGHT to the ceiling!
+C: And the ones on the ground?
+M: Stalagmites. They MIGHT reach the top one day!
+L: I might reach it right now.
+!BONK! 1.4 thump
+L: Yep. Still there.
+C: SHADOW! ARE YOU IN HERE?
+!IN HERE... IN HERE... IN HERE... 3 hush
+C: He's in here!
+M: Chris. That was the echo.
+C: Then how come it's giggling?
+@cavern | CHRIS 180 MARIA 310 BEAU 460 GRANNY 610 MAPLE 850,628,.84 | sneaky
+!HEE HEE HEE! 2 pop
+B: Rocks don't giggle, eh.
+N: In my experience, some do.
+C: It came from over there!
+*lightsout 2 click
+M: Who turned off the lights?
+N: That's my guitar. It needs a battery.
+C: I can't see my own hands!
+L: I can't see my own ANTLERS!
+M: Everybody hold hands. Nobody move.
+C: Whose hand is this? It's kind of pointy.
+M: It isn't mine.
+B: Isn't mine. I've got paws.
+L: Hooves over here.
+C: Then WHOSE...
+*lightson 2 ding
+C: It was SHADOW'S! He was holding my HAND!
+M: And there's a paw print on my nose!
+=paws 480,240,1 3 ding
+C: They were RIGHT HERE!
+N: They went that-a-way, sweethearts!
+@boots | CHRIS -80 MARIA -190 | funk
+!DAY 7 2 ding
+>C 300
+>M 180
+C: The BOOTS! They're REAL!
+M: They're 35 feet tall!
+C: You could fit a giraffe in there!
+M: TWO giraffes, on top of each other!
+C: Who has feet that BIG?
+M: Nobody. It's art!
+C: Shadow talked about these all night long.
+M: So he HAS to come here.
+C: We'll hide, and we'll wait.
+@boots | CHRIS 170 MARIA 290 TIMBER 860 ACE 420 | sneaky
+C: Everybody be a bush.
+A: I'm a bush.
+M: I'm a bush.
+T: I'm a tree.
+C: Good one, Timber.
+!ONE HOUR LATER 2 step
+A: Bushes get bored.
+T: Trees get hungry.
+!TWO HOURS LATER 2 step
+C: Shhh! Did you hear that?
+!MEOW? 1.6
+M: That came from INSIDE the boot!
+C: SALEM!
+@boots climb | MARIA 250 ACE 130 CHRIS -400 / TIMBER 700,640,.9 | splash
+M: Be careful, Chris!
+C: I'm on Timber! It's like climbing a hill with hair!
+T: That tickles! Hee hee!
+C: I'm almost at the top! I can see inside!
+C: Salem? Are you in there?
+!MEOW! 1.6
+C: I see eyes! Yellow eyes!
+*bootcat 7 whoop
+C: That isn't Salem.
+M: Who is it?
+C: It's an orange cat. And five kittens!
+M: Awww!
+C: She LIVES here! In a BOOT!
+T: Best house ever.
+C: Second best. The best one has a boat.
+M: Ray's house. I wonder when Ray gets back.
+C: I miss those pancakes.
+@boots sunset | CHRIS 200 MARIA 330 ACE 460 TIMBER 860 | calm
+M: Well, we found SOMEBODY'S cat.
+A: We gave them the tuna. They loved it.
+C: That was Salem's tuna.
+M: Salem would share. Probably.
+C: One whole week, Maria.
+M: I know.
+C: Do you think they forgot about us?
+M: Shadow? Forget YOU? Never ever.
+@homephone 7 | | night
+!RING! RING! 3 ring1
+Y: Hi there! Ray again! Message number seven!
+Y: The cat is wearing my hat now.
+Y: I'm starting to think you're not home.
+Y: Shadow says you're busy unpacking.
+Y: That must be a LOT of socks. Call me!
+!BEEP! 1.6 ding
+@raymantel | RAY 250 SHADOW 480 SALEM 640 | calm
+Y: Shadow? You're SURE they got your note?
+S: Sure I'm sure! I put it where nobody could miss it!
+Y: And they said it was okay?
+S: Well. They didn't say it WASN'T.
+Y: Hmm. That isn't the same thing, my friend.
+S: It isn't?
+Y: Let's call them again tomorrow. All of us.
+S: Okay, Ray.
+~S sad 4
+X: Meow.
+S: I know. I miss them, too.
+@fadeout | | calm

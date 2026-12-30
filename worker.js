@@ -9,7 +9,7 @@
  *   POST /api/video/abort      — authenticated: throw the chunks away
  *   GET  /api/station          — public: which uploads are approved, and what is off the air
  *   GET  /api/admin/me         — is the caller the administrator? (+ station overview)
- *   POST /api/admin/action     — administrator only: hide/show/delete/block/unblock
+ *   POST /api/admin/action     — administrator only: hide/show/release/delete/block/unblock
  *   DELETE /api/track/:trackId — authenticated full track delete: R2 + Firestore
  *   DELETE /api/media/:key     — authenticated R2-only delete (owner only)
  *   GET  /api/media/:key       — public audio streaming with Range support
@@ -181,16 +181,17 @@ async function handleSite(request, url) {
 /* ── Station control (administrator) ──────────────────────────────────────── */
 /**
  * Moderation state lives in one JSON file in R2:
- *   { approved: { [trackId]: { path, title, artist } }, tracks: { [trackId]: "hidden" | "deleted" }, blocked: { [uid]: name } }
+ *   { approved: { [trackId]: { path, title, artist } }, tracks: { [trackId]: "hidden" | "deleted" }, blocked: { [uid]: name }, released: { [programId]: true } }
  * Nothing airs until it is approved. The approved file and name are copied here
  * because creators can still edit their own database record afterwards.
+ * `released` holds the station's own shows that wait for the administrator (needsApproval in programs.js).
  */
 const STATION_KEY = "admin/station.json";
 
 async function readStation(env) {
   const object = await env.BUCKET.get(STATION_KEY);
   const saved = object ? await object.json() : {};
-  return { station: { tracks: saved.tracks || {}, blocked: saved.blocked || {}, approved: saved.approved || {} }, etag: object?.etag };
+  return { station: { tracks: saved.tracks || {}, blocked: saved.blocked || {}, approved: saved.approved || {}, released: saved.released || {} }, etag: object?.etag };
 }
 
 /** Apply a change, retrying if another change was saved at the same moment. */
@@ -225,7 +226,7 @@ function adminStatus(payload, env) {
 
 async function handleStation(env, origin) {
   const { station } = await readStation(env);
-  const res = json({ removed: Object.keys(station.tracks), blocked: Object.keys(station.blocked), approved: station.approved }, 200, origin);
+  const res = json({ removed: Object.keys(station.tracks), blocked: Object.keys(station.blocked), approved: station.approved, released: Object.keys(station.released) }, 200, origin);
   res.headers.set("Cache-Control", "no-cache");
   return res;
 }
@@ -271,7 +272,10 @@ async function handleAdmin(request, env, origin, action) {
       });
     } else if (body.action === "hide") station = await updateStation(env, s => { s.tracks[id] ||= "hidden"; });
     else if (body.action === "show") station = await updateStation(env, s => { if (s.tracks[id] === "hidden") delete s.tracks[id]; });
-    else if (body.action === "block") {
+    else if (body.action === "release") {
+      if (!id.startsWith("station-")) return json({ error: "Only the station's own shows can be released" }, 400, origin);
+      station = await updateStation(env, s => { s.released[id] = true; if (s.tracks[id] === "hidden") delete s.tracks[id]; });
+    } else if (body.action === "block") {
       if (id === caller.sub) return json({ error: "You can't block yourself" }, 400, origin);
       station = await updateStation(env, s => { s.blocked[id] = String(body.name || "").slice(0, 80); });
     } else if (body.action === "unblock") station = await updateStation(env, s => { delete s.blocked[id]; });
@@ -754,18 +758,40 @@ async function handleMedia(request, env, origin, key) {
  * admin/program-ticket.json, which only someone with access to the Cloudflare
  * account can write: { token (SHA-256), name, size, sha256, expires (ms) }.
  * A ticket fits one exact file, and an existing episode is never replaced.
+ *
+ * A film too big for one request goes up in pieces <name>-1, <name>-2, … (all the
+ * same size except the last). A ticket with `join: <number of pieces>` and an empty
+ * request then puts them together and removes the pieces; `size` is the whole film's.
  */
+async function joinProgram(env, ticket, key) {
+  const piece = i => `video/programs/${ticket.name}-${i}.mp4`, keys = Array.from({ length: ticket.join }, (_, i) => piece(i + 1));
+  const heads = await Promise.all(keys.map(k => env.BUCKET.head(k)));
+  if (heads.some(h => !h) || heads.reduce((n, h) => n + h.size, 0) !== ticket.size) throw new Error("The pieces are missing or not the size on the ticket.");
+  const up = await env.BUCKET.createMultipartUpload(key, { httpMetadata: { contentType: "video/mp4" } });
+  try {
+    const parts = [];
+    for (let i = 0; i < keys.length; i++) parts.push(await up.uploadPart(i + 1, (await env.BUCKET.get(keys[i])).body));
+    await up.complete(parts);
+  } catch (err) {
+    await up.abort().catch(() => {});
+    throw err;
+  }
+  await env.BUCKET.delete(keys);
+}
+
 async function handleProgram(request, env, name) {
   const say = (data, status) => Response.json(data, { status });
   const spot = "admin/program-ticket.json", saved = await env.BUCKET.get(spot), ticket = saved ? await saved.json() : null;
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(request.headers.get("X-Ticket") || "")));
   const token = [...digest].map(b => b.toString(16).padStart(2, "0")).join("");
   if (!ticket || token !== ticket.token || name !== ticket.name || !(Date.now() < ticket.expires)) return say({ error: "No valid ticket for this file." }, 403);
-  if (Number(request.headers.get("Content-Length")) !== ticket.size) return say({ error: "The file is not the size on the ticket." }, 400);
+  const pieces = Number.isInteger(ticket.join) && ticket.join > 1 && ticket.join <= 20;
+  if (!pieces && Number(request.headers.get("Content-Length")) !== ticket.size) return say({ error: "The file is not the size on the ticket." }, 400);
   const key = `video/programs/${name}.mp4`;
   if (await env.BUCKET.head(key)) return say({ error: "That episode is already stored." }, 409);
   try {
-    await env.BUCKET.put(key, request.body, { sha256: ticket.sha256, httpMetadata: { contentType: "video/mp4" } });
+    if (pieces) await joinProgram(env, ticket, key);
+    else await env.BUCKET.put(key, request.body, { sha256: ticket.sha256, httpMetadata: { contentType: "video/mp4" } });
   } catch (err) {
     return say({ error: "Storage error: " + err.message }, 502);
   }

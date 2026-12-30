@@ -48,6 +48,23 @@ length follows from the text.
       EP=3 node -e "console.log(require('./trip/draw.js').check())"   # speakers missing from a scene
       EP=3 node trip/render.js 0 110 q0.mp4                # draw it in parts, then join as above
 
+## The movie: `movie/`
+
+"Lost in San Antonio" continues after episode 12. It is made like a trip episode, in nine chapters: `movie/mv1.txt` to
+`mv9.txt`, numbered 21 to 29 for the tools (`python voice.py 21 MODEL_DIR`, `EP=21 node trip/render.js ...`).
+`movie/places.js` has the new friends and places, `movie/action.js` the close-ups, props and big moments.
+Join the nine finished chapters with ffmpeg concat (`-c copy -movflags +faststart`).
+
+It is too big for one upload. Cut it into equal pieces and upload each like an episode, then put them together:
+
+    split -b 48000000 -d --additional-suffix=.mp4 -a 1 --numeric-suffixes=1 movie.mp4 lost-in-san-antonio-
+    ./ticket.sh lost-in-san-antonio-1.mp4 lost-in-san-antonio-1      # and so on for every piece
+    ./ticket.sh movie.mp4 lost-in-san-antonio 9                      # last: 9 is the number of pieces
+    curl -X PUT -H "X-Ticket: $(cat ticket.txt)" https://shattered-pwa.nthntjrn.workers.dev/api/program/lost-in-san-antonio
+
+`needsApproval: true` in `programs.js` keeps it hidden, also when the station list can't be loaded, until the owner
+presses Release in Station control. It has no second copy in Supabase: it is over the limit per file there.
+
 ## Putting an episode on the air
 
 1. Length must be 300 to 600 seconds (`ffprobe`), under 50 MB (the backup's limit), with no decode errors.

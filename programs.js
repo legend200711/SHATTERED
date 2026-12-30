@@ -8,6 +8,7 @@
  * The VHS library groups them by series and season, so a new episode only needs its
  * own series, season and episode here. With a `releaseAt` time it stays hidden until then
  * and comes on by itself: at most two new episodes a day. `kids: true` marks a show made for children.
+ * `needsApproval: true` keeps a show hidden until the owner presses Release in Station control.
  */
 import { mediaUrl } from "./storage-service.js";
 const episode = name => mediaUrl(`video/programs/${name}.mp4`);
@@ -28,7 +29,9 @@ export const PROGRAMS = [
   { id: "station-canada-day", series: "Shadow & Chris", season: 1, episode: 10, title: "Canada Day", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 318, releaseAt: "2027-01-05T22:00:00Z", downloadURL: episode("canada-day"), backupURL: backup("canada-day") },
   { id: "station-the-big-concert", series: "Shadow & Chris", season: 1, episode: 11, title: "The Big Concert", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 349, releaseAt: "2027-01-06T22:00:00Z", downloadURL: episode("the-big-concert"), backupURL: backup("the-big-concert") },
   { id: "station-marias-surprise", series: "Shadow & Chris", season: 1, episode: 12, title: "Maria's Surprise", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 385, releaseAt: "2027-01-07T22:00:00Z", downloadURL: episode("marias-surprise"), backupURL: backup("marias-surprise") },
-].map(p => ({ createdAt: p.releaseAt, ...p, artist: `${p.series} · Season ${p.season}, Episode ${p.episode}`, program: true, mediaType: "video", publicationStatus: "published" }));
+  // The movie: it continues after episode 12, and only the owner decides when it comes out
+  { id: "station-lost-in-san-antonio", series: "Shadow & Chris", title: "Lost in San Antonio", genre: "Kids movie", kids: true, needsApproval: true, origin: "AI-generated", durationSec: 5536, createdAt: "2026-12-30T23:00:00Z", downloadURL: episode("lost-in-san-antonio") },
+].map(p => ({ createdAt: p.releaseAt, ...p, artist: p.season ? `${p.series} · Season ${p.season}, Episode ${p.episode}` : `${p.series} · The Movie`, program: true, mediaType: "video", publicationStatus: "published" }));
 
-/** Has its release time come? */
-export const isReleased = p => !p.releaseAt || Date.parse(p.releaseAt) <= Date.now();
+/** Has its release time come, and has the owner released it if it needs that? `released` is the station's list of released ids. */
+export const isReleased = (p, released = []) => (!p.needsApproval || released.includes(p.id)) && (!p.releaseAt || Date.parse(p.releaseAt) <= Date.now());

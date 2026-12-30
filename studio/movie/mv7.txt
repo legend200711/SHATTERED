@@ -1,0 +1,183 @@
+CHAPTER WHAT SHADOW DID
+@rayroom night | CHRIS 230 MARIA 110 SHADOW 360 SALEM 480 RAY 700 | calm
+M: Okay, you two. Sit. Tell us everything.
+S: Everything everything?
+C: Start with the pillow with a FACE on it.
+S: That was my best drawing!
+M: Shadow.
+S: Okay, okay. It all started with the boots.
+X: Meow.
+S: Fine. It started with the CAT.
+*rewind 4 whoosh
+@rayroom dark | SHADOW 360 SALEM 520 | sneaky
+!TEN DAYS AGO 2 ding
+S: Pillow? Check. Tortillas? Check.
+S: Let me just draw a face. Handsome. Perfect.
+X: Meow.
+S: Yes, yours is handsome, too.
+S: And the note is on Cactus. We're all set!
+X: Meow?
+S: Of course they'll say yes! It's a GREAT note!
+@rayhouse day | SHADOW 180 SALEM 300 RAY 680 | bounce
+Y: Hey! The bus is gone! Did you miss it?
+S: Nope! We're staying! We left a note!
+Y: Did they say it was okay?
+S: It's a really clear note.
+Y: Then you can stay till I hear back.
+Y: But I'm calling your house every single day.
+S: Deal! So. About those BOOTS.
+@barge | SHADOW 300 SALEM 430 RAY 700 | splash
+!THE BOAT DAY 2 ding
+Y: Welcome aboard Ray's river ride!
+S: Salem! Look at your sunglasses! So cool!
+X: Meow.
+Y: On your left, you can see a very old bridge.
+Y: On your right, you can see a duck named Steve.
+S: Hi, Steve!
+*boatpass2 6 sneak
+S: Did you hear somebody yell "Shadow"?
+X: Meow.
+S: You're right. It's a sunny day. Lots of shadows.
+@raspa | SHADOW 300 SALEM 430 LUPE 700 | city
+!THE MARKET DAY 2 ding
+F: One mango raspa! Extra chili! Extra lime!
+S: Whoa! It's sweet! And sour! And SPICY!
+*sparkle 4 pop
+S: Chris would LOVE this.
+F: Who's Chris?
+S: He's my best friend in the whole world.
+S: Can I save him a seat?
+F: Of course! Is he coming today?
+S: I don't know. But I like to have a seat for him.
+X: Meow.
+S: I know, Salem. It isn't as fun without them.
+@rooftop | SHADOW 400 SALEM 530 | funk
+!THE ROOFTOP DAY 2 ding
+S: Tiny umbrella! Tiny table! BIG dance!
+*dance 9 cheer
+S: Hey, Salem? Do you ever feel like...
+S: ...somebody's looking at you with binoculars?
+X: Meow.
+S: Yeah. That would be silly.
+@cavern | SHADOW 380 SALEM 520 | sneaky
+!THE CAVE DAY 2 ding
+S: It's DARK in here, Salem.
+S: You know how I feel about dark.
+X: Meow.
+S: Somebody's coming! Quick, be a rock!
+*lightsout 2 click
+S: It's so dark. I need a hand to hold.
+S: Oh, good! Here's one!
+S: What a nice hand. It feels like Chris's hand.
+*lightson 2 ding
+S: Ha ha! That's so funny. As IF.
+!YOU WERE HOLDING MY HAND! 2.4 crash
+@rayroom night | CHRIS 230 MARIA 110 SHADOW 360 SALEM 480 RAY 700 | bounce
+C: That WAS my hand!
+S: I KNEW it was a good hand!
+M: And the zoo? The flamingo?
+S: I thought you came back to play hide and seek!
+S: You were so GOOD at it!
+C: I wasn't playing, Shadow.
+C: I was scared.
+~C sad 40
+S: You were scared?
+C: I thought you were lost. Or hurt.
+C: I thought maybe you didn't like us anymore.
+~S sad 40
+S: Chris. No. Never.
+S: I just didn't want the fun to be over.
+S: I didn't think about how YOU would feel.
+M: A note is good, Shadow.
+M: But a note isn't the same as asking.
+M: You have to wait for the answer.
+S: What if the answer is no?
+M: Then you can be sad about it. WITH us.
+X: Meow.
+M: Yes, Salem. You, too.
+S: I'm sorry, Chris. I'm sorry, Maria.
+S: I made you a card. It has two E's.
+=sorry 480,250,1.15 4 ding
+C: ...
+C: I like the two E's.
+S: I also spent eleven dollars on flowers.
+S: But a goat ate them.
+C: Where did you find a GOAT?
+S: It was a big day.
+@rayroom night | CHRIS 230 MARIA 110 SHADOW 360 SALEM 480 RAY 700 | calm
+C: I'm still a little bit mad.
+S: That's fair.
+C: But mostly I'm really, really happy.
+S: Can I have a hug anyway?
+C: You can have ALL the hugs.
+*bighug 5 ding
+Y: Now I've got something in my eye.
+M: Is it a tear, Ray?
+Y: It's a tear AND some cinnamon.
+Y: And I'm sorry, too. I should have made SURE.
+C: You called ten times, Ray!
+Y: Then next time, I'll drive over.
+@raykitchen night | RAY 700 CHRIS 160 MARIA 280 SHADOW 400 SALEM 510 CACTUS 850 | happy
+Y: So what are the new rules, team?
+C: Rule one! Always ask first.
+S: Rule two! Wait for the answer.
+M: Rule three! Always tell a grown-up where you are.
+X: Meow.
+M: Rule four. Always check under the blanket.
+K: Rule five. Listen to the plant.
+S: And rule six! Get EVERYBODY'S phone number!
+C: Ray! What's your number?
+Y: I thought you'd never ask!
+#RAY 555-0147
+C: Got it! Saved, starred and double-saved!
+@rayhouse night | CHRIS 170 MARIA 280 SHADOW 390 SALEM 490 RAY 610 / MO 1000 TIMBER 850,600,.7 DOT 740 | bounce
+!KNOCK KNOCK KNOCK! 2 thump
+D: Did you find them, sugar?
+S: HI, EVERYBODY!
+E: SHADOW! SALEM!
+*cheers 6 cheer
+T: We missed you! I missed you the MOST!
+D: He cried into a taco.
+T: It was already salty.
+>O 930
+O: Did we... find... them?
+C: We did, Mo! We FOUND them!
+O: Oh... good. I was... so... worried.
+S: Everybody came? For ME?
+M: Every friend we ever made.
+X: Meow.
+M: And for you, Salem. Especially for you.
+@rayhouse night | CHRIS 200 MARIA 320 SHADOW 440 SALEM 550 RAY 700 | calm
+M: Well. I guess we should drive home tomorrow.
+S: Yeah. I'm ready. I really am.
+Y: Hold on, now. It's MY turn to ask something.
+Y: Would you ALL like to stay for a week?
+C: What?
+Y: You've been here ten days, Maria.
+Y: And you haven't had ONE minute of fun.
+Y: You looked for a cat at the best places in Texas!
+Y: Now come and SEE them. With the cat.
+C: Maria? Can we? I'm ASKING!
+S: And I'm waiting for the answer!
+M: Hmm.
+!DRUM ROLL... 3 drum
+M: Shadow said please?
+S: PLEASE!
+X: MEOW!
+M: Then the answer is...
+M: YES!
+*confetti 5 cheer
+C: A whole week! TOGETHER!
+S: BOOTS! AS BIG AS A HOUSE!
+@rayroom night | CHRIS 200 SHADOW 340 MARIA 480 SALEM 600 RAY 800 | night
+C: Good night, Ray. Good night, river.
+S: Good night, moon.
+C: Hey! That's what I said to the moon, too!
+S: You did? Every night?
+C: Every night.
+S: So THAT'S why it looked at me funny.
+M: Salem? You're sleeping right here. On my feet.
+X: Meow.
+M: And I'm tying a bell on you.
+!DING! 1.4 ding
+@fadeout | | calm
