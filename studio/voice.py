@@ -15,7 +15,7 @@ CAST={'CHRIS':('am_puck',1.03,.93,'en-us'),'SHADOW':('am_onyx',.95,.92,'en-us'),
  'MO':('am_santa',.95,.8,'en-us'),'GUS':('bm_lewis',1.18,.95,'en-gb')}
 CAST['MARIA']=CAST['SIS']                                # she gets her name in episode 3
 CROWD=['CHRIS','SHADOW','ROSA','ACE','TIMBER','DOT','PIDGE','MAPLE']   # EVERYONE
-SAY={"Pokémon":"Pokeymon","2,800":"twenty eight hundred","Evenin'":"Evening","St. Louis":"Saint Louis","Beau":"Bo","U.S.A.":"you ess ay","sooo diiizzzyyy":"so dizzy","WOOOOW":"Wow","AAAAH":"Aah","Shh now":"Hush now","BIRTH...":"Birth.","sec... a SANDWICH":"seck, a sandwich","I... am... Mo":"I, am, Mo","H-":"H","y'all":"yall","Y'all":"Yall"}
+SAY={"Brrr":"Burr","Pokémon":"Pokeymon","2,800":"twenty eight hundred","Evenin'":"Evening","St. Louis":"Saint Louis","Beau":"Bo","U.S.A.":"you ess ay","sooo diiizzzyyy":"so dizzy","WOOOOW":"Wow","AAAAH":"Aah","Shh now":"Hush now","BIRTH...":"Birth.","sec... a SANDWICH":"seck, a sandwich","I... am... Mo":"I, am, Mo","H-":"H","y'all":"yall","Y'all":"Yall"}
 st=json.loads(subprocess.check_output(['node','story.js'] if n=='1' else ['node','story2.js'] if n=='2' else ['node','trip/story.js',n])); L=st['lines']
 END={'1':300,'2':600}.get(n) or st['len']
 tts=Kokoro(where+'/kokoro.onnx',where+'/voices.npz')

@@ -11,7 +11,7 @@ T: Sorry. I only had nine sandwiches.
 M: The Sleepy Owl Motel. It's perfect!
 C: It has a sign that blinks!
 S: Everything good has a sign that blinks.
-@lobby | CHRIS 170 SHADOW 300 MARIA 420 SALEM 540 / DOT 760 TIMBER 60 ACE 500 | calm
+@lobby | CHRIS 170 SHADOW 300 MARIA 420 SALEM 540 / DOT 760,548,.86 TIMBER 60 ACE 500 | calm
 D: Well, hello there! I'm Dot!
 D: Welcome to the Sleepy Owl!
 M: Hi, Dot! Do you have a room for nine?
@@ -84,7 +84,7 @@ M: Shadow, you're stretching again!
 S: My feet are in charge now!
 R: Look, a man selling tapes for our boombox!
 C: This town is awesome!
-@lobby morning | CHRIS 170 SHADOW 300 MARIA 420 SALEM 540 / DOT 760 | calm
+@lobby morning | CHRIS 170 SHADOW 300 MARIA 420 SALEM 540 / DOT 760,548,.86 | calm
 M: Dot, thank you for everything.
 D: Come back any time, sugar.
 >M 1080
