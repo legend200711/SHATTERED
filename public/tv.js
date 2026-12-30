@@ -650,7 +650,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     else scenes[hash(track.id) % scenes.length](calm.matches ? 4 : t);
     const left = (durOf(track) || audio.duration || 1e9) - t;
     if (t < 12 || left < 9 || mode === "tv" && performance.now() < osdUntil + 4000) {
-      text(fit(`"${track.title}"`, 36, 560), 36, 366, 36); text(fit(track.artist, 28, 560), 36, 400, 28); text(isVideo(track) ? "MUSIC VIDEO" : "SHATTERED MUSIC", 36, 428, 24, "#ffd34d");
+      text(fit(`"${track.title}"`, 36, 560), 36, 366, 36); text(fit(track.artist, 28, 560), 36, 400, 28); text(track.program ? track.genre.toUpperCase() : isVideo(track) ? "MUSIC VIDEO" : "SHATTERED MUSIC", 36, 428, 24, "#ffd34d");
     }
   }
   function drawBreak(air) {
