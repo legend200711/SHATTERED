@@ -1609,7 +1609,25 @@ function keepUpdated(){
   }).catch(err=>console.warn("PWA offline cache unavailable",err));
 }
 
+// ── Screen stays on ──────────────────────────────────────────────────────────
+/** Stop the device from dimming or locking while the app is in front. */
+function keepScreenOn(){
+  if(!("wakeLock" in navigator))return;
+  let lock=null, asking=false;
+  const ask=async()=>{
+    if(document.hidden||asking||(lock&&!lock.released))return;
+    asking=true;
+    try{ lock=await navigator.wakeLock.request("screen"); }
+    catch(err){ console.warn("Screen may turn off:",err.message); }   // e.g. low battery; the next tap retries
+    asking=false;
+  };
+  ask();
+  document.addEventListener("visibilitychange",ask);   // the device drops the lock when you leave the app
+  document.addEventListener("click",ask);              // some phones only allow it after a tap
+}
+
 async function init(){
+  keepScreenOn();
   keepUpdated();   // first, so a problem further down can't leave a device stuck on an old version
   try { station = JSON.parse(localStorage.getItem("shattered-station")) || station; } catch (_) {}
   initTV();   // the set works even while accounts and data are still loading
