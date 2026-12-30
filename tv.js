@@ -530,7 +530,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
   function renderShelf() {
     const list = getTracks().filter(isVideo);     // songs are on cassette, over at the boombox
     $("#tapeRow").innerHTML = list.length
-      ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play video tape: ${esc(t.title)} by ${esc(t.artist)}"><span class="tape-label"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em aria-hidden="true">VHS</em></button>`).join("")
+      ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play video tape: ${esc(t.title)} by ${esc(t.artist)}"><span class="tape-label"><b>${esc(t.title)}</b><small>${t.series ? `Season ${t.season} · Episode ${t.episode}` : esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em aria-hidden="true">VHS</em></button>`).join("")
       : `<div class="empty-state"><b>No videos on the shelf yet.</b>Approved videos show up here. The songs are on cassette. <button class="text-link" data-page="boombox">Open the boombox ↗</button></div>`;
     markShelf();
   }
@@ -650,7 +650,9 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     else scenes[hash(track.id) % scenes.length](calm.matches ? 4 : t);
     const left = (durOf(track) || audio.duration || 1e9) - t;
     if (t < 12 || left < 9 || mode === "tv" && performance.now() < osdUntil + 4000) {
-      text(fit(`"${track.title}"`, 36, 560), 36, 366, 36); text(fit(track.artist, 28, 560), 36, 400, 28); text(track.program ? track.genre.toUpperCase() : isVideo(track) ? "MUSIC VIDEO" : "SHATTERED MUSIC", 36, 428, 24, "#ffd34d");
+      // Station cartoons have captions along the bottom, so their title goes up top (and waits while the volume shows there)
+      const y = track.program ? 84 : 366, busy = track.program && performance.now() < osdUntil && !osd.startsWith("CH");
+      if (!busy) { text(fit(`"${track.title}"`, 36, 560), 36, y, 36); text(fit(track.artist, 28, 560), 36, y + 34, 28); text(track.program ? track.genre.toUpperCase() : isVideo(track) ? "MUSIC VIDEO" : "SHATTERED MUSIC", 36, y + 62, 24, "#ffd34d"); }
     }
   }
   function drawBreak(air) {

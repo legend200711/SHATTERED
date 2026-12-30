@@ -736,10 +736,20 @@ function homeView(){
   if(!currentUser)return `<section class="station-id"><div><div class="eyebrow">YOUR STATION</div><h1>What do you want to see on TV?</h1><p>Watching is free. Create an account to submit your songs and videos.</p></div><a href="./login.html" class="btn primary">Create a free account</a></section>`;
   return `<section class="station-id"><div><div class="eyebrow">YOUR STATION</div><h1>What do you want to see on TV?</h1><p>Send in a song or a video. Once the station approves it, it joins the broadcast. Videos get a VHS tape, and songs go on cassette for the boombox.</p></div><button class="btn primary" data-page="upload">＋ Submit to TV</button></section><div class="stats-strip"><div><b id="trackCount">${tracks.length}</b><span>SONGS &amp; VIDEOS</span></div><div><b id="creatorCount">${new Set(tracks.map(t=>t.artist)).size}</b><span>CREATORS</span></div><div><b>ALL</b><span>GENRES WELCOME</span></div><div><b>NO</b><span>AI MUSIC DISCRIMINATION</span></div></div><section class="manifesto"><div class="manifesto-symbol">S<span>/</span></div><div><div class="eyebrow">THE SHATTERED PROMISE</div><h2>Creation comes in many forms.</h2><p>We welcome music made by people, with AI, and through AI. We focus on clear credits, respect for rights, and consistent community standards—not gatekeeping based on creative method.</p></div></section>`;
 }
+const tapeGrid=list=>`<div class="track-grid">${list.map(trackCard).join("")}</div>`;
+/** Series come first, one section per season with episodes in order, then everything else. */
+function shelves(videos){
+  const seasons=new Map(), rest=videos.filter(t=>!t.series);
+  for(const t of videos)if(t.series){ const k=`${t.series}: Season ${t.season}`; seasons.set(k,[...(seasons.get(k)||[]),t]); }
+  if(!seasons.size)return tapeGrid(rest);
+  const shows=[...seasons].sort(([a],[b])=>a.localeCompare(b,undefined,{numeric:true}));
+  return shows.map(([name,list])=>`<div class="section-head"><h2>${esc(name)}</h2></div>${tapeGrid(list.sort((a,b)=>a.episode-b.episode))}`).join("")
+    +(rest.length?`<div class="section-head"><h2>More videos</h2></div>${tapeGrid(rest)}`:"");
+}
 function musicView(){
   const videos=tracks.filter(isVideo);
   const submit = currentUser ? `<button class="btn primary" data-page="upload">＋ Submit to TV</button>` : "";
-  return `<div class="eyebrow">BE KIND, REWIND</div><h1 class="page-title">VHS library</h1><p class="page-intro">Every video on the station. Press play to put one in the VCR. Looking for songs? <button class="text-link" data-page="boombox">Open the boombox ↗</button></p><div class="section-head"><h2>All tapes (${videos.length})</h2>${submit}</div><div class="track-grid">${videos.length?videos.map(trackCard).join(""):`<div class="empty-state" style="grid-column:1/-1"><b>No tapes yet</b>Approved videos show up here.</div>`}</div>`;
+  return `<div class="eyebrow">BE KIND, REWIND</div><h1 class="page-title">VHS library</h1><p class="page-intro">Every video on the station. Press play to put one in the VCR. Looking for songs? <button class="text-link" data-page="boombox">Open the boombox ↗</button></p><div class="section-head"><h2>All tapes (${videos.length})</h2>${submit}</div><div id="library">${videos.length?shelves(videos):`<div class="empty-state"><b>No tapes yet</b>Approved videos show up here.</div>`}</div>`;
 }
 function uploadView(){
   const defaultArtist = esc(currentUser?.displayName || currentUser?.email?.split("@")[0] || "");
@@ -1647,11 +1657,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if (gs) {
     gs.addEventListener("input", e => {
       const q=e.target.value.trim().toLowerCase();
-      if(!q)return;
+      if(!q){redrawLists();return;}
       setPage("music");
       const filtered=tracks.filter(t=>[t.title,t.artist,t.genre,t.description,t.origin].join(" ").toLowerCase().includes(q));
-      const grid=$("#main .track-grid");
-      if(grid)grid.innerHTML=filtered.length?filtered.map(trackCard).join(""):`<div class="empty-state" style="grid-column:1/-1">No tracks match "${esc(q)}".</div>`;
+      const library=$("#library");
+      if(library)library.innerHTML=filtered.length?tapeGrid(filtered):`<div class="empty-state">No tracks match "${esc(q)}".</div>`;
     });
   }
 });

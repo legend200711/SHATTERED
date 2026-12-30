@@ -81,7 +81,7 @@
 .tape:hover,.tape:focus-visible{transform:translateY(-6px)}
 .tape-label{display:block;overflow:hidden;padding:11px 8px 5px;border-radius:2px;background:linear-gradient(var(--c) 0 7px,#f3e7cf 7px);color:#1c120b}
 .tape-label b,.tape-label small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tape-label b{font:22px/1 VT323,monospace}.tape-label small{font-size:11px;margin-top:2px}
+.tape-label b{font:20px/1.1 VT323,monospace}.tape-label small{font-size:11px;margin-top:2px}
 .tape-window{display:flex;justify-content:space-between;width:112px;margin:9px auto 0;padding:4px 9px;border-radius:4px;background:#050403;border:1px solid #4a433b}
 .tape-window i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle,#050403 0 22%,#f3e7cf 24% 42%,#3a2a1e 44%)}
 .tape em{position:absolute;right:10px;bottom:9px;font:16px VT323,monospace;color:#b8966a}
