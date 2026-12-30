@@ -1298,10 +1298,14 @@ function trackSrc(t){
   return t.downloadURL || null;
 }
 /** Put a song in the VCR. Pressing play on the tape that is already in pauses it. */
-function playTrack(id){
+function playTrack(id,el){
   const t=tracks.find(x=>x.id===id);
   if(!t)return;
-  if(tv.isVcr()&&currentTrackId===id)tv.toggle();else tv.insert(t);
+  if(tv.isVcr()&&currentTrackId===id)return tv.toggle();
+  // Go to the TV so you can see the tape go in
+  const from=(el?.closest(".track-card")?.querySelector(".cover")||el)?.getBoundingClientRect();
+  if(document.body.dataset.view!=="home")setPage("home");
+  tv.insert(t,from);
 }
 /** Mirror the TV into the mini player shown on every page except the TV itself. */
 function showPlayerState(st){
@@ -1341,7 +1345,7 @@ document.addEventListener("click",async e=>{
     try{ await runAdmin(ad.dataset.admin,ad.dataset.id,ad.dataset.name); }finally{ ad.disabled=false; }
     return;
   }
-  const play=e.target.closest("[data-play]");if(play){playTrack(play.dataset.play);return;}
+  const play=e.target.closest("[data-play]");if(play){playTrack(play.dataset.play,play);return;}
 
   // ── Track owner ⋮ menu toggle ──────────────────────────────────────────────
   const menuBtn = e.target.closest("[data-track-menu]");

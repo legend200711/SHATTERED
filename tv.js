@@ -297,12 +297,14 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
   }
   function powerOff() {
     if (!power) return;
+    stopFlight();
     if (mode === "vcr") { saveTapePos(); deck = "stop"; }
     power = false; silence(); sfx("clunk"); announce();
   }
   function saveTapePos() { if (tape && cur?.id === tape.id && (deck === "play" || deck === "pause")) tapePos = audio.currentTime || tapePos; }
 
   function tune(n) {
+    stopFlight();
     powerOn();
     if (mode === "vcr") { saveTapePos(); deck = "stop"; mode = "tv"; }
     n = n < 2 ? 13 : n > 13 ? 2 : n;
@@ -333,9 +335,46 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
   }
   function savePrefs() { writeStore(PREF_KEY, { ch, vol }); }
 
-  function insert(track) {
+  /** Put a tape in. Given where it was picked up, it first flies from there into the slot. */
+  let flight = null;
+  function insert(track, from) {
     if (!srcOf(track)) { toast("Audio is not yet available for streaming. The owner may still be uploading."); return; }
+    if (flight?.track.id === track.id && from) return;          // already on its way
+    stopFlight();
     powerOn();
+    if (from && visible && !calm.matches) return fly(track, from);
+    land(track);
+  }
+  function stopFlight() { if (flight) { flight.el.remove(); clearTimeout(flight.timer); $("#vcrSlot").classList.remove("open"); flight = null; } }
+  function fly(track, from) {
+    const onShelf = [...root.querySelectorAll("[data-tape]")].find(t => t.dataset.tape === track.id);
+    if (!onShelf) return land(track);
+    saveTapePos(); mode = "vcr"; tape = null; deck = "stop"; tapePos = 0; silence();
+    // Keep the player unlocked: the song starts after this tap is over
+    const player = isVideo(track) ? videoPlayer : songPlayer;
+    player.src = SILENT_WAV; player.play().catch(() => {});
+    const el = document.createElement("div");
+    el.className = onShelf.className.replace("out", "") + " tape-flying"; el.innerHTML = onShelf.innerHTML; el.setAttribute("aria-hidden", "true");
+    document.body.append(el);
+    const slot = $("#vcrSlot"), began = performance.now(), mine = flight = { track, el, timer: 0 };
+    const done = () => { if (flight === mine) { stopFlight(); land(track); } };
+    mine.timer = setTimeout(done, 1500);                        // even if the page can't animate
+    slot.classList.add("open");
+    const w = el.offsetWidth, h = el.offsetHeight, x0 = from.left + from.width / 2, y0 = from.top + from.height / 2, s0 = from.width / w;
+    const step = now => {
+      if (flight !== mine) return;
+      if (!visible) return done();
+      const t = Math.max(0, now - began), go = Math.min(1, t / 800), push = Math.min(1, Math.max(0, (t - 800) / 260));
+      const ease = go < .5 ? 4 * go ** 3 : 1 - (2 - 2 * go) ** 3 / 2, tilt = Math.max(0, (go - .55) / .45);
+      const r = slot.getBoundingClientRect(), s1 = r.width * .86 / w;       // read each frame: the page may be scrolling
+      const x = x0 + (r.left + r.width * .47 - x0) * ease, y = y0 + (r.top + r.height / 2 - y0) * ease - Math.sin(Math.PI * ease) * 40;
+      el.style.transform = `translate(${x - w / 2}px,${y - h / 2}px) perspective(700px) scale(${(s0 + (s1 - s0) * ease) * (1 - push * .12)}) rotateX(${-tilt * 72}deg)`;
+      el.style.opacity = 1 - push * .85; el.style.filter = `brightness(${1 - push * .5})`;
+      push < 1 ? requestAnimationFrame(step) : done();
+    };
+    step(began); requestAnimationFrame(step); announce();
+  }
+  function land(track) {
     mode = "vcr"; tape = track; tapePos = 0; deck = "play";
     flash(450); sfx("clunk"); showOSD("PLAY ►");
     load(track, () => 0);
@@ -344,6 +383,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     announce();
   }
   function deckAction(act) {
+    if (flight) return;
     if (!tape) { toast("Pick a tape from the shelf first."); return; }
     powerOn();
     const switched = mode !== "vcr";
@@ -366,6 +406,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     sfx("clunk"); announce();
   }
   function eject() {
+    if (flight) return tune(ch);
     if (!tape) { toast("There is no tape in the VCR."); return; }
     tape = null; deck = "stop"; tapePos = 0; sfx("clunk");
     if (mode === "vcr") { mode = "tv"; if (power) tune(ch); }
@@ -403,7 +444,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     const t = e.target.closest("[data-tape]");
     if (t) {
       const track = getTracks().find(x => x.id === t.dataset.tape);
-      if (track) { insert(track); reveal(); }
+      if (track) { insert(track, t.getBoundingClientRect()); reveal(); }
       return;
     }
     const b = e.target.closest("[data-tv]");
@@ -452,14 +493,16 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     const d = describe();
     root.classList.toggle("tv-is-on", power);
     let line = !power ? "The TV is off. Turn it on, or pick a tape."
-      : mode === "vcr" ? (tape ? `VCR ${({ stop: "stopped", play: "playing", pause: "paused", rew: "rewinding", ff: "fast-forwarding" })[deck]}: ${tape.title} by ${tape.artist}` : "VCR selected. Pick a tape from the shelf.")
+      : mode === "vcr" ? (flight ? `Loading tape: ${flight.track.title}` : tape ? `VCR ${({ stop: "stopped", play: "playing", pause: "paused", rew: "rewinding", ff: "fast-forwarding" })[deck]}: ${tape.title} by ${tape.artist}` : "VCR selected. Pick a tape from the shelf.")
       : `${d.title} — ${d.artist}`;
     const s = $("#tvStatus"); if (s.textContent !== line) s.textContent = line;
     $("#tvChKnob").style.setProperty("--turn", `${(ch - 2) * 30}deg`);
     $("#tvVolKnob").style.setProperty("--turn", `${muted ? -135 : vol * 27 - 135}deg`);
     const el = $("#vcrTape"); el.hidden = !tape; el.textContent = tape ? tape.title : "";
-    updateDeck(); emit();
+    markShelf(); updateDeck(); emit();
   }
+  /** The tape in the VCR leaves a gap on the shelf. */
+  function markShelf() { const id = (flight?.track || tape)?.id; for (const t of root.querySelectorAll("[data-tape]")) t.classList.toggle("out", t.dataset.tape === id); }
   function updateDeck() {
     const d = $("#vcrDisplay"), running = power && mode === "vcr" && tape;
     d.textContent = running ? counter(position()) : "12:00";
@@ -472,6 +515,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     $("#tapeRow").innerHTML = list.length
       ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play ${isVideo(t) ? "video " : ""}tape: ${esc(t.title)} by ${esc(t.artist)}"><span class="tape-label"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em aria-hidden="true">${isVideo(t) ? "VIDEO" : "VHS"}</em></button>`).join("")
       : `<div class="empty-state"><b>The shelf is empty.</b>Approved songs and videos show up here.</div>`;
+    markShelf();
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────────
@@ -703,6 +747,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     /** Call whenever tracks change. The song on screen is never interrupted. */
     dataChanged() { renderShelf(); if (power) warmUp(); },
     removeTrack(id) {
+      if (flight?.track.id === id) { stopFlight(); silence(); }
       if (tape?.id === id) { tape = null; deck = "stop"; tapePos = 0; }
       if (cur?.id === id) silence();
       renderShelf(); announce();
