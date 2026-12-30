@@ -20,6 +20,7 @@ import {
   onAuthStateChanged,
   signOut,
   updateProfile,
+  sendEmailVerification,
 } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-auth.js";
 import {
   getFirestore,
@@ -128,6 +129,12 @@ export function requireAuth() {
 }
 
 /* ── Sign out ─────────────────────────────────────────────────────────────── */
+/** Email the signed-in user a verification link. */
+export async function sendVerificationEmail() {
+  await ensureFirebase();
+  await sendEmailVerification(_auth.currentUser);
+}
+
 export async function signOutUser() {
   try {
     await ensureFirebase();

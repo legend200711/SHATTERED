@@ -1,4 +1,4 @@
-const CACHE="shattered-shell-v13";
+const CACHE="shattered-shell-v14";
 const ASSETS=[
   "./",
   "./index.html",
@@ -9,6 +9,7 @@ const ASSETS=[
   "./login.css",
   "./app.js",
   "./tv.js",
+  "./admin.js",
   "./login.js",
   "./auth-guard.js",
   "./firestore-service.js",

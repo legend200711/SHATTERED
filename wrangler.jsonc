@@ -24,6 +24,7 @@
   // Required secrets — set each one with:
   //   wrangler secret put FIREBASE_PROJECT_ID
   //
+  // ADMIN_EMAIL          — account email that unlocks Station control
   // FIREBASE_PROJECT_ID  — your Firebase project ID (e.g. remix-studio-4bf8a)
   //
   // Optional:

@@ -22,6 +22,7 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 
 - Music channels follow the clock (UTC day), so viewers join the same song at about the same point. New uploads store `durationSec`; older tracks are measured in the browser.
 - Videos are `tracks` documents with `mediaType: "video"`. They upload in 10 MB chunks through `/api/video/*` in `worker.js` (max 500 MB), so the Worker must be deployed for video uploads to work.
+- The administrator gets a **Station control** page (take uploads off the air, delete them, block creators). It is unlocked by the Worker secret `ADMIN_EMAIL` (`wrangler secret put ADMIN_EMAIL`), and that account's email must be verified.
 - Any track can be played on demand as a tape in the VCR.
 - `tv.js` / `tv.css` hold the TV, `retro.css` the site-wide theme. Channels are defined at the top of `tv.js`.
 - The site is served from both the repository root and `public/`; keep the two copies identical.

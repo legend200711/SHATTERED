@@ -7,6 +7,9 @@
  *   PUT  /api/video/part       — authenticated: store one chunk
  *   POST /api/video/finish     — authenticated: assemble the chunks
  *   POST /api/video/abort      — authenticated: throw the chunks away
+ *   GET  /api/station          — public: which uploads and creators are off the air
+ *   GET  /api/admin/me         — is the caller the administrator? (+ station overview)
+ *   POST /api/admin/action     — administrator only: hide/show/delete/block/unblock
  *   DELETE /api/track/:trackId — authenticated full track delete: R2 + Firestore
  *   DELETE /api/media/:key     — authenticated R2-only delete (owner only)
  *   GET  /api/media/:key       — public audio streaming with Range support
@@ -15,6 +18,7 @@
  * Required Worker bindings (set in wrangler.jsonc + Cloudflare dashboard):
  *   env.BUCKET               — R2 bucket binding (name: BUCKET)
  *   env.FIREBASE_PROJECT_ID  — secret: your Firebase projectId (e.g. remix-studio-4bf8a)
+ *   env.ADMIN_EMAIL          — secret: the administrator's account email
  *
  * All R2 credentials stay server-side — never exposed to the browser.
  * Firebase Auth is used for identity: the browser sends its Firebase ID token
@@ -149,6 +153,104 @@ async function requireAuth(request, env) {
   }
 }
 
+/* ── Station control (administrator) ──────────────────────────────────────── */
+/**
+ * Moderation state lives in one JSON file in R2:
+ *   { tracks: { [trackId]: "hidden" | "deleted" }, blocked: { [uid]: name } }
+ */
+const STATION_KEY = "admin/station.json";
+
+async function readStation(env) {
+  const object = await env.BUCKET.get(STATION_KEY);
+  const saved = object ? await object.json() : {};
+  return { station: { tracks: saved.tracks || {}, blocked: saved.blocked || {} }, etag: object?.etag };
+}
+
+/** Apply a change, retrying if another change was saved at the same moment. */
+async function updateStation(env, change) {
+  for (let i = 0; i < 5; i++) {
+    const { station, etag } = await readStation(env);
+    change(station);
+    const saved = await env.BUCKET.put(STATION_KEY, JSON.stringify(station), {
+      httpMetadata: { contentType: "application/json" },
+      onlyIf: new Headers(etag ? { "If-Match": `"${etag}"` } : { "If-None-Match": "*" }),
+    });
+    if (saved) return station;
+  }
+  throw new Error("The station list is busy. Try again.");
+}
+
+async function isBlocked(env, uid) {
+  return Object.hasOwn((await readStation(env)).station.blocked, uid);
+}
+
+/** Email accounts can be created with someone else's address, so it must be verified. */
+function adminStatus(payload, env) {
+  const wanted = (env.ADMIN_EMAIL || "").trim().toLowerCase();
+  const match = !!wanted && (payload.email || "").trim().toLowerCase() === wanted;
+  return { admin: match && payload.email_verified === true, verifyEmail: match && payload.email_verified !== true };
+}
+
+async function handleStation(env, origin) {
+  const { station } = await readStation(env);
+  const res = json({ removed: Object.keys(station.tracks), blocked: Object.keys(station.blocked) }, 200, origin);
+  res.headers.set("Cache-Control", "no-cache");
+  return res;
+}
+
+async function handleAdmin(request, env, origin, action) {
+  let caller;
+  try {
+    caller = await requireAuth(request, env);
+  } catch (err) {
+    return json({ error: err.message }, err.status || 401, origin);
+  }
+  const status = adminStatus(caller, env);
+
+  try {
+    if (action === "me") {
+      if (!status.admin) return json(status, 200, origin);
+      let storageBytes = 0, cursor;
+      do {
+        const page = await env.BUCKET.list({ cursor });
+        for (const o of page.objects) storageBytes += o.size;
+        cursor = page.truncated ? page.cursor : undefined;
+      } while (cursor);
+      return json({ ...status, storageBytes, station: (await readStation(env)).station }, 200, origin);
+    }
+
+    if (!status.admin) return json({ error: "Only the administrator can do this" }, 403, origin);
+    let body;
+    try { body = (await request.json()) || {}; } catch (_) { return json({ error: "Invalid request" }, 400, origin); }
+    const { id } = body;
+    if (typeof id !== "string" || !/^[\w-]{1,128}$/.test(id) || id === "__proto__") return json({ error: "Invalid ID" }, 400, origin);
+
+    let station;
+    if (body.action === "hide") station = await updateStation(env, s => { s.tracks[id] ||= "hidden"; });
+    else if (body.action === "show") station = await updateStation(env, s => { if (s.tracks[id] === "hidden") delete s.tracks[id]; });
+    else if (body.action === "block") {
+      if (id === caller.sub) return json({ error: "You can't block yourself" }, 400, origin);
+      station = await updateStation(env, s => { s.blocked[id] = String(body.name || "").slice(0, 80); });
+    } else if (body.action === "unblock") station = await updateStation(env, s => { delete s.blocked[id]; });
+    else if (body.action === "delete") {
+      const docUrl = `https://firestore.googleapis.com/v1/projects/${env.FIREBASE_PROJECT_ID}/databases/(default)/documents/tracks/${encodeURIComponent(id)}`;
+      const auth = { Authorization: request.headers.get("Authorization") };
+      const resp = await fetch(docUrl, { headers: auth });
+      if (!resp.ok && resp.status !== 404 && resp.status !== 403) return json({ error: "Could not look up that upload. Try again." }, 502, origin);
+      const fields = resp.ok ? (await resp.json()).fields || {} : {};
+      const owner = fields.ownerUid?.stringValue || "", path = fields.storagePath?.stringValue || "";
+      if (owner && ownsKey(path, owner)) await env.BUCKET.delete(path);
+      station = await updateStation(env, s => { s.tracks[id] = "deleted"; });
+      // Database rules only let the owner remove the record; for anyone else's it stays, hidden for good
+      if (owner === caller.sub) await fetch(docUrl, { method: "DELETE", headers: auth });
+    } else return json({ error: "Unknown action" }, 400, origin);
+    return json({ station }, 200, origin);
+  } catch (err) {
+    console.error("Station control error:", err);
+    return json({ error: err.message }, 502, origin);
+  }
+}
+
 /* ── R2 key helpers ───────────────────────────────────────────────────────── */
 function audioKey(ownerUid, trackId, ext) {
   return `audio/${ownerUid}/${trackId}.${ext}`;
@@ -164,6 +266,8 @@ async function handleUpload(request, env, origin) {
     return json({ error: err.message }, err.status || 401, origin);
   }
   const ownerUid = payload.sub;
+
+  if (await isBlocked(env, ownerUid)) return json({ error: "Uploads are turned off for this account." }, 403, origin);
 
   // 2. Parse multipart form
   let formData;
@@ -261,6 +365,7 @@ async function handleVideo(request, env, origin, action, url) {
     if (action === "start") {
       const size = Number(body.size);
       if (!(size > 0)) return json({ error: "Missing file size" }, 400, origin);
+      if (await isBlocked(env, ownerUid)) return json({ error: "Uploads are turned off for this account." }, 403, origin);
       if (size > MAX_VIDEO_BYTES) return json({ error: "Video is too large. Maximum is 500 MB." }, 413, origin);
       const up = await env.BUCKET.createMultipartUpload(key, {
         httpMetadata: { contentType: VIDEO_TYPES[ext] },
@@ -471,6 +576,9 @@ async function handleDelete(request, env, origin, key) {
  * directly so the R2 runtime parses the Range header itself.
  */
 async function handleMedia(request, env, origin, key) {
+  // Only songs and videos are public; the station file is not
+  if (!/^(audio|video)\//.test(key)) return json({ error: "Not found" }, 404, origin);
+
   const rangeHeader = request.headers.get("Range");
 
   let object;
@@ -540,6 +648,10 @@ export default {
     if (video && method === (video[1] === "part" ? "PUT" : "POST")) {
       return handleVideo(request, env, origin, video[1], url);
     }
+
+    if (path === "/api/station" && method === "GET") return handleStation(env, origin);
+    if (path === "/api/admin/me" && method === "GET") return handleAdmin(request, env, origin, "me");
+    if (path === "/api/admin/action" && method === "POST") return handleAdmin(request, env, origin, "action");
 
     // Full track delete (R2 + Firestore): DELETE /api/track/:trackId
     if (path.startsWith("/api/track/") && method === "DELETE") {

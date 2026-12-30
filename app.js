@@ -40,6 +40,7 @@ import {
   watchAuthState,
   requireAuth,
   updateAuthDisplayName,
+  sendVerificationEmail,
 } from "./auth-guard.js";
 import {
   subscribeCollection,
@@ -68,11 +69,15 @@ import {
   isVideoFile,
   validateVideoFile,
   uploadVideoFile,
+  fetchStation,
+  fetchAdmin,
+  adminAction,
   deleteAudioFile,
   deleteTrackFromWorker,
   translateStorageError,
 } from "./storage-service.js";
 import { createTV, isVideo, probeDuration, probeVideo } from "./tv.js";
+import { adminView, adminUploads } from "./admin.js";
 
 "use strict";
 const $ = s => document.querySelector(s);
@@ -80,6 +85,10 @@ const $$ = s => [...document.querySelectorAll(s)];
 const DB_NAME = "shattered-music-v1";
 let db, tracks=[], lyrics=[], collabs=[], posts=[], messages=[], notifications=[], currentTrackId=null, objectUrls=new Map(), toastTimer;
 let tv = null;            // the television (tv.js) — owns all playback
+let allTracks = [];       // every published upload; `tracks` leaves out what the administrator removed
+let station = { removed: [], blocked: [] };
+let admin = null;         // the server's answer about station control, or null
+let adminQuery = "";
 let currentUser = null;   // Firebase Auth user, null for public visitors
 let firestoreUnsubscribes = [];
 // ── Messaging state ──────────────────────────────────────────────────────────
@@ -391,11 +400,12 @@ function coverMarkup(t,i=0){return `<div class="cover cassette ${palettes[i%pale
 
 function trackCard(t,i=0) {
   const isOwner = currentUser && t.ownerUid === currentUser.uid;
-  const ownerMenu = isOwner
+  const ownerMenu = isOwner || admin?.admin
     ? `<div class="track-owner-menu">
          <button class="track-menu-btn" aria-label="Track options" data-track-menu="${esc(t.id)}" aria-expanded="false">⋮</button>
          <div class="track-menu-dropdown" id="tmd-${esc(t.id)}" hidden>
-           <button class="track-menu-item danger" data-delete-track="${esc(t.id)}">🗑 Delete</button>
+           ${admin?.admin?`<button class="track-menu-item" data-admin="hide" data-id="${esc(t.id)}">Take off air</button>`:""}
+           ${isOwner?`<button class="track-menu-item danger" data-delete-track="${esc(t.id)}">🗑 Delete</button>`:`<button class="track-menu-item danger" data-admin="delete" data-id="${esc(t.id)}">🗑 Delete forever</button>`}
          </div>
        </div>`
     : "";
@@ -532,7 +542,7 @@ function setPage(page){
   $$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
   // Update drawer active highlights
   $$(".drawer-item[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  const views={home:homeView,music:musicView,videos:videosView,lyrics:lyricsView,collab:collabView,feed:feedView,messages:messagesView,notifications:notificationsView,upload:uploadView,profile:profileView};
+  const views={home:homeView,music:musicView,videos:videosView,lyrics:lyricsView,collab:collabView,feed:feedView,messages:messagesView,notifications:notificationsView,upload:uploadView,profile:profileView,admin:()=>adminView({admin,tracks:allTracks,myUid:currentUser?.uid,query:adminQuery})};
 
   // Do NOT null profileCache here. Nulling it on every profile navigation
   // caused an infinite re-render loop: setPage("profile") → null cache →
@@ -582,6 +592,62 @@ function setPage(page){
   window.scrollTo({top:0,behavior:"smooth"});
   const dd = $("#profileDropdown");
   if (dd) { dd.hidden = true; const ab = $("#profileAvatarBtn"); if(ab) ab.setAttribute("aria-expanded","false"); }
+}
+
+// ── Station control ───────────────────────────────────────────────────────────
+/** Recompute what viewers can see and refresh whatever is showing it. */
+function applyTracks(){
+  const removed=new Set(station.removed), blocked=new Set(station.blocked);
+  const next=allTracks.filter(t=>!removed.has(t.id)&&!blocked.has(t.ownerUid)), ids=new Set(next.map(t=>t.id));
+  const dropped=tracks.filter(t=>!ids.has(t.id));
+  tracks=next;
+  dropped.forEach(t=>tv.removeTrack(t.id));
+  updateCounts(); tv.dataChanged(); redrawLists();
+}
+/** Refresh an open list page in place, unless the library is showing search results. */
+function redrawLists(){
+  const page=document.body.dataset.view;
+  if(page==="admin"){ if(document.activeElement?.id!=="adminSearch")drawAdmin(); return; }
+  const view={music:musicView,videos:videosView}[page];
+  if(view&&!$("#globalSearch")?.value.trim())$("#main").innerHTML=view();
+}
+function drawAdmin(){ $("#main").innerHTML=adminView({admin,tracks:allTracks,myUid:currentUser?.uid,query:adminQuery}); }
+function setStation(next){
+  station=next;
+  try{localStorage.setItem("shattered-station",JSON.stringify(next));}catch(_){}
+  applyTracks();
+}
+async function loadStation(){
+  try{ setStation(await fetchStation()); }catch(err){ console.warn("Station list unavailable:",err.message); }
+}
+async function loadAdmin(freshLogin=false){
+  const user=currentUser?.uid; let answer=null;
+  if(user)try{ answer=await fetchAdmin(freshLogin); }catch(err){ console.warn("Station control unavailable:",err.message); if(freshLogin)toast(err.message); }
+  if(user!==currentUser?.uid)return;            // signed out or switched account meanwhile
+  admin=answer&&(answer.admin||answer.verifyEmail)?answer:null;
+  $$(".admin-only").forEach(el=>{el.hidden=!admin;});
+  redrawLists();
+}
+async function runAdmin(act,id,name){
+  if(act==="verify"){
+    try{ await sendVerificationEmail(); toast("Link sent. Check your email, and your spam folder."); }
+    catch(err){ toast(err?.code==="auth/too-many-requests"?"A link was already sent. Wait a few minutes before asking again.":"The email could not be sent. Try again later."); }
+    return;
+  }
+  if(act==="recheck"){ await loadAdmin(true); if(admin?.verifyEmail)toast("Not verified yet. Open the link in the email first."); return; }
+  if(act==="refresh"){ await Promise.all([loadStation(),loadAdmin()]); toast("Up to date."); return; }
+  const track=allTracks.find(t=>t.id===id);
+  if(act==="play"){ if(track){ tv.insert(track); toast(`Playing "${track.title}" in the VCR.`); } return; }
+  const go=async()=>{
+    const {station:s}=await adminAction(act,id,name);
+    if(admin?.admin)admin.station=s;
+    setStation({removed:Object.keys(s.tracks),blocked:Object.keys(s.blocked)});
+    toast({hide:"Taken off the air.",show:"Back on the air.",delete:"Deleted.",block:"Creator blocked.",unblock:"Creator unblocked."}[act]);
+    if(act==="delete")loadAdmin();              // storage total changed
+  };
+  if(act==="delete")return showDeleteTrackConfirm(track||{title:"This upload",artist:"unknown"},go);
+  if(act==="block"&&!confirm(`Block ${name||"this creator"}? They won't be able to upload, and everything they uploaded goes off the air. You can undo this.`))return;
+  try{ await go(); }catch(err){ toast(err.message); }
 }
 
 // ── Page views ────────────────────────────────────────────────────────────────
@@ -1213,6 +1279,12 @@ function downloadData(){
 // ── Global click delegation ──────────────────────────────────────────────────
 document.addEventListener("click",async e=>{
   const p=e.target.closest("[data-page]");if(p){e.preventDefault();setPage(p.dataset.page);return;}
+  const ad=e.target.closest("[data-admin]");
+  if(ad){
+    ad.disabled=true;
+    try{ await runAdmin(ad.dataset.admin,ad.dataset.id,ad.dataset.name); }finally{ ad.disabled=false; }
+    return;
+  }
   const play=e.target.closest("[data-play]");if(play){playTrack(play.dataset.play);return;}
 
   // ── Track owner ⋮ menu toggle ──────────────────────────────────────────────
@@ -1242,6 +1314,7 @@ document.addEventListener("click",async e=>{
     showDeleteTrackConfirm(track, async () => {
       const result = await deleteTrackFromWorker(trackId);
       tracks = tracks.filter(x => x.id !== trackId);
+      allTracks = allTracks.filter(x => x.id !== trackId);
       try { await remove("tracks", trackId); } catch (_) {}
       tv.removeTrack(trackId);
       const card = document.getElementById("track-card-" + trackId);
@@ -1480,6 +1553,12 @@ document.addEventListener("keydown", e => {
   }
 });
 
+document.addEventListener("input", e => {
+  if (e.target.id !== "adminSearch" || !admin?.admin) return;
+  adminQuery = e.target.value;
+  $("#adminUploads").innerHTML = adminUploads(allTracks, admin.station, adminQuery);
+});
+
 // ── Search ───────────────────────────────────────────────────────────────────
 document.addEventListener("DOMContentLoaded", () => {
   const gs = $("#globalSearch");
@@ -1506,6 +1585,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // ── Boot ─────────────────────────────────────────────────────────────────────
 async function init(){
+  try { station = JSON.parse(localStorage.getItem("shattered-station")) || station; } catch (_) {}
   initTV();   // the set works even while accounts and data are still loading
   setPage("home");
   if(!("indexedDB" in window)){toast("This browser does not support local storage features.");return;}
@@ -1556,19 +1636,19 @@ async function init(){
     // ── Subscribe to published Firestore collections (public read) ─────────
     firestoreUnsubscribes.push(
       subscribeCollection("tracks", remoteArr => {
-        // Only show published tracks in the public catalog
-        tracks = remoteArr
+        allTracks = remoteArr
           .filter(t => t.publicationStatus === "published")
           .map(t => ({ ...t, blob: blobMap.get(t.id) || null }));
-        updateCounts(); tv.dataChanged();
-        // Refresh an open library page in place, unless it is showing search results
-        const view = { music: musicView, videos: videosView }[document.body.dataset.view];
-        if (view && !$("#globalSearch")?.value.trim()) $("#main").innerHTML = view();
+        applyTracks();
       }),
       subscribeCollection("lyrics",  arr => { lyrics  = arr; }),
       subscribeCollection("collabs", arr => { collabs = arr; }),
       subscribeCollection("posts",   arr => { posts   = arr; })
     );
+
+    loadStation();
+    loadAdmin();
+    setInterval(() => { if (!document.hidden) loadStation(); }, 5 * 60 * 1000);
 
     // The first paint happened before we knew who was signed in
     if (currentUser) setPage($$("[data-page].active")[0]?.dataset.page || "home");
@@ -1604,6 +1684,8 @@ async function init(){
       // new user. Do NOT clear it on same-user refreshes — that caused the
       // "Loading profile…" infinite spinner.
       profileCache = null;
+      admin = null; $$(".admin-only").forEach(el => { el.hidden = true; });
+      loadAdmin();
       updateHeader(currentUser, { authSettled: true });
       // Subscribe/unsubscribe to Firestore conversations based on auth
       closeConversation();

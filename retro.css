@@ -81,3 +81,13 @@ body[data-view=home].player-open .app-shell{padding-bottom:20px}
 .field .check-row{flex-direction:row;font-size:13px;line-height:1.5}
 .field .check-row input{width:18px;height:18px;padding:0}
 #toast{background:#f3e7cf;color:#1c120b}
+
+/* Station control */
+.admin-list{display:grid;gap:9px;margin:12px 0 26px}
+.admin-row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:#2a1b11}
+.admin-info{min-width:0;flex:1 1 220px;overflow-wrap:anywhere}
+.admin-info b{display:block;font-size:14px}.admin-info small{color:var(--muted);font-size:12px}
+.admin-info .on{color:var(--green)}.admin-info .off{color:#ff9d7d}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.admin-danger{background:#6b1f12;border-color:#a8402c;color:#fff}
+.panel h2{margin-top:0}

@@ -109,8 +109,24 @@ export function translateStorageError(err) {
   return err.message || "Upload error. Please try again.";
 }
 
+/* ── Station control ─────────────────────────────────────────────────────── */
+async function stationCall(path, { method = "GET", body, token } = {}) {
+  const headers = {};
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (body) headers["Content-Type"] = "application/json";
+  const resp = await fetch(`${workerConfig.workerBaseUrl}/api/${path}`, { method, headers, body: body && JSON.stringify(body) });
+  const data = await resp.json().catch(() => null);
+  if (!resp.ok || !data) throw new Error(data?.error || `Server error (HTTP ${resp.status})`);
+  return data;
+}
+/** Public list of uploads and creators the administrator took off the air. */
+export const fetchStation = () => stationCall("station");
+/** Ask the server whether the signed-in user is the administrator. */
+export const fetchAdmin = async (freshLogin = false) => stationCall("admin/me", { token: await getIdToken(freshLogin) });
+export const adminAction = async (action, id, name) => stationCall("admin/action", { method: "POST", token: await getIdToken(), body: { action, id, name } });
+
 /* ── Get Firebase ID token ───────────────────────────────────────────────── */
-async function getIdToken() {
+async function getIdToken(fresh = false) {
   const { auth } = await getShatteredAuth();
   if (!auth?.currentUser) {
     const err = new Error("Not signed in");
@@ -118,7 +134,7 @@ async function getIdToken() {
     throw err;
   }
   // getIdToken(true) forces a refresh if the token is near expiry
-  return auth.currentUser.getIdToken(false);
+  return auth.currentUser.getIdToken(fresh);
 }
 
 /* ── Upload audio file ───────────────────────────────────────────────────── */
