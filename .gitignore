@@ -1,3 +1,7 @@
 123456789/
 
 firebase-backup/
+
+studio/node_modules/
+studio/*.wav
+studio/*.mp4
