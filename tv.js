@@ -438,7 +438,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
   }
   function skip(dir) {
     if (mode !== "vcr" || !tape) return step(dir);
-    const list = getTracks(); if (!list.length) return;
+    const list = getTracks().filter(isVideo); if (!list.length) return;
     const i = list.findIndex(t => t.id === tape.id);
     insert(list[(i + dir + list.length) % list.length]);
   }
@@ -524,10 +524,10 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
   const position = () => deck === "play" || deck === "pause" ? (cur ? audio.currentTime : tapePos) : tapePos;
 
   function renderShelf() {
-    const list = getTracks();
+    const list = getTracks().filter(isVideo);     // songs are on cassette, over at the boombox
     $("#tapeRow").innerHTML = list.length
-      ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play ${isVideo(t) ? "video " : ""}tape: ${esc(t.title)} by ${esc(t.artist)}"><span class="tape-label"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em aria-hidden="true">${isVideo(t) ? "VIDEO" : "VHS"}</em></button>`).join("")
-      : `<div class="empty-state"><b>The shelf is empty.</b>Approved songs and videos show up here.</div>`;
+      ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play video tape: ${esc(t.title)} by ${esc(t.artist)}"><span class="tape-label"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em aria-hidden="true">VHS</em></button>`).join("")
+      : `<div class="empty-state"><b>No videos on the shelf yet.</b>Approved videos show up here. The songs are on cassette. <button class="text-link" data-page="boombox">Open the boombox ↗</button></div>`;
     markShelf();
   }
 
@@ -755,7 +755,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
 
   return {
     insert, toggle, skip, seek, powerOff,
-    isVcr: () => mode === "vcr",
+    isTape: () => mode === "vcr",
     setVisible(v) { visible = v; root.hidden = !v; },
     /** Call whenever tracks change. The song on screen is never interrupted. */
     dataChanged() { renderShelf(); if (power) warmUp(); },

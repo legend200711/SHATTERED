@@ -414,7 +414,7 @@ function trackCard(t,i=0) {
          </div>
        </div>`
     : "";
-  return `<article class="track-card" id="track-card-${esc(t.id)}">${coverMarkup(t,i)}${ownerMenu}<h3 title="${esc(t.title)}">${esc(t.title)}</h3><p>${esc(t.artist)} · ${esc(t.genre||"Independent")}</p><div class="track-meta"><small>${esc(t.origin||"Creator upload")}</small><button class="play-btn" data-play="${esc(t.id)}" aria-label="Play ${esc(t.title)} in the VCR">▶</button></div></article>`;
+  return `<article class="track-card" id="track-card-${esc(t.id)}">${coverMarkup(t,i)}${ownerMenu}<h3 title="${esc(t.title)}">${esc(t.title)}</h3><p>${esc(t.artist)} · ${esc(t.genre||"Independent")}</p><div class="track-meta"><small>${esc(t.origin||"Creator upload")}</small><button class="play-btn" data-play="${esc(t.id)}" aria-label="Play ${esc(t.title)} ${isVideo(t)?"in the VCR":"on the boombox"}">▶</button></div></article>`;
 }
 
 function showDeleteTrackConfirm(track, onConfirm) {
@@ -712,8 +712,8 @@ async function runAdmin(act,id,name){
   if(act==="recheck"){ await loadAdmin(true); if(admin?.verifyEmail)toast("Not verified yet. Open the link in the email first."); return; }
   if(act==="refresh"){ await Promise.all([loadStation(),loadAdmin()]); toast("Up to date."); return; }
   const track=allTracks.find(t=>t.id===id);
-  if(act==="play"){ if(track){ tv.insert(track.storagePath?{...track,blob:null,downloadURL:mediaUrl(track.storagePath)}:track);   // play the real stored file
-     toast(`Playing "${track.title}" in the VCR.`); } return; }
+  if(act==="play"){ if(track){ const video=isVideo(track); (video?tv:boom).insert(track.storagePath?{...track,blob:null,downloadURL:mediaUrl(track.storagePath)}:track);   // play the real stored file
+     toast(`Playing "${track.title}" ${video?"in the VCR":"on the boombox"}.`); } return; }
   const go=async()=>{
     const {station:s}=await adminAction(act==="decline"?"hide":act,id,name);
     if(admin?.admin)admin.station=s;
@@ -732,11 +732,12 @@ async function runAdmin(act,id,name){
 // rebuilds it or interrupts what is playing. This is what sits below the set.
 function homeView(){
   if(!currentUser)return `<section class="station-id"><div><div class="eyebrow">YOUR STATION</div><h1>What do you want to see on TV?</h1><p>Watching is free. Create an account to submit your songs and videos.</p></div><a href="./login.html" class="btn primary">Create a free account</a></section>`;
-  return `<section class="station-id"><div><div class="eyebrow">YOUR STATION</div><h1>What do you want to see on TV?</h1><p>Send in a song or a video. Once the station approves it, it joins the broadcast and gets its own VHS tape.</p></div><button class="btn primary" data-page="upload">＋ Submit to TV</button></section><div class="stats-strip"><div><b id="trackCount">${tracks.length}</b><span>TAPES ON THE SHELF</span></div><div><b id="creatorCount">${new Set(tracks.map(t=>t.artist)).size}</b><span>CREATORS</span></div><div><b>ALL</b><span>GENRES WELCOME</span></div><div><b>NO</b><span>AI MUSIC DISCRIMINATION</span></div></div><section class="manifesto"><div class="manifesto-symbol">S<span>/</span></div><div><div class="eyebrow">THE SHATTERED PROMISE</div><h2>Creation comes in many forms.</h2><p>We welcome music made by people, with AI, and through AI. We focus on clear credits, respect for rights, and consistent community standards—not gatekeeping based on creative method.</p></div></section>`;
+  return `<section class="station-id"><div><div class="eyebrow">YOUR STATION</div><h1>What do you want to see on TV?</h1><p>Send in a song or a video. Once the station approves it, it joins the broadcast. Videos get a VHS tape, and songs go on cassette for the boombox.</p></div><button class="btn primary" data-page="upload">＋ Submit to TV</button></section><div class="stats-strip"><div><b id="trackCount">${tracks.length}</b><span>SONGS &amp; VIDEOS</span></div><div><b id="creatorCount">${new Set(tracks.map(t=>t.artist)).size}</b><span>CREATORS</span></div><div><b>ALL</b><span>GENRES WELCOME</span></div><div><b>NO</b><span>AI MUSIC DISCRIMINATION</span></div></div><section class="manifesto"><div class="manifesto-symbol">S<span>/</span></div><div><div class="eyebrow">THE SHATTERED PROMISE</div><h2>Creation comes in many forms.</h2><p>We welcome music made by people, with AI, and through AI. We focus on clear credits, respect for rights, and consistent community standards—not gatekeeping based on creative method.</p></div></section>`;
 }
 function musicView(){
+  const videos=tracks.filter(isVideo);
   const submit = currentUser ? `<button class="btn primary" data-page="upload">＋ Submit to TV</button>` : "";
-  return `<div class="eyebrow">BE KIND, REWIND</div><h1 class="page-title">VHS library</h1><p class="page-intro">Everything on the station is on tape. Press play to put one in the VCR.</p><div class="section-head"><h2>All tapes (${tracks.length})</h2>${submit}</div><div class="track-grid">${tracks.length?tracks.map(trackCard).join(""):`<div class="empty-state" style="grid-column:1/-1"><b>No tapes yet</b>Approved songs and videos show up here.</div>`}</div>`;
+  return `<div class="eyebrow">BE KIND, REWIND</div><h1 class="page-title">VHS library</h1><p class="page-intro">Every video on the station. Press play to put one in the VCR. Looking for songs? <button class="text-link" data-page="boombox">Open the boombox ↗</button></p><div class="section-head"><h2>All tapes (${videos.length})</h2>${submit}</div><div class="track-grid">${videos.length?videos.map(trackCard).join(""):`<div class="empty-state" style="grid-column:1/-1"><b>No tapes yet</b>Approved videos show up here.</div>`}</div>`;
 }
 function uploadView(){
   const defaultArtist = esc(currentUser?.displayName || currentUser?.email?.split("@")[0] || "");
@@ -1301,15 +1302,16 @@ function trackSrc(t){
   }
   return t.downloadURL || null;
 }
-/** Put a song in the VCR. Pressing play on the tape that is already in pauses it. */
+/** Videos go in the VCR, songs in the boombox. Pressing play on the tape that is already in pauses it. */
 function playTrack(id,el){
   const t=tracks.find(x=>x.id===id);
   if(!t)return;
-  if(active==="tv"&&tv.isVcr()&&currentTrackId===id)return tv.toggle();
-  // Go to the TV so you can see the tape go in
+  const video=isVideo(t), deck=video?tv:boom, page=video?"home":"boombox";
+  if(machine()===deck&&deck.isTape()&&currentTrackId===id)return deck.toggle();
+  // Go to the machine so you can see the tape go in
   const from=(el?.closest(".track-card")?.querySelector(".cover")||el)?.getBoundingClientRect();
-  if(document.body.dataset.view!=="home")setPage("home");
-  tv.insert(t,from);
+  if(document.body.dataset.view!==page)setPage(page);
+  deck.insert(t,from);
 }
 const machine=()=>active==="boom"?boom:tv;
 /** Switching one machine on switches the other off. */
@@ -1399,7 +1401,7 @@ document.addEventListener("click",async e=>{
       if (card) card.remove();
       applyTracks();
       const heading = document.querySelector("#main .section-head h2");
-      if (heading && heading.textContent.startsWith("All tapes")) heading.textContent = `All tapes (${tracks.length})`;
+      if (heading && heading.textContent.startsWith("All tapes")) heading.textContent = `All tapes (${tracks.filter(isVideo).length})`;
       if (result.partial) {
         const parts = [];
         if (!result.r2Deleted) parts.push("file may remain in storage");

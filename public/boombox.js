@@ -318,6 +318,7 @@ export function createBoombox({ root, audio, getTracks, srcOf, toast, onState, o
 
   return {
     insert, toggle, skip, seek, powerOff,
+    isTape: () => source !== "radio",
     setVisible(v) { visible = v; root.hidden = !v; },
     dataChanged() { shelf(); if (power && source === "radio") learnLengths(); },
     removeTrack(id) {
