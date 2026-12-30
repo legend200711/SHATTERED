@@ -27,6 +27,7 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 - The administrator can turn on phone alerts for new submissions in Station control (Web Push, signed with the Worker secret `VAPID_KEY`).
 - Videos can be played on demand as VHS tapes in the VCR. Songs are on cassette and 8-track at the boombox, not on VHS.
 - `tv.js` / `tv.css` hold the TV, `retro.css` the site-wide theme. Channels are defined at the top of `tv.js`.
+- `programs.js` lists the shows the station made itself; the files are in `programs/` (root only, not copied to `public/`).
 - `boombox.js` / `boombox.css` hold the boombox page: cassettes, 8-tracks and the radio stations. Only one machine plays at a time (`machineState` in `app.js`).
 - The site is served from both the repository root and `public/`; keep the two copies identical.
 

@@ -79,6 +79,7 @@ import {
   translateStorageError,
 } from "./storage-service.js";
 import { createBoombox } from "./boombox.js";
+import { PROGRAMS } from "./programs.js";
 import { createTV, isVideo, probeDuration, probeVideo } from "./tv.js";
 import { adminView, adminUploads } from "./admin.js";
 
@@ -410,7 +411,7 @@ function trackCard(t,i=0) {
          <button class="track-menu-btn" aria-label="Track options" data-track-menu="${esc(t.id)}" aria-expanded="false">⋮</button>
          <div class="track-menu-dropdown" id="tmd-${esc(t.id)}" hidden>
            ${admin?.admin?`<button class="track-menu-item" data-admin="hide" data-id="${esc(t.id)}">Take off air</button>`:""}
-           ${isOwner?`<button class="track-menu-item danger" data-delete-track="${esc(t.id)}">🗑 Delete</button>`:`<button class="track-menu-item danger" data-admin="delete" data-id="${esc(t.id)}">🗑 Delete forever</button>`}
+           ${t.program?"":isOwner?`<button class="track-menu-item danger" data-delete-track="${esc(t.id)}">🗑 Delete</button>`:`<button class="track-menu-item danger" data-admin="delete" data-id="${esc(t.id)}">🗑 Delete forever</button>`}
          </div>
        </div>`
     : "";
@@ -549,7 +550,7 @@ function setPage(page){
   $$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
   // Update drawer active highlights
   $$(".drawer-item[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  const views={home:homeView,boombox:()=>"",music:musicView,videos:videosView,lyrics:lyricsView,collab:collabView,feed:feedView,messages:messagesView,notifications:notificationsView,upload:uploadView,profile:profileView,admin:()=>adminView({admin,tracks:allTracks,myUid:currentUser?.uid,query:adminQuery,alerts:alertState})};
+  const views={home:homeView,boombox:()=>"",music:musicView,videos:videosView,lyrics:lyricsView,collab:collabView,feed:feedView,messages:messagesView,notifications:notificationsView,upload:uploadView,profile:profileView,admin:()=>adminView({admin,tracks:allTracks,programs:PROGRAMS,myUid:currentUser?.uid,query:adminQuery,alerts:alertState})};
 
   // Do NOT null profileCache here. Nulling it on every profile navigation
   // caused an infinite re-render loop: setPage("profile") → null cache →
@@ -610,6 +611,7 @@ function applyTracks(){
   const removed=new Set(station.removed), blocked=new Set(station.blocked);
   // Only approved uploads air, and exactly as they were approved
   const next=allTracks.filter(t=>station.approved[t.id]&&!removed.has(t.id)&&!blocked.has(t.ownerUid)).map(t=>asApproved(t,station.approved[t.id])), ids=new Set(next.map(t=>t.id));
+  for(const p of PROGRAMS)if(!removed.has(p.id)){ next.push(p); ids.add(p.id); }
   const dropped=tracks.filter(t=>!ids.has(t.id));
   tracks=next;
   dropped.forEach(t=>{tv.removeTrack(t.id);boom.removeTrack(t.id);});
@@ -625,7 +627,7 @@ function redrawLists(){
   const view={music:musicView,videos:videosView}[page];
   if(view&&!$("#globalSearch")?.value.trim())$("#main").innerHTML=view();
 }
-function drawAdmin(){ $("#main").innerHTML=adminView({admin,tracks:allTracks,myUid:currentUser?.uid,query:adminQuery,alerts:alertState}); }
+function drawAdmin(){ $("#main").innerHTML=adminView({admin,tracks:allTracks,programs:PROGRAMS,myUid:currentUser?.uid,query:adminQuery,alerts:alertState}); }
 /** The signed-in member's uploads and what happened to them. */
 function mySubmissions(){
   const mine=allTracks.filter(t=>t.ownerUid===currentUser?.uid);
@@ -711,7 +713,7 @@ async function runAdmin(act,id,name){
   }
   if(act==="recheck"){ await loadAdmin(true); if(admin?.verifyEmail)toast("Not verified yet. Open the link in the email first."); return; }
   if(act==="refresh"){ await Promise.all([loadStation(),loadAdmin()]); toast("Up to date."); return; }
-  const track=allTracks.find(t=>t.id===id);
+  const track=[...allTracks,...PROGRAMS].find(t=>t.id===id);
   if(act==="play"){ if(track){ const video=isVideo(track); (video?tv:boom).insert(track.storagePath?{...track,blob:null,downloadURL:mediaUrl(track.storagePath)}:track);   // play the real stored file
      toast(`Playing "${track.title}" ${video?"in the VCR":"on the boombox"}.`); } return; }
   const go=async()=>{

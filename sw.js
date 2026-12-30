@@ -1,4 +1,4 @@
-const CACHE="shattered-shell-v22";
+const CACHE="shattered-shell-v23";
 const ASSETS=[
   "./",
   "./index.html",
@@ -11,6 +11,7 @@ const ASSETS=[
   "./app.js",
   "./tv.js",
   "./boombox.js",
+  "./programs.js",
   "./admin.js",
   "./login.js",
   "./auth-guard.js",
@@ -47,7 +48,7 @@ self.addEventListener("fetch",e=>{
   }
   if(url.origin!==location.origin)return;
   // Songs are streamed in byte ranges; a cached copy would break tuning in mid-song
-  if(url.pathname.startsWith("/api/"))return;
+  if(url.pathname.startsWith("/api/")||url.pathname.includes("/programs/"))return;
   e.respondWith(
     caches.match(e.request,{ignoreSearch:e.request.mode==="navigate"}).then(hit=>
       hit||fetch(e.request).then(resp=>{
