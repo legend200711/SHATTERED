@@ -2,21 +2,21 @@
  * boombox.js — the boombox on its own page.
  *
  *   - CASSETTE and 8-TRACK: any song on demand, on the tape of your choice
- *   - RADIO: the live music stations. They run on the same clock as the TV
- *     channels, so everyone tuned in hears the same song at the same point
+ *   - RADIO: the live music stations. They run on the clock, like the
+ *     TV channels, so everyone tuned in hears the same song at the same point
  *
  * It has its own audio player. app.js makes sure only one machine plays at a time.
  */
-import { CHANNELS, isVideo, scheduleAt, probeDuration, glide } from "./tv.js";
+import { LINEUPS, isVideo, scheduleAt, probeDuration, glide } from "./tv.js";
 
 const PREF_KEY = "shattered-boombox", DUR_KEY = "shattered-tv-durations";
 const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 const STATIONS = [
-  { mhz: 89.3, ch: 3, name: "SHATTERED FM" },
-  { mhz: 94.7, ch: 4, name: "FRESH TAPES" },
-  { mhz: 99.5, ch: 5, name: "A.I. AFTER DARK" },
-  { mhz: 105.1, ch: 6, name: "HUMAN TOUCH" },
-].map(s => ({ ...s, pick: CHANNELS.find(c => c.n === s.ch).pick }));
+  { mhz: 89.3, ch: 3, name: "SHATTERED FM", pick: LINEUPS.all },
+  { mhz: 94.7, ch: 4, name: "FRESH TAPES", pick: LINEUPS.newest },
+  { mhz: 99.5, ch: 5, name: "A.I. AFTER DARK", pick: LINEUPS.ai },
+  { mhz: 105.1, ch: 6, name: "HUMAN TOUCH", pick: LINEUPS.human },
+];
 const LO = 87, HI = 109;
 
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

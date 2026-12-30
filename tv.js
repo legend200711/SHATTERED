@@ -3,9 +3,9 @@
  *
  * Owns everything about playback:
  *   - a wooden TV with channels 2–13, drawn on a canvas "picture tube"
- *   - live broadcast channels: songs run on a clock-based schedule, so anyone
- *     tuned to the same channel joins the same song at the same point
- *   - a VCR: any song can be inserted as a VHS tape and played, paused,
+ *   - live broadcast channels: videos run on a clock-based schedule, so anyone
+ *     tuned to the same channel joins the same video at the same point
+ *   - a VCR: any video can be inserted as a VHS tape and played, paused,
  *     rewound and fast-forwarded on demand
  *
  * app.js owns the data (Firestore) and passes getters in; tv.js never writes.
@@ -19,17 +19,21 @@ const PREF_KEY = "shattered-tv-prefs";
 const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 
 export const isVideo = t => t?.mediaType === "video";
-const songs = list => list.filter(t => !isVideo(t));
-const newest = list => [...songs(list)].sort((a, b) => stamp(b) - stamp(a)).slice(0, 10);
-const byOrigin = re => list => songs(list).filter(t => re.test(t.origin || ""));
+/** Line-ups shared by the TV channels (videos) and the boombox's radio stations (songs). */
+export const LINEUPS = {
+  all: list => list,
+  newest: list => [...list].sort((a, b) => stamp(b) - stamp(a)).slice(0, 10),
+  ai: list => list.filter(t => /^AI-/i.test(t.origin || "")),
+  human: list => list.filter(t => /^Human/i.test(t.origin || "")),
+};
 
 export const CHANNELS = [
   { n: 2,  name: "TV GUIDE",        kind: "guide" },
-  { n: 3,  name: "SHATTERED MUSIC", kind: "music", pick: songs },
-  { n: 4,  name: "FRESH TAPES",     kind: "music", pick: newest },
-  { n: 5,  name: "A.I. AFTER DARK", kind: "music", pick: byOrigin(/^AI-/i) },
-  { n: 6,  name: "HUMAN TOUCH",     kind: "music", pick: byOrigin(/^Human/i) },
-  { n: 9,  name: "MUSIC VIDEOS",    kind: "music", pick: list => list.filter(isVideo), empty: "No videos yet. Submit the first one!" },
+  { n: 3,  name: "SHATTERED TV",    kind: "music", pick: LINEUPS.all },
+  { n: 4,  name: "FRESH TAPES",     kind: "music", pick: LINEUPS.newest },
+  { n: 5,  name: "A.I. AFTER DARK", kind: "music", pick: LINEUPS.ai },
+  { n: 6,  name: "HUMAN TOUCH",     kind: "music", pick: LINEUPS.human },
+  { n: 9,  name: "MUSIC VIDEOS",    kind: "music", pick: LINEUPS.all, empty: "No videos yet. Submit the first one!" },
   { n: 13, name: "TEST PATTERN",    kind: "bars" },
 ];
 
@@ -204,17 +208,17 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
 
   // ── Schedule ───────────────────────────────────────────────────────────────
   function lineup(c) {
-    return c.pick(getTracks())
+    return c.pick(getTracks().filter(isVideo))
       .filter(t => durOf(t) && !bad.has(t.id))
       .sort((a, b) => (a.id < b.id ? -1 : 1))
       .map(track => ({ track, dur: durOf(track) }));
   }
   const onAir = (c = channel()) => c?.kind === "music" ? scheduleAt(lineup(c), dayClock(), c.n * 97) : null;
 
-  /** Learn song lengths (needed for the schedule), a few at a time. */
+  /** Learn video lengths (needed for the schedule), a few at a time. */
   async function warmUp() {
     const run = ++warmRun;
-    const todo = getTracks().filter(t => !durOf(t) && srcOf(t));
+    const todo = getTracks().filter(t => isVideo(t) && !durOf(t) && srcOf(t));
     const worker = async () => {
       for (let t; (t = todo.shift()) && run === warmRun;) {
         const d = await probeDuration(srcOf(t), isVideo(t));
@@ -654,7 +658,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     fill(["#b5451f", "#17605a", "#c98a17", "#3a1f52"][n]);
     ["#f3e7cf", "#e9a92b", "#d8572a"].forEach((c, i) => { g.fillStyle = c; g.fillRect(0, 330 + i * 18, W, 18); });
     if (n === 1 && air?.next) { text("UP NEXT", W / 2, 90, 60, "#ffd34d", "center"); wrap(air.next.title, 44, 560).slice(0, 2).forEach((l, i) => text(l, W / 2, 165 + i * 44, 44, "#fff", "center")); text(fit(air.next.artist, 30, 560), W / 2, 265, 30, "#f3e7cf", "center"); }
-    else if (n === 2) { text("GOT A SONG?", W / 2, 110, 72, "#fff", "center"); text("Put it on the air. Upload a tape today.", W / 2, 200, 32, "#fff", "center"); }
+    else if (n === 2) { text("GOT A VIDEO?", W / 2, 110, 72, "#fff", "center"); text("Put it on the air. Submit it today.", W / 2, 200, 32, "#fff", "center"); }
     else if (n === 3) { text("BE KIND.", W / 2, 90, 80, "#fff", "center"); text("REWIND.", W / 2, 170, 80, "#ffd34d", "center"); }
     else { text("SHATTERED", W / 2, 90, 96, "#fff", "center"); text("YOUR SOUND. YOUR RULES. YOUR STATION.", W / 2, 200, 32, "#f3e7cf", "center"); }
   }
@@ -668,7 +672,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
       text(pad(c.n), 28, y + 2, 30, "#7dff8a"); text(c.name, 78, y + 2, 30);
       text(fit(listing(c), 26, 285), 318, y + 4, 26, "#cfe0ff");
     });
-    const msg = "  ★  TAP A CHANNEL TO TUNE IN  ★  SONGS PLAY LIVE ON THE CLOCK, SO EVERYONE HEARS THE SAME THING  ★  WANT IT NOW? GRAB A TAPE";
+    const msg = "  ★  TAP A CHANNEL TO TUNE IN  ★  VIDEOS PLAY LIVE ON THE CLOCK, SO EVERYONE SEES THE SAME THING  ★  WANT IT NOW? GRAB A TAPE";
     g.font = `26px ${FONT}`; const w = g.measureText(msg).width;
     g.fillStyle = "#d8572a"; g.fillRect(0, 430, W, 34);
     const x = calm.matches ? 0 : -(performance.now() / 14 % w); text(msg, x, 434, 26, "#fff"); text(msg, x + w, 434, 26, "#fff");
@@ -738,7 +742,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
       else if (cur && !audio.ended) drawSong(cur, audio.currentTime);
       else if (!ready) { fill("#050505"); text("WARMING UP…", W / 2, 215, 44, "#7dff8a", "center"); }
       else if (air) drawBreak(air);
-      else drawBars("OFF THE AIR", c.empty || "No songs on this channel yet");
+      else drawBars("OFF THE AIR", c.empty || "No videos on this channel yet");
       if (c && c.kind !== "guide") { g.globalAlpha = .55; text("S/", W - 36, 425, 40, "#fff", "right"); g.globalAlpha = 1; }
     }
     if (now >= staticUntil && now < rollUntil && !calm.matches) {           // picture settles with a vertical roll

@@ -13,14 +13,14 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 | Channel | What's on |
 |---|---|
 | 2 | TV guide (tap a row to tune in) |
-| 3 | SHATTERED MUSIC — every published track |
+| 3 | SHATTERED TV — every video |
 | 4 | FRESH TAPES — the 10 newest |
-| 5 | A.I. AFTER DARK — AI-assisted and AI-generated tracks |
-| 6 | HUMAN TOUCH — human-made tracks |
-| 9 | MUSIC VIDEOS — uploaded videos |
+| 5 | A.I. AFTER DARK — AI-assisted and AI-generated videos |
+| 6 | HUMAN TOUCH — human-made videos |
+| 9 | MUSIC VIDEOS — every video, at a different point in the loop |
 | 13 | Test pattern |
 
-- Music channels follow the clock (UTC day), so viewers join the same song at about the same point. New uploads store `durationSec`; older tracks are measured in the browser.
+- The TV airs only videos; songs air on the four radio stations of the boombox. Both follow the clock (UTC day), so viewers join at about the same point. New uploads store `durationSec`; older tracks are measured in the browser.
 - Videos are `tracks` documents with `mediaType: "video"`. They upload in 10 MB chunks through `/api/video/*` in `worker.js` (max 500 MB), so the Worker must be deployed for video uploads to work.
 - Visitors see only the TV and the VHS library. Members can submit songs and videos, and nothing airs until the administrator approves it (enforced by the list in `admin/station.json` in R2).
 - The administrator gets a **Station control** page (take uploads off the air, delete them, block creators). It is unlocked by the Worker secret `ADMIN_EMAIL` (`wrangler secret put ADMIN_EMAIL`), and that account's email must be verified.
