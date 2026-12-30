@@ -13,6 +13,7 @@
  *   DELETE /api/track/:trackId — authenticated full track delete: R2 + Firestore
  *   DELETE /api/media/:key     — authenticated R2-only delete (owner only)
  *   GET  /api/media/:key       — public audio streaming with Range support
+ *   PUT  /api/program/:name    — store a station-made episode (one-time ticket)
  *   *                          — static asset passthrough (Cloudflare Pages assets)
  *
  * Required Worker bindings (set in wrangler.jsonc + Cloudflare dashboard):
@@ -747,6 +748,31 @@ async function handleMedia(request, env, origin, key) {
   return new Response(object.body, { status, headers });
 }
 
+/* ── PUT /api/program/:name (station-made episodes) ─────────────────────── */
+/**
+ * Stores an episode as video/programs/<name>.mp4. It needs a one-time ticket,
+ * admin/program-ticket.json, which only someone with access to the Cloudflare
+ * account can write: { token (SHA-256), name, size, sha256, expires (ms) }.
+ * A ticket fits one exact file, and an existing episode is never replaced.
+ */
+async function handleProgram(request, env, name) {
+  const say = (data, status) => Response.json(data, { status });
+  const spot = "admin/program-ticket.json", saved = await env.BUCKET.get(spot), ticket = saved ? await saved.json() : null;
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(request.headers.get("X-Ticket") || "")));
+  const token = [...digest].map(b => b.toString(16).padStart(2, "0")).join("");
+  if (!ticket || token !== ticket.token || name !== ticket.name || !(Date.now() < ticket.expires)) return say({ error: "No valid ticket for this file." }, 403);
+  if (Number(request.headers.get("Content-Length")) !== ticket.size) return say({ error: "The file is not the size on the ticket." }, 400);
+  const key = `video/programs/${name}.mp4`;
+  if (await env.BUCKET.head(key)) return say({ error: "That episode is already stored." }, 409);
+  try {
+    await env.BUCKET.put(key, request.body, { sha256: ticket.sha256, httpMetadata: { contentType: "video/mp4" } });
+  } catch (err) {
+    return say({ error: "Storage error: " + err.message }, 502);
+  }
+  await env.BUCKET.delete(spot);
+  return say({ stored: key }, 200);
+}
+
 /* ── Main fetch handler ───────────────────────────────────────────────────── */
 export default {
   async fetch(request, env, ctx) {
@@ -774,6 +800,9 @@ export default {
     if (path === "/api/admin/me" && method === "GET") return handleAdmin(request, env, origin, "me");
     if (path === "/api/admin/alerts" && method === "POST") return handleAlerts(request, env, origin);
     if (path === "/api/admin/action" && method === "POST") return handleAdmin(request, env, origin, "action");
+
+    const program = /^\/api\/program\/([a-z0-9-]{1,80})$/.exec(path);
+    if (program && method === "PUT") return handleProgram(request, env, program[1]);
 
     // Full track delete (R2 + Firestore): DELETE /api/track/:trackId
     if (path.startsWith("/api/track/") && method === "DELETE") {
