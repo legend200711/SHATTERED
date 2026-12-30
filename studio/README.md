@@ -57,9 +57,9 @@ Join the nine finished chapters with ffmpeg concat (`-c copy -movflags +faststar
 
 It is too big for one upload. Cut it into equal pieces and upload each like an episode, then put them together:
 
-    split -b 48000000 -d --additional-suffix=.mp4 -a 1 --numeric-suffixes=1 movie.mp4 lost-in-san-antonio-
+    split -b 95000000 -d --additional-suffix=.mp4 -a 1 --numeric-suffixes=1 movie.mp4 lost-in-san-antonio-
     ./ticket.sh lost-in-san-antonio-1.mp4 lost-in-san-antonio-1      # and so on for every piece
-    ./ticket.sh movie.mp4 lost-in-san-antonio 9                      # last: 9 is the number of pieces
+    ./ticket.sh movie.mp4 lost-in-san-antonio 5                      # last: 5 is the number of pieces
     curl -X PUT -H "X-Ticket: $(cat ticket.txt)" https://shattered-pwa.nthntjrn.workers.dev/api/program/lost-in-san-antonio
 
 `needsApproval: true` in `programs.js` keeps it hidden, also when the station list can't be loaded, until the owner
