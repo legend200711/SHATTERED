@@ -99,7 +99,7 @@ let profileCache = null;
 
 /**
  * uploadState — tracks an active upload so Firestore snapshot callbacks
- * cannot destroy the upload UI by calling setPage()/renderHome().
+ * cannot destroy the upload UI by calling setPage().
  *
  * Fields while active:
  *   cancel       {Function}  — cancels the Storage task
@@ -377,7 +377,7 @@ function bindDrawer() {
 // ── Rendering / state ────────────────────────────────────────────────────────
 async function refresh(){
   [messages, notifications] = await Promise.all(["messages","notifications"].map(all));
-  renderHome(); updateCounts();
+  updateCounts();
 }
 function updateCounts(){
   const tc=$("#trackCount");if(tc)tc.textContent=tracks.length;
@@ -451,16 +451,12 @@ function showDeleteTrackConfirm(track, onConfirm) {
   };
 }
 
-function renderHome(){
-  const ly=$("#latestLyrics");if(ly)ly.innerHTML=lyrics.length?lyrics.slice(0,3).map(l=>`<article class="list-card"><div class="list-icon">≋</div><div><h3>${esc(l.title)}</h3><p>${esc(l.artist)} · ${esc(l.genre||"Lyrics")} · ${esc(l.body?.slice(0,80))}${(l.body?.length||0)>80?"…":""}</p></div></article>`).join(""):`<div class="empty-state"><b>Put your words out there.</b>Publish lyrics, drafts, and songwriting ideas.</div>`;
-  const co=$("#latestCollabs");if(co)co.innerHTML=collabs.length?collabs.slice(0,3).map(c=>`<article class="list-card"><div class="list-icon">✳</div><div><h3>${esc(c.title)}</h3><p>${esc(c.creator)} · ${esc(c.kind)} · ${esc(c.description?.slice(0,72))}</p></div><button class="text-link" data-join="${esc(c.id)}">Connect</button></article>`).join(""):`<div class="empty-state"><b>Find your next collaborator.</b>Post an open call for vocals, production, lyrics, visuals, or co-writing.</div>`;
-}
 
 // ── Upload overlay (survives Firestore-triggered re-renders) ─────────────────
 /**
  * Show a full-page upload progress overlay that is attached directly to
  * document.body — NOT inside #main. This means Firestore snapshot callbacks
- * that call renderHome() / setPage() cannot destroy it mid-upload.
+ * that call setPage() cannot destroy it mid-upload.
  */
 function showUploadOverlay({ title, artist }) {
   removeUploadOverlay();
@@ -567,7 +563,6 @@ function setPage(page){
   const onTV = !views[page] || page === "home";
   document.body.dataset.view = onTV ? "home" : page;
   tv?.setVisible(onTV);
-  if (onTV) renderHome();
   bindForms();
   // If entering messages page, subscribe to live conversations
   if (page === "messages" && currentUser && !convUnsub) {
@@ -594,7 +589,7 @@ function homeView(){
   const uploadCTA = currentUser
     ? `<button class="btn primary" data-page="upload">＋ Put your song on the air</button>`
     : `<a href="./login.html" class="btn primary">＋ Put your song on the air</a>`;
-  return `<section class="station-id"><div><div class="eyebrow">YOUR SOUND. YOUR RULES. YOUR STATION.</div><h1>Got a song? Get on TV.</h1><p>Upload a track and it joins the broadcast, with its own VHS tape on the shelf. Watching is free, no account needed.</p></div>${uploadCTA}</section><div class="stats-strip"><div><b id="trackCount">${tracks.length}</b><span>TAPES ON THE SHELF</span></div><div><b id="creatorCount">${new Set(tracks.map(t=>t.artist)).size}</b><span>CREATORS</span></div><div><b>ALL</b><span>GENRES WELCOME</span></div><div><b>NO</b><span>AI MUSIC DISCRIMINATION</span></div></div><div class="split-sections"><div><section class="section-head"><div><div class="eyebrow">LYRIC THEATER · CH 07</div><h2>Latest lyrics</h2></div><button class="text-link" data-page="lyrics">View all ↗</button></section><div id="latestLyrics" class="stack-list"></div></div><div><section class="section-head"><div><div class="eyebrow">COMMUNITY BOARD · CH 08</div><h2>Open collaborations</h2></div><button class="text-link" data-page="collab">Explore ↗</button></section><div id="latestCollabs" class="stack-list"></div></div></div><section class="manifesto"><div class="manifesto-symbol">S<span>/</span></div><div><div class="eyebrow">THE SHATTERED PROMISE</div><h2>Creation comes in many forms.</h2><p>We welcome music made by people, with AI, and through AI. We focus on clear credits, respect for rights, and consistent community standards—not gatekeeping based on creative method.</p></div></section>`;
+  return `<section class="station-id"><div><div class="eyebrow">YOUR SOUND. YOUR RULES. YOUR STATION.</div><h1>Got a song? Get on TV.</h1><p>Upload a track and it joins the broadcast, with its own VHS tape on the shelf. Watching is free, no account needed.</p></div>${uploadCTA}</section><div class="stats-strip"><div><b id="trackCount">${tracks.length}</b><span>TAPES ON THE SHELF</span></div><div><b id="creatorCount">${new Set(tracks.map(t=>t.artist)).size}</b><span>CREATORS</span></div><div><b>ALL</b><span>GENRES WELCOME</span></div><div><b>NO</b><span>AI MUSIC DISCRIMINATION</span></div></div><section class="manifesto"><div class="manifesto-symbol">S<span>/</span></div><div><div class="eyebrow">THE SHATTERED PROMISE</div><h2>Creation comes in many forms.</h2><p>We welcome music made by people, with AI, and through AI. We focus on clear credits, respect for rights, and consistent community standards—not gatekeeping based on creative method.</p></div></section>`;
 }
 
 function musicView(){
@@ -621,6 +616,8 @@ function uploadView(){
   return `<div class="eyebrow">PUT YOUR SOUND INTO THE WORLD</div><h1 class="page-title">Upload music</h1><p class="page-intro">Share finished tracks with the SHATTERED community. Track metadata is stored in the cloud. Audio files are uploaded to cloud storage for playback by all users.</p><form id="uploadForm" class="panel"><div class="form-grid"><div class="field"><label for="trackTitle">Track title *</label><input id="trackTitle" name="title" required maxlength="100" placeholder="Give your track a name"></div><div class="field"><label for="artist">Artist / creator name *</label><input id="artist" name="artist" required maxlength="80" placeholder="Your artist name" value="${defaultArtist}"></div><div class="field"><label for="genre">Genre</label><input id="genre" name="genre" maxlength="60" placeholder="Electronic, rock, ambient…"></div><div class="field"><label for="origin">Creation method</label><select id="origin" name="origin"><option>Human-made</option><option>AI-assisted</option><option>AI-generated</option><option>Hybrid / collaborative</option><option>Prefer not to say</option></select></div><div class="field full"><label for="audioFile">Audio file * (MP3, WAV, OGG, M4A, FLAC)</label><input id="audioFile" name="audio" type="file" accept="audio/*,.mp3,.wav,.flac,.m4a,.ogg" required><small>Maximum 80 MB. Keep a backup of your original audio files.</small></div><div class="field full" id="uploadProgressWrap" hidden><label>Upload progress</label><div class="progress-bar-wrap"><div class="progress-bar" id="uploadProgressBar" style="width:0%"></div></div><small id="uploadProgressLabel">0%</small></div><div class="field full"><label for="trackDescription">Description / credits</label><textarea id="trackDescription" name="description" maxlength="2000" placeholder="Tell listeners about the track. Credit writers, performers, producers, and contributors."></textarea></div><div class="field full"><label class="check-row"><input type="checkbox" id="rightsCheck" required> I have the right to share this audio and I accept responsibility for its content.</label></div><div class="field full"><button class="btn primary" id="uploadBtn">＋ Share track</button></div></div></form>`;
 }
 
+// Lyrics, collabs, feed, messages and notifications are switched off: nothing in
+// the menu, home page or channel list links to them. Their data is untouched.
 function lyricsView(){
   const form = currentUser
     ? `<form id="lyricsForm" class="panel"><div class="form-grid"><div class="field"><label>Title *</label><input name="title" required maxlength="100" placeholder="Song or lyric title"></div><div class="field"><label>Creator *</label><input name="artist" required maxlength="80" placeholder="Artist name" value="${esc(currentUser?.displayName||"")}"></div><div class="field"><label>Genre / mood</label><input name="genre" maxlength="60" placeholder="Optional"></div><div class="field full"><label>Lyrics *</label><textarea name="body" required maxlength="20000" placeholder="Write or paste your lyrics here…"></textarea></div><div class="field full"><button class="btn primary">Publish lyrics</button></div></div></form>`
@@ -650,7 +647,7 @@ function profileView(){
     <div class="panel auth-required-panel">
       <div class="auth-gate-icon">S<span>/</span></div>
       <h2>Sign in to manage your profile</h2>
-      <p>A SHATTERED artist profile lets you manage your uploaded tracks, publish lyrics, and be discovered by the community.</p>
+      <p>A SHATTERED artist profile lets you manage your uploaded tracks and be discovered by the community.</p>
       <div class="hero-buttons">
         <a href="./login.html" class="btn primary">Sign in or create account</a>
         <button class="btn outline" data-page="music">Browse music instead</button>
@@ -1544,19 +1541,16 @@ async function init(){
         tracks = remoteArr
           .filter(t => t.publicationStatus === "published")
           .map(t => ({ ...t, blob: blobMap.get(t.id) || null }));
-        // Don't re-render while an upload overlay is active (the overlay
-        // is attached to document.body and is safe, but renderHome() would
-        // replace #main content the user might be reading)
-        renderHome(); updateCounts(); tv.dataChanged();
+        updateCounts(); tv.dataChanged();
       }),
-      subscribeCollection("lyrics",  arr => { lyrics  = arr; renderHome(); }),
-      subscribeCollection("collabs", arr => { collabs = arr; renderHome(); }),
+      subscribeCollection("lyrics",  arr => { lyrics  = arr; }),
+      subscribeCollection("collabs", arr => { collabs = arr; }),
       subscribeCollection("posts",   arr => { posts   = arr; })
     );
 
     // The first paint happened before we knew who was signed in
     if (currentUser) setPage($$("[data-page].active")[0]?.dataset.page || "home");
-    renderHome(); updateCounts(); bindForms();
+    updateCounts(); bindForms();
 
     // Watch for sign-in / sign-out events AFTER the initial render.
     // watchAuthState fires immediately (Firebase always fires onAuthStateChanged

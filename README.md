@@ -17,8 +17,6 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 | 4 | FRESH TAPES — the 10 newest |
 | 5 | A.I. AFTER DARK — AI-assisted and AI-generated tracks |
 | 6 | HUMAN TOUCH — human-made tracks |
-| 7 | LYRIC THEATER — published lyrics |
-| 8 | COMMUNITY BOARD — collab calls and posts |
 | 9 | MUSIC VIDEOS — coming soon (needs video uploads) |
 | 13 | Test pattern |
 

@@ -27,8 +27,6 @@ export const CHANNELS = [
   { n: 4,  name: "FRESH TAPES",     kind: "music", pick: newest },
   { n: 5,  name: "A.I. AFTER DARK", kind: "music", pick: byOrigin(/^AI-/i) },
   { n: 6,  name: "HUMAN TOUCH",     kind: "music", pick: byOrigin(/^Human/i) },
-  { n: 7,  name: "LYRIC THEATER",   kind: "lyrics" },
-  { n: 8,  name: "COMMUNITY BOARD", kind: "board" },
   { n: 9,  name: "MUSIC VIDEOS",    kind: "soon" },
   { n: 13, name: "TEST PATTERN",    kind: "bars" },
 ];
