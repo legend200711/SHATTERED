@@ -55,6 +55,8 @@ h1,.page-title{font-size:clamp(38px,5vw,60px);line-height:.95}
 .cassette-window{display:flex;justify-content:space-between;width:58%;padding:5px 9px;background:#050403;border:1px solid #4a433b;border-radius:4px}
 .cassette-window i{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#050403 0 22%,#f3e7cf 24% 42%,#3a2a1e 44%)}
 
+.cassette-badge{position:absolute;right:9px;bottom:7px;font:17px/1 VT323,monospace;color:#ffb33e}
+
 /* Mini player = VCR front */
 .player{background:linear-gradient(#2c2a28,#131211);border-top:1px solid #55504a}
 .player-end{display:flex;align-items:center;gap:12px}
@@ -73,3 +75,9 @@ body[data-view=home].player-open .app-shell{padding-bottom:20px}
 }
 @media(max-width:400px){.player .mini-cover{display:none}.player-end{gap:4px}.player-end .btn-sm{padding:8px 9px}}
 @media(max-width:760px){.cassette-window{padding:3px 9px}.cover.cassette{padding:9px}}
+
+/* "hidden" must win over display:flex/grid set elsewhere */
+[hidden]{display:none!important}
+.field .check-row{flex-direction:row;font-size:13px;line-height:1.5}
+.field .check-row input{width:18px;height:18px;padding:0}
+#toast{background:#f3e7cf;color:#1c120b}

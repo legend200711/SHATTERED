@@ -53,6 +53,31 @@ export function resolveContentType(file) {
   return EXT_MIME[ext] || file.type || "audio/mpeg";
 }
 
+/* ── Video ───────────────────────────────────────────────────────────────── */
+const MAX_VIDEO_BYTES = 500 * 1024 * 1024; // 500 MB — keep in step with worker.js
+const VIDEO_EXT = { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" };
+
+const extOf = file => (file?.name || "").split(".").pop().toLowerCase();
+
+export function isVideoFile(file) {
+  if (!file) return false;
+  if (file.type) return file.type.startsWith("video/");
+  return ["mp4", "mov", "webm"].includes(extOf(file));
+}
+
+function videoExt(file) {
+  return VIDEO_EXT[file.type] || (["mp4", "mov", "webm"].includes(extOf(file)) ? extOf(file) : null);
+}
+
+export function validateVideoFile(file) {
+  if (!file || !file.size) return "Please choose a video file.";
+  if (!videoExt(file)) return "That video type is not supported. Use MP4, WebM or MOV.";
+  if (file.size > MAX_VIDEO_BYTES) {
+    return `Video is ${(file.size / 1024 / 1024).toFixed(0)} MB — maximum is 500 MB. Export it at a lower quality and try again.`;
+  }
+  return null;
+}
+
 /* ── Human-readable error translation ───────────────────────────────────── */
 export function translateStorageError(err) {
   const code = err?.code || "";
@@ -65,6 +90,9 @@ export function translateStorageError(err) {
   }
   if (status === 415 || code === "unsupported-type") {
     return err.message || "File type not supported. Use MP3, WAV, OGG, FLAC, or M4A.";
+  }
+  if (code === "video-not-enabled") {
+    return "Video uploads are not switched on yet. The upload server needs its update deployed.";
   }
   if (code === "upload-cancelled") {
     return "Upload was cancelled.";
@@ -238,6 +266,81 @@ export function uploadAudioFile(file, trackId, ownerUid, onProgress = () => {}) 
   };
 }
 
+/* ── Upload video file (in chunks) ───────────────────────────────────────── */
+/**
+ * Same shape as uploadAudioFile: returns { promise, cancel }.
+ * The file goes up in equal chunks; each chunk is retried on its own, so one
+ * dropped connection does not restart the whole upload.
+ */
+export function uploadVideoFile(file, trackId, onProgress = () => {}) {
+  const STALL_MS = 45_000, TRIES = 4;
+  const ext = videoExt(file);
+  let cancelled = false, xhr = null, uploadId = null;
+
+  const fail = (code, message, status) => Object.assign(new Error(message), { code, status });
+  const base = workerConfig.workerBaseUrl;
+
+  /** One request to the Worker. Uses XHR because fetch() cannot report upload progress. */
+  async function send(method, path, body, onBytes) {
+    const token = await getIdToken(); // refreshed by Firebase when it is close to expiring
+    if (cancelled && !path.startsWith("abort")) throw fail("upload-cancelled", "Upload was cancelled.");
+    return new Promise((resolve, reject) => {
+      const x = xhr = new XMLHttpRequest();
+      let timer, stalled = false;
+      const alive = () => { clearTimeout(timer); timer = setTimeout(() => { stalled = true; x.abort(); }, STALL_MS); };
+      x.open(method, `${base}/api/video/${path}`);
+      x.setRequestHeader("Authorization", `Bearer ${token}`);
+      if (!(body instanceof Blob)) { x.setRequestHeader("Content-Type", "application/json"); body = JSON.stringify(body); }
+      x.upload.onprogress = e => { alive(); onBytes?.(e.loaded); };
+      x.onload = () => {
+        clearTimeout(timer);
+        let data = null;
+        try { data = JSON.parse(x.responseText); } catch (_) { /* not our API */ }
+        if (x.status === 200 && data) return resolve(data);
+        // An older Worker has no /api/video routes and answers with a web page or a 404/405
+        if (!data) return reject(x.status >= 500 ? fail("server", `Server error (HTTP ${x.status})`, x.status) : fail("video-not-enabled", "Video uploads are not enabled", x.status));
+        reject(fail({ 401: "unauthorized", 413: "too-large", 415: "unsupported-type" }[x.status] || "server", data.error || `Upload failed (HTTP ${x.status})`, x.status));
+      };
+      x.onerror = () => { clearTimeout(timer); reject(fail("network-error", "Network error during upload.")); };
+      x.onabort = () => { clearTimeout(timer); reject(stalled ? fail("upload-stalled", "Upload stalled.") : fail("upload-cancelled", "Upload was cancelled.")); };
+      alive();
+      x.send(body);
+    });
+  }
+
+  async function run() {
+    if (!base || base.includes("YOUR_WORKER")) throw fail("worker-not-configured", "Worker URL not configured. See SETUP.md.");
+    const start = await send("POST", "start", { trackId, ext, size: file.size });
+    uploadId = start.uploadId;
+    const parts = [], count = Math.ceil(file.size / start.partSize);
+    for (let i = 0; i < count; i++) {
+      const from = i * start.partSize, chunk = file.slice(from, from + start.partSize);
+      const query = new URLSearchParams({ trackId, ext, uploadId, n: i + 1 });
+      for (let attempt = 1; ; attempt++) {
+        try {
+          // Hold at 99% until the server has put the file together
+          parts.push(await send("PUT", `part?${query}`, chunk, sent => onProgress(Math.min(99, Math.floor((from + Math.min(sent, chunk.size)) / file.size * 100)))));
+          break;
+        } catch (err) {
+          const retryable = err.code === "network-error" || err.code === "upload-stalled" || err.status >= 500;
+          if (cancelled || !retryable || attempt === TRIES) throw err;
+          await new Promise(r => setTimeout(r, 1000 * 2 ** (attempt - 1)));
+        }
+      }
+    }
+    const done = await send("POST", "finish", { trackId, ext, uploadId, parts });
+    uploadId = null;
+    if (cancelled) { deleteAudioFile(done.storagePath); throw fail("upload-cancelled", "Upload was cancelled."); }
+    return done;
+  }
+
+  const discard = () => { if (uploadId) { const id = uploadId; uploadId = null; send("POST", "abort", { trackId, ext, uploadId: id }).catch(() => {}); } };
+  return {
+    promise: run().catch(err => { discard(); throw err; }),
+    cancel() { cancelled = true; xhr?.abort(); },
+  };
+}
+
 /* ── Delete full track (R2 + Firestore) via Worker ──────────────────────── */
 /**
  * Delete both the R2 audio file AND the Firestore track document in one call.
@@ -292,7 +395,7 @@ export async function deleteTrackFromWorker(trackId) {
   throw err;
 }
 
-/* ── Delete audio from R2 ────────────────────────────────────────────────── */
+/* ── Delete one stored file (audio or video) from R2 ────────────────────────────────────────────────── */
 export async function deleteAudioFile(storagePath) {
   if (!storagePath) return;
 

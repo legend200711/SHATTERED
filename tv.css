@@ -18,7 +18,8 @@
 .tv-cabinet{display:grid;grid-template-columns:minmax(0,1fr) 148px;gap:16px;padding:20px;border-radius:16px;background:var(--wood);border:2px solid #351a09;box-shadow:inset 0 2px #ffd9a055,inset 0 -8px 18px #0008,0 22px 45px #000a;scroll-margin:90px}
 .tv-bezel{align-self:center;padding:18px;border-radius:26px;background:linear-gradient(145deg,#2e2925,#0c0a09);box-shadow:inset 0 0 0 2px #000,inset 0 3px 8px #ffffff22}
 .tv-tube{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0b0d0c;border-radius:9% / 11%;box-shadow:0 0 0 5px #050505;outline-offset:8px}
-.tv-tube canvas{display:block;width:100%;height:100%;transform:scale(1,.004);opacity:0;filter:brightness(5);transition:transform .22s ease-in,opacity .18s .2s,filter .22s}
+.tv-tube video{position:absolute;inset:0;width:100%;height:100%;opacity:.01;pointer-events:none}
+.tv-tube canvas{position:relative;display:block;width:100%;height:100%;transform:scale(1,.004);opacity:0;filter:brightness(5);transition:transform .22s ease-in,opacity .18s .2s,filter .22s}
 .tv-is-on .tv-tube canvas{transform:none;opacity:1;filter:contrast(1.06) saturate(1.12);transition:transform .28s ease-out,opacity .05s,filter .5s}
 .tv-is-on .tv-tube{box-shadow:0 0 0 5px #050505,0 0 40px #8fc8ff3a}
 .tv-glass{position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:

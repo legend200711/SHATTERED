@@ -3,6 +3,10 @@
  *
  * Handles:
  *   POST /api/upload           — authenticated audio upload → R2
+ *   POST /api/video/start      — authenticated: begin a chunked video upload
+ *   PUT  /api/video/part       — authenticated: store one chunk
+ *   POST /api/video/finish     — authenticated: assemble the chunks
+ *   POST /api/video/abort      — authenticated: throw the chunks away
  *   DELETE /api/track/:trackId — authenticated full track delete: R2 + Firestore
  *   DELETE /api/media/:key     — authenticated R2-only delete (owner only)
  *   GET  /api/media/:key       — public audio streaming with Range support
@@ -26,6 +30,10 @@ const ALLOWED_AUDIO_MIME = new Set([
   "audio/mp4", "audio/x-m4a", "audio/aac", "audio/webm",
 ]);
 
+const MAX_VIDEO_BYTES = 500 * 1024 * 1024; // 500 MB
+const VIDEO_PART_BYTES = 10 * 1024 * 1024; // R2 needs equal parts of at least 5 MB
+const VIDEO_TYPES = { mp4: "video/mp4", webm: "video/webm", mov: "video/quicktime" };
+
 /* ── CORS headers ─────────────────────────────────────────────────────────── */
 function corsHeaders(origin) {
   const allowed = [
@@ -39,7 +47,7 @@ function corsHeaders(origin) {
   const ao = allowed.includes(origin) ? origin : allowed[0];
   return {
     "Access-Control-Allow-Origin":  ao,
-    "Access-Control-Allow-Methods": "GET, POST, DELETE, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Track-Id, X-Owner-Uid, X-Content-Type",
     "Access-Control-Max-Age":       "86400",
   };
@@ -223,6 +231,76 @@ async function handleUpload(request, env, origin) {
   return json({ url, storagePath: key }, 200, origin);
 }
 
+/* ── /api/video/* — chunked video upload ─────────────────────────────────── */
+/**
+ * Videos are too large for one request, so the browser sends equal chunks into
+ * an R2 multipart upload. The storage key is always rebuilt from the verified
+ * token's UID, so a caller can only ever touch their own files. Uploads that
+ * are never finished are discarded by R2 after 7 days.
+ */
+async function handleVideo(request, env, origin, action, url) {
+  let ownerUid;
+  try {
+    ownerUid = (await requireAuth(request, env)).sub;
+  } catch (err) {
+    return json({ error: err.message }, err.status || 401, origin);
+  }
+
+  let body = {};
+  if (action === "part") {
+    body = Object.fromEntries(url.searchParams);
+  } else {
+    try { body = (await request.json()) || {}; } catch (_) { return json({ error: "Invalid request" }, 400, origin); }
+  }
+  const { trackId, ext, uploadId } = body;
+  if (!/^[\w-]{6,64}$/.test(trackId || "")) return json({ error: "Invalid track ID" }, 400, origin);
+  if (!Object.hasOwn(VIDEO_TYPES, ext || "")) return json({ error: "Video type not supported. Use MP4, WebM or MOV." }, 415, origin);
+  const key = `video/${ownerUid}/${trackId}.${ext}`;
+
+  try {
+    if (action === "start") {
+      const size = Number(body.size);
+      if (!(size > 0)) return json({ error: "Missing file size" }, 400, origin);
+      if (size > MAX_VIDEO_BYTES) return json({ error: "Video is too large. Maximum is 500 MB." }, 413, origin);
+      const up = await env.BUCKET.createMultipartUpload(key, {
+        httpMetadata: { contentType: VIDEO_TYPES[ext] },
+        customMetadata: { ownerUid, trackId },
+      });
+      return json({ uploadId: up.uploadId, partSize: VIDEO_PART_BYTES }, 200, origin);
+    }
+
+    if (!uploadId) return json({ error: "Missing upload ID" }, 400, origin);
+    const up = env.BUCKET.resumeMultipartUpload(key, uploadId);
+
+    if (action === "part") {
+      const n = Number(body.n), length = Number(request.headers.get("Content-Length"));
+      if (!Number.isInteger(n) || n < 1 || n > Math.ceil(MAX_VIDEO_BYTES / VIDEO_PART_BYTES)) return json({ error: "Invalid chunk number" }, 400, origin);
+      if (!(length > 0) || length > VIDEO_PART_BYTES) return json({ error: "Invalid chunk size" }, 413, origin);
+      const part = await up.uploadPart(n, request.body);
+      return json({ partNumber: part.partNumber, etag: part.etag }, 200, origin);
+    }
+    if (action === "finish") {
+      if (!Array.isArray(body.parts) || !body.parts.length) return json({ error: "Missing chunks" }, 400, origin);
+      await up.complete(body.parts.map(p => ({ partNumber: Number(p.partNumber), etag: String(p.etag) })));
+      const base = env.BUCKET_PUBLIC_DOMAIN ? `https://${env.BUCKET_PUBLIC_DOMAIN}/${key}` : `${url.origin}/api/media/${encodeURIComponent(key)}`;
+      return json({ url: base, storagePath: key }, 200, origin);
+    }
+    if (action === "abort") {
+      await up.abort();
+      return json({ aborted: true }, 200, origin);
+    }
+    return json({ error: "Not found" }, 404, origin);
+  } catch (err) {
+    console.error(`Video ${action} error:`, err);
+    return json({ error: "Storage error: " + err.message }, 502, origin);
+  }
+}
+
+/** True when a stored file belongs to this user (audio/{uid}/… or video/{uid}/…). */
+function ownsKey(key, uid) {
+  return key.startsWith(`audio/${uid}/`) || key.startsWith(`video/${uid}/`);
+}
+
 /* ── DELETE /api/track/:trackId ────────────────────────────────────────────── */
 /**
  * Full track deletion: verifies auth, looks up the track in Firestore to
@@ -299,7 +377,10 @@ async function handleDeleteTrack(request, env, origin, trackId) {
   let r2Deleted   = false;
   let r2Error     = null;
 
-  if (storagePath) {
+  if (storagePath && !ownsKey(storagePath, callerUid)) {
+    // storagePath is written by the client, so never delete outside the caller's folder
+    r2Error = "File is not in your storage folder";
+  } else if (storagePath) {
     try {
       await env.BUCKET.delete(storagePath);
       r2Deleted = true;
@@ -362,9 +443,9 @@ async function handleDelete(request, env, origin, key) {
     return json({ error: err.message }, err.status || 401, origin);
   }
 
-  // Ownership check: key must start with audio/{ownerUid}/
+  // Ownership check: the file must be in the caller's own folder
   const ownerUid = payload.sub;
-  if (!key.startsWith(`audio/${ownerUid}/`)) {
+  if (!ownsKey(key, ownerUid)) {
     return json({ error: "Forbidden: you do not own this file" }, 403, origin);
   }
 
@@ -453,6 +534,11 @@ export default {
     // API routes
     if (path === "/api/upload" && method === "POST") {
       return handleUpload(request, env, origin);
+    }
+
+    const video = /^\/api\/video\/(start|part|finish|abort)$/.exec(path);
+    if (video && method === (video[1] === "part" ? "PUT" : "POST")) {
+      return handleVideo(request, env, origin, video[1], url);
     }
 
     // Full track delete (R2 + Firestore): DELETE /api/track/:trackId

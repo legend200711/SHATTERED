@@ -18,16 +18,18 @@ const DUR_KEY = "shattered-tv-durations";
 const PREF_KEY = "shattered-tv-prefs";
 const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 
-const newest = list => [...list].sort((a, b) => stamp(b) - stamp(a)).slice(0, 10);
-const byOrigin = re => list => list.filter(t => re.test(t.origin || ""));
+export const isVideo = t => t?.mediaType === "video";
+const songs = list => list.filter(t => !isVideo(t));
+const newest = list => [...songs(list)].sort((a, b) => stamp(b) - stamp(a)).slice(0, 10);
+const byOrigin = re => list => songs(list).filter(t => re.test(t.origin || ""));
 
 export const CHANNELS = [
   { n: 2,  name: "TV GUIDE",        kind: "guide" },
-  { n: 3,  name: "SHATTERED MUSIC", kind: "music", pick: list => list },
+  { n: 3,  name: "SHATTERED MUSIC", kind: "music", pick: songs },
   { n: 4,  name: "FRESH TAPES",     kind: "music", pick: newest },
   { n: 5,  name: "A.I. AFTER DARK", kind: "music", pick: byOrigin(/^AI-/i) },
   { n: 6,  name: "HUMAN TOUCH",     kind: "music", pick: byOrigin(/^Human/i) },
-  { n: 9,  name: "MUSIC VIDEOS",    kind: "soon" },
+  { n: 9,  name: "MUSIC VIDEOS",    kind: "music", pick: list => list.filter(isVideo), empty: "No videos yet. Upload the first one!" },
   { n: 13, name: "TEST PATTERN",    kind: "bars" },
 ];
 
@@ -65,15 +67,29 @@ export function scheduleAt(items, seconds, offset = 0) {
 }
 
 /** Read the length of a playable URL in whole seconds; null if unreadable. */
-export function probeDuration(src, timeout = 12000) {
+export function probeDuration(src, video = false, timeout = 12000) {
   return new Promise(resolve => {
-    const a = new Audio();
+    const a = document.createElement(video ? "video" : "audio");
     const done = v => { clearTimeout(timer); a.onloadedmetadata = a.onerror = null; a.removeAttribute("src"); a.load(); resolve(v); };
     const timer = setTimeout(() => done(null), timeout);
     a.preload = "metadata";
     a.onloadedmetadata = () => done(Number.isFinite(a.duration) && a.duration >= 1 ? Math.round(a.duration) : null);
     a.onerror = () => done(null);
     a.src = src;
+  });
+}
+
+/** Can this browser actually show the picture? Returns { width, durationSec } or null. */
+export function probeVideo(src, timeout = 20000) {
+  return new Promise(resolve => {
+    const v = document.createElement("video");
+    const done = r => { clearTimeout(timer); v.onloadeddata = v.onerror = null; v.removeAttribute("src"); v.load(); resolve(r); };
+    const timer = setTimeout(() => done(null), timeout);
+    v.muted = true; v.playsInline = true; v.preload = "auto";
+    v.onloadeddata = () => done(v.videoWidth ? { width: v.videoWidth, durationSec: Number.isFinite(v.duration) && v.duration >= 1 ? Math.round(v.duration) : null } : null);
+    v.onerror = () => done(null);
+    v.src = src;
+    v.play().catch(() => {});       // iPhones only decode a frame once playback is requested
   });
 }
 
@@ -87,6 +103,7 @@ function markup() {
       <div class="tv-cabinet">
         <div class="tv-bezel">
           <div class="tv-tube" id="tvTube" tabindex="0" role="group" aria-label="Television screen. Use the up and down arrow keys to change channel.">
+            <video id="tvVideo" playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
             <canvas id="tvCanvas" width="${W}" height="${H}" aria-hidden="true"></canvas>
             <div class="tv-glass" aria-hidden="true"></div>
             <button type="button" class="tv-on" data-tv="power"><b>⏻</b>Turn on the TV</button>
@@ -132,9 +149,11 @@ function markup() {
 }
 
 // ── The set ──────────────────────────────────────────────────────────────────
-export function createTV({ root, audio, getTracks, getLyrics, getPosts, getCollabs, srcOf, toast, onState }) {
+export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPosts, getCollabs, srcOf, toast, onState, onProgress }) {
   root.innerHTML = markup();
   const $ = s => root.querySelector(s);
+  const videoPlayer = $("#tvVideo"), players = [songPlayer, videoPlayer];
+  let audio = songPlayer;          // whichever player holds the current song or video
   const canvas = $("#tvCanvas"), g = canvas.getContext("2d");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
   const prefs = readStore(PREF_KEY);
@@ -170,7 +189,7 @@ export function createTV({ root, audio, getTracks, getLyrics, getPosts, getColla
     const todo = getTracks().filter(t => !durOf(t) && srcOf(t));
     const worker = async () => {
       for (let t; (t = todo.shift()) && run === warmRun;) {
-        const d = await probeDuration(srcOf(t));
+        const d = await probeDuration(srcOf(t), isVideo(t));
         if (d) durations[t.id] = d;
       }
     };
@@ -182,14 +201,16 @@ export function createTV({ root, audio, getTracks, getLyrics, getPosts, getColla
   }
 
   // ── Audio ──────────────────────────────────────────────────────────────────
-  function applyVolume() { audio.volume = vol / 10; audio.muted = muted || vol === 0; }
+  function applyVolume() { for (const p of players) { p.volume = vol / 10; p.muted = muted || vol === 0; } }
   function silence() {
-    gen++; cur = null; audio.pause();
-    if (audio.hasAttribute("src")) { audio.removeAttribute("src"); audio.load(); }
+    gen++; cur = null;
+    for (const p of players) { p.pause(); if (p.hasAttribute("src")) { p.removeAttribute("src"); p.load(); } }
   }
   function load(track, startAt, autoplay = true) {
     const src = srcOf(track);
     if (!src) { toast("Audio is not yet available for streaming. The owner may still be uploading."); return false; }
+    const next = isVideo(track) ? videoPlayer : songPlayer;
+    if (next !== audio) { silence(); audio = next; }
     const mine = ++gen;
     cur = track;
     audio.src = src;
@@ -212,7 +233,9 @@ export function createTV({ root, audio, getTracks, getLyrics, getPosts, getColla
       announce();
     });
   }
-  audio.addEventListener("error", () => {
+  /** Listen on both players, but only react to the one in use. */
+  const listen = (ev, fn) => players.forEach(p => p.addEventListener(ev, () => { if (p === audio) fn(); }));
+  listen("error", () => {
     if (!cur || !audio.hasAttribute("src")) return;
     const code = audio.error?.code, failed = cur;
     console.error(`[SHATTERED TV] Audio error for "${failed.title}": code=${code} ${audio.error?.message || ""}`);
@@ -224,12 +247,13 @@ export function createTV({ root, audio, getTracks, getLyrics, getPosts, getColla
       : "Playback could not start. Try the tape again.");
     announce();
   });
-  audio.addEventListener("ended", () => {
+  listen("ended", () => {
     if (!cur) return;
     if (mode === "vcr") { tapePos = audio.duration || durOf(tape); deck = "rew"; showOSD("AUTO REWIND"); }
     announce();
   });
-  ["play", "pause", "loadedmetadata"].forEach(ev => audio.addEventListener(ev, () => emit()));
+  ["play", "pause", "loadedmetadata"].forEach(ev => listen(ev, () => emit()));
+  ["timeupdate", "loadedmetadata"].forEach(ev => listen(ev, () => onProgress(audio.currentTime, audio.duration)));
 
   // Sound effects are synthesised, so there is nothing to download.
   let ac = null;
@@ -267,8 +291,8 @@ export function createTV({ root, audio, getTracks, getLyrics, getPosts, getColla
   function powerOn() {
     if (power) return;
     power = true; bad.clear();
-    // Unlock the shared <audio> element while we are inside the user's tap.
-    audio.src = SILENT_WAV; audio.play().catch(() => {});
+    // Unlock both players while we are inside the user's tap.
+    for (const p of players) { p.src = SILENT_WAV; p.play().catch(() => {}); }
     sfx("clunk"); warmUp();
   }
   function powerOff() {
@@ -446,8 +470,8 @@ export function createTV({ root, audio, getTracks, getLyrics, getPosts, getColla
   function renderShelf() {
     const list = getTracks();
     $("#tapeRow").innerHTML = list.length
-      ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play tape: ${esc(t.title)} by ${esc(t.artist)}"><span class="tape-label"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em aria-hidden="true">VHS</em></button>`).join("")
-      : `<div class="empty-state"><b>The shelf is empty.</b>Upload a song and it becomes the first tape.</div>`;
+      ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play ${isVideo(t) ? "video " : ""}tape: ${esc(t.title)} by ${esc(t.artist)}"><span class="tape-label"><b>${esc(t.title)}</b><small>${esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em aria-hidden="true">${isVideo(t) ? "VIDEO" : "VHS"}</em></button>`).join("")
+      : `<div class="empty-state"><b>The shelf is empty.</b>Upload a song or video and it becomes the first tape.</div>`;
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────────
@@ -545,11 +569,27 @@ export function createTV({ root, audio, getTracks, getLyrics, getPosts, getColla
       for (const x of [230, 410]) { g.save(); g.translate(x, 245); g.rotate(t * 2); g.fillStyle = "#f3e7cf"; g.beginPath(); g.arc(0, 0, 40, 0, 7); g.fill(); g.fillStyle = "#1c120b"; for (let i = 0; i < 6; i++) { g.rotate(Math.PI / 3); g.fillRect(-5, 16, 10, 18); } g.restore(); }
     },
   ];
+  // Last good picture, held on screen while the player seeks or buffers
+  const held = document.createElement("canvas"); held.width = W; held.height = H;
+  const hg = held.getContext("2d");
+  let heldFor = null;
+  function drawVideo(track) {
+    const v = videoPlayer;
+    if (v.readyState >= 2 && v.videoWidth) {
+      const k = Math.min(W / v.videoWidth, H / v.videoHeight), w = v.videoWidth * k, h = v.videoHeight * k;
+      hg.fillStyle = "#000"; hg.fillRect(0, 0, W, H);
+      hg.drawImage(v, (W - w) / 2, (H - h) / 2, w, h);   // letterboxed, like a real set
+      heldFor = track.id;
+    }
+    if (heldFor === track.id) g.drawImage(held, 0, 0);
+    else { fill("#000"); text("LOADING…", W / 2, 215, 44, "#7dff8a", "center"); }
+  }
   function drawSong(track, t) {
-    scenes[hash(track.id) % scenes.length](calm.matches ? 4 : t);
+    if (isVideo(track)) drawVideo(track);
+    else scenes[hash(track.id) % scenes.length](calm.matches ? 4 : t);
     const left = (durOf(track) || audio.duration || 1e9) - t;
     if (t < 12 || left < 9 || mode === "tv" && performance.now() < osdUntil + 4000) {
-      text(fit(`"${track.title}"`, 36, 560), 36, 366, 36); text(fit(track.artist, 28, 560), 36, 400, 28); text("SHATTERED MUSIC", 36, 428, 24, "#ffd34d");
+      text(fit(`"${track.title}"`, 36, 560), 36, 366, 36); text(fit(track.artist, 28, 560), 36, 400, 28); text(isVideo(track) ? "MUSIC VIDEO" : "SHATTERED MUSIC", 36, 428, 24, "#ffd34d");
     }
   }
   function drawBreak(air) {
@@ -580,7 +620,6 @@ export function createTV({ root, audio, getTracks, getLyrics, getPosts, getColla
     if (c.kind === "guide") return "You are here";
     if (c.kind === "lyrics") return getLyrics().length ? "Words on screen" : "Off air";
     if (c.kind === "board") return getPosts().length + getCollabs().length ? "Community news" : "Off air";
-    if (c.kind === "soon") return "Coming soon";
     if (c.kind === "bars") return "Color bars";
     if (!ready) return "Warming up…";
     const a = onAir(c); return !a ? "Off air" : a.bumper ? `Next: ${a.next.title}` : a.track.title;
@@ -606,6 +645,8 @@ export function createTV({ root, audio, getTracks, getLyrics, getPosts, getColla
       tapePos += (deck === "rew" ? -1 : 1) * dt * 25;
       if (tapePos <= 0 || tapePos >= end) { tapePos = Math.min(end, Math.max(0, tapePos)); deck = "stop"; sfx("clunk"); showOSD("STOP ■"); announce(); }
     }
+    // Scan the picture while a video tape is winding
+    if (isVideo(tape) && cur?.id === tape.id && (deck === "rew" || deck === "ff") && !audio.seeking && Math.abs(audio.currentTime - tapePos) > 4) audio.currentTime = tapePos;
     if (!tape || deck === "stop") {
       fill("#1026b8"); if (!tape) text("INSERT TAPE", W / 2, 200, 64, "#fff", "center"); else text("■ STOP", 40, 34, 44);
     } else {
@@ -636,12 +677,11 @@ export function createTV({ root, audio, getTracks, getLyrics, getPosts, getColla
       else if (c.kind === "guide") drawGuide();
       else if (c.kind === "lyrics") drawLyrics();
       else if (c.kind === "board") drawBoard();
-      else if (c.kind === "soon") drawBars("COMING SOON", "Music videos are on the way");
       else if (c.kind === "bars") drawBars();
       else if (cur && !audio.ended) drawSong(cur, audio.currentTime);
       else if (!ready) { fill("#050505"); text("WARMING UP…", W / 2, 215, 44, "#7dff8a", "center"); }
       else if (air) drawBreak(air);
-      else drawBars("OFF THE AIR", "No songs on this channel yet");
+      else drawBars("OFF THE AIR", c.empty || "No songs on this channel yet");
       if (c && c.kind !== "guide") { g.globalAlpha = .55; text("S/", W - 36, 425, 40, "#fff", "right"); g.globalAlpha = 1; }
     }
     if (now >= staticUntil && now < rollUntil && !calm.matches) {           // picture settles with a vertical roll

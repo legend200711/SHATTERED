@@ -17,10 +17,11 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 | 4 | FRESH TAPES — the 10 newest |
 | 5 | A.I. AFTER DARK — AI-assisted and AI-generated tracks |
 | 6 | HUMAN TOUCH — human-made tracks |
-| 9 | MUSIC VIDEOS — coming soon (needs video uploads) |
+| 9 | MUSIC VIDEOS — uploaded videos |
 | 13 | Test pattern |
 
 - Music channels follow the clock (UTC day), so viewers join the same song at about the same point. New uploads store `durationSec`; older tracks are measured in the browser.
+- Videos are `tracks` documents with `mediaType: "video"`. They upload in 10 MB chunks through `/api/video/*` in `worker.js` (max 500 MB), so the Worker must be deployed for video uploads to work.
 - Any track can be played on demand as a tape in the VCR.
 - `tv.js` / `tv.css` hold the TV, `retro.css` the site-wide theme. Channels are defined at the top of `tv.js`.
 - The site is served from both the repository root and `public/`; keep the two copies identical.
