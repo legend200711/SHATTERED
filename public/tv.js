@@ -240,8 +240,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     gen++; cur = null;
     for (const p of players) { p.pause(); if (p.hasAttribute("src")) { p.removeAttribute("src"); p.load(); } }
   }
-  function load(track, startAt, autoplay = true) {
-    const src = srcOf(track);
+  function load(track, startAt, autoplay = true, src = srcOf(track)) {
     if (!src) { toast("Audio is not yet available for streaming. The owner may still be uploading."); return false; }
     const next = isVideo(track) ? videoPlayer : songPlayer;
     if (next !== audio) { silence(); audio = next; }
@@ -269,10 +268,25 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
   }
   /** Listen on both players, but only react to the one in use. */
   const listen = (ev, fn) => players.forEach(p => p.addEventListener(ev, () => { if (p === audio) fn(); }));
+  /** Station shows have a second copy in another storage: carry on from there. */
+  function useBackup() {
+    const src = cur?.backupURL;
+    if (!src || audio.src === src) return false;
+    const at = deck === "play" || deck === "pause" ? audio.currentTime || tapePos : tapePos;
+    return load(cur, () => mode === "tv" ? onAir()?.at : at, mode === "tv" || deck === "play", src);
+  }
+  // A connection lost mid-show freezes the picture without any error. Ten seconds with nothing arriving counts as lost.
+  let frozen = 0;
+  const thaw = () => { clearTimeout(frozen); frozen = 0; };
+  const watch = () => { thaw(); const mine = gen; frozen = setTimeout(() => { if (mine === gen && !audio.paused && audio.readyState < 3) useBackup(); }, 10000); };
+  listen("waiting", watch);
+  listen("progress", () => { if (frozen) watch(); });
+  ["playing", "timeupdate", "pause", "emptied"].forEach(ev => listen(ev, () => { if (audio.readyState > 2 || audio.paused) thaw(); }));
   listen("error", () => {
     if (!cur || !audio.hasAttribute("src")) return;
     const code = audio.error?.code, failed = cur;
     console.error(`[SHATTERED TV] Audio error for "${failed.title}": code=${code} ${audio.error?.message || ""}`);
+    if (useBackup()) return;
     silence();
     if (mode === "tv") { bad.add(failed.id); flash(700); announce(); return; }
     deck = "stop";

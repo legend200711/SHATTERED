@@ -11,4 +11,4 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - If they gave no idea for the day, make up a new story that continues the last one.
 - Number them in order (season, episode) in `programs.js` with `kids: true`. They air only on channel 7, KIDS TV.
 - Phone numbers shown must be made up (555-01xx), and card creatures must be original drawings.
-- Episodes 1 and 2 of season 1 are out. The tools and upload steps are in `studio/README.md`; the files live in Cloudflare R2, not in this repository.
+- Episodes 1 and 2 of season 1 are out. The tools and upload steps are in `studio/README.md`; the files live in Cloudflare R2, with a second copy in Supabase, not in this repository.
