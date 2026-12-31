@@ -748,15 +748,19 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     for (const c of root.querySelectorAll(".dvd-case")) c.classList.toggle("in", c.dataset.key === disc);
   }
   function renderDiscs() {
-    const list = discs();
-    $("#discShelf").hidden = !list.length;
-    $("#discRow").innerHTML = list.map((d, i) => {
+    const cases = discCases();
+    $("#discShelf").hidden = !cases;
+    $("#discRow").innerHTML = cases;
+    markDisc();
+  }
+  /** One case per disc, for the shelf under the set and the DVD collection page. */
+  function discCases() {
+    return discs().map((d, i) => {
       const n = d.episodes.length, all = Math.max(n, getSeasonSize(d.key)), mins = Math.round(d.episodes.reduce((s, e) => s + durOf(e), 0) / 60);
       const count = !d.season ? "The whole movie" : all > n ? `${n} of ${all} episodes out so far` : n === 1 ? "1 episode so far" : `${n} episodes`;
       const mark = marks[d.key], at = mark && d.episodes.find(e => e.id === mark.id), going = at && (mark.at > 5 || at !== d.episodes[0]);
       return `<article class="dvd-case c${i % 5}" data-key="${esc(d.key)}"><i class="disc" aria-hidden="true"></i><div><h3>${esc(d.series)}</h3><p><b>${esc(d.part)}</b>${d.kids ? ' <span class="kids">KIDS SHOW</span>' : d.adult ? ' <span class="kids adult">FOR ADULTS</span>' : ""}</p><p>${count}${mins ? ` · ${mins} min` : ""}</p><button type="button" class="dvd-go" data-disc="${esc(d.key)}" aria-label="Play all of ${esc(d.series)}, ${esc(d.part)}, in order">▶ ${d.season ? "Play all" : "Play"}</button>${going ? `<button type="button" class="dvd-go more" data-disc="${esc(d.key)}" data-resume aria-label="Continue ${esc(d.series)}, ${esc(d.part)}, at ${at.season ? "episode " + at.episode : "the same spot"}">Continue${at.season ? ` Ep ${at.episode}` : ""}</button>` : ""}</div></article>`;
     }).join("");
-    markDisc();
   }
   const position = () => deck === "play" || deck === "pause" ? (cur ? audio.currentTime : tapePos) : tapePos;
 
@@ -1023,7 +1027,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   renderShelf(); renderDiscs(); announce();
 
   return {
-    insert, insertDisc, reveal, toggle, skip, seek, powerOff,
+    insert, insertDisc, discCases, reveal, toggle, skip, seek, powerOff,
     isTape: () => mode === "vcr",
     setVisible(v) { if (!v) exitFull(); visible = v; root.hidden = !v; },
     /** Call whenever tracks change. The song on screen is never interrupted. */
