@@ -14,7 +14,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The 30-second commercials for the show (`studio/ads/`, `ADS` in `programs.js`) air on every channel, also 11 and 12 (the owner's choice); the show itself does not.
 - Number them in order (season, episode) in `programs.js` with `kids: true`. They air only on channel 7, KIDS TV.
 - Phone numbers shown must be made up (555-01xx), and card creatures must be original drawings.
-- Season 1: episodes 1 and 2 are out, and the owner approved 3 to 12 (the four-week trip to Canada, `studio/trip/`), which come on by themselves from December 31, 2026 to January 7, 2027. The tools and upload steps are in `studio/README.md`; the files live in Cloudflare R2, with a second copy in Supabase a third in the owner's Google Drive (`studio/drive/`) and a fourth in their Dropbox (`studio/dropbox.js`), not in this repository. Put every new episode in Dropbox too.
+- Season 1: episodes 1 and 2 are out, and the owner approved 3 to 12 (the four-week trip to Canada, `studio/trip/`), which come on by themselves from December 31, 2026 to January 7, 2027. The tools and upload steps are in `studio/README.md`; the files live in Cloudflare R2, with a second copy in Supabase, a third in the owner's Google Drive (`studio/drive/`) and a fourth in their Dropbox (`studio/dropbox.js`), not in this repository. Put every new episode in Dropbox too.
 
 ## Battling Through the Odds
 
@@ -51,7 +51,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 
 - A spooky comedy with the characters from `characters/`: six friends get a free old TV station, and at 2:00 AM what is on the air comes out. The owner gave full power for one season of 10 episodes of 10 minutes, made from their ideas. It is its own show, never narrated, with no lost friend.
 - The owner asked for the intro first and approved it: it opens every episode.
-- It airs only on its own channel, 13 (the owner's choice; the test pattern moved to 14), not on KIDS TV. Episodes 1 to 3 ("Free TV Station", "Is It a Sandwich?", "The Ninjas Work for Me") are approved and on the air. Send each other finished episode to the owner; it airs only after their yes to that episode.
+- It airs only on its own channel, 13 (the owner's choice; the test pattern moved to 14), not on KIDS TV. Episodes 1 to 3 ("Free TV Station", "Is It a Sandwich?", "The Ninjas Work for Me") are approved and on the air. Episode 5, "Three Knocks", is approved too, but goes on only together with or after episode 4. Send each other finished episode to the owner; it airs only after their yes to that episode.
 
 ## The Man in the Woods
 
