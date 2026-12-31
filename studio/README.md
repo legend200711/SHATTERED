@@ -69,6 +69,7 @@ It is too big for one upload. Cut it into equal pieces and upload each like an e
     ./ticket.sh movie.mp4 lost-in-san-antonio 5                      # last: 5 is the number of pieces
     curl -X PUT -H "X-Ticket: $(cat ticket.txt)" https://shattered-pwa.nthntjrn.workers.dev/api/program/lost-in-san-antonio
 
+`HELD` in `worker.js` locks its file until it is released; "Watch it first" gets the owner a four-hour pass.
 `needsApproval: true` in `programs.js` keeps it hidden, also when the station list can't be loaded, until the owner
 presses Release in Station control. It is over the limit per file in Supabase; its second copy is in Neon, see below.
 
