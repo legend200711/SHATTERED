@@ -9,10 +9,10 @@ of about 10 minutes, then a movie. The story comes from the owner; the script of
 - Episode 2, "3 AM" (8:28): approved by the owner and on the air on channel 11.
 - Episode 3, "The Mirror" (6:37): script approved, finished, waiting for the owner's yes. Not on the air.
 - Scripts approved and next to be made: 4 "My Sister", 5 "Read, Not Answered", 6 "Green Heart", 10 "The First Song", 11 "Somebody Heard It",
-  12 "Still Fighting". 7 "Heartbreak", 8 "The Body Too" and 9 "The Empty Seat" have no script yet: they need the owner's own details.
+  12 "Still Fighting". 7 "Heartbreak" and 8 "The Body Too" have no script yet: they need the owner's own details. The old idea for 9 was dropped: the owner wants nothing about losing a friend, so 9 needs a new idea from them.
 - An earlier film with the same people, "Still Here", was turned down for its story. Never air it. It is in the git history.
 
-Rules: never show or describe self-harm, or how a friend died. No instant cure. Every episode has light moments too, starts with a heads-up card and
+Rules: never show or describe self-harm, or how someone died, and leave out losing a friend. No instant cure. Every episode has light moments too, starts with a heads-up card and
 ends with 988 (call or text, US), a real number on purpose. Real people get made-up names unless they said yes. What the owner marks "not for TV"
 stays out of the script and out of this repository.
 The songs the owner has published stay out of the show (their choice); it only uses music written for it. Every episode keeps the style of the first two.
