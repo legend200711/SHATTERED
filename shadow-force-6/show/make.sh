@@ -2,7 +2,7 @@
 # EP=01 ./make.sh [fast]   draws the episode in four parts side by side, joins them, adds the sound -> OUT/epNN/episodeNN.mp4
 # a part that stopped early stops everything here, so a broken picture can never slip through
 # (it draws from a copy, so the files here can be changed while it works)
-D=$(cd ${OUT:-out} && pwd)/ep$EP; export OUT=$(dirname $D); rm -rf $D/src; mkdir $D/src; cp -r *.js cast.json fonts sets ep $D/src/; mkdir -p $D/characters; cp ../characters/art.js $D/characters/; cd $D/src; P=$(node render.js json | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['len']/12);open('$D/title','w').write('Channel 13: '+d['title'])"); rm -f $D/bad $D/p*.mp4
+D=$(cd ${OUT:-out} && pwd)/ep$EP; export OUT=$(dirname $D); rm -rf $D/src; mkdir $D/src; cp -r *.js cast.json fonts sets ep $D/src/; cd $D/src; P=$(node render.js json | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['len']/12);open('$D/title','w').write('Shadow Force 6: '+d['title'])"); rm -f $D/bad $D/p*.mp4
 if [ -n "$1" ]; then export PRE=veryfast; fi
 seq 0 11 | xargs -P 4 -I{} sh -c "node render.js \$(python3 -c 'print(round({}*$P*24)/24,round(({}+1)*$P*24)/24)') $D/p{}.mp4 || echo part {} >> $D/bad"
 [ -f $D/bad ] && { echo "STOPPED: $(cat $D/bad)"; exit 1; }

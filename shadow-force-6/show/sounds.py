@@ -1,0 +1,283 @@
+"""Every sound of Shadow Force 6, made from numbers. S['door'] gives the sound; stereo or mono, 44100 a second."""
+import numpy as np
+from scipy.signal import butter,sosfilt,sosfiltfilt
+from band import SR,note,m,DR,flt
+rng=np.random.default_rng(3); T=lambda d:np.arange(int(d*SR))/SR; nz=lambda t:rng.normal(size=len(t)); band=lambda y,a,b:flt(y,[a,b],'band')
+def seq(*q):                                                 # (when, sound, loudness)
+    n=max(int(t*SR)+len(y) for t,y,g in q); o=np.zeros(n)
+    for t,y,g in q: i=int(t*SR); o[i:i+len(y)]+=y*g
+    return o
+def sweep(d,a,b,k=1): t=T(d); f=a*(b/a)**((t/d)**k); return np.sin(2*np.pi*np.cumsum(f)/SR)
+def wh(d,a,b,q=.5):                                          # wind passing by
+    t=T(d); y=nz(t); o=np.zeros(len(t)); L=24
+    for i in range(L): c=a*(b/a)**(i/L); w=np.exp(-((t/d*L-i)/2.2)**2); o+=flt(y,[c*.7,min(c*1.4,18000)],'band')*w
+    return o*np.sin(np.pi*np.clip(t/d,0,1))**q
+def thud(f=70,d=.3): t=T(d); return np.sin(2*np.pi*f*(t+.02*(1-np.exp(-t/.03))))*np.exp(-t/(d*.3))+band(nz(t),200,1200)*np.exp(-t/.015)*.4
+def click(f=2500,d=.03): t=T(d); return band(nz(t),f*.6,f*1.5)*np.exp(-t/(d*.2))
+def chord(i,ks,d,v,gap=0): return seq(*[(j*gap,note(i,m(k),d,v),.5) for j,k in enumerate(ks)])
+def creak(d,f=300): t=T(d); p=np.cumsum(f*(1+.5*np.sin(t*5)+.25*np.sin(t*23)))/SR; return band(np.sign(np.sin(2*np.pi*p*.13))*nz(t)*.5+np.sin(2*np.pi*p)*.3,250,2500)*np.sin(np.pi*t/d)*.5
+def hop(): return sweep(.22,260,820)*np.exp(-T(.22)/.09)
+S={}; D=lambda f:S.__setitem__(f.__name__.strip('_'),f())
+@D
+def paper(): t=T(.4); return band(nz(t),1800,8000)*(np.abs(np.sin(t*38))**3)*np.exp(-t/.18)*.5
+@D
+def doorslam(): return seq((0,thud(60,.5),1.3),(0,click(700,.15),1),(.09,thud(90,.2),.4))
+@D
+def clunk(): return seq((0,click(1300,.05),.9),(.03,thud(110,.2),.8),(.12,band(nz(T(.7)),110,130)*np.exp(-T(.7)/.3),.8))
+@D
+def plink(): return seq((0,note('vib',m('E5'),.3,.7),.4),(.13,note('vib',m('C5'),.3,.7),.4),(.26,note('vib',m('Ab4'),.6,.7),.45))
+@D
+def boxopen(): return seq((0,creak(.5,360),.6),(.45,thud(140,.2),.4),(.1,S['paper'],.5))
+@D
+def boing(): t=T(.45); return np.sin(2*np.pi*np.cumsum(190+150*np.sin(t*42)*np.exp(-t/.16)+260*t)/SR)*np.exp(-t/.16)*.6
+@D
+def peel(): return seq((0,wh(2.2,150,2600,.8),.9),(0,sweep(2.2,55,190,2)*np.sin(np.pi*T(2.2)/2.2),.5),(2,thud(48,.6),1.1))
+@D
+def run(): return seq(*[(i*.082+rng.uniform(0,.03),thud(110+rng.uniform(0,60),.1),.35) for i in range(22)])
+@D
+def poofbig(): return seq((0,wh(2.4,250,5000,.7),.8),*[(.25+i*.13,note('vib',m(k),1.4,.6),.34) for i,k in enumerate(['F4','A4','C5','E5','F5','A5','C6','E6','F6'])])
+@D
+def ding(): return np.sin(2*np.pi*2093*T(1.2))*np.exp(-T(1.2)/.3)*.35+np.sin(2*np.pi*4190*T(1.2))*np.exp(-T(1.2)/.12)*.14
+@D
+def whoosh(): return wh(.32,300,5200)*.9
+@D
+def clap(): return seq((0,click(1800,.05),1.6),(0,thud(300,.08),.6))
+@D
+def doorslow(): return seq((0,creak(1.3,190),.7),(.35,creak(.8,260),.3))
+@D
+def munch(): return seq(*[(i*.13,band(nz(T(.07)),900,4500)*np.exp(-T(.07)/.02),.5) for i in range(7)])
+def steps(d,run=0,v=.13):
+    k=.27 if run else .46; return seq(*[(i*k,thud(120+15*(i%2),.09),v) for i in range(max(1,int(d/k)))])
+# what a room sounds like when nobody talks
+def room(k,n):
+    t=np.arange(n)/SR; r=np.random.default_rng(5); w=r.normal(size=(n,2)); f=lambda a,b:np.stack([band(w[:,i],a,b) for i in(0,1)],1)
+    if k in('ext','road'):
+        y=f(120,700)*.05*(1+.5*np.sin(t*.5))[:,None]; c=np.zeros((n,2))
+        for q,(fr,rt,p) in enumerate([(4150,1.1,.2),(4600,.83,.8),(3850,1.37,.5)]): e=(np.sin(2*np.pi*t*rt+q)>.35)*(.5+.5*np.sin(2*np.pi*t*31)); x=np.sin(2*np.pi*fr*t)*e*.006; c+=np.stack([x*(1-p),x*p],1)
+        return y+c
+    if k=='control': return f(60,240)*.05+(np.sin(2*np.pi*120*t)*.004)[:,None]
+    if k=='storage': return f(300,3000)*.006
+    return f(60,320)*.045
+
+def sq(f,t): return np.sign(np.sin(2*np.pi*np.cumsum(np.broadcast_to(f,t.shape))/SR))
+def voicey(d,f,form,noise=.15,vib=4):                        # a throat: something between a note and a voice
+    t=T(d); ph=np.cumsum(np.interp(t,np.linspace(0,d,len(f)),f)*(1+.02*np.sin(2*np.pi*vib*t)))/SR; y=sum(np.sin(2*np.pi*ph*h)/h**.8 for h in range(1,14)); y=y+nz(t)*noise*4; return sum(band(y,c*.8,c*1.25)*g for c,g in form)*np.sin(np.pi*np.clip(t/d,0,1))**.5*.35
+def bell(k,d=1.6,g=.4): return note('vib',m(k),d,.7)*g
+def shimmer(d,up=1): return seq(*[(i*d/14,note('vib',m(['E5','F#5','G5','B5','D6','E6','F#6','G6'][i%8] if up else ['G6','E6','D6','B5','G5','E5','D5','B4'][i%8]),1,.4),.22) for i in range(14)])
+def many(f,n,d,v=.4): return seq(*[(rng.uniform(0,d),f(),v*rng.uniform(.4,1)) for _ in range(n)])
+def ha(f,n,d=.14): return seq(*[(i*d*1.15,voicey(d,[f*1.15,f*.92],[(750,1),(1200,.7),(2600,.3)],.25),.8*(1-i/n*.5)) for i in range(n)])
+@D
+def rainbed(): t=T(34); return (band(nz(t),900,9000)*.10+flt(nz(t),500)*.10)*np.interp(t,[0,.8,31,34],[0,1,1,0])*(1+.2*np.sin(t*.7))
+@D
+def thunder(): t=T(3.6); e=np.exp(-t/.9)+.7*np.exp(-((t-.5)/.25)**2)+.5*np.exp(-((t-1.2)/.4)**2); return flt(nz(t),160)*e*3.6+band(nz(t),200,3000)*np.exp(-t/.09)*.6
+@D
+def knock2(): return seq((0,thud(150,.2),1.1),(0,click(620,.05),.9),(.36,thud(150,.2),1.2),(.36,click(620,.05),1))
+@D
+def wetsteps(): return seq(*[(i*.6,thud(105,.12),.6) for i in range(6)],*[(i*.6+.05,band(nz(T(.16)),500,3200)*np.exp(-T(.16)/.05),.4) for i in range(6)])
+LUL=[(0,'E4'),(.8,'G4'),(1.2,'B4'),(2.0,'A4'),(2.8,'G4'),(3.2,'E4')]
+@D
+def hum(): return seq(*[(t,note('choir',m(k),.8,.5),.5) for t,k in LUL])
+@D
+def hum2(): return seq(*[(t*.8,note('choir',m(k)+12,.7,.5),.45) for t,k in LUL],*[(t*.8,note('vib',m(k)+12,.7,.4),.3) for t,k in LUL])
+@D
+def lowhum(): return seq(*[(t*1.3,note('choir',m(k)-12,1.2,.7),.8) for t,k in LUL])
+@D
+def pat(): return seq((0,thud(190,.1),.7),(0,band(nz(T(.1)),700,2600)*np.exp(-T(.1)/.02),.5))
+@D
+def hiss(): t=T(.95); return band(nz(t),2600,10500)*np.interp(t,[0,.05,.5,.95],[0,1,.7,0])*.5+voicey(.95,[330,260],[(900,.5),(2200,.4)],.3)*.35
+@D
+def click1(): return seq((0,click(2300,.05),1.4),(.02,thud(240,.08),.6))
+@D
+def boxroar(): t=T(3); return wh(3,120,2400,.6)*1.1+flt(nz(t),140)*np.sin(np.pi*t/3)**.6*3+seq((.2,note('choir',m('E3'),2.2,.9),.6),(.2,note('choir',m('F3'),2.2,.9),.5),(2.99,np.zeros(2),0))[:len(t)]
+@D
+def rushin(): return seq((0,wh(1.1,300,4200,.5),1.4),(1.0,thud(42,.9),1.8))
+@D
+def sparksup(): return seq(*[(.2+i*.15,bell(k,1.4,.5),1) for i,k in enumerate(['E5','G5','B5','D6','E6'])],(1.4,wh(1,900,7000),.5))
+@D
+def sparksfly(): return seq((0,shimmer(1.6),1),(.1,wh(1.6,900,6000),.35))
+@D
+def spark1(): return seq(*[(i*.21,bell(k,.9,.34),1) for i,k in enumerate(['B5','E6','D6','G6','F#6','B6','G6','E6'])])
+@D
+def wrap(): return seq((0,sweep(.35,300,1400)*np.exp(-T(.35)/.2),.35),(.3,chord('vib',['E5','B5','E6'],1.8,.8,.04),.8),(.3,thud(90,.3),.5))
+@D
+def woodfall(): return seq(*[(t,thud(f,.16),1.0) for t,f in((0,170),(.07,210),(.16,150),(.27,240),(.36,190),(.55,220))],*[(t,click(900,.04),.8) for t in(0,.08,.17,.28,.4,.57)])
+@D
+def mewsad(): return voicey(.9,[640,760,520],[(1100,1),(2300,.5)],.05)*.8
+@D
+def meow(): return voicey(.7,[560,860,700,480],[(950,1),(1900,.7),(3000,.3)],.05)*1.1
+@D
+def purr(): t=T(3); return band(nz(t)*(np.sin(2*np.pi*24*t)>0),70,420)*np.sin(np.pi*np.clip(t/3,0,1))**.5*.9
+@D
+def coo(): return seq(*[(t,voicey(d,[330,370,320],[(420,1),(700,.3)],.05,18),.8) for t,d in((0,.3),(.42,.6))])
+@D
+def paws(): return seq(*[(i*.2,thud(230,.05),.16) for i in range(12)])
+def bird(): f=rng.uniform(2600,4200); t=T(.13); return np.sin(2*np.pi*np.cumsum(f+700*np.sin(t*60))/SR)*np.sin(np.pi*t/.13)*.2
+@D
+def birds(): return seq(*[(a+i*.17,bird(),.8) for a in(.2,1.3,2.1,3.6,4.4) for i in range(3)])
+@D
+def birdshome(): return seq(*[(rng.uniform(0,4.5),band(nz(T(.4)),500,3000)*(np.sin(2*np.pi*11*T(.4))**2)*np.sin(np.pi*T(.4)/.4),.45) for _ in range(34)],(0,shimmer(4.5,1),.7),(2.6,shimmer(3,1),.6))
+@D
+def skateroll(): t=T(1.8); return band(nz(t)*(1+.6*(np.sin(2*np.pi*13*t)>.6)),220,1900)*np.interp(t,[0,.1,1.3,1.8],[0,1,.8,0])*.4
+@D
+def swoosh(): return wh(.4,600,5000)*.7
+@D
+def zip_(): return seq((0,wh(.42,700,9500),1),(0,sweep(.4,300,2400)*np.sin(np.pi*T(.4)/.4),.12))
+@D
+def crash(): return seq((0,thud(80,.35),1.4),*[(i*.03,click(700+i*260,.09),1.1) for i in range(6)],(.02,band(nz(T(.8)),300,2600)*np.exp(-T(.8)/.18),.8))
+@D
+def lockers(): return seq(*[(i*.075,seqc,1) for i,seqc in enumerate([click(900+i*70,.07)*1.1+np.pad(thud(170+i*12,.05),(0,0))[:int(.07*SR)] if False else click(900+i*70,.07)*1.2 for i in range(13)])],*[(i*.075+.02,band(nz(T(.35)),350,480)*np.exp(-T(.35)/.12),.5) for i in range(13)])
+@D
+def schoolbell(): t=T(1.7); return (np.sin(2*np.pi*1180*t)+.7*np.sin(2*np.pi*1770*t)+.4*np.sin(2*np.pi*2980*t))*(.55+.45*np.sign(np.sin(2*np.pi*17*t)))*np.minimum(1,(1.7-t)/.35)*.16
+def babble(d,n,lo=110,hi=260): return flt(many(lambda:voicey(rng.uniform(.12,.3),[f:=rng.uniform(lo,hi),f*rng.uniform(.8,1.2)],[(rng.uniform(400,800),1),(rng.uniform(1100,2000),.5)],.1),n,d,.16),2200)
+@D
+def hallcrowd(): return babble(4.5,60,180,330)
+@D
+def diner(): return seq((0,babble(9,110,110,300),.8),*[(rng.uniform(0,9),click(3400,.06),.12) for _ in range(14)])
+@D
+def crowd(): return seq((0,babble(12,170,110,320),.9),*[(rng.uniform(0,11),ha(rng.uniform(140,300),4),.12) for _ in range(8)])
+@D
+def giggle(): return ha(430,5,.1)*.5
+@D
+def laughs(): return seq((0,ha(300,7),.5),(.1,ha(165,6,.17),.55),(.05,ha(125,6,.19),.5))
+@D
+def laughs5(): return seq((0,ha(310,7),.45),(.12,ha(170,6,.17),.5),(.06,ha(122,6,.19),.5),(.3,ha(270,6),.4),(.5,ha(185,4,.18),.35))
+@D
+def groans(): return seq((0,voicey(.9,[210,240,150],[(600,1),(1000,.5)],.1),.5),(.08,voicey(1,[330,360,240],[(700,1),(1200,.5)],.1),.45),(.04,voicey(.9,[130,145,95],[(550,1),(900,.5)],.1),.6))
+@D
+def yelp(): return seq((0,voicey(.35,[420,620,450],[(800,1),(1500,.6)],.1),.6),(.03,voicey(.32,[230,340,240],[(700,1),(1300,.6)],.1),.6))
+@D
+def sneeze(): return seq((0,band(nz(T(.35)),1500,6000)*np.linspace(0,1,len(T(.35)))**2,.35),(.42,band(nz(T(.45)),700,7000)*np.exp(-T(.45)/.09),1.3),(.42,voicey(.3,[260,170],[(700,1),(1500,.7)],.3),.9))
+@D
+def poofflour(): return seq((0,wh(.6,1400,300),.9),(0,flt(nz(T(.3)),500)*np.exp(-T(.3)/.06),1.2))
+@D
+def cricket(): t=T(1.8); return np.sin(2*np.pi*4300*t)*((np.sin(2*np.pi*t*1.7)>.1)*(np.sin(2*np.pi*31*t)>0))*.07
+@D
+def crickets(): t=T(9); return sum(np.sin(2*np.pi*f*t)*(np.sin(2*np.pi*t*r+q)>.35)*(np.sin(2*np.pi*31*t)>0)*.02 for f,r,q in((4150,1.1,0),(4600,.83,1),(3850,1.37,2)))*np.interp(t,[0,.6,8,9],[0,1,1,0])
+@D
+def slide(): t=T(.8); return band(nz(t),350,1500)*np.sin(np.pi*t/.8)*.45
+@D
+def flick(): return seq(*[(t,band(sq(120,T(d))*.4+nz(T(d))*.2,300,4000),.5) for t,d in((0,.08),(.2,.05),(.34,.2),(.8,.06))],(0,flt(nz(T(1.5)),200)*np.sin(np.pi*T(1.5)/1.5),1.1))
+@D
+def jukeslow():                                             # the record gets slower and lower and stops
+    N0=[('G4',0),('B4',.4),('D5',.8),('E5',1.2),('D5',1.6),('B4',2.0)]; a=seq(*[(t,note('org',m(k),.4,.7),.6) for k,t in N0]); t=T(3.2); sp=np.interp(t,[0,.6,3.2],[1,1,.05]); p=np.minimum(np.cumsum(sp),len(a)-2); return np.interp(p,np.arange(len(a)),a)*np.interp(t,[0,2.6,3.2],[1,.7,0])
+@D
+def fogwind(): t=T(4.6); return (band(nz(t),240,900)*(.6+.4*np.sin(t*1.9))*.5+flt(nz(t),160)*1.2+sweep(4.6,310,240)*.05*np.sin(t*2.3)**2)*np.sin(np.pi*np.clip(t/4.6,0,1))**.7
+@D
+def freeze(): return seq((0,shimmer(.9,0),.8),(0,band(nz(T(1.2)),4000,12000)*np.exp(-T(1.2)/.3),.3),(.05,note('choir',m('F3'),1.2,.7),.5))
+@D
+def tubanote(): t=T(2.3); f=np.interp(t,[0,.3,1.6,2.3],[60,58,55,43]); ph=np.cumsum(f*(1+.012*np.sin(2*np.pi*4*t)))/SR; return flt(sum(np.sin(2*np.pi*ph*h)/h**.9 for h in range(1,12)),700)*np.interp(t,[0,.06,1.8,2.3],[0,1,.7,0])*.7
+@D
+def thumpglass(): return seq((0,thud(120,.2),1.2),(0,band(nz(T(.4)),900,1300)*np.exp(-T(.4)/.09),.7),(.3,thud(130,.2),.8))
+@D
+def doorswing(): return seq(*[(i*.62,creak(.4,260-i*20),.7*(1-i/5)) for i in range(4)],*[(i*.62+.35,thud(140,.1),.4*(1-i/5)) for i in range(4)])
+@D
+def cloth(): t=T(.55); return band(nz(t),500,3600)*np.sin(np.pi*t/.55)*(.6+.4*np.sin(t*40))*.4
+def moan(): f=rng.uniform(90,190); return voicey(rng.uniform(1.4,2.4),[f,f*1.12,f*.8],[(420,1),(800,.5)],.25)
+@D
+def moans(): return flt(many(moan,11,4,.45),1800)
+@D
+def breath(): t=T(.9); return band(nz(t),500,2800)*np.sin(np.pi*t/.9)**1.5*.22
+@D
+def sniff(): return seq((0,band(nz(T(.22)),1200,5200)*np.sin(np.pi*T(.22)/.22),.4),(.34,band(nz(T(.3)),1200,5200)*np.sin(np.pi*T(.3)/.3),.45))
+@D
+def streamsnd(): t=T(26); return (band(nz(t),500,3500)*.07*(1+.4*np.sin(t*1.3)*np.sin(t*.7))+many(lambda:sweep(.07,rng.uniform(500,900),rng.uniform(900,1500))*np.sin(np.pi*T(.07)/.07)*.2,240,25.5,.3)[:len(t)].copy().__add__(0) if False else band(nz(t),500,3500)*.07*(1+.4*np.sin(t*1.3)*np.sin(t*.7)))*np.interp(t,[0,.6,24,26],[0,1,1,0])*1.6
+@D
+def count(): return seq(*[(i*.3,voicey(.12,[270,240],[(600,1),(2200,.4)],.35),.18) for i in range(4)])
+@D
+def mumble(): return seq(*[(i*.19,voicey(.14,[rng.uniform(230,290)]*2,[(rng.uniform(400,700),1),(rng.uniform(1300,2200),.4)],.15),.3) for i in range(9)])
+@D
+def logcrack(): return seq(*[(t,click(f,.07),1.3) for t,f in((0,900),(.05,600),(.3,1100),(.36,700))],(0,creak(.7,150),.8))
+@D
+def logbreak(): return seq((0,click(500,.2),2),(.02,thud(70,.4),1.4),(.05,click(900,.1),1.4),(.5,flt(nz(T(1.2)),1400)*np.exp(-T(1.2)/.3),1.4),(.5,band(nz(T(1.4)),700,6000)*np.exp(-T(1.4)/.45),.6))
+@D
+def catch(): return seq((0,cl:=S['cloth'],1),(0,thud(110,.2),.8))
+@D
+def fallgrass(): return seq(*[(i*.13,thud(100,.2),.7) for i in range(5)],*[(i*.13,band(nz(T(.2)),900,5000)*np.exp(-T(.2)/.06),.35) for i in range(5)])
+@D
+def windowbang(): return seq((0,thud(130,.25),1.2),(0,click(900,.08),1.2),(.02,wh(1.4,300,2600),.7),(.12,thud(150,.12),.5))
+@D
+def flameup(): return seq((0,wh(.9,150,900),.9),(.1,flt(nz(T(2)),700)*np.exp(-T(2)/.7),.5))
+@D
+def flame(): t=T(1.8); return seq((0,wh(.6,160,1800),1.3),(.05,thud(70,.5),.8),(.1,band(nz(t)*(1+.8*(rng.random(len(t))>.9995)),120,1500)*np.exp(-t/.7),.9))
+@D
+def flamering(): return seq((0,S['flame'],1),(.25,wh(1.4,200,2400),1),*[(.3+i*.12,bell(k,1,.3),1) for i,k in enumerate(['E5','G5','B5','E6','G6'])])
+@D
+def fogsizzle(): t=T(1.6); return band(nz(t),3000,11000)*np.exp(-t/.5)*.4
+@D
+def frog(): return seq(*[(a,band(sq(62+10*np.sin(T(.26)*20),T(.26))*(np.sin(2*np.pi*34*T(.26))>0),350,1800)*np.sin(np.pi*T(.26)/.26),.55) for a in(0,.4)])
+@D
+def sadhorn(): return seq(*[(i*.3,note('brass',m(k),.28 if i<2 else .8,.5),.55) for i,k in enumerate(['Bb4','A4','Ab4'])])
+@D
+def snore(): return seq(*[(i*1.5,band(sq(48+8*np.sin(T(.9)*9),T(.9))*.7+nz(T(.9))*.6,120,900)*np.sin(np.pi*T(.9)/.9),.5) for i in range(2)],*[(i*1.5+.95,band(nz(T(.45)),900,3500)*np.sin(np.pi*T(.45)/.45),.18) for i in range(2)])
+@D
+def rise(): return seq((0,wh(1.3,120,1700,.7),.8),(0,sweep(1.2,70,260,1.6)*np.sin(np.pi*T(1.2)/1.2),.5),(.9,note('choir',m('E4'),.8,.8),.45))
+@D
+def riseall(): return seq((0,S['rise'],1.4),(0,wh(1.8,200,5000),1.1),(0,thud(48,.9),1.6),(.1,chord('brass',['E3','B3','E4','G4'],1.4,.9),.7))
+@D
+def change(): return seq((0,wh(1.3,300,6500,.6),1),(0,shimmer(1.2),.9),(1.15,thud(55,.8),1.6),(1.15,DR['c'],.8),(1.2,chord('vib',['E5','B5','E6','G6'],1.6,.8,.03),.7))
+@D
+def charge(): t=T(2.4); return sweep(2.4,90,720,1.5)*np.linspace(0,1,len(t))**1.4*.35+sweep(2.4,180,1440,1.5)*np.linspace(0,1,len(t))**2*.18+wh(2.4,500,6000)*.5
+@D
+def hexon(): return seq(*[(i*.05,bell(k,.8,.34),1) for i,k in enumerate(['B4','E5','F#5','B5','E6','F#6'])],(0,sweep(.5,700,1400)*np.exp(-T(.5)/.2),.16))
+@D
+def gongdeep(): t=T(4); return sum(np.sin(2*np.pi*f*t*(1+.002*np.exp(-t*3)))*g*np.exp(-t/d) for f,g,d in((82,.5,1.6),(123,.35,1.2),(207,.3,.9),(330,.2,.7),(520,.12,.4)))*np.minimum(1,t/.02)
+@D
+def stompall(): return seq(*[(.1+i*.11,thud(65+i*5,.4),1.3) for i in range(5)],(.7,DR['c'],.6))
+@D
+def explode(): return seq((0,flt(nz(T(1.4)),900)*np.exp(-T(1.4)/.25),2.4),(0,thud(50,.7),1.6),*[(.1+rng.uniform(0,1),click(rng.uniform(2500,6000),.03),.5) for _ in range(22)])
+@D
+def lift(): t=T(1.6); return creak(1.6,90)*1.1+sweep(1.6,60,150)*np.sin(np.pi*t/1.6)*.5
+@D
+def sink(): return seq((0,sweep(.8,420,60)*np.exp(-T(.8)/.5),.5),(0,flt(wh(.9,900,150),1200),1))
+@D
+def sinkup(): return seq((0,sweep(.6,70,460)*np.sin(np.pi*T(.6)/.6),.45),(0,flt(wh(.7,150,1200),1600),.9))
+@D
+def boom(): return seq((0,thud(38,1.2),2.2),(0,flt(nz(T(1)),240)*np.exp(-T(1)/.2),2),(.02,sum(np.sin(2*np.pi*f*T(1.6))*np.exp(-T(1.6)/d)*g for f,d,g in((311,.4,.12),(467,.3,.09),(746,.2,.06))),1))
+@D
+def bigboom(): return seq((0,S['boom'],1.3),(.04,flt(nz(T(1.8)),500)*np.exp(-T(1.8)/.5),1.2),*[(.2+rng.uniform(0,.8),click(rng.uniform(500,1200),.06),.4) for _ in range(12)])
+@D
+def metalgroan(): t=T(1.9); f=np.interp(t,[0,.7,1.3,1.9],[104,122,96,84]); ph=np.cumsum(f)/SR; return band(sum(np.sin(2*np.pi*ph*h+np.sin(ph*3))/h**.6 for h in(1,2.76,3.9,5.4,7.1))+nz(t)*.15,90,2400)*np.sin(np.pi*t/1.9)**.7*(.7+.3*np.sin(t*37))*.42
+@D
+def clang(): t=T(2.6); return sum(np.sin(2*np.pi*f*t)*g*np.exp(-t/d) for f,g,d in((196,.5,.9),(523,.45,.8),(831,.35,.6),(1240,.3,.5),(1890,.2,.3),(2710,.15,.2)))*1.1+np.pad(thud(60,.6),(0,len(t)-int(.6*SR)))*1.4
+@D
+def scrape(): t=T(1.5); return band(nz(t)*(.6+.4*np.sin(2*np.pi*21*t)),250,2600)*np.sin(np.pi*t/1.5)*.8+creak(1.5,140)*.5
+@D
+def spin(): return seq(*[(i*.28,wh(.42,500+i*40,5200),.75) for i in range(16)])
+@D
+def softland(): return seq((0,thud(55,.8),1.1),(0,S['hexon'],1),(0,wh(.8,1200,200),.7))
+@D
+def heart(): return seq(*[(i*.85+j*.22,thud(52,.25),1.2-.35*j) for i in range(3) for j in(0,1)])
+@D
+def beam(): t=T(3.2); y=sum(np.sin(2*np.pi*f*t+2*np.sin(2*np.pi*7*t))*g for f,g in((164.8,.3),(247,.25),(329.6,.25),(494,.18),(659,.14),(988,.08))); return (y+band(nz(t),900,8000)*.25)*np.interp(t,[0,.12,2.7,3.2],[0,1,.9,0])*.8+np.pad(thud(44,1),(0,len(t)-SR))*1.6
+@D
+def shatter(): return seq((0,thud(42,1),2),(0,band(nz(T(2)),500,9000)*np.exp(-T(2)/.35),1),*[(rng.uniform(0,1.6),bell(k,1.2,.4),.6) for k in ['E6','B5','G6','D6','F#6','E5','B6','G5']*3])
+@D
+def lordscream(): return seq((0,wh(2.6,2600,160,.5),1.4),(0,voicey(2.4,[150,240,190,70],[(500,1),(900,.8),(2100,.3)],.9,9),1),(.1,note('choir',m('F3'),2,.9),.6),(.1,note('choir',m('E3'),2,.9),.6))
+@D
+def snapfog(): return seq((0,click(1200,.1),1.8),(0,S['zip'],1),(.05,shimmer(.6,0),.7))
+@D
+def screams(): return flt(many(lambda:voicey(.6,[f:=rng.uniform(420,760),f*1.3,f],[(900,1),(1700,.6)],.2),9,1.4,.4),1500)*.6
+@D
+def warmchime(): return seq(*[(i*.13,bell(k,1.8,.5),1) for i,k in enumerate(['G4','B4','D5','G5'])],(0,note('choir',m('G4'),1.4,.5),.3))
+@D
+def sixth(): return seq((0,bell('E5',2,.5),1),(.35,bell('G5',2,.5),1),(.7,bell('B5',2,.5),1),(1.4,bell('C6',3,.55),1),(1.4,note('choir',m('C4'),2.2,.6),.5))
+@D
+def pencil(): return seq(*[(i*.19+rng.uniform(0,.05),band(nz(T(.11)),2200,7000)*np.sin(np.pi*T(.11)/.11),.22) for i in range(20)])
+@D
+def switchoff(): return seq((0,click(1500,.05),1.5),(.02,thud(150,.12),.8))
+@D
+def boxclose(): return seq((0,creak(.4,300),.5),(.35,thud(95,.3),1.1),(.35,click(700,.08),1))
+@D
+def rattle(): return seq(*[(i*.07,click(900+200*(i%3),.04),.7) for i in range(9)],*[(i*.14,thud(170,.07),.5) for i in range(5)])
+@D
+def cutblack(): return seq((0,thud(40,1),1.6),(0,click(600,.1),.8))
+@D
+def logohit(): return seq((0,thud(45,1),1.6),(0,DR['c'],1),(0,wh(.5,3000,300),.5))
+def room(k,n):                                              # what a place sounds like when nobody talks
+    t=np.arange(n)/SR; w=np.random.default_rng(5).normal(size=(n,2)); f=lambda a,b:np.stack([band(w[:,i],a,b) for i in(0,1)],1)
+    if k in('square','street','alley','school','woods','front','stream','town'): return f(120,700)*.045*(1+.5*np.sin(t*.5))[:,None]
+    if k=='cabin': return f(60,320)*.03+f(900,5000)*.016*(np.random.default_rng(4).random(n)[:,None]>.9993)*6
+    if k=='trans': return f(60,200)*.0
+    return f(60,320)*.04
+def steps(d,run=0,v=.13):
+    k=.27 if run else .46; return seq(*[(i*k,thud(120+15*(i%2),.09),v) for i in range(max(1,int(d/k)))])

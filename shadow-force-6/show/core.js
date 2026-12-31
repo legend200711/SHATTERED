@@ -16,7 +16,7 @@ const S=(pts,c)=>{tr(pts);let a=1e9,b=1e9,d=-1e9,e=-1e9;for(const p of pts){cons
 const clip=(pts,f)=>{if(X.sil)return;X.g.save();tr(pts);X.g.clip();f();X.g.restore()};
 const E=(x,y,a,b,c,r=0)=>{const g=X.g;g.beginPath();g.ellipse(x,y,abs(a),abs(b),r,0,P*2);paintP(c,x-abs(a),y-abs(b),x+abs(a),y+abs(b))};
 const Ln=(p,w,c)=>{const g=X.g;g.strokeStyle=col(c);g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();p.forEach((q,i)=>i?(q.length===4?g.quadraticCurveTo(...q):q.length===6?g.bezierCurveTo(...q):g.lineTo(...q)):g.moveTo(...q));g.stroke()};
-const rr=(x,y,w,h,r,c)=>{const g=X.g;g.beginPath();g.roundRect(x,y,w,h,min(r,w/2,h/2));paintP(c,x,y,x+w,y+h)};
+const rr=(x,y,w,h,r,c)=>{const g=X.g;if(w<0){x+=w;w=-w}if(h<0){y+=h;h=-h}g.beginPath();g.roundRect(x,y,w,h,min(r,w/2,h/2));paintP(c,x,y,x+w,y+h)};
 const at=(x,y,s,f,r=0)=>{const g=X.g;g.save();g.translate(x,y);if(r)g.rotate(r);Array.isArray(s)?g.scale(...s):g.scale(s,s);f();g.restore()};
 const al=(a,f)=>{if(a<=0)return;const g=X.g,o=g.globalAlpha;g.globalAlpha=o*cl(a);f();g.globalAlpha=o};
 const add=f=>{const g=X.g,o=g.globalCompositeOperation;g.globalCompositeOperation='lighter';f();g.globalCompositeOperation=o};

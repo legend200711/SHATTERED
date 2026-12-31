@@ -16,7 +16,7 @@ const hand=(x,y,a,cl,c,s=1,fl=1)=>at(x,y,()=>{const D=(d,f=c.skin,w=2.6)=>fill(d
  else if(cl===4){for(const[q,l,r]of[[-16,58,-.34],[-6,70,-.1],[5,70,.12],[15,60,.34]])at(q,32,()=>D(`M-6 -4L-5 ${l-34}Q0 ${l-26} 5 ${l-34}L6 -4Z`,c.skin,2.2),1,-r);D('M-16-8C-24 14-26 28-20 44C-10 54 10 54 20 44C26 28 22 10 15-8Z');D('M14 6C30 6 42 14 46 24C44 34 34 32 24 28Z',c.skin,2.2)} // open, fingers apart
  else{D('M-15-8C-22 14-24 30-18 44C-10 56 10 56 18 44C25 28 20 10 14-8Z');D('M14 4C28 10 32 24 24 36C18 38 14 30 13 22Z',c.skin,2.4);
   if(cl<.5)for(const[q,l]of[[-14,62],[-5,69],[5,68],[13,60]])D(`M${q-5} 40L${q-4} ${l}Q${q} ${l+7} ${q+4} ${l}L${q+5} 40Z`,c.skin,2.2);else for(const q of[-8,1,10])pen(`M${q} 32L${q+1} 49`,c.shade,2)}},s*fl,a,s);
-const wash=(P,x,y,w,h,c)=>clip(P,()=>{K.g.fillStyle=c;K.g.fillRect(x,y,w,h)});
+const wash=(P,x,y,w,h,c)=>clip(P,()=>{K.g.fillStyle=Tn(c);K.g.fillRect(x,y,w,h)});
 
 const Tn=c=>K.tone&&typeof c==='string'?K.tone(c):c;
 function human(o){const g=K.g,who=o.who,c0=L[who].top?0:(L[who].top=L[who].knit,L[who].top2=L[who].knit2,L[who].top3=lit(L[who].knit,.2)),c=L[who],f=fem(who),s=o.s||.42,kid=o.kid||c.kid||0,wear=o.wear||WEAR[who]||'sweater',jk=wear==='jacket'?1:0,NV=c.top,wd=c.w||1,arm=o.arm,top=o.topc||TOP(who),trim=c.trim||drk(c.top,.3),tn=o.turn||0,e=o.e||{};
@@ -30,7 +30,7 @@ function human(o){const g=K.g,who=o.who,c0=L[who].top?0:(L[who].top=L[who].knit,
  const drawLeg=i=>{const sd=i?1:-1,F=(i?leg.r:leg.l)||[sd*(f?44:54),0],hipX=hx+sd*(f?34:42),hipY=-ph,ax=F[0],ay=-ANK-(F[1]||0);
   let q;if(sit){const dir=o.sitDir||0,kx=dir?hx+dir*(150+(i?dir*14:-dir*14)):hx+sd*(o.apart||74),ky=hipY+(dir?-6:26),fx=dir?kx+dir*(leg.kick||0)-dir*(o.tuck||0):kx+sd*4+(F[2]||0),fy=-ANK-(o.lift||0);
     const sh=tube([kx,ky],[lerp(kx,fx,.5),lerp(ky,fy,.5)],[fx,fy],LW*.92,LW*.8,LW*.66),th=tube([hipX,hipY],[lerp(hipX,kx,.55),lerp(hipY,ky,.4)-6],[kx,ky],LW*1.16,LW*1.12,LW*.98);
-    foot(fx,fy,dir||(o.toe?o.toe:sd),0,dir?1:.72);fill(sh,pants,3,INK);wash(sh,kx-(sd>0?0:LW),ky,LW,400,al(pants2,.55));fill(th,pants,3,INK);clip(th,()=>{K.g.fillStyle=al(pants2,.5);K.g.fillRect(hipX-200,max(hipY,ky)+LW*.12,400,200)});pen(`M${kx-LW*.34} ${ky+LW*.3}Q${kx} ${ky+LW*.52} ${kx+LW*.34} ${ky+LW*.26}`,pants2,3);if(o.legFx)o.legFx([hipX,hipY],[kx,ky],[fx,fy],LW,sd);return}
+    foot(fx,fy,dir||(o.toe?o.toe:sd),0,dir?1:.72);fill(sh,pants,3,INK);wash(sh,kx-(sd>0?0:LW),ky,LW,400,al(pants2,.55));fill(th,pants,3,INK);clip(th,()=>{K.g.fillStyle=Tn(al(pants2,.5));K.g.fillRect(hipX-200,max(hipY,ky)+LW*.12,400,200)});pen(`M${kx-LW*.34} ${ky+LW*.3}Q${kx} ${ky+LW*.52} ${kx+LW*.34} ${ky+LW*.26}`,pants2,3);if(o.legFx)o.legFx([hipX,hipY],[kx,ky],[fx,fy],LW,sd);return}
   q=joint(hipX,hipY,ax,ay,LEG,LEG,(i?leg.rb:leg.lb)??(o.dir?-o.dir:sd*-1));
   const T=tube([hipX,hipY],q.j,q.e,LW*1.12,LW*.9,LW*.66,.74),fd=(i?leg.rd:leg.ld)||o.dir||sd;foot(q.e[0],q.e[1],fd,(i?leg.ra:leg.la)||0,o.dir||leg.side?1:.78);fill(T,pants,3,INK);
   clip(T,()=>{g.translate(LW*.2,0);pen(new Path2D(`M${hipX+LW*.3} ${hipY}L${q.j[0]+LW*.28} ${q.j[1]}L${q.e[0]+LW*.24} ${q.e[1]}`),al(pants2,.75),LW*.5)});
@@ -42,7 +42,7 @@ function human(o){const g=K.g,who=o.who,c0=L[who].top?0:(L[who].top=L[who].knit,
  const armOf=i=>{const sd=i?1:-1,H=(i?o.rh:o.lh)||[sd*(sw+20),352],up=(o.shrug||0)*22,sx=sd*(sw-26)-tn*6*sd,sy=46-up-br,b=(i?o.rb:o.lb)??(H[1]<sy-20?sd:-sd),q=joint(sx,sy,H[0],H[1],U,F2,b),fa=atan2(q.e[1]-q.j[1],q.e[0]-q.j[0])-PI/2,cl=(i?o.rf:o.lf)??.6,ha=fa+((i?o.ra:o.la)||0);
   const hd=()=>hand(q.e[0]-sin(fa)*4,q.e[1]+cos(fa)*4,ha,cl,o.glove||c,f?.82:.92,(i?o.rfl:o.lfl)||(sd>0?-1:1)),P=tube([sx,sy],q.j,q.e,SW*1.1,SW*.98,SW*.78,.7);
   const item=i?o.rItem:o.lItem;if(item&&item.behind)at(q.e[0],q.e[1],()=>item.draw(),1,ha);
-  hd();fill(P,slv,3,INK);clip(P,()=>{const m=P.mid,p=new Path2D();m.forEach((k,j)=>j?p.lineTo(k[0]+SW*.3,k[1]+6):p.moveTo(k[0]+SW*.3,k[1]+6));pen(p,al(slv2,.8),SW*.5);if(jk){const h=new Path2D();m.forEach((k,j)=>j?h.lineTo(k[0]-SW*.22,k[1]-3):h.moveTo(k[0]-SW*.22,k[1]-3));pen(h,al(lit(NV,.42),.5),SW*.12)}
+  {const M=g.getTransform();(K.wr=K.wr||{})[who+(sd>0?'R':'L')]=[M.a*q.e[0]+M.c*q.e[1]+M.e,M.b*q.e[0]+M.d*q.e[1]+M.f]}hd();fill(P,slv,3,INK);clip(P,()=>{const m=P.mid,p=new Path2D();m.forEach((k,j)=>j?p.lineTo(k[0]+SW*.3,k[1]+6):p.moveTo(k[0]+SW*.3,k[1]+6));pen(p,al(slv2,.8),SW*.5);if(jk){const h=new Path2D();m.forEach((k,j)=>j?h.lineTo(k[0]-SW*.22,k[1]-3):h.moveTo(k[0]-SW*.22,k[1]-3));pen(h,al(lit(NV,.42),.5),SW*.12)}
    pen(`M${q.j[0]-sin(fa)*8-cos(fa)*SW*.4} ${q.j[1]+cos(fa)*8-sin(fa)*SW*.4}Q${q.j[0]} ${q.j[1]+4} ${q.j[0]+cos(fa)*SW*.36} ${q.j[1]+sin(fa)*SW*.36}`,slv2,3)});
   at(q.e[0],q.e[1],()=>{box(-SW*.44,-22,SW*.88,24,cuff,8,2.6,INK);for(const k of[-.24,0,.24])pen(`M${k*SW} -17L${k*SW} -3`,drk(cuff,.3),2)},1,fa);
   if(o.band&&sd===(o.bandSide||1))at(q.e[0],q.e[1],()=>{box(-SW*.5,-24,SW,30,'#2c2946',9,3,INK);oval(0,-9,12,12,o.band,0,2.4,INK);oval(-2,-11,5,5,'#ffffff');glow(0,-9,70+(o.bandGlow||0)*120,o.band,.35+(o.bandGlow||0)*.65)},1,fa);
@@ -65,7 +65,7 @@ function human(o){const g=K.g,who=o.who,c0=L[who].top?0:(L[who].top=L[who].knit,
   // the jacket, open in the middle, with the 13
   if(jk||wear==='work'||wear==='coat'){const J=jk?NV:wear==='coat'?c.top:'#7d6a58',J2=drk(J,.34),long=c.long??(wear==='coat'&&!jk)?(c.long??150):wear==='work'&&!jk?70:0,op=wear==='coat'&&!jk?30:36;
    for(const sd of[-1,1]){const oi=sd*op+ox,Q=new Path2D(`M${sd*36} -20C${sd*56} 4 ${sd*(sw-32)} 6 ${sd*sw} 40C${sd*(sw+7)} 110 ${sd*(wa+10)} 210 ${sd*(wa+4)} 296L${sd*(he+4)} ${352+long}Q${(sd*he+oi)/2} ${362+long} ${oi+sd*6} ${354+long}C${oi+sd*4} 240 ${oi} 120 ${sd*36} -20Z`);
-    fill(Q,J,3,INK);clip(Q,()=>{g.fillStyle=J2;if(sd>0)g.fill(new Path2D(`M${sw*.62} 0C${sw*.72} 150 ${wa*.72} 260 ${wa*.66} 560L260 560L260 0Z`));else{g.globalAlpha=.55;g.fill(new Path2D(`M${oi} 30C${oi-26} 160 ${oi-22} 260 ${oi-26} 560L${oi+20} 560L${oi+10} 30Z`));g.globalAlpha=1}
+    fill(Q,J,3,INK);clip(Q,()=>{g.fillStyle=Tn(J2);if(sd>0)g.fill(new Path2D(`M${sw*.62} 0C${sw*.72} 150 ${wa*.72} 260 ${wa*.66} 560L260 560L260 0Z`));else{g.globalAlpha=.55;g.fill(new Path2D(`M${oi} 30C${oi-26} 160 ${oi-22} 260 ${oi-26} 560L${oi+20} 560L${oi+10} 30Z`));g.globalAlpha=1}
      if(jk){pen(`M${sd*(sw-34)} 26C${sd*(sw-20)} 90 ${sd*(wa-16)} 170 ${sd*(wa-20)} 250`,al(lit(NV,.5),.42),9);pen(`M${sd*(sw-54)} 34C${sd*(sw-44)} 80 ${sd*(wa-40)} 120 ${sd*(wa-42)} 180`,al(lit(NV,.5),.22),6);
       g.fillStyle=Tn(trim);g.fillRect(-300,318,600,60);g.fillStyle=drk(NV,.2);g.fillRect(-300,328,600,10);for(let x=-140;x<=140;x+=13)pen(`M${x} 319L${x} 360`,al(INK,.28),2.4);pen(`M-200 317L200 317`,INK,2.4)}
      else for(const y of wear==='coat'?[120,200,280]:[150,240])if(sd<0)oval(oi-16,y,6.5,6.5,drk(J,.6))});

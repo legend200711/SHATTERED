@@ -1,0 +1,145 @@
+{
+"MATEO": {
+"mix": {
+"am_puck": 0.6,
+"em_alex": 0.4
+},
+"pitch": 1.06,
+"pace": 0.92
+},
+"ZOE": {
+"mix": {
+"af_bella": 0.5,
+"af_sky": 0.5
+},
+"pitch": 1.08,
+"pace": 0.95
+},
+"MALIK": {
+"mix": {
+"am_onyx": 0.5,
+"am_michael": 0.5
+},
+"pitch": 1.0,
+"pace": 0.9,
+"warm": 1
+},
+"NAOMI": {
+"mix": {
+"af_sarah": 0.6,
+"af_kore": 0.4
+},
+"pitch": 1.06,
+"pace": 0.91
+},
+"ELI": {
+"mix": {
+"am_echo": 0.7,
+"am_liam": 0.3
+},
+"pitch": 1.08,
+"pace": 0.87
+},
+"SENSEI": {
+"mix": {
+"bm_george": 0.4,
+"jm_kumo": 0.6
+},
+"pitch": 0.95,
+"pace": 0.86,
+"warm": 1
+},
+"BENNY": {
+"mix": {
+"am_santa": 0.3,
+"im_nicola": 0.4,
+"am_fenrir": 0.3
+},
+"pitch": 1.02,
+"pace": 0.93,
+"warm": 1
+},
+"LORDV": {
+"mix": {
+"bm_lewis": 0.4,
+"bm_george": 0.6
+},
+"pitch": 0.9,
+"pace": 0.84,
+"fx": "hollow"
+},
+"IMANI": {
+"mix": {
+"af_heart": 0.5,
+"af_sarah": 0.5
+},
+"pitch": 1.15,
+"pace": 0.86
+},
+"PRYCE": {
+"mix": {
+"bf_isabella": 0.6,
+"bf_lily": 0.4
+},
+"pitch": 0.98,
+"pace": 0.9
+},
+"VISITOR": {
+"mix": {
+"am_michael": 0.5,
+"bm_daniel": 0.5
+},
+"pitch": 1,
+"pace": 0.86,
+"fx": "whisper"
+},
+"MAIL": {
+"mix": {
+"am_adam": 1
+},
+"pitch": 0.88,
+"pace": 0.62,
+"fx": "cold"
+},
+"HOLLOWS": {
+"all": [
+"MAIL",
+"H2",
+"H3"
+]
+},
+"H2": {
+"mix": {
+"am_eric": 0.5,
+"am_onyx": 0.5
+},
+"pitch": 0.94,
+"pace": 0.6,
+"fx": "cold"
+},
+"H3": {
+"mix": {
+"af_heart": 1
+},
+"pitch": 0.95,
+"pace": 0.6,
+"fx": "cold"
+},
+"BOY": {
+"mix": {
+"af_jessica": 0.6,
+"af_nova": 0.4
+},
+"pitch": 1.17,
+"pace": 0.88
+},
+"FIVE": {
+"all": [
+"MATEO",
+"ZOE",
+"MALIK",
+"NAOMI",
+"ELI"
+]
+}
+}

@@ -8,9 +8,12 @@ flat shapes. The people themselves are this show's own; nobody from Channel 13 a
 - `cast.jpg` everybody in one picture (its dark armor is the old version)
 - `suits.jpg` the hero suits: bright full-color suits with visor helmets, gloves, boots and a belt, as the owner asked
 - `show/face.js` faces and hair, `show/sets/10people.js` clothes, hats and the hero suits, `show/rig.js` bodies
-- `show/stage.js`, `act.js`, `kit.js`, `render.js` turn a script into moving pictures. They come from Channel 13 (branch `claude/focused-babbage-tyy6fq`,
-  `channel-13/README.md` explains the script format)
-- `show/places.js`, `things.js`, `core.js` the town, school, pizza place, cabin, woods, Onyx the cat and Lord Hollow, with softer shading (not checked as pictures yet)
-- To see the cast: in `show/`, `npm install`, then `node trypeople.js sheet` or `suits` (writes `p_sheet.png`, `p_suits.png`)
+- `show/ep/01.txt` the whole pilot as stage directions, `ep/intro.txt` the opening. `show/stage.js`, `act.js`, `kit.js`, `render.js` turn them into
+  moving pictures. They come from Channel 13 (branch `claude/focused-babbage-tyy6fq`, `channel-13/README.md` explains the script format)
+- `show/sets/` places, Onyx, Lord Hollow, effects and close-ups; `places.js`, `things.js`, `core.js` the drawings they use
+- `voice.py` speaks every line (`cast.json`: who sounds how), `sing.py` sings the opening, `band.py` all music, `sounds.py` all sounds, `mix.py` puts them together
+- Checks: `words.py` (every spoken word is the script's), `clear.py` (can everybody be understood), `tune.py` (are the notes right), `one.js`/`shots.js` stills
+- `make.sh` makes the film, `station.sh` the copy under 50 MB for the station
 
-Still to do: places, voices, music and the theme song, the scenes, the finished film. Work in a copy outside the repository.
+Work in a copy outside the repository. `EP=01 OUT=folder` goes in front of every command; the voice model (`kokoro.onnx`, `voices.npz`) is not in here.
+The pilot airs only after the owner's yes to the finished film.

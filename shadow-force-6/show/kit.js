@@ -11,7 +11,7 @@ let g=null;const K={W,H,Path2D,createCanvas,use(c){K.g=g=c;for(const k of K.hook
 const rgb=c=>{c=c.replace('#','');if(c.length<6)c=[...c].map(x=>x+x).join('');return[0,2,4,6].map(i=>c.length>i?parseInt(c.slice(i,i+2),16):255)};
 const hex=a=>'#'+a.map(v=>clamp(Math.round(v),0,255).toString(16).padStart(2,'0')).join('');
 const mix=(a,b,t)=>{const p=rgb(a),q=rgb(b);return hex(p.map((v,i)=>lerp(v,q[i],t)))};
-const al=(c,a)=>c.slice(0,7)+Math.round(clamp(a)*255).toString(16).padStart(2,'0');
+const al=(c,a)=>(c.length===4?'#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]:c.slice(0,7))+Math.round(clamp(a)*255).toString(16).padStart(2,'0');
 const lit=(c,t)=>mix(c,'#ffffff',t),drk=(c,t)=>mix(c,'#0a0c1c',t);
 const lin=(x0,y0,x1,y1,...q)=>{const l=g.createLinearGradient(x0,y0,x1,y1);q.forEach((k,i)=>Array.isArray(k)?l.addColorStop(k[0],k[1]):l.addColorStop(q.length<2?0:i/(q.length-1),k));return l};
 const rad=(x,y,r,...q)=>{const l=g.createRadialGradient(x,y,0,x,y,r);q.forEach((k,i)=>Array.isArray(k)?l.addColorStop(k[0],k[1]):l.addColorStop(i/(q.length-1),k));return l};
