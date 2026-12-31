@@ -3,7 +3,7 @@
 A 10-episode season made from the owner's ideas, with the characters kept in `characters/`. The whole story is in `season.md`.
 It is its own show: no look, voice, world or music is shared with the other shows, and there is no narrator.
 
-**Nothing here is on the air.** Each finished episode goes to the owner first. It is uploaded and put on a channel only after their yes to that episode.
+Episode 1 is on the air, on channel 13. Each finished episode goes to the owner first. It is uploaded and put on a channel only after their yes to that episode.
 
 ## The intro
 

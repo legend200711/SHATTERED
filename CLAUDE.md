@@ -47,6 +47,12 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - This is the one exception to "never share looks or voices". They are still not the Chris and Maria of Shadow & Chris or Battling Through the Odds: never mix them.
 - Every new show is its own story: the theme, storms, green hearts and 988 card of The Legend of Shadows stay there, and the lost friend is not one of the characters.
 
+## Channel 13
+
+- A spooky comedy with the characters from `characters/`: six friends get a free old TV station, and at 2:00 AM what is on the air comes out. The owner gave full power for one season of 10 episodes of 10 minutes, made from their ideas. It is its own show, never narrated, with no lost friend.
+- The owner asked for the intro first and approved it: it opens every episode.
+- It airs only on its own channel, 13 (the owner's choice; the test pattern moved to 14), not on KIDS TV. Episode 1, "Free TV Station", is approved and on the air. Send each other finished episode to the owner; it airs only after their yes to that episode.
+
 ## The Man in the Woods
 
 - The owner's horror movie, in `the-man-in-the-woods/`, 22 minutes: one story made of three of theirs, with the people from The Legend of Shadows. It is its own story: no mental-health theme, no heads-up card, no 988, no other show's title.
