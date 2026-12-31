@@ -37,7 +37,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The owner approves the script first, then the finished episode; only then does it air. 5 to 10 minutes. Starts with a heads-up card, ends with 988. Never show self-harm or how someone died.
 - Leave out losing a friend: no lost friend, voicemail from one, empty seat or grief in any episode (the owner's choice).
 - Keep every episode in the style of the first two, "I'm Okay" and "3 AM", and leave the owner's published songs out (their choice).
-- The owner stopped this show and gave its channel, 11, to The Man in the Woods: nothing of it is on the air. Unless they bring it back themselves, make no more episodes and no movie of it, and air nothing that was made for it. Keep the files; episodes 1 and 2 are commented out in `programs.js`.
+- The owner stopped this show and gave its channel, 11, to The Man in the Woods, then brought it back for two episodes only: 3, "The Mirror", and 4, "My Sister". Nothing of it is on the air; each of the two airs only after they say yes to the finished episode, on a channel they pick (not 11). Make and air nothing else of it, and no movie, without asking. Keep the files; episodes 1 and 2 are commented out in `programs.js`.
 
 ## The Man in the Woods
 
