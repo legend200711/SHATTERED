@@ -1,0 +1,26 @@
+# Battling Through the Odds
+
+An action anime made by the owner of SHATTERED: Chris (flames, blue belt) and his sister Maria (lightning, yellow belt) teleport,
+know martial arts, and beat zombies, evil ninjas and one big animal boss per episode. Their mentors are Shadow and Salem.
+Motto at the end of every battle: "Stay legendary!" Season 1 is planned as 30 episodes of 10 minutes.
+
+**It has nothing to do with Shadow & Chris** (`../studio/`): no shared looks, voices, world or music, even where names are the same.
+
+Everything is drawn, sung and composed in code. Fonts: Bangers and Lilita One (Open Font License). Voices: Kokoro (Apache 2.0),
+blended for this show; `../studio/README.md` explains how to get the model.
+
+- `rig.js` fighters, faces, poses, flames, lightning, dragon; `fx.js` camera, impacts, teleports, `brawl()`; `places.js` places
+- `direct.js` runs an episode: talking, captions, cuts; `opening.js` the opening (same every episode) and its song
+- `story.js` works out the timing and explains the script format; `ep01.js` is episode 1
+
+Work in a copy outside the repository.
+
+    npm install
+    pip install kokoro-onnx scipy pyworld 'setuptools<81' pocketsphinx
+    python voice.py 1 MODEL_DIR && python sing.py MODEL_DIR && python music.py 1
+    node render.js 1 shots check.png          # one picture of every scene
+    python hear.py                            # can a speech recogniser follow the lines?
+    ./make.sh 1                               # episode01.mp4, and episode01-air.mp4 under 50 MB
+    python flash.py episode01.mp4             # must list nothing: safe for photosensitive viewers
+
+Length must stay between 5 and 10 minutes (`node story.js 1` prints `len`). Beaten minions go "poof"; nobody gets hurt.
