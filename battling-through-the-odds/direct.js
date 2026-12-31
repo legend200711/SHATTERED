@@ -1,7 +1,7 @@
 // Paints any moment of an episode: finds the shot, tells it who is talking, adds captions and cuts. talk() films a conversation by itself.
-const F=require('./places.js');const{cl,lp,ez,out,seg,cam,fill,rays,text,fig,POSE,lerpP,shape,line,glow,sin,cos,P,R,floor,max,min,abs,place}=F;
-const COL={CHRIS:'#ff9a4a',MARIA:'#8fe0ff',SHADOW:'#c0a2ff',SALEM:'#8ff0c8',ZOMBIE:'#b4ec8c',NINJA:'#ff8aa0',DRAGON:'#ffb52e',DRAGONET:'#ffb52e',VENDOR:'#ffe08a',GIRL:'#ffc0d8',BOTH:'#ffe23d',NARRATOR:'#ffffff'};
-const NAME={VENDOR:'TACO MAN',NINJA:'EVIL NINJA',DRAGON:'LORD SCORCH',DRAGONET:'TINY SCORCH',BOTH:'CHRIS & MARIA',NARRATOR:''};
+const F=require('./spirits.js');const{cl,lp,ez,out,seg,cam,fill,rays,text,fig,POSE,lerpP,shape,line,glow,sin,cos,P,R,floor,max,min,abs,place}=F;
+const COL={CHRIS:'#ff9a4a',MARIA:'#8fe0ff',SHADOW:'#c0a2ff',SALEM:'#8ff0c8',ZOMBIE:'#b4ec8c',NINJA:'#ff8aa0',DRAGON:'#ffb52e',DRAGONET:'#ffb52e',TIGER:'#b8ff5a',CUB:'#ffc27a',VENDOR:'#ffe08a',GIRL:'#ffc0d8',BOTH:'#ffe23d',NARRATOR:'#ffffff'};
+const NAME={TIGER:'RAZOR',CUB:'TINY RAZOR',GIRL:'STORE LADY',VENDOR:'TACO MAN',NINJA:'EVIL NINJA',DRAGON:'LORD SCORCH',DRAGONET:'TINY SCORCH',BOTH:'CHRIS & MARIA',NARRATOR:''};
 const shot=(n,o,items,draw)=>({n,...o,items,draw});
 const kit=(st,s,t)=>{const u=t-s.a,k={t,u,d:s.b-s.a,shot:s};k.s=n=>s.B[n]?t-s.B[n].a:-1e6;k.e=n=>s.B[n]?t-s.B[n].b:-1e6;k.b=n=>s.B[n]?cl((t-s.B[n].a)/(s.B[n].b-s.B[n].a)):0;k.on=n=>k.s(n)>=0&&k.e(n)<0;
  k.li=-1;s.lines.forEach((l,i)=>{if(t>=l.t-.12)k.li=i});k.line=s.lines[k.li];k.lt=k.line?t-k.line.t:0;k.saying=k.line&&k.lt>=0&&k.lt<k.line.d?k.line:null;

@@ -13,7 +13,8 @@ blended for this show; `../studio/README.md` explains how to get the model.
 
 - `rig.js` fighters, faces, poses, flames, lightning, dragon; `fx.js` camera, impacts, teleports, `brawl()`; `places.js` places
 - `direct.js` runs an episode: talking, captions, cuts; `opening.js` the opening (same every episode) and its song
-- `story.js` works out the timing and explains the script format; `ep01.js` is episode 1
+- `story.js` works out the timing and explains the script format; `ep01.js`, `ep02.js` are the episodes
+- `spirits.js` the wolf, the black cat, the samurai swords, Razor the tiger and the grocery things. From episode 2 on use `opening2`
 
 Work in a copy outside the repository.
 
@@ -21,7 +22,8 @@ Work in a copy outside the repository.
     pip install kokoro-onnx scipy pyworld 'setuptools<81' pocketsphinx
     python voice.py 1 MODEL_DIR && python sing.py MODEL_DIR && python music.py 1
     node render.js 1 shots check.png          # one picture of every scene
-    python hear.py                            # can a speech recogniser follow the lines?
+    python hear.py 1                          # can a speech recogniser follow the lines?
+    python mix.py 1                           # is every line louder than the music?
     ./make.sh 1                               # episode01.mp4, and episode01-air.mp4 under 50 MB
     python flash.py episode01.mp4             # must list nothing: safe for photosensitive viewers
 
