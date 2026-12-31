@@ -14,7 +14,7 @@ def add(b,t,y,g=1,p=0):
 ROOM={'square':.05,'street':.06,'alley':.12,'school':.06,'woods':.04,'stream':.04,'hall':.17,'class':.12,'diner':.09,'cabin':.07,'trans':.22,'front':.05}
 talk=np.zeros(N+SR*8,np.float32)
 for l in J['lines']:
-    a=Z[l['key']]; add(vo,l['t'],a,l['vol']); add(rv,l['t'],a,l['vol']*ROOM.get(l['set'],.08)); i=int(l['t']*SR); talk[i:i+len(a)]=1
+    a=Z[l['key']]; add(vo,l['t'],a,l['vol']); add(rv,l['t'],a,l['vol']*ROOM.get(l['set'],.08)); i=int(l['t']*SR); talk[i:i+len(a)]=1.2 if l['x'] in('Black Shadow. You see me now?','...Warm.','Was that us?','Together this time.') else 1
 rms=lambda y:np.sqrt((y[np.abs(y)>.02*np.abs(y).max()]**2).mean())
 for s in J['sfx']:
     y=np.asarray(sounds.S[s['n']]); g=min(1,.42/rms(y))*(2.2 if s['n'] in('laughs','laughs5','groans','yelp','giggle','screams','moans') else 1.6 if s['n'] in('crowd','diner','hallcrowd') else 1); add(fx,s['t'],y,.42*s['v']*g); add(rv,s['t'],y,.42*s['v']*g*.22)
@@ -29,16 +29,16 @@ M=[]
 for q in J['music']:
     if M and M[-1]['n']==q['n'] and q['n'] not in('tag','endsting'): M[-1]['v'].append((q['t'],q['f']))
     else: M.append({'n':q['n'],'t':q['t'],'v':[(q['t'],q['f'])]})
-LEVEL={'theme':.17,'force':.12,'fight':.115,'giant':.13,'chase':.15,'tag':.16,'dawn':.15,'rise':.14}
+LEVEL={'theme':.14,'force':.12,'fight':.115,'giant':.13,'chase':.15,'tag':.16,'dawn':.15,'rise':.14}
 for i,q in enumerate(M):
     e=M[i+1]['t'] if i+1<len(M) else LEN; d=e-q['t']
     if q['n']=='off' or d<.3: continue
     s=band.MOODS[q['n']](d); n=min(int((d+1.6)*SR),len(s.a)); a=s.a[:n].copy(); T=np.arange(n)/SR+q['t']; g=np.interp(T,*zip(*[p for (t,f),(t2,f2) in zip(q['v'],q['v'][1:]+[(1e9,0)]) for p in((t,f),(max(t+.01,t2-.7),f))])); a*=g[:,None]
     k=int(.03*SR); a[:k]*=np.linspace(0,1,k)[:,None]; r=min(n,int(1.6*SR)); a[-r:]*=(np.linspace(1,0,r)**2)[:,None]; add(mu,q['t'],a,LEVEL.get(q['n'],.15)*(.115/.115))
-    if q['n']=='theme' and os.path.exists(D+'/song.wav'): add(sg,q['t'],wavfile.read(D+'/song.wav')[1][:n]/32768.,.40)
+    if q['n']=='theme' and os.path.exists(D+'/song.wav'): add(sg,q['t'],wavfile.read(D+'/song.wav')[1][:n]/32768.,.58)
 IR=np.random.default_rng(1).normal(size=(int(1.5*SR),2))*np.exp(-np.arange(int(1.5*SR))/SR/.33)[:,None]; IR=sosfiltfilt(butter(2,[250,5200],'band',fs=SR,output='sos'),IR,axis=0); IR/=np.sqrt((IR**2).sum(0))
 wet=np.stack([fftconvolve(rv[:,i]+sg[:,i]*.12,IR[:,i])[:len(rv)] for i in(0,1)],1); mw=np.stack([fftconvolve(mu[:,i],IR[:,i])[:len(mu)] for i in(0,1)],1)
-w=int(.35*SR); duck=1-.62*np.clip(fftconvolve(talk,np.hanning(w)/np.hanning(w).sum(),'same'),0,1); g=lambda b:np.sqrt((b[:N]**2).mean())
+w=int(.35*SR); duck=1-.68*np.clip(fftconvolve(talk,np.hanning(w)/np.hanning(w).sum(),'same'),0,1.2); g=lambda b:np.sqrt((b[:N]**2).mean())
 mix=vo*1.3+wet+sg+fx*(1-(1-duck)*1.2)[:,None]+(mu+mw*.14)*duck[:,None]; mix=mix[:N]; print('rms voice %.4f fx %.4f music %.4f song %.4f'%(g(vo),g(fx),g(mu),g(sg)))
 bed=(fx*(1-(1-duck)*1.2)[:,None]+(mu+mw*.14)*duck[:,None])[:N].mean(1); low=[]
 for l in J['lines']:                                        # can everybody be understood over the music and the noise?
