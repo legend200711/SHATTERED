@@ -3,7 +3,7 @@
 The owner's horror movie (22:04). One story from beginning to end, made of three stories they wrote: "The Man in the Woods",
 "At 2:00 A.M., the Shadows Come Alive" and "Never Look Under the Bed After Midnight".
 
-**Approved by the owner and on the air, only on its own channel, 11** (the owner's choice, in place of The Legend of Shadows), without commercials (also their choice).
+**Approved by the owner and on the air, only on its own channel, 11** (the owner's choice, in place of The Legend of Shadows).
 
 It uses the people from The Legend of Shadows (as children, as teenagers and grown up), but it is its own story: no mental-health theme,
 no heads-up card, no other show's title. Maria is a friend here, not a sister.

@@ -11,7 +11,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - Send each finished episode to the owner. Upload it and merge it into `main` only after they say yes to that episode.
 - The movie stays hidden (`needsApproval` in `programs.js`) until the owner presses Release in Station control. Never release it for them.
 - The story comes from the owner. If they gave no idea, ask; make one up only if they say to.
-- The 30-second commercials for the show (`studio/ads/`, `ADS` in `programs.js`) air on every channel except 11 (`noAds` in `tv.js`, the owner's choice); the show itself does not.
+- The 30-second commercials for the show (`studio/ads/`, `ADS` in `programs.js`) air on every channel, also 11 and 12 (the owner's choice); the show itself does not.
 - Number them in order (season, episode) in `programs.js` with `kids: true`. They air only on channel 7, KIDS TV.
 - Phone numbers shown must be made up (555-01xx), and card creatures must be original drawings.
 - Season 1: episodes 1 and 2 are out, and the owner approved 3 to 12 (the four-week trip to Canada, `studio/trip/`), which come on by themselves from December 31, 2026 to January 7, 2027. The tools and upload steps are in `studio/README.md`; the files live in Cloudflare R2, with a second copy in Supabase and a third in the owner's Google Drive (`studio/drive/`), not in this repository.
@@ -44,4 +44,4 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The owner's horror movie, in `the-man-in-the-woods/`, 22 minutes: one story made of three of theirs, with the people from The Legend of Shadows. It is its own story: no mental-health theme, no heads-up card, no 988, no other show's title.
 - Not for kids: never `kids: true`, never on KIDS TV. Scary, but no blood, nobody dies on screen, and never show what happened to anybody.
 - The script is approved word for word: change or add no spoken words without asking.
-- It is approved and on the air, only on its own channel, 11 (the owner's choice, in place of The Legend of Shadows). No commercials there: the owner took them off.
+- It is approved and on the air, only on its own channel, 11 (the owner's choice, in place of The Legend of Shadows).

@@ -80,7 +80,7 @@ export function adminView({ admin, tracks, programs = [], ads = [], myUid, query
   <div class="field"><label for="adminSearch">Search uploads</label><input id="adminSearch" type="search" value="${esc(query)}" placeholder="Title or artist" autocomplete="off"></div>
   <div class="admin-list" id="adminUploads">${adminUploads(tracks, station, query)}</div>
   ${programs.length ? `<div class="section-head"><h2>Station programs</h2></div><div class="admin-list" id="adminPrograms">${programs.map(p => programRow(p, station)).join("")}</div>` : ""}
-  ${ads.length ? `<div class="section-head"><h2>Commercials</h2></div><p class="page-intro">They take turns after the shows, on every channel except 11.</p><div class="admin-list" id="adminAds">${ads.map(a => programRow(a, station)).join("")}</div>` : ""}
+  ${ads.length ? `<div class="section-head"><h2>Commercials</h2></div><p class="page-intro">They take turns after the shows, on every channel.</p><div class="admin-list" id="adminAds">${ads.map(a => programRow(a, station)).join("")}</div>` : ""}
   <div class="section-head"><h2>Creators</h2></div>
   <div class="admin-list">${[...creators].map(([uid, c]) => {
     const blocked = !!station.blocked[uid];
