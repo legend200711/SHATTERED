@@ -1,0 +1,21 @@
+# Legend & Fallen Angel: Journey to Peanut Butter
+
+The owner's own anime: the pilot, 5 minutes. The story is the owner's; about a tenth was added (the duck, the moose, the list, the jelly ending).
+Legend and Fallen Angel are guys. Legend loves peanut butter; Fallen Angel begs him not to take a bath in it.
+
+**It is its own show.** It shares no looks, voices, world or music with Shadow & Chris or Battling Through the Odds.
+It is safe for kids: Legend jumps in with his clothes on, and the end card reminds viewers about peanut allergies.
+It goes on the air only after the owner says yes to the finished film and picks its channel.
+
+Everything is drawn and composed in code. Fonts: Titan One and Baloo 2 (Open Font License). Voices: Kokoro (Apache 2.0), blended for this show.
+
+- `story.js` what is said and when, faces, poses, camera; `art.js` the heroes and their things; `film.js` places and scenes
+- `voice.py` voices, `music.py` music, sounds and the mix, `hear.py` checks the lines with a speech recogniser
+
+Work in a copy outside the repository. `../studio/README.md` explains how to get the voice model.
+
+    npm install
+    pip install kokoro-onnx scipy pocketsphinx
+    python voice.py MODEL_DIR && python music.py
+    node render.js scene beach check.png      # look at a scene first
+    ./make.sh                                 # pilot.mp4, must stay under 50 MB and between 5 and 10 minutes
