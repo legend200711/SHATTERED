@@ -82,6 +82,7 @@ import { createBoombox } from "./boombox.js";
 import { PROGRAMS, ADS, isReleased } from "./programs.js";
 import { createTV, discKey, isVideo, probeDuration, probeVideo } from "./tv.js";
 import { adminView, adminUploads } from "./admin.js";
+import { createChat } from "./chat.js";
 
 "use strict";
 const $ = s => document.querySelector(s);
@@ -89,6 +90,7 @@ const $$ = s => [...document.querySelectorAll(s)];
 const DB_NAME = "shattered-music-v1";
 let db, tracks=[], lyrics=[], collabs=[], posts=[], messages=[], notifications=[], currentTrackId=null, objectUrls=new Map(), toastTimer;
 let tv = null;            // the television (tv.js)
+let chat = null;          // the feedback chat (chat.js)
 let boom = null;          // the boombox (boombox.js)
 let active = "tv";        // which of the two is playing; only one ever does
 let allTracks = [];       // every published upload; `tracks` leaves out what the administrator removed
@@ -539,7 +541,7 @@ function showUploadError(msg, onRetry) {
   }
 }
 
-const PUBLIC_PAGES=["home","boombox","music"];   // everything else needs an account
+const PUBLIC_PAGES=["home","boombox","music","chat"];   // everything else needs an account
 function setPage(page){
   if(!currentUser&&!PUBLIC_PAGES.includes(page))page="home";
   // If an upload is in progress, block navigation to the upload page
@@ -550,7 +552,7 @@ function setPage(page){
   $$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
   // Update drawer active highlights
   $$(".drawer-item[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  const views={home:homeView,boombox:()=>"",music:musicView,videos:videosView,lyrics:lyricsView,collab:collabView,feed:feedView,messages:messagesView,notifications:notificationsView,upload:uploadView,profile:profileView,admin:()=>adminView({admin,tracks:allTracks,programs:PROGRAMS,ads:ADS,myUid:currentUser?.uid,query:adminQuery,alerts:alertState})};
+  const views={home:homeView,boombox:()=>"",music:musicView,videos:videosView,chat:()=>chat.view(),lyrics:lyricsView,collab:collabView,feed:feedView,messages:messagesView,notifications:notificationsView,upload:uploadView,profile:profileView,admin:()=>adminView({admin,tracks:allTracks,programs:PROGRAMS,ads:ADS,myUid:currentUser?.uid,query:adminQuery,alerts:alertState})};
 
   // Do NOT null profileCache here. Nulling it on every profile navigation
   // caused an infinite re-render loop: setPage("profile") → null cache →
@@ -585,6 +587,7 @@ function setPage(page){
   document.body.dataset.view = onTV ? "home" : page;
   tv?.setVisible(onTV);
   boom?.setVisible(page==="boombox");
+  chat?.setOpen(page==="chat");
   bindForms();
   // If entering messages page, subscribe to live conversations
   if (page === "messages" && currentUser && !convUnsub) {
@@ -660,6 +663,7 @@ async function loadAdmin(freshLogin=false){
   $$(".admin-only").forEach(el=>{el.hidden=!admin;});
   applyTracks();
   refreshAlerts();
+  chat?.reload();                               // the administrator can delete and block there
   if(admin?.admin&&new URLSearchParams(location.search).get("page")==="admin"){   // opened from an alert
     history.replaceState(null,"",location.pathname);
     setPage("admin");
@@ -727,6 +731,7 @@ async function runAdmin(act,id,name){
     if(admin?.admin)admin.station=s;
     setStation({removed:Object.keys(s.tracks),blocked:Object.keys(s.blocked),approved:s.approved,released:Object.keys(s.released||{})});
     toast({approve:"Approved. It's on the air.",decline:"Declined. It won't air.",hide:"Taken off the air.",show:"Back on the air.",release:"Released! It's on the air for everyone.",delete:"Deleted.",block:"Creator blocked.",unblock:"Creator unblocked."}[act]);
+    if(act==="block")chat.reload();
     if(act==="delete")loadAdmin();              // storage total changed
   };
   if(act==="delete")return showDeleteTrackConfirm(track||{title:"This upload",artist:"unknown"},go);
@@ -1359,6 +1364,7 @@ function showProgress(at,length){
   $("#seek").value=length?at/length*100:0;
 }
 function initTV(){
+  chat=createChat({getUser:()=>currentUser,isAdmin:()=>!!admin?.admin,toast,getShows:()=>[...new Set(PROGRAMS.filter(p=>isReleased(p,station.released)&&!station.removed.includes(p.id)).map(p=>p.series))]});
   tv=createTV({
     root:$("#tvRoom"), audio:$("#audio"), srcOf:trackSrc, toast, onState:st=>machineState("tv",st), onProgress:(a,l)=>{if(active==="tv")showProgress(a,l);},
     getTracks:()=>tracks, getAds:()=>ADS.filter(a=>!station.removed.includes(a.id)), getSeasonSize:key=>PROGRAMS.filter(p=>discKey(p)===key&&!station.removed.includes(p.id)).length, getLyrics:()=>lyrics, getPosts:()=>posts, getCollabs:()=>collabs,

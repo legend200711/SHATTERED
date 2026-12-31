@@ -1,5 +1,5 @@
 // What happens when. Every shot is [id, mood, ...steps]: a number is seconds without words, a string is a line, {bar:n} waits for bar n of the song.
-// There is no narrator. C = Chris, S = Chris recording his song, M = Maria, D = Dee, K = Marcus, J = Jo, R = Ray.   node story.js prints JSON
+// There is no narrator. C = Chris, S = Chris recording his song, M = Maria, D = Dee, K = Marcus and J = Jo.   node story.js prints JSON
 const fs=require('fs'),BAR=3.6;
 const S=[
 ['card','quiet',7.5],
@@ -43,9 +43,6 @@ const S=[
 ['alone','storm',4,"D:Hey, it's Dee. You left kinda fast.",.4,'D:No pressure. Just checking on you.',2],
 ['bro','storm',1.6,'K:Bro. I looked it up. Cereal is not a soup. Call me.',2.4],
 ['type','storm',12.5],
-['ray','storm',4.6,'R:Yo, Chris! I had your song on in the car, and I missed my exit. Twice!',.5],
-['ray2','storm',.3,'R:You owe me gas money.',.5,'R:All right. Call me back.',4.4],
-['should','storm',1.6,"C:I should've called you back, man.",3.6],
 ['covers','storm',9.5],
 ['slam','floor',8.5],
 ['hey','floor',.6,'C:Hey. What happened?',.7],

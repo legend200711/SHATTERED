@@ -11,17 +11,18 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - Send each finished episode to the owner. Upload it and merge it into `main` only after they say yes to that episode.
 - The movie stays hidden (`needsApproval` in `programs.js`) until the owner presses Release in Station control. Never release it for them.
 - The story comes from the owner. If they gave no idea, ask; make one up only if they say to.
-- The 30-second commercials for the show (`studio/ads/`, `ADS` in `programs.js`) air on every channel; the show itself does not.
+- The 30-second commercials for the show (`studio/ads/`, `ADS` in `programs.js`) air on every channel, also 11 and 12 (the owner's choice); the show itself does not.
 - Number them in order (season, episode) in `programs.js` with `kids: true`. They air only on channel 7, KIDS TV.
 - Phone numbers shown must be made up (555-01xx), and card creatures must be original drawings.
-- Season 1: episodes 1 and 2 are out, and the owner approved 3 to 12 (the four-week trip to Canada, `studio/trip/`), which come on by themselves from December 31, 2026 to January 7, 2027. The tools and upload steps are in `studio/README.md`; the files live in Cloudflare R2, with a second copy in Supabase and a third in the owner's Google Drive (`studio/drive/`), not in this repository.
+- Season 1: episodes 1 and 2 are out, and the owner approved 3 to 12 (the four-week trip to Canada, `studio/trip/`), which all come on by themselves on December 31, 2026 at 12:30 PM Central (the owner's New Year's Eve marathon, a one-time exception to the limit of two new episodes a day). The tools and upload steps are in `studio/README.md`; the files live in Cloudflare R2, with a second copy in Supabase and a third in the owner's Google Drive (`studio/drive/`), not in this repository.
 
 ## Battling Through the Odds
 
 - The owner's action anime, in `battling-through-the-odds/`. It has nothing to do with Shadow & Chris: never share looks, voices, world or music.
 - Chris has flames and a blue belt, Maria has lightning and a yellow belt, both teleport; mentors Shadow and Salem; minions are zombies and evil ninjas; a new animal boss each episode. The opening plays before every episode, they transform into ninja uniforms every time, and battles end with "Stay legendary!"
 - From episode 2 on they transform by calling their spirit animals (Chris: a wolf, Maria: a black cat) and fight with samurai swords. The swords never hurt anyone: they only break dark magic (minions go "poof").
-- It airs only on its own channel, 8 (the owner's choice), not on KIDS TV. Episodes 1 and 2 are approved and come on by themselves on December 31, 2026 and January 1, 2027.
+- From episode 3 on they are a team of five: Diego (tiger, wind, green belt), Jade (snake, water, purple belt) and Marcus (lion, earth, red belt) teleport too. Jade invented the Legend Links, devices like cell phones; Shadow and Salem need none, they talk through the Links with their minds.
+- It airs only on its own channel, 8 (the owner's choice), not on KIDS TV. Episodes 1 to 3 are approved: 1 is on the air, and 2 and 3 come on by themselves on December 31, 2026 at 12:30 PM Central, in the same marathon.
 - Season 1: 30 episodes of 10 minutes. The same rules apply: safe for kids, one episode at a time after the owner's yes, and on the air only after they say yes to that finished episode.
 
 ## Legend & Fallen Angel
@@ -35,4 +36,19 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The owner's show about their own life with depression, in `legend-of-shadows/`. For adults: never `kids: true`, never on KIDS TV, and the kids rules above don't apply to its story. It is its own show: never share looks, voices, world or music with the others.
 - Daily life in real scenes, never narrated. The story is the owner's: ask, don't guess, and keep what they mark "not for TV" out of the script and this repository.
 - The owner approves the script first, then the finished episode; only then does it air. 5 to 10 minutes. Starts with a heads-up card, ends with 988. Never show self-harm or how someone died.
-- It airs only on its own channel, 11. Episodes 1, "I'm Okay", and 2, "3 AM", are approved and on the air. Season 1 is 12 episodes, then a movie, after the owner's other movies.
+- Leave out losing a friend: no lost friend, voicemail from one, empty seat or grief in any episode (the owner's choice).
+- Keep every episode in the style of the first two, "I'm Okay" and "3 AM", and leave the owner's published songs out (their choice).
+- The owner stopped this show on December 31, 2026 and brought it back the same day: episodes 1 to 4 are approved and on the air, only on its own channel, 12 (11 belongs to The Man in the Woods). Episode 1 airs in its second version, without losing a friend; never air the first one. Make and air nothing else of it (5 and 6 are finished, 10 to 12 written), and no movie, without asking.
+
+## Channel 13
+
+- A spooky comedy with the characters from `characters/`: six friends get a free old TV station, and at 2:00 AM what is on the air comes out. The owner gave full power for one season of 10 episodes of 10 minutes, made from their ideas. It is its own show, never narrated, with no lost friend.
+- The owner asked for the intro first and approved it: it opens every episode.
+- It airs only on its own channel, 13 (the owner's choice; the test pattern moved to 14), not on KIDS TV. Episodes 1 to 10 ("Free TV Station", "Is It a Sandwich?", "The Ninjas Work for Me", "Thirty-Five Levels", "Three Knocks", "Save My Number", "Six Chairs", "Up Too Late", "Please Stand By", "Stay") are approved and on the air. The season is complete. Make no new episode or season without the owner asking; a new one airs only after their yes to it.
+
+## The Man in the Woods
+
+- The owner's horror movie, in `the-man-in-the-woods/`, 22 minutes: one story made of three of theirs, with the people from The Legend of Shadows. It is its own story: no mental-health theme, no heads-up card, no 988, no other show's title.
+- Not for kids: never `kids: true`, never on KIDS TV. Scary, but no blood, nobody dies on screen, and never show what happened to anybody.
+- The script is approved word for word: change or add no spoken words without asking.
+- It is approved and on the air, only on its own channel, 11 (the owner's choice, in place of The Legend of Shadows).

@@ -21,8 +21,10 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 | 8 | BATTLING THROUGH THE ODDS — only that series; it airs on no other channel |
 | 9 | MUSIC VIDEOS — every video, at a different point in the loop |
 | 10 | LEGEND & FALLEN ANGEL — only that series; it airs on no other channel |
-| 11 | THE LEGEND OF SHADOWS — only that series, for adults (`adult: true`); it airs on no other channel |
-| 13 | Test pattern |
+| 11 | THE MAN IN THE WOODS — only the horror movie, not for kids (`adult: true`); it airs on no other channel |
+| 12 | THE LEGEND OF SHADOWS — only that series, for adults (`adult: true`); it airs on no other channel |
+| 13 | CHANNEL 13 — only that series; it airs on no other channel |
+| 14 | Test pattern |
 
 - After every show, on every channel, one 30-second commercial from `ADS` in `programs.js` plays, then an 8-second station break. A channel with nothing to show, and the test pattern, get one every two minutes. The TV guide has a line for the show.
 - The TV airs only videos; songs air on the four radio stations of the boombox. Both follow the clock (UTC day), so viewers join at about the same point. New uploads store `durationSec`; older tracks are measured in the browser.
@@ -32,8 +34,10 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 - The administrator can turn on phone alerts for new submissions in Station control (Web Push, signed with the Worker secret `VAPID_KEY`).
 - The DVD player has one disc per season (`discsOf` in `tv.js`) that plays every episode in order without commercials. Only episodes that are out are on it; new ones join by themselves. The place where a disc was stopped is kept on the viewer's device.
 - Videos can be played on demand as VHS tapes in the VCR. Songs are on cassette and 8-track at the boombox, not on VHS.
+- FULL SCREEN, under the set, fills the display with the whole TV or, with PICTURE ONLY, just the picture. On iPhones, which don't allow real full screen for a page, it fills the browser window.
 - `tv.js` / `tv.css` hold the TV, `retro.css` the site-wide theme. Channels are defined at the top of `tv.js`.
 - `programs.js` lists the shows the station made itself; the files are in R2 under `video/programs/`, stored through `PUT /api/program/:name` with a one-time ticket. A show with `needsApproval: true` stays hidden until the administrator presses Release in Station control.
+- `chat.js` / `chat.css` hold the Chat page: everyone can read it, members can write, and each message is erased 5 days after it was written. The messages are in `admin/chat.json` in R2, kept by `/api/chat` in `worker.js`; old ones are erased from storage whenever someone opens the site. No links, email addresses or phone numbers. The administrator can delete any message and block its writer.
 - `boombox.js` / `boombox.css` hold the boombox page: cassettes, 8-tracks and the radio stations. Only one machine plays at a time (`machineState` in `app.js`).
 - The site is served from both the repository root and `public/`; keep the two copies identical.
 

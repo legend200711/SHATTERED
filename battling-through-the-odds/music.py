@@ -202,12 +202,14 @@ S={'hit':lambda q:(E(q,bang(.16,300,5000,28),1.0),E(q,np.tanh(kick*1.5),.6),E(q,
 'howl':lambda q:[E(q+.0*i,filt(np.sin(2*np.pi*np.cumsum(np.interp(tt(2.4),[0,.5,1.5,2.4],[300*r,520*r,500*r,380*r])+4*np.sin(2*np.pi*5*tt(2.4)))/SR)+.35*np.sin(4*np.pi*np.cumsum(np.interp(tt(2.4),[0,.5,1.5,2.4],[300*r,520*r,500*r,380*r]))/SR),2200)*env(2.4,.25,.8),g) for i,(r,g) in enumerate(((1,.3),(1.005,.18)))],
 'meow':lambda q:E(q,filt(sum(np.sin(h*2*np.pi*np.cumsum(np.interp(tt(.7),[0,.15,.4,.7],[520,820,760,480]))/SR)/h for h in range(1,7))*env(.7,.05,.25),[500,3600],'band'),.5),'purr':lambda q:E(q,bang(1.6,60,420,.4)*(.5+.5*np.sign(np.sin(2*np.pi*24*tt(1.6))))*env(1.6,.2,.5),.9),
 'slash':lambda q:(E(q,swoosh(.2,2500,11000),.6,rng.uniform(-.3,.3)),E(q+.05,tone(2900,.5,9)+tone(4350,.5,11)*.6,.07)),'clang':lambda q:(E(q,sum(tone(f,.8,6+i)/(i+1) for i,f in enumerate((1480,2210,3170,4630))),.24),E(q,bang(.08,2000,9000,50),.6)),'cart':lambda q:E(q,nz(1.6,900,3800)*env(1.6,.2,.4)*(.5+.5*np.sin(2*np.pi*13*tt(1.6))),.2),'crack':lambda q:E(q,bang(.12,1500,8000,40),.6),
-'gong':lambda q:E(q,sum(tone(f,3.5,1.1+i*.3)/(i+1) for i,f in enumerate((98,147,211,262,340,455))),.5)}
+'gust':lambda q:(E(q,swoosh(.9,300,3800)*1.2,.75),E(q+.12,swoosh(.6,900,6000),.35)),'splash':lambda q:(E(q,bang(.7,500,6500,6),.5),E(q,swoosh(.7,200,1500),.6),[E(q+.1+i*.07,sweep(500+i*90,900+i*120,.06),.1) for i in range(5)]),
+'rock':lambda q:(E(q,bang(.6,40,420,6)*2,.75),E(q,taiko,.5),E(q+.08,bang(.3,700,3000,16),.4)),'ring':lambda q:[E(q+i*.4+j*.09,tone(F(m),.22,12),.2) for i in range(2) for j,m in enumerate((88,93,88,96))],'hiss':lambda q:E(q,filt(rng.uniform(-1,1,int(1.1*SR)),4200,'high')*env(1.1,.15,.5)*(.75+.25*np.sin(2*np.pi*22*tt(1.1))),.22),
+'growl':lambda q:E(q,voicey(130,85,1.3,28),.42),'gong':lambda q:E(q,sum(tone(f,3.5,1.1+i*.3)/(i+1) for i,f in enumerate((98,147,211,262,340,455))),.5)}
 for e in st['fx']:
     if e['n'] not in S:raise SystemExit('no sound '+e['n'])
     S[e['n']](max(0,e['t']))
 V=np.load(f'voice{EP:02d}.npz')
-for l in st['lines']:put(vox,V[l['who']+'|'+l['x']],l['t'],1.05)
+for l in st['lines']:put(vox,V[l['who']+'|'+l['x']],l['t'],1.5 if l['who']=='FIVE' else 1.05)
 sg=np.load('song.npz');lead=np.zeros((2,N),np.float32)
 for who,p in(('CHRIS',-.22),('MARIA',.22)):put(lead,sg[who],0,1.0,p)
 ir=np.exp(-tt(1.3)*4.5)*rng.standard_normal(int(1.3*SR));ir=filt(ir,[300,5000],'band');ir/=np.sqrt((ir**2).sum())

@@ -13,8 +13,9 @@ blended for this show; `../studio/README.md` explains how to get the model.
 
 - `rig.js` fighters, faces, poses, flames, lightning, dragon; `fx.js` camera, impacts, teleports, `brawl()`; `places.js` places
 - `direct.js` runs an episode: talking, captions, cuts; `opening.js` the opening (same every episode) and its song
-- `story.js` works out the timing and explains the script format; `ep01.js`, `ep02.js` are the episodes
+- `story.js` works out the timing and explains the script format; `ep01.js`, `ep02.js`, `ep03.js` are the episodes
 - `spirits.js` the wolf, the black cat, the samurai swords, Razor the tiger and the grocery things. From episode 2 on use `opening2`
+- `team.js` the team of five from episode 3 on: Diego, Jade and Marcus, their powers, the snake, the Legend Links and King Sting the scorpion
 
 Work in a copy outside the repository.
 

@@ -2,7 +2,7 @@
  * tv.js — the SHATTERED television set.
  *
  * Owns everything about playback:
- *   - a wooden TV with channels 2–13, drawn on a canvas "picture tube"
+ *   - a wooden TV with channels 2–14, drawn on a canvas "picture tube"
  *   - live broadcast channels: videos run on a clock-based schedule, so anyone
  *     tuned to the same channel joins the same video at the same point
  *   - a VCR: any video can be inserted as a VHS tape and played, paused,
@@ -41,9 +41,13 @@ export const CHANNELS = [
   { n: 8,  name: "BATTLING THROUGH THE ODDS", kind: "music", pick: LINEUPS.all, series: "Battling Through the Odds", slogan: "Stay legendary!", empty: "The first episode is coming soon!" },
   { n: 9,  name: "MUSIC VIDEOS",    kind: "music", pick: LINEUPS.all, empty: "No videos yet. Submit the first one!" },
   { n: 10, name: "LEGEND & FALLEN ANGEL", kind: "music", pick: LINEUPS.all, series: "Legend & Fallen Angel", slogan: "Legend, no! Legend, YES!", empty: "The next adventure is coming soon!" },
-  { n: 11, name: "THE LEGEND OF SHADOWS", kind: "music", pick: LINEUPS.all, series: "The Legend of Shadows", slogan: "Nobody fights alone.", empty: "The first episode is coming soon." },
-  { n: 13, name: "TEST PATTERN",    kind: "bars" },
+  { n: 11, name: "THE MAN IN THE WOODS", kind: "music", pick: LINEUPS.all, series: "The Man in the Woods", slogan: "Don't knock back.", empty: "The movie is coming soon." },
+  { n: 12, name: "THE LEGEND OF SHADOWS", kind: "music", pick: LINEUPS.all, series: "The Legend of Shadows", slogan: "Nobody fights alone.", empty: "Back soon." },
+  { n: 13, name: "CHANNEL 13", kind: "music", pick: LINEUPS.all, series: "Channel 13", slogan: "It's 2:00 AM. Stay legendary.", empty: "The next night is coming soon." },
+  { n: 14, name: "TEST PATTERN",    kind: "bars" },
 ];
+
+const LAST = CHANNELS.at(-1).n;
 
 /** Which videos belong together: a series with its own channel airs only there, kids shows only on KIDS TV, the rest everywhere else. */
 const ownSeries = new Set(CHANNELS.map(c => c.series).filter(Boolean));
@@ -159,6 +163,8 @@ export function glide({ el, from, target, cx = .5, scale, tilt = 0, isVisible, o
 
 // ── Markup ───────────────────────────────────────────────────────────────────
 const btn = (act, label, aria, cls = "") => `<button type="button" class="${cls}" data-tv="${act}" aria-label="${aria}">${label}</button>`;
+// Drawn, because many phones and tablets have no letter for the power sign and show an empty box
+const POWER = `<svg class="tv-power-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.5 6.5a8 8 0 1 0 11 0"/></svg>`;
 function markup() {
   return `
   <div class="tv-room">
@@ -170,7 +176,7 @@ function markup() {
             <video id="tvVideo" playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
             <canvas id="tvCanvas" width="${W}" height="${H}" aria-hidden="true"></canvas>
             <div class="tv-glass" aria-hidden="true"></div>
-            <button type="button" class="tv-on" data-tv="power"><b>⏻</b>Turn on the TV</button>
+            <button type="button" class="tv-on" data-tv="power"><b>${POWER}</b>Turn on the TV</button>
           </div>
         </div>
         <div class="tv-controls">
@@ -202,10 +208,15 @@ function markup() {
         </div>
         <div class="dvd-eps" id="dvdEps" role="group" aria-label="Episodes on this disc" hidden></div>
       </div>
+      <button type="button" class="tv-full-open" data-tv="full">FULL SCREEN</button>
       <p class="tv-status" id="tvStatus" role="status"></p>
     </div>
+    <div class="tv-full-bar" role="group" aria-label="Full screen controls">
+      ${btn("exit-full", "EXIT", "Leave full screen", "tv-full-exit")}<button type="button" id="tvFullView" data-tv="full-view"></button>
+      ${btn("ch-up", "CH +", "Channel up")}${btn("ch-down", "CH −", "Channel down")}
+    </div>
     <aside class="remote" aria-label="Remote control">
-      <div class="remote-top">${btn("power", "⏻", "TV power", "r-power")}${btn("guide", "GUIDE", "Show TV guide")}${btn("input", "INPUT", "Switch between TV, VCR and DVD")}</div>
+      <div class="remote-top">${btn("power", POWER, "TV power", "r-power")}${btn("guide", "GUIDE", "Show TV guide")}${btn("input", "INPUT", "Switch between TV, VCR and DVD")}</div>
       <div class="remote-rock">
         <div>${btn("vol-up", "+", "Volume up")}<span>VOL</span>${btn("vol-down", "−", "Volume down")}</div>
         <div>${btn("ch-up", "▲", "Channel up")}<span>CH</span>${btn("ch-down", "▼", "Channel down")}</div>
@@ -235,7 +246,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   const prefs = readStore(PREF_KEY);
 
   let power = false, visible = true;
-  let ch = Number(prefs.ch) >= 2 && Number(prefs.ch) <= 13 ? Number(prefs.ch) : 3, lastCh = 2;
+  let ch = Number(prefs.ch) >= 2 && Number(prefs.ch) <= LAST ? Number(prefs.ch) : 3, lastCh = 2;
   let vol = Number.isFinite(prefs.vol) ? Math.min(10, Math.max(0, prefs.vol)) : 7, muted = false;
   let mode = "tv";                 // "tv" | "vcr" | "dvd"
   let tape = null, deck = "stop";  // deck: stop | play | pause | rew | ff
@@ -414,7 +425,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     powerOn();
     if (mode === "vcr") { saveTapePos(); deck = "stop"; }
     leaveDisc(); mode = "tv";
-    n = n < 2 ? 13 : n > 13 ? 2 : n;
+    n = n < 2 ? LAST : n > LAST ? 2 : n;
     if (n !== ch) { lastCh = ch; ch = n; }
     silence(); flash(); sfx("hiss");
     showOSD(`CH ${pad(ch)}${channel() ? "  " + channel().name : ""}`);
@@ -423,14 +434,14 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   function step(dir) {
     if (mode !== "tv") return tune(ch);
     let n = ch;
-    do { n = n + dir; if (n > 13) n = 2; if (n < 2) n = 13; } while (!channel(n));
+    do { n = n + dir; if (n > LAST) n = 2; if (n < 2) n = LAST; } while (!channel(n));
     tune(n);
   }
   function digit(d) {
     powerOn();
     clearTimeout(digitTimer);
     digits += d;
-    const go = () => { const n = Number(digits); digits = ""; if (n >= 2 && n <= 13) { tune(n); reveal(); } else { showOSD("CH --"); } };
+    const go = () => { const n = Number(digits); digits = ""; if (CHANNELS.some(c => c.n === n)) { tune(n); reveal(); } else { showOSD("CH --"); } };
     if (digits.length === 2 || Number(digits) >= 2) return go();
     showOSD(`CH ${digits}-`, 1500);
     digitTimer = setTimeout(go, 1500);
@@ -438,9 +449,54 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   function setVol(v) { powerOn(); vol = Math.min(10, Math.max(0, v)); muted = false; applyVolume(); showOSD("VOL " + "|".repeat(vol * 2).padEnd(20, "·")); savePrefs(); announce(); }
   /** On phones the remote sits below the set, so bring the picture back into view. */
   function reveal() {
+    if (full) return;
     if ($("#tvTube").getBoundingClientRect().top < 60) $(".tv-cabinet").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
   }
-  function savePrefs() { writeStore(PREF_KEY, { ch, vol }); }
+  function savePrefs() { writeStore(PREF_KEY, { ch, vol, wide }); }
+
+  // ── Full screen ────────────────────────────────────────────────────────────
+  // Two views: the whole set, scaled to fit, or only the picture. The page itself goes full screen
+  // where the browser can do that; where it can't (iPhone), the TV still covers the whole window.
+  let full = false, wide = prefs.wide === true, barTimer = 0;
+  const page = document.documentElement, stack = $(".tv-stack");
+  const nativeFull = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function fitSet() {
+    stack.style.transform = "";
+    if (!full || wide) return;
+    const room = $(".tv-room"), css = getComputedStyle(room);
+    const w = room.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight), h = room.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
+    stack.style.transform = `translate(-50%,-50%) scale(${Math.min(w / stack.offsetWidth, h / stack.offsetHeight)})`;
+  }
+  /** Over the bare picture the buttons fade away; a tap or a key brings them back. */
+  function showBar() {
+    root.classList.remove("tv-bar-away"); clearTimeout(barTimer);
+    if (full && wide) barTimer = setTimeout(() => root.classList.add("tv-bar-away"), 3500);
+  }
+  function drawFull() {
+    root.classList.toggle("tv-full", full); root.classList.toggle("tv-wide", full && wide);
+    page.classList.toggle("tv-full-page", full);
+    const b = $("#tvFullView"); b.textContent = wide ? "WHOLE TV" : "PICTURE ONLY"; b.setAttribute("aria-label", wide ? "Show the whole TV" : "Show only the picture");
+    fitSet(); showBar();
+  }
+  function enterFull() {
+    if (full) return;
+    full = true; drawFull();
+    $("#tvTube").focus({ preventScroll: true });
+    const ask = page.requestFullscreen || page.webkitRequestFullscreen;
+    // The installed app is held upright; in full screen the tablet may be turned on its side
+    Promise.resolve(ask?.call(page)).then(() => { if (nativeFull()) return screen.orientation?.lock?.("any"); }).catch(() => {});
+  }
+  function exitFull() {
+    if (!full) return;
+    full = false; drawFull();
+    if (nativeFull()) Promise.resolve((document.exitFullscreen || document.webkitExitFullscreen).call(document)).catch(() => {});
+    $(".tv-full-open").focus({ preventScroll: true });
+  }
+  for (const ev of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(ev, () => { if (!nativeFull()) exitFull(); });
+  document.addEventListener("keydown", e => { if (full) { showBar(); if (e.key === "Escape") exitFull(); } });
+  for (const ev of ["pointerdown", "pointermove"]) root.addEventListener(ev, () => { if (full) showBar(); });
+  new ResizeObserver(() => { if (full) fitSet(); }).observe($(".tv-room"));
+  drawFull();
 
   /** Put a tape in. Given where it was picked up, it first flies from there into the slot. */
   let flight = null;
@@ -600,6 +656,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     rew: () => deckAction("rew"), ff: () => deckAction("ff"), eject,
     "dvd-play": () => discAction("play"), "dvd-pause": () => discAction("pause"), "dvd-stop": () => discAction("stop"),
     "dvd-prev": () => discStep(-1), "dvd-next": () => discStep(1), "dvd-eject": ejectDisc,
+    full: enterFull, "exit-full": exitFull, "full-view": () => { wide = !wide; savePrefs(); drawFull(); },
   };
   root.addEventListener("click", e => {
     const t = e.target.closest("[data-tape]");
@@ -656,9 +713,11 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     return cur && !audio.ended ? { title: cur.title, artist: `${cur.artist} · ${label}` } : { title: label, artist: c?.kind === "music" && lineup(c).length ? "Station break" : "SHATTERED TV" };
   }
   function emit() { onState({ power, mode, playing: power && !!cur && !audio.paused, trackId: cur?.id || null, ...describe() }); }
+  let wasDvd = false;
   function announce() {
     const d = describe();
     root.classList.toggle("tv-is-on", power);
+    if (root.classList.toggle("tv-dvd", mode === "dvd") !== wasDvd) { wasDvd = !wasDvd; fitSet(); }   // full screen shows only the player in use
     let line = !power ? "The TV is off. Turn it on, or pick a tape."
       : mode === "vcr" ? (flight ? `Loading tape: ${flight.track.title}` : tape ? `VCR ${({ stop: "stopped", play: "playing", pause: "paused", rew: "rewinding", ff: "fast-forwarding" })[deck]}: ${tape.title} by ${tape.artist}` : "VCR selected. Pick a tape from the shelf.")
       : mode === "dvd" ? (!disc || !ep ? "DVD selected. Pick a disc from the DVD shelf." : dvd === "end" ? "The end! That was the last episode on this disc." : `DVD ${({ stop: "stopped", play: "playing", pause: "paused" })[dvd]}: ${ep.title}, ${ep.artist}`)
@@ -709,7 +768,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────────
-  const GUIDE_TOP = 90, GUIDE_ROW = 27, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 4;
+  const GUIDE_TOP = 78, GUIDE_ROW = 24, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 2;
   const noise = document.createElement("canvas"); noise.width = 160; noise.height = 120;
   const ng = noise.getContext("2d"), nImg = ng.createImageData(160, 120), nPix = new Uint32Array(nImg.data.buffer);
   const low = document.createElement("canvas"); low.width = 64; low.height = 48;
@@ -843,11 +902,12 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     fill("#0b1f8a"); text("SHATTERED TV GUIDE", 24, 18, 42, "#ffd34d");
     text(new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), W - 24, 22, 36, "#fff", "right");
     g.fillStyle = "#ffd34d"; g.fillRect(24, 68, W - 48, 3);
+    // All the stripes first, so none of them covers the letters of the row above
+    CHANNELS.forEach((c, i) => { g.fillStyle = i % 2 ? "#1633b0" : "#10279c"; g.fillRect(16, GUIDE_TOP + i * GUIDE_ROW, W - 32, GUIDE_ROW - 3); });
     CHANNELS.forEach((c, i) => {
       const y = GUIDE_TOP + i * GUIDE_ROW;
-      g.fillStyle = i % 2 ? "#1633b0" : "#10279c"; g.fillRect(16, y, W - 32, GUIDE_ROW - 3);
-      text(pad(c.n), 28, y + 2, 30, "#7dff8a"); text(c.name, 78, y + (c.name.length > 18 ? 4 : 2), c.name.length > 18 ? 24 : 30);
-      text(fit(listing(c), 26, 285), 324, y + 4, 26, "#cfe0ff");
+      text(pad(c.n), 28, y, 28, "#7dff8a"); text(c.name, 78, y + (c.name.length > 18 ? 2 : 0), c.name.length > 18 ? 24 : 28);
+      text(fit(listing(c), 26, 285), 324, y + 1, 26, "#cfe0ff");
     });
     const promo = getAds().length > 0;
     if (promo) {
@@ -964,7 +1024,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   return {
     insert, insertDisc, reveal, toggle, skip, seek, powerOff,
     isTape: () => mode === "vcr",
-    setVisible(v) { visible = v; root.hidden = !v; },
+    setVisible(v) { if (!v) exitFull(); visible = v; root.hidden = !v; },
     /** Call whenever tracks change. The song on screen is never interrupted. */
     dataChanged() { renderShelf(); renderDiscs(); if (power) warmUp(); },
     removeTrack(id) {

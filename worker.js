@@ -10,6 +10,9 @@
  *   GET  /api/station          — public: which uploads are approved, and what is off the air
  *   GET  /api/admin/me         — is the caller the administrator? (+ station overview)
  *   POST /api/admin/action     — administrator only: hide/show/release/preview/delete/block/unblock
+ *   GET  /api/chat             — public: the feedback chat, last 5 days
+ *   POST /api/chat             — authenticated: write a message
+ *   DELETE /api/chat/:id       — remove a message (its writer or the administrator)
  *   DELETE /api/track/:trackId — authenticated full track delete: R2 + Firestore
  *   DELETE /api/media/:key     — authenticated R2-only delete (owner only)
  *   GET  /api/media/:key       — public audio streaming with Range support
@@ -375,6 +378,84 @@ async function handleAlerts(request, env, origin) {
     console.error("Alerts error:", err);
     return json({ error: "Alerts could not be changed. Try again." }, 502, origin);
   }
+}
+
+/* ── Feedback chat ────────────────────────────────────────────────────────── */
+/**
+ * One JSON file in R2: { messages: [{ id, uid, name, station, show, text, at }] }, oldest first.
+ * A message is gone 5 days after it was written: it is never sent out after that, and
+ * it is erased from storage the next time anyone opens the site (sweepChat). Children use this site, so
+ * messages can't hold links, email addresses or phone numbers.
+ */
+const CHAT_KEY = "admin/chat.json";
+const CHAT_MS = 5 * 24 * 60 * 60 * 1000;
+const CHAT_MAX = 500, CHAT_TEXT = 500, CHAT_WAIT = 10 * 1000, CHAT_DAY = 40;
+const PRIVATE_INFO = /https?:|www\.|\S@\S+\.\S|\b[\w-]+\.(com|net|org|io|gg|tv|dev|xyz)\b|(\d[\s().-]*){7,}/i;
+
+async function readChat(env) {
+  const object = await env.BUCKET.get(CHAT_KEY);
+  const saved = object ? (await object.json()).messages || [] : [];
+  const messages = saved.filter(m => m.at > Date.now() - CHAT_MS);
+  return { messages, etag: object?.etag, expired: saved.length - messages.length };
+}
+
+/** `change` gets the messages and returns the new list. Retries if someone else wrote at the same moment. */
+async function updateChat(env, change) {
+  for (let i = 0; i < 6; i++) {
+    if (i) await new Promise(r => setTimeout(r, 150 * i + Math.random() * 200));
+    const { messages, etag } = await readChat(env);
+    const next = change(messages).slice(-CHAT_MAX);
+    const saved = await env.BUCKET.put(CHAT_KEY, JSON.stringify({ messages: next }), {
+      httpMetadata: { contentType: "application/json" },
+      onlyIf: new Headers(etag ? { "If-Match": `"${etag}"` } : { "If-None-Match": "*" }),
+    });
+    if (saved) return next;
+  }
+  throw Object.assign(new Error("The chat is busy. Try again."), { status: 503 });
+}
+
+async function handleChat(request, env, origin, method, id) {
+  const fail = (message, status) => { throw Object.assign(new Error(message), { status }); };
+  try {
+    const caller = method !== "GET" || request.headers.get("Authorization") ? await requireAuth(request, env) : null;
+    const isAdmin = !!caller && adminStatus(caller, env).admin;
+    const { blocked } = (await readStation(env)).station;
+    let messages;
+    if (method === "GET") ({ messages } = await readChat(env));
+    else if (method === "DELETE") {
+      messages = await updateChat(env, list => {
+        const m = list.find(x => x.id === id);
+        if (m && !isAdmin && m.uid !== caller.sub) fail("You can only delete your own messages.", 403);
+        return list.filter(x => x !== m);
+      });
+    } else {
+      if (Object.hasOwn(blocked, caller.sub)) fail("Chat is turned off for this account.", 403);
+      let body;
+      try { body = (await request.json()) || {}; } catch (_) { fail("Invalid request", 400); }
+      const clean = (v, max) => (typeof v === "string" ? v : "").replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "").replace(/\n{3,}/g, "\n\n").trim().slice(0, max);
+      if (typeof body.text === "string" && body.text.trim().length > CHAT_TEXT) fail(`Keep it under ${CHAT_TEXT} letters.`, 400);
+      const text = clean(body.text, CHAT_TEXT), name = clean(caller.name, 60);
+      if (!text) fail("Write something first.", 400);
+      if (!isAdmin && PRIVATE_INFO.test(text)) fail("To keep everyone safe, messages can't have links, email addresses or phone numbers.", 400);
+      messages = await updateChat(env, list => {
+        const mine = list.filter(m => m.uid === caller.sub), now = Date.now();
+        if (!isAdmin && mine.some(m => m.at > now - CHAT_WAIT)) fail("Wait a few seconds before you send another one.", 429);
+        if (!isAdmin && mine.filter(m => m.at > now - 86400000).length >= CHAT_DAY) fail("That's a lot of messages for one day. Come back tomorrow!", 429);
+        return [...list, { id: crypto.randomUUID(), uid: caller.sub, name: name && !PRIVATE_INFO.test(name) ? name : "Viewer", station: isAdmin, show: clean(body.show, 60), text, at: now }];
+      });
+    }
+    // Account IDs go only to the administrator, who needs them to block someone
+    const out = messages.filter(m => !Object.hasOwn(blocked, m.uid)).map(({ uid, ...m }) => ({ ...m, mine: uid === caller?.sub, ...(isAdmin ? { uid } : {}) }));
+    return noStore(json({ messages: out, now: Date.now() }, 200, origin));
+  } catch (err) {
+    if (!err.status) console.error("Chat error:", err);
+    return noStore(json({ error: err.status ? err.message : "The chat is not working right now. Try again." }, err.status || 502, origin));
+  }
+}
+
+/** Erase what is older than 5 days. Runs whenever someone opens the site, not only the chat. */
+async function sweepChat(env) {
+  if ((await readChat(env)).expired) await updateChat(env, list => list);
 }
 
 /* ── R2 key helpers ───────────────────────────────────────────────────────── */
@@ -868,10 +949,17 @@ export default {
       return handleVideo(request, env, origin, video[1], url, ctx);
     }
 
-    if (path === "/api/station" && method === "GET") return handleStation(env, origin);
+    if (path === "/api/station" && method === "GET") {
+      ctx.waitUntil(sweepChat(env).catch(err => console.error("Chat sweep error:", err)));
+      return handleStation(env, origin);
+    }
     if (path === "/api/admin/me" && method === "GET") return handleAdmin(request, env, origin, "me");
     if (path === "/api/admin/alerts" && method === "POST") return handleAlerts(request, env, origin);
     if (path === "/api/admin/action" && method === "POST") return handleAdmin(request, env, origin, "action");
+
+    if (path === "/api/chat" && (method === "GET" || method === "POST")) return handleChat(request, env, origin, method);
+    const message = /^\/api\/chat\/([\w-]{1,64})$/.exec(path);
+    if (message && method === "DELETE") return handleChat(request, env, origin, method, message[1]);
 
     const program = /^\/api\/program\/([a-z0-9-]{1,80})$/.exec(path);
     if (program && method === "PUT") return handleProgram(request, env, program[1]);
