@@ -45,7 +45,7 @@ export const PROGRAMS = [
 ].map(p => ({ createdAt: p.releaseAt, ...p, artist: p.season ? `${p.series} · Season ${p.season}, Episode ${p.episode}` : `${p.series} · The Movie`, program: true, mediaType: "video", publicationStatus: "published" }));
 
 /**
- * Commercials. One plays after every show on every channel, taking turns, and the TV guide has a line for the show.
+ * Commercials. One plays after every show on every channel except 11 (`noAds` in tv.js), taking turns, and the TV guide has a line for the show.
  * They are never tapes and never in the library. Each is exactly 30 seconds (SPOT in tv.js).
  * The administrator can take one off the air in Station control.
  */
