@@ -53,6 +53,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The villain is Benny, the pizza place owner, who doesn't know Lord Hollow lives inside him. The heroes don't know either. The zombies (Hollows) are townspeople under a spell: they are never hurt, and always set free.
 - Every episode has the intro and ends at Starlight Slice, the pizza place. Maybe 30 episodes of 30 minutes; the owner decides after the pilot. Planned for a new channel, 15.
 - The people must look real, drawn like the characters of Channel 13 (the owner's choice; no flat shapes), but they are this show's own people.
+- When they transform they wear bright full-color hero suits in the style of animated ranger teams (the owner's wish): visor helmet, gloves, boots, belt. The designs are our own, with the eclipse as the team's sign.
 - The pilot's script, "Do Not Open", is approved and the pilot is being made. Air it only after the owner's yes to the finished pilot.
 
 ## The Man in the Woods

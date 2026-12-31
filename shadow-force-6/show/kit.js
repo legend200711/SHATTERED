@@ -46,4 +46,5 @@ const grain=(()=>{let T=null;return()=>{if(T)return T;T=[];for(let k=0;k<4;k++){
 const LAY={};const layer=(n,w=W,h=H,keep=0)=>{const l=LAY[n]&&LAY[n].width===w&&LAY[n].height===h?LAY[n]:(LAY[n]=createCanvas(w,h));const x=l.getContext('2d');if(!keep){x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,w,h)}return{c:l,x}};
 // draw f on its own sheet, then hand it back as a picture
 const sheet=(n,f,w=W,h=H)=>{const{c,x}=layer(n,w,h),o=g;K.use(x);x.save();f(x);x.restore();if(o)K.use(o);return c};
+K.setTone=f=>{K.tone=f;K.flat=f?1:0;require('./face.js').tone=f};
 module.exports=Object.assign(K,{sin,cos,PI,min,max,abs,floor,hypot,atan2,sqrt,clamp,lerp,sm,seg,ease,back,R,wob,rgb,hex,mix,al,lit,drk,lin,rad,box,poly,oval,pen,fill,at,clip,clipBox,glow,alpha,op,text,width,neon,tube,joint,grain,layer,sheet});
