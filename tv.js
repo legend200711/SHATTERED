@@ -2,7 +2,7 @@
  * tv.js — the SHATTERED television set.
  *
  * Owns everything about playback:
- *   - a wooden TV with channels 2–13, drawn on a canvas "picture tube"
+ *   - a wooden TV with channels 2–14, drawn on a canvas "picture tube"
  *   - live broadcast channels: videos run on a clock-based schedule, so anyone
  *     tuned to the same channel joins the same video at the same point
  *   - a VCR: any video can be inserted as a VHS tape and played, paused,
@@ -41,8 +41,11 @@ export const CHANNELS = [
   { n: 10, name: "LEGEND & FALLEN ANGEL", kind: "music", pick: LINEUPS.all, series: "Legend & Fallen Angel", slogan: "Legend, no! Legend, YES!", empty: "The next adventure is coming soon!" },
   { n: 11, name: "THE MAN IN THE WOODS", kind: "music", pick: LINEUPS.all, series: "The Man in the Woods", slogan: "Don't knock back.", empty: "The movie is coming soon." },
   { n: 12, name: "THE LEGEND OF SHADOWS", kind: "music", pick: LINEUPS.all, series: "The Legend of Shadows", slogan: "Nobody fights alone.", empty: "Back soon." },
-  { n: 13, name: "TEST PATTERN",    kind: "bars" },
+  { n: 13, name: "CHANNEL 13", kind: "music", pick: LINEUPS.all, series: "Channel 13", slogan: "It's 2:00 AM. Stay legendary.", empty: "The next night is coming soon." },
+  { n: 14, name: "TEST PATTERN",    kind: "bars" },
 ];
+
+const LAST = CHANNELS.at(-1).n;
 
 /** Which videos belong together: a series with its own channel airs only there, kids shows only on KIDS TV, the rest everywhere else. */
 const ownSeries = new Set(CHANNELS.map(c => c.series).filter(Boolean));
@@ -216,7 +219,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   const prefs = readStore(PREF_KEY);
 
   let power = false, visible = true;
-  let ch = Number(prefs.ch) >= 2 && Number(prefs.ch) <= 13 ? Number(prefs.ch) : 3, lastCh = 2;
+  let ch = Number(prefs.ch) >= 2 && Number(prefs.ch) <= LAST ? Number(prefs.ch) : 3, lastCh = 2;
   let vol = Number.isFinite(prefs.vol) ? Math.min(10, Math.max(0, prefs.vol)) : 7, muted = false;
   let mode = "tv";                 // "tv" | "vcr"
   let tape = null, deck = "stop";  // deck: stop | play | pause | rew | ff
@@ -386,7 +389,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     stopFlight();
     powerOn();
     if (mode === "vcr") { saveTapePos(); deck = "stop"; mode = "tv"; }
-    n = n < 2 ? 13 : n > 13 ? 2 : n;
+    n = n < 2 ? LAST : n > LAST ? 2 : n;
     if (n !== ch) { lastCh = ch; ch = n; }
     silence(); flash(); sfx("hiss");
     showOSD(`CH ${pad(ch)}${channel() ? "  " + channel().name : ""}`);
@@ -395,14 +398,14 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   function step(dir) {
     if (mode === "vcr") return tune(ch);
     let n = ch;
-    do { n = n + dir; if (n > 13) n = 2; if (n < 2) n = 13; } while (!channel(n));
+    do { n = n + dir; if (n > LAST) n = 2; if (n < 2) n = LAST; } while (!channel(n));
     tune(n);
   }
   function digit(d) {
     powerOn();
     clearTimeout(digitTimer);
     digits += d;
-    const go = () => { const n = Number(digits); digits = ""; if (n >= 2 && n <= 13) { tune(n); reveal(); } else { showOSD("CH --"); } };
+    const go = () => { const n = Number(digits); digits = ""; if (CHANNELS.some(c => c.n === n)) { tune(n); reveal(); } else { showOSD("CH --"); } };
     if (digits.length === 2 || Number(digits) >= 2) return go();
     showOSD(`CH ${digits}-`, 1500);
     digitTimer = setTimeout(go, 1500);
@@ -630,7 +633,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────────
-  const GUIDE_TOP = 78, GUIDE_ROW = 26, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 2;
+  const GUIDE_TOP = 78, GUIDE_ROW = 24, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 2;
   const noise = document.createElement("canvas"); noise.width = 160; noise.height = 120;
   const ng = noise.getContext("2d"), nImg = ng.createImageData(160, 120), nPix = new Uint32Array(nImg.data.buffer);
   const low = document.createElement("canvas"); low.width = 64; low.height = 48;
@@ -768,8 +771,8 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     CHANNELS.forEach((c, i) => { g.fillStyle = i % 2 ? "#1633b0" : "#10279c"; g.fillRect(16, GUIDE_TOP + i * GUIDE_ROW, W - 32, GUIDE_ROW - 3); });
     CHANNELS.forEach((c, i) => {
       const y = GUIDE_TOP + i * GUIDE_ROW;
-      text(pad(c.n), 28, y + 2, 30, "#7dff8a"); text(c.name, 78, y + (c.name.length > 18 ? 4 : 2), c.name.length > 18 ? 24 : 30);
-      text(fit(listing(c), 26, 285), 324, y + 4, 26, "#cfe0ff");
+      text(pad(c.n), 28, y, 28, "#7dff8a"); text(c.name, 78, y + (c.name.length > 18 ? 2 : 0), c.name.length > 18 ? 24 : 28);
+      text(fit(listing(c), 26, 285), 324, y + 1, 26, "#cfe0ff");
     });
     const promo = getAds().length > 0;
     if (promo) {

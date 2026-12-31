@@ -40,6 +40,12 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - Keep every episode in the style of the first two, "I'm Okay" and "3 AM", and leave the owner's published songs out (their choice).
 - The owner stopped this show on December 31, 2026 and brought it back the same day: episodes 1 to 4 are approved and on the air, only on its own channel, 12 (11 belongs to The Man in the Woods). Episode 1 airs in its second version, without losing a friend; never air the first one. Make and air nothing else of it (5 and 6 are finished, 10 to 12 written), and no movie, without asking.
 
+## Channel 13
+
+- A spooky comedy with the characters from `characters/`: six friends get a free old TV station, and at 2:00 AM what is on the air comes out. The owner gave full power for one season of 10 episodes of 10 minutes, made from their ideas. It is its own show, never narrated, with no lost friend.
+- The owner asked for the intro first and approved it: it opens every episode.
+- It airs only on its own channel, 13 (the owner's choice; the test pattern moved to 14), not on KIDS TV. Episode 1, "Free TV Station", is approved and on the air. Send each other finished episode to the owner; it airs only after their yes to that episode.
+
 ## The Man in the Woods
 
 - The owner's horror movie, in `the-man-in-the-woods/`, 22 minutes: one story made of three of theirs, with the people from The Legend of Shadows. It is its own story: no mental-health theme, no heads-up card, no 988, no other show's title.
