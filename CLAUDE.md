@@ -21,5 +21,5 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The owner's action anime, in `battling-through-the-odds/`. It has nothing to do with Shadow & Chris: never share looks, voices, world or music.
 - Chris has flames and a blue belt, Maria has lightning and a yellow belt, both teleport; mentors Shadow and Salem; minions are zombies and evil ninjas; a new animal boss each episode. The opening plays before every episode, they transform into ninja uniforms every time, and battles end with "Stay legendary!"
 - From episode 2 on they transform by calling their spirit animals (Chris: a wolf, Maria: a black cat) and fight with samurai swords. The swords never hurt anyone: they only break dark magic (minions go "poof").
-- It airs only on its own channel, 8 (the owner's choice), not on KIDS TV. Episode 1 is approved and comes on by itself on December 31, 2026.
+- It airs only on its own channel, 8 (the owner's choice), not on KIDS TV. Episodes 1 and 2 are approved and come on by themselves on December 31, 2026 and January 1, 2027.
 - Season 1: 30 episodes of 10 minutes. The same rules apply: safe for kids, one episode at a time after the owner's yes, and on the air only after they say yes to that finished episode.
