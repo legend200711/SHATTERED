@@ -143,3 +143,12 @@ To add a file, get a link with the Neon connector (`presign_storage_object`, `op
     curl -X PUT -H "Content-Type: video/mp4" -T movie.mp4 "THE_LINK"
 
 No keys are needed. Then get a download link, download it again and compare the sha256. The movie's starts with `412cdbb9`.
+
+## Copies in Dropbox
+
+The owner has 2,000 GB in Dropbox. The folder "SHATTERED storage" has every show, commercial and the movie. It is private, and the TV
+doesn't play from it. The Dropbox connector can't take video files, so they go in through the owner's file request "SHATTERED storage":
+get its address with the connector (`list_file_requests`; never write it down in this repository, because anyone with it can add files),
+then run `REQUEST_URL=... node dropbox/upload.js 500 the-name.mp4 ...`. It needs the hosts `www.dropbox.com`, `cfl.dropboxstatic.com`
+and `dl-web.dropbox.com`. Dropbox puts "SHATTERED station - " in front of each name. Check with the connector's `download_link`: its
+`content_hash` is the sha256 of the sha256 sums of every 4 MB piece. If the request is closed, ask the owner before making a new one.
