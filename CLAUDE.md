@@ -49,7 +49,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 ## Shadow Force 6
 
 - The owner's team-of-heroes show, in `shadow-force-6/`. Always write the full name with the 6. It must not use anything from Power Rangers (name, suits, coins, morphers, robots, catchphrases), and it is its own show: never share people, voices, world or music with the others. No ninjas.
-- Five teenagers: Mateo (red, shadow fire), Zoe (pink, speed), Malik (yellow, strength), Naomi (blue, shields), Eli (black, walks through shadows). A sixth joins later; the owner decides who. Sensei Hoshi and his black cat Onyx guide them. They wear Shadow Bands and call "Shadows, rise!"
+- Five teenagers: Mateo (red, shadow fire), Zoe (pink, speed), Malik (yellow, strength), Naomi (blue, shields), Eli (black, walks through shadows). A sixth joins in episode 6, not before (the owner's choice); the owner decides who. Sensei Hoshi and his black cat Onyx guide them. They wear Shadow Bands and call "Shadows, rise!"
 - The villain is Benny, the pizza place owner, who doesn't know Lord Hollow lives inside him. The heroes don't know either. The zombies (Hollows) are townspeople under a spell: they are never hurt, and always set free.
 - Every episode has the intro and ends at Starlight Slice, the pizza place. The owner takes it one episode at a time (no fixed number); episodes are about 30 minutes.
 - The people must look real, drawn like the characters of Channel 13 (the owner's choice; no flat shapes), but they are this show's own people.
