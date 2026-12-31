@@ -79,7 +79,7 @@ import {
   translateStorageError,
 } from "./storage-service.js";
 import { createBoombox } from "./boombox.js";
-import { PROGRAMS, isReleased } from "./programs.js";
+import { PROGRAMS, ADS, isReleased } from "./programs.js";
 import { createTV, isVideo, probeDuration, probeVideo } from "./tv.js";
 import { adminView, adminUploads } from "./admin.js";
 
@@ -550,7 +550,7 @@ function setPage(page){
   $$("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
   // Update drawer active highlights
   $$(".drawer-item[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
-  const views={home:homeView,boombox:()=>"",music:musicView,videos:videosView,lyrics:lyricsView,collab:collabView,feed:feedView,messages:messagesView,notifications:notificationsView,upload:uploadView,profile:profileView,admin:()=>adminView({admin,tracks:allTracks,programs:PROGRAMS,myUid:currentUser?.uid,query:adminQuery,alerts:alertState})};
+  const views={home:homeView,boombox:()=>"",music:musicView,videos:videosView,lyrics:lyricsView,collab:collabView,feed:feedView,messages:messagesView,notifications:notificationsView,upload:uploadView,profile:profileView,admin:()=>adminView({admin,tracks:allTracks,programs:PROGRAMS,ads:ADS,myUid:currentUser?.uid,query:adminQuery,alerts:alertState})};
 
   // Do NOT null profileCache here. Nulling it on every profile navigation
   // caused an infinite re-render loop: setPage("profile") → null cache →
@@ -628,7 +628,7 @@ function redrawLists(){
   const view={music:musicView,videos:videosView}[page];
   if(view&&!$("#globalSearch")?.value.trim())$("#main").innerHTML=view();
 }
-function drawAdmin(){ $("#main").innerHTML=adminView({admin,tracks:allTracks,programs:PROGRAMS,myUid:currentUser?.uid,query:adminQuery,alerts:alertState}); }
+function drawAdmin(){ $("#main").innerHTML=adminView({admin,tracks:allTracks,programs:PROGRAMS,ads:ADS,myUid:currentUser?.uid,query:adminQuery,alerts:alertState}); }
 /** The signed-in member's uploads and what happened to them. */
 function mySubmissions(){
   const mine=allTracks.filter(t=>t.ownerUid===currentUser?.uid);
@@ -714,7 +714,7 @@ async function runAdmin(act,id,name){
   }
   if(act==="recheck"){ await loadAdmin(true); if(admin?.verifyEmail)toast("Not verified yet. Open the link in the email first."); return; }
   if(act==="refresh"){ await Promise.all([loadStation(),loadAdmin()]); toast("Up to date."); return; }
-  const track=[...allTracks,...PROGRAMS].find(t=>t.id===id);
+  const track=[...allTracks,...PROGRAMS,...ADS].find(t=>t.id===id);
   if(act==="play"){ if(track){ const video=isVideo(track); (video?tv:boom).insert(track.storagePath?{...track,blob:null,downloadURL:mediaUrl(track.storagePath)}:track);   // play the real stored file
      toast(`Playing "${track.title}" ${video?"in the VCR":"on the boombox"}.`); } return; }
   const go=async()=>{
@@ -1356,7 +1356,7 @@ function showProgress(at,length){
 function initTV(){
   tv=createTV({
     root:$("#tvRoom"), audio:$("#audio"), srcOf:trackSrc, toast, onState:st=>machineState("tv",st), onProgress:(a,l)=>{if(active==="tv")showProgress(a,l);},
-    getTracks:()=>tracks, getLyrics:()=>lyrics, getPosts:()=>posts, getCollabs:()=>collabs,
+    getTracks:()=>tracks, getAds:()=>ADS.filter(a=>!station.removed.includes(a.id)), getLyrics:()=>lyrics, getPosts:()=>posts, getCollabs:()=>collabs,
   });
   boom=createBoombox({
     root:$("#boomRoom"), audio:$("#boomAudio"), srcOf:trackSrc, toast, getTracks:()=>tracks,

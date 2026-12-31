@@ -16,7 +16,7 @@ def tt(d): return np.arange(int(d*SR))/SR
 def env(d,a=.01,r=.08): 
     t=tt(d); return np.minimum(1,t/a)*np.minimum(1,np.maximum(0,(d-t)/r))
 cache={}
-KEY={3:0,4:-2,5:3,6:0,7:2,8:-3,9:-1,10:2,11:0,12:3,21:0,22:-3,23:2,24:3,25:0,26:-2,27:-1,28:2,29:0}[EP]   # every episode sits in its own key
+KEY={3:0,4:-2,5:3,6:0,7:2,8:-3,9:-1,10:2,11:0,12:3,21:0,22:-3,23:2,24:3,25:0,26:-2,27:-1,28:2,29:0,31:0,32:2,33:3}[EP]   # every episode sits in its own key
 nt=lambda k,m,d:note(k,m+KEY,d)
 def note(k,m,d):
     key=(k,m,round(d,3))

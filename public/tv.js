@@ -13,6 +13,8 @@
 
 const W = 640, H = 480;
 const GAP = 8;             // seconds of station break between songs
+const SPOT = 30;           // seconds one commercial gets; every commercial is this long
+const QUIET = 90;          // on a channel with nothing else to show: seconds between commercials
 const FONT = "VT323, 'Courier New', monospace";
 const DUR_KEY = "shattered-tv-durations";
 const PREF_KEY = "shattered-tv-prefs";
@@ -56,15 +58,22 @@ function writeStore(key, v) { try { localStorage.setItem(key, JSON.stringify(v))
  * items: [{ track, dur }] in a stable order. seconds: time since UTC midnight.
  * Returns { track, at, left, next } during a song, { bumper, next } in a
  * station break, or null when there is nothing to broadcast.
+ * ads: commercials. One runs after every show, in turn, as { track, at, left, next, ad: true }.
  */
-export function scheduleAt(items, seconds, offset = 0) {
-  if (!items.length) return null;
-  const total = items.reduce((s, i) => s + i.dur + GAP, 0);
+export function scheduleAt(items, seconds, offset = 0, ads = []) {
+  const spot = (n, at, next) => ({ track: ads[n % ads.length], at, left: SPOT - at, next, ad: true }), pause = ads.length ? SPOT : 0;
+  if (!items.length) {
+    const at = (seconds + offset) % (SPOT + QUIET);
+    return pause && at < SPOT ? spot(Math.floor((seconds + offset) / (SPOT + QUIET)), at) : null;
+  }
+  const total = items.reduce((s, i) => s + i.dur + pause + GAP, 0), round = Math.floor((seconds + offset) / total);
   let p = (seconds + offset) % total;
   for (let i = 0; i < items.length; i++) {
     const { track, dur } = items[i], next = items[(i + 1) % items.length].track;
     if (p < dur) return { track, at: p, left: dur - p, next };
     p -= dur;
+    if (p < pause) return spot(round * items.length + i, p, next);
+    p -= pause;
     if (p < GAP) return { bumper: true, next };
     p -= GAP;
   }
@@ -182,7 +191,7 @@ function markup() {
 }
 
 // ── The set ──────────────────────────────────────────────────────────────────
-export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPosts, getCollabs, srcOf, toast, onState, onProgress }) {
+export function createTV({ root, audio: songPlayer, getTracks, getAds = () => [], getLyrics, getPosts, getCollabs, srcOf, toast, onState, onProgress }) {
   root.innerHTML = markup();
   const $ = s => root.querySelector(s);
   const videoPlayer = $("#tvVideo"), players = [songPlayer, videoPlayer];
@@ -209,13 +218,19 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
 
   // ── Schedule ───────────────────────────────────────────────────────────────
   function lineup(c) {
+    if (!c.pick) return [];         // the test pattern has no shows
     // Kids shows air on the kids channel and nowhere else, and nothing else airs there. The movie follows the episodes
     return c.pick(getTracks().filter(t => isVideo(t) && !!t.kids === !!c.kids))
       .filter(t => durOf(t) && !bad.has(t.id))
       .sort((a, b) => (a.season || 99) - (b.season || 99) || (a.episode || 0) - (b.episode || 0) || (a.id < b.id ? -1 : 1))
       .map(track => ({ track, dur: durOf(track) }));
   }
-  const onAir = (c = channel()) => c?.kind === "music" ? scheduleAt(lineup(c), dayClock(), c.n * 97) : null;
+  const live = c => c?.kind === "music" || c?.kind === "bars";      // channels that follow the clock
+  function onAir(c = channel()) {
+    const air = live(c) ? scheduleAt(lineup(c), dayClock(), c.n * 97, getAds()) : null;
+    // A commercial that won't play here leaves a longer station break, so the shows stay on time
+    return air?.ad && bad.has(air.track.id) ? air.next ? { bumper: true, next: air.next } : null : air;
+  }
 
   /** Learn video lengths (needed for the schedule), a few at a time. */
   async function warmUp() {
@@ -492,6 +507,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
       const r = canvas.getBoundingClientRect(), y = (e.clientY - r.top) / r.height * H;
       const c = CHANNELS[Math.floor((y - GUIDE_TOP) / GUIDE_ROW)];
       if (c && y >= GUIDE_TOP) tune(c.n);
+      else if (y >= GUIDE_PROMO && y < GUIDE_PROMO + 40 && getAds().length) tune(7);
     }
   });
   $("#tvTube").addEventListener("keydown", e => {
@@ -503,7 +519,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
   // ── Broadcast loop: keeps the live channels on schedule ────────────────────
   function tick() {
     if (!power) return;
-    if (mode === "tv" && ready && performance.now() >= staticUntil && channel()?.kind === "music") {
+    if (mode === "tv" && ready && performance.now() >= staticUntil && live(channel())) {
       if (!(cur && !audio.ended)) {
         const air = onAir();
         if (air?.track && air.left > 2) { load(air.track, () => { const a = onAir(); return a?.track?.id === air.track.id ? a.at : air.at; }); announce(); }
@@ -552,7 +568,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────────
-  const GUIDE_TOP = 92, GUIDE_ROW = 36;
+  const GUIDE_TOP = 92, GUIDE_ROW = 36, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 4;
   const noise = document.createElement("canvas"); noise.width = 160; noise.height = 120;
   const ng = noise.getContext("2d"), nImg = ng.createImageData(160, 120), nPix = new Uint32Array(nImg.data.buffer);
   const low = document.createElement("canvas"); low.width = 64; low.height = 48;
@@ -665,6 +681,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     if (isVideo(track)) drawVideo(track);
     else scenes[hash(track.id) % scenes.length](calm.matches ? 4 : t);
     const left = (durOf(track) || audio.duration || 1e9) - t;
+    if (track.ad) return;           // a commercial says its own name
     if (t < 12 || left < 9 || mode === "tv" && performance.now() < osdUntil + 4000) {
       // Station cartoons have captions along the bottom, so their title goes up top (and waits while the volume shows there)
       const y = track.program ? 84 : 366, busy = track.program && performance.now() < osdUntil && !osd.startsWith("CH");
@@ -691,7 +708,12 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
       text(pad(c.n), 28, y + 2, 30, "#7dff8a"); text(c.name, 78, y + 2, 30);
       text(fit(listing(c), 26, 285), 318, y + 4, 26, "#cfe0ff");
     });
-    const msg = "  ★  TAP A CHANNEL TO TUNE IN  ★  VIDEOS PLAY LIVE ON THE CLOCK, SO EVERYONE SEES THE SAME THING  ★  WANT IT NOW? GRAB A TAPE";
+    const promo = getAds().length > 0;
+    if (promo) {
+      g.fillStyle = "#6b3bb0"; g.fillRect(16, GUIDE_PROMO, W - 32, 36); g.fillStyle = "#ffd34d"; g.fillRect(16, GUIDE_PROMO, 6, 36); g.fillRect(W - 22, GUIDE_PROMO, 6, 36);
+      text("★ NEW CARTOON! SHADOW & CHRIS · TAP FOR CH 07 ★", W / 2, GUIDE_PROMO + 4, 28, "#fff", "center");
+    }
+    const msg = (promo ? "  ★  KIDS! WATCH SHADOW & CHRIS ON KIDS TV, CHANNEL 7" : "") + "  ★  TAP A CHANNEL TO TUNE IN  ★  VIDEOS PLAY LIVE ON THE CLOCK, SO EVERYONE SEES THE SAME THING  ★  WANT IT NOW? GRAB A TAPE";
     g.font = `26px ${FONT}`; const w = g.measureText(msg).width;
     g.fillStyle = "#d8572a"; g.fillRect(0, 430, W, 34);
     const x = calm.matches ? 0 : -(performance.now() / 14 % w); text(msg, x, 434, 26, "#fff"); text(msg, x + w, 434, 26, "#fff");
@@ -702,7 +724,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     if (c.kind === "board") return getPosts().length + getCollabs().length ? "Community news" : "Off air";
     if (c.kind === "bars") return "Color bars";
     if (!ready) return "Warming up…";
-    const a = onAir(c); return !a ? "Off air" : a.bumper ? `Next: ${a.next.title}` : a.track.title;
+    const a = onAir(c); return !a ? "Off air" : a.bumper || a.ad ? a.next ? `Next: ${a.next.title}` : "Off air" : a.track.title;
   }
   function drawLyrics() {
     const list = getLyrics(); if (!list.length) return drawBars("PLEASE STAND BY", "Lyric Theater returns when lyrics are posted");
@@ -752,13 +774,13 @@ export function createTV({ root, audio: songPlayer, getTracks, getLyrics, getPos
     if (now < staticUntil) drawStatic();
     else if (mode === "vcr") drawVCR(dt);
     else {
-      const c = channel(), air = c?.kind === "music" ? onAir(c) : null;
+      const c = channel(), air = onAir(c), playing = cur && !audio.ended;
       if (!c) drawStatic();
       else if (c.kind === "guide") drawGuide();
       else if (c.kind === "lyrics") drawLyrics();
       else if (c.kind === "board") drawBoard();
-      else if (c.kind === "bars") drawBars();
-      else if (cur && !audio.ended) drawSong(cur, audio.currentTime);
+      else if (c.kind === "bars" && !playing) drawBars();
+      else if (playing) drawSong(cur, audio.currentTime);
       else if (!ready) { fill("#050505"); text("WARMING UP…", W / 2, 215, 44, "#7dff8a", "center"); }
       else if (air) drawBreak(air);
       else drawBars("OFF THE AIR", c.empty || "No videos on this channel yet");

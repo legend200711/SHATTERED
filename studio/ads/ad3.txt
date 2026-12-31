@@ -1,0 +1,19 @@
+// A commercial that gets eaten. The product is made up
+AD THE SANDWICH PILLOW
+@adstudio | TIMBER 330 | city
+V: Is your pillow boring?
+T: Very boring.
+V: Then you need the SANDWICH PILLOW!
+=pillow 640,330,1.5 4.6 cheer
+V: It's soft! It's fluffy!
+T: It has cheese.
+!CHOMP! 1.1 crash
+V: Timber! You ate the commercial!
+T: Oops.
+@adstudio empty | TIMBER 760 CHRIS 330 SHADOW 460 SALEM 585 | bounce
+S: Quick! Watch our show instead!
+C: It's even better than a sandwich!
+T: It is a tie.
+@adend | CHRIS 330,596,1 SHADOW 450,596,1 MARIA 570,596,1 SALEM 675,596,1.1 TIMBER 830,596,.84 DOT 205,596,.9 POLO 100,590,.8 | party
+V: Shadow and Chris! KIDS TV, channel seven!
+E: SEE YOU THERE!

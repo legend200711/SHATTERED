@@ -1,7 +1,7 @@
 // ═════ the movie: camera, and everything that happens ═════
 Object.assign(COL,{RAY:'#8fd3f2',BIBI:'#e8b8a0',LUPE:'#ff9ac0',RADIO:'#9fe8c8'});
 // Every third line or so is a close-up of whoever talks; the rest slowly drifts in.
-const camera=(t,u,sc)=>{if(['mtitle','chapter','credits','fadeout','phones','road','motel','homephone','phonesplit','map','zoo','boots'].includes(sc.set)||sc.set==='bridge'&&sc.opt==='bats'&&sc.mood==='wonder')return;const busy=EV.some(e=>SCENES[e.s]===sc&&t>=e.t&&t<e.t+e.d)||CALLS.some(c=>t>=c[1]&&t<c[1]+6.6);
+const camera=(t,u,sc)=>{if(['mtitle','chapter','credits','fadeout','phones','road','motel','homephone','phonesplit','map','zoo','boots','adend'].includes(sc.set)||sc.set==='bridge'&&sc.opt==='bats'&&sc.mood==='wonder')return;const busy=EV.some(e=>SCENES[e.s]===sc&&t>=e.t&&t<e.t+e.d)||CALLS.some(c=>t>=c[1]&&t<c[1]+6.6);
  let z=1+.05*seg(u,0,40),fx=480,fy=390;const l=said(t),i=l?LINES.indexOf(l):0,a=l&&sc.all.find(q=>q.n===l[0]);if(a&&!busy&&(i%3===1||sc.mood==='sad'&&i%2)){const p=place(a,t,sc);if(!p.walk||sc.set==='parade'){z=1.5+.05*seg(t,l[1],l[1]+l[2]);fx=p.x;fy=a.y-(a.n==='SALEM'?60:a.n==='POLO'?70:a.n==='BIBI'?40:150)*a.s+30}}
  fx=max(480/z,min(W-480/z,fx));fy=max(360/z,min(H-360/z,fy));g.translate(480,360);g.scale(z,z);g.translate(-fx,-fy)};
 const pot=()=>{poly([[-46,-22],[46,-22],[32,40],[-32,40]],'#c2453c');rr(-52,-34,104,18,5,'#d85a4a');for(let i=0;i<5;i++)circ(-34+i*17,-48-(i%2)*12,13,['#ff8fae','#ffd34d','#fff'][i%3])};

@@ -48,6 +48,13 @@ length follows from the text.
       EP=3 node -e "console.log(require('./trip/draw.js').check())"   # speakers missing from a scene
       EP=3 node trip/render.js 0 110 q0.mp4                # draw it in parts, then join as above
 
+## The commercials: `ads/`
+
+`ads/ad1.txt` to `ad3.txt` are 30-second commercials for the show, made like a trip episode with the numbers 31 to 33.
+`V:` is the announcer, `AD` gives the title, and `ads/look.js` has the end card, the studio and the props. Every one
+comes out at exactly 30 seconds; the script stops with an error if the words don't fit. Upload one like an episode
+and add it to `ADS` in `programs.js`: it then takes its turn in the breaks on every channel.
+
 ## The movie: `movie/`
 
 "Lost in San Antonio" continues after episode 12. It is made like a trip episode, in nine chapters: `movie/mv1.txt` to

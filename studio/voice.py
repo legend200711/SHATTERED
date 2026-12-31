@@ -13,7 +13,7 @@ CAST={'CHRIS':('am_puck',1.03,.93,'en-us'),'SHADOW':('am_onyx',.95,.92,'en-us'),
  'DOT':('bf_lily',1.0,.92,'en-gb'),'PIDGE':('am_eric',1.22,.98,'en-us'),'MAPLE':('af_sarah',.9,.93,'en-us'),'BEAU':('bm_fable',1.2,.93,'en-gb'),
  'ACE':('am_liam',1.0,.96,'en-us'),'POLO':('am_adam',1.4,.9,'en-us'),
  'MO':('am_santa',.95,.8,'en-us'),'GUS':('bm_lewis',1.18,.95,'en-gb')}
-CAST.update({'RAY':('bm_daniel',1.0,.93,'en-gb'),'BIBI':('af_sky',1.27,.95,'en-us'),'LUPE':('af_kore',1.0,.95,'en-us'),'RADIO':('am_adam',.93,.98,'en-us')})   # the movie
+CAST.update({'RAY':('bm_daniel',1.0,.93,'en-gb'),'BIBI':('af_sky',1.27,.95,'en-us'),'LUPE':('af_kore',1.0,.95,'en-us'),'RADIO':('am_adam',.93,.98,'en-us'),'ANNOUNCER':('am_michael',1.06,1.08,'en-us')})   # the movie
 CAST['MARIA']=CAST['SIS']                                # she gets her name in episode 3
 CROWD=['CHRIS','SHADOW','ROSA','ACE','TIMBER','DOT','PIDGE','MAPLE']   # EVERYONE
 SAY={"Brrr":"Burr","Zzzzz. ":"","Zzzzz.":"","AAAAAH":"Aah","SHADOOOW":"Shadow","SALEEEM":"Salem","Shhh":"Hush","Shh!":"Hush!","Psst. Salem":"Hey, Salem","Aaaand":"And","Chriiis":"Chris","Pokémon":"Pokeymon","2,800":"twenty eight hundred","Evenin'":"Evening","St. Louis":"Saint Louis","Beau":"Bo","U.S.A.":"you ess ay","sooo diiizzzyyy":"so dizzy","WOOOOW":"Wow","AAAAH":"Aah","Shh now":"Hush now","BIRTH...":"Birth.","sec... a SANDWICH":"seck, a sandwich","I... am... Mo":"I, am, Mo","H-":"H","y'all":"yall","Y'all":"Yall"}

@@ -53,7 +53,7 @@ function alertsPanel(state) {
   return `<div class="admin-row" id="adminAlerts"><div class="admin-info"><b>Phone alerts</b><small>${text}</small></div><div class="admin-actions">${buttons.map(([act, label]) => `<button class="btn ${act === "alerts-on" ? "primary" : "outline"} btn-sm" data-admin="${act}">${label}</button>`).join("")}</div></div>`;
 }
 
-export function adminView({ admin, tracks, programs = [], myUid, query, alerts }) {
+export function adminView({ admin, tracks, programs = [], ads = [], myUid, query, alerts }) {
   const head = `<div class="eyebrow">ADMINISTRATORS ONLY</div><h1 class="page-title">Station control</h1>`;
   if (admin?.verifyEmail) {
     return `${head}<div class="panel"><h2>Verify your email to unlock this page</h2><p class="page-intro">This keeps anyone else from signing up with your address and taking over the station. We'll email you a link. Open it, then come back here.</p><div class="hero-buttons"><button class="btn primary" data-admin="verify">Email me the link</button><button class="btn outline" data-admin="recheck">I've opened the link</button></div></div>`;
@@ -80,6 +80,7 @@ export function adminView({ admin, tracks, programs = [], myUid, query, alerts }
   <div class="field"><label for="adminSearch">Search uploads</label><input id="adminSearch" type="search" value="${esc(query)}" placeholder="Title or artist" autocomplete="off"></div>
   <div class="admin-list" id="adminUploads">${adminUploads(tracks, station, query)}</div>
   ${programs.length ? `<div class="section-head"><h2>Station programs</h2></div><div class="admin-list" id="adminPrograms">${programs.map(p => programRow(p, station)).join("")}</div>` : ""}
+  ${ads.length ? `<div class="section-head"><h2>Commercials</h2></div><p class="page-intro">They take turns after the shows, on every channel.</p><div class="admin-list" id="adminAds">${ads.map(a => programRow(a, station)).join("")}</div>` : ""}
   <div class="section-head"><h2>Creators</h2></div>
   <div class="admin-list">${[...creators].map(([uid, c]) => {
     const blocked = !!station.blocked[uid];

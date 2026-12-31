@@ -1,0 +1,22 @@
+// The oldest question in the back seat
+AD ARE WE THERE YET?
+@road day | | ride
+S: Are we there yet?
+M: No.
+@road forest | | ride
+S: Are we there yet?
+M: No.
+@road sunset | | ride
+T: Are we there yet?
+M: No!
+@businside night | BUS | ride
+S: How about now?
+C: Shadow!
+S: What? I just like going places with you.
+C: Aww. Me too, buddy!
+@road night | | ride
+V: Where will Shadow and Chris go next?
+@adend | CHRIS 330,596,1 SHADOW 450,596,1 MARIA 570,596,1 SALEM 675,596,1.1 TIMBER 830,596,.84 ROSA 205,596,.9 CACTUS 95,590,.72 | party
+V: Find out on KIDS TV! Channel seven!
+E: ARE WE THERE YET?
+M: No.

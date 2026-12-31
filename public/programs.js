@@ -33,5 +33,16 @@ export const PROGRAMS = [
   { id: "station-lost-in-san-antonio", series: "Shadow & Chris", title: "Lost in San Antonio", genre: "Kids movie", kids: true, needsApproval: true, origin: "AI-generated", durationSec: 5536, createdAt: "2026-12-30T23:00:00Z", downloadURL: episode("lost-in-san-antonio") },
 ].map(p => ({ createdAt: p.releaseAt, ...p, artist: p.season ? `${p.series} · Season ${p.season}, Episode ${p.episode}` : `${p.series} · The Movie`, program: true, mediaType: "video", publicationStatus: "published" }));
 
+/**
+ * Commercials. One plays after every show on every channel, taking turns, and the TV guide has a line for the show.
+ * They are never tapes and never in the library. Each is exactly 30 seconds (SPOT in tv.js).
+ * The administrator can take one off the air in Station control.
+ */
+export const ADS = [
+  { id: "station-ad-road-trip-time", title: "Road Trip Time", downloadURL: episode("ad-road-trip-time") },
+  { id: "station-ad-are-we-there-yet", title: "Are We There Yet?", downloadURL: episode("ad-are-we-there-yet") },
+  { id: "station-ad-sandwich-pillow", title: "The Sandwich Pillow", downloadURL: episode("ad-sandwich-pillow") },
+].map(a => ({ ...a, artist: "Shadow & Chris commercial", genre: "Commercial", kids: true, ad: true, program: true, durationSec: 30, mediaType: "video", publicationStatus: "published" }));
+
 /** Has its release time come, and has the owner released it if it needs that? `released` is the station's list of released ids. */
 export const isReleased = (p, released = []) => (!p.needsApproval || released.includes(p.id)) && (!p.releaseAt || Date.parse(p.releaseAt) <= Date.now());

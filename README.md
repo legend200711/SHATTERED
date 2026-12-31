@@ -21,6 +21,7 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 | 9 | MUSIC VIDEOS — every video, at a different point in the loop |
 | 13 | Test pattern |
 
+- After every show, on every channel, one 30-second commercial from `ADS` in `programs.js` plays, then an 8-second station break. A channel with nothing to show, and the test pattern, get one every two minutes. The TV guide has a line for the show.
 - The TV airs only videos; songs air on the four radio stations of the boombox. Both follow the clock (UTC day), so viewers join at about the same point. New uploads store `durationSec`; older tracks are measured in the browser.
 - Videos are `tracks` documents with `mediaType: "video"`. They upload in 10 MB chunks through `/api/video/*` in `worker.js` (max 500 MB), so the Worker must be deployed for video uploads to work.
 - Visitors see only the TV and the VHS library. Members can submit songs and videos, and nothing airs until the administrator approves it (enforced by the list in `admin/station.json` in R2).

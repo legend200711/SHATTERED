@@ -1,0 +1,20 @@
+// Road trip time: who they are and what the show is like
+AD ROAD TRIP TIME
+@road desert | | ride
+V: Buckle up, kids! It's road trip time!
+@businside day | BUS | ride
+C: I'm Chris!
+S: I'm Shadow!
+X: Meow.
+T: I packed forty sandwiches!
+@chi | CHRIS 190 SHADOW 320 MARIA 450 SALEM 570 / TIMBER 800 | city
+V: Big cities!
+@cabin | CHRIS 200 SHADOW 330 MAPLE 700 BEAU 860 | reel
+V: Big friends!
+L: Hello, down there!
+@boat | TIMBER 150,594,.74 SHADOW 290,594,.86 CHRIS 420,594,.88 MARIA 550,594,.84 ROSA 670,594,.8 ACE 780,594,.8 POLO 842,548,.7 CACTUS 912,566,.55 SALEM 356,540,.9 | splash
+V: And one really BIG splash!
+*splash 2.6 splash
+@adend | CHRIS 330,596,1 SHADOW 450,596,1 MARIA 570,596,1 SALEM 675,596,1.1 TIMBER 830,596,.84 ACE 205,596,.9 POLO 100,590,.8 | party
+E: SHADOW AND CHRIS!
+V: Only on KIDS TV! Channel seven!
