@@ -9,7 +9,7 @@
  *   POST /api/video/abort      — authenticated: throw the chunks away
  *   GET  /api/station          — public: which uploads are approved, and what is off the air
  *   GET  /api/admin/me         — is the caller the administrator? (+ station overview)
- *   POST /api/admin/action     — administrator only: hide/show/release/delete/block/unblock
+ *   POST /api/admin/action     — administrator only: hide/show/release/preview/delete/block/unblock
  *   DELETE /api/track/:trackId — authenticated full track delete: R2 + Firestore
  *   DELETE /api/media/:key     — authenticated R2-only delete (owner only)
  *   GET  /api/media/:key       — public audio streaming with Range support
@@ -257,6 +257,11 @@ async function handleAdmin(request, env, origin, action) {
     try { body = (await request.json()) || {}; } catch (_) { return json({ error: "Invalid request" }, 400, origin); }
     const { id } = body;
     if (typeof id !== "string" || !/^[\w-]{1,128}$/.test(id) || id === "__proto__") return json({ error: "Invalid ID" }, 400, origin);
+
+    if (body.action === "preview") {
+      if (!Object.hasOwn(HELD, id)) return json({ error: "That show is not locked" }, 400, origin);
+      return json({ pass: await previewPass(env, id, Date.now() + PASS_MS) }, 200, origin);
+    }
 
     let station;
     if (body.action === "approve") {
@@ -688,6 +693,35 @@ async function handleDelete(request, env, origin, key) {
   }
 }
 
+/* ── Shows that wait for the administrator ────────────────────────────────── */
+/**
+ * The file of a show with needsApproval in programs.js is locked until it is released:
+ * { [programId]: file name in video/programs/ }. Add new ones here too.
+ * "Watch it first" in Station control asks for a pass that opens it for four hours.
+ */
+const HELD = { "station-lost-in-san-antonio": "lost-in-san-antonio" };
+const PASS_MS = 4 * 60 * 60 * 1000;
+
+const heldShow = key => Object.keys(HELD).find(id => new RegExp(`^video/programs/${HELD[id]}(-\\d+)?\\.mp4$`).test(key));
+
+async function previewPass(env, id, expires) {
+  if (!env.VAPID_KEY) throw new Error("Previews are not set up");
+  const text = s => new TextEncoder().encode(s);
+  const secret = await crypto.subtle.importKey("raw", text(env.VAPID_KEY), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mark = new Uint8Array(await crypto.subtle.sign("HMAC", secret, text(`preview:${id}:${expires}`)));
+  return `${expires}.${[...mark].map(b => b.toString(16).padStart(2, "0")).join("")}`;
+}
+
+function noStore(res) {
+  res.headers.set("Cache-Control", "no-store");
+  return res;
+}
+
+async function passFits(env, id, pass) {
+  const expires = Number((pass || "").split(".")[0]);
+  return expires > Date.now() && pass === await previewPass(env, id, expires);
+}
+
 /* ── GET /api/media/:key ─────────────────────────────────────────────────── */
 /**
  * Proxy audio from R2 with full HTTP Range support so browsers can seek.
@@ -701,9 +735,21 @@ async function handleDelete(request, env, origin, key) {
  * string throws internally and produces a 502. We pass request.headers
  * directly so the R2 runtime parses the Range header itself.
  */
-async function handleMedia(request, env, origin, key) {
+async function handleMedia(request, env, origin, key, pass) {
   // Only songs and videos are public; the station file is not
   if (!/^(audio|video)\//.test(key)) return json({ error: "Not found" }, 404, origin);
+
+  const held = heldShow(key);
+  let locked = false;
+  if (held) {
+    try {
+      locked = !(await readStation(env)).station.released[held];
+      if (locked && !await passFits(env, held, pass)) return noStore(json({ error: "This show is not out yet." }, 403, origin));
+    } catch (err) {
+      console.error("Lock check error:", err);
+      return noStore(json({ error: "This show can't be opened right now." }, 502, origin));
+    }
+  }
 
   const rangeHeader = request.headers.get("Range");
 
@@ -736,7 +782,7 @@ async function handleMedia(request, env, origin, key) {
   const headers = new Headers({
     "Content-Type":  object.httpMetadata?.contentType || "audio/mpeg",
     "Accept-Ranges": "bytes",
-    "Cache-Control": "public, max-age=31536000, immutable",
+    "Cache-Control": locked ? "no-store" : "public, max-age=31536000, immutable",
     ...corsHeaders(origin),
   });
 
@@ -843,7 +889,7 @@ export default {
 
     if (path.startsWith("/api/media/") && method === "GET") {
       const key = decodeURIComponent(path.slice("/api/media/".length));
-      return handleMedia(request, env, origin, key);
+      return handleMedia(request, env, origin, key, url.searchParams.get("pass"));
     }
 
     // Static assets (Cloudflare Pages / Worker Assets)

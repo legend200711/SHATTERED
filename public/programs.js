@@ -8,7 +8,7 @@
  * The VHS library groups them by series and season, so a new episode only needs its
  * own series, season and episode here. With a `releaseAt` time it stays hidden until then
  * and comes on by itself: at most two new episodes a day. `kids: true` marks a show made for children, `adult: true` one for adults.
- * `needsApproval: true` keeps a show hidden until the owner presses Release in Station control.
+ * `needsApproval: true` keeps a show hidden until the owner presses Release in Station control. List its file under HELD in worker.js too, which locks it until then.
  */
 import { mediaUrl } from "./storage-service.js";
 const episode = name => mediaUrl(`video/programs/${name}.mp4`);
