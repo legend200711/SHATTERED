@@ -40,6 +40,7 @@ export const CHANNELS = [
   { n: 9,  name: "MUSIC VIDEOS",    kind: "music", pick: LINEUPS.all, empty: "No videos yet. Submit the first one!" },
   { n: 10, name: "LEGEND & FALLEN ANGEL", kind: "music", pick: LINEUPS.all, series: "Legend & Fallen Angel", slogan: "Legend, no! Legend, YES!", empty: "The next adventure is coming soon!" },
   { n: 11, name: "THE MAN IN THE WOODS", kind: "music", pick: LINEUPS.all, series: "The Man in the Woods", slogan: "Don't knock back.", empty: "The movie is coming soon.", noAds: true },
+  { n: 12, name: "THE LEGEND OF SHADOWS", kind: "music", pick: LINEUPS.all, series: "The Legend of Shadows", slogan: "Nobody fights alone.", empty: "Back soon." },
   { n: 13, name: "TEST PATTERN",    kind: "bars" },
 ];
 
@@ -576,7 +577,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────────
-  const GUIDE_TOP = 90, GUIDE_ROW = 27, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 4;
+  const GUIDE_TOP = 78, GUIDE_ROW = 26, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 2;
   const noise = document.createElement("canvas"); noise.width = 160; noise.height = 120;
   const ng = noise.getContext("2d"), nImg = ng.createImageData(160, 120), nPix = new Uint32Array(nImg.data.buffer);
   const low = document.createElement("canvas"); low.width = 64; low.height = 48;
@@ -710,9 +711,10 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     fill("#0b1f8a"); text("SHATTERED TV GUIDE", 24, 18, 42, "#ffd34d");
     text(new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), W - 24, 22, 36, "#fff", "right");
     g.fillStyle = "#ffd34d"; g.fillRect(24, 68, W - 48, 3);
+    // All the stripes first, so none of them covers the letters of the row above
+    CHANNELS.forEach((c, i) => { g.fillStyle = i % 2 ? "#1633b0" : "#10279c"; g.fillRect(16, GUIDE_TOP + i * GUIDE_ROW, W - 32, GUIDE_ROW - 3); });
     CHANNELS.forEach((c, i) => {
       const y = GUIDE_TOP + i * GUIDE_ROW;
-      g.fillStyle = i % 2 ? "#1633b0" : "#10279c"; g.fillRect(16, y, W - 32, GUIDE_ROW - 3);
       text(pad(c.n), 28, y + 2, 30, "#7dff8a"); text(c.name, 78, y + (c.name.length > 18 ? 4 : 2), c.name.length > 18 ? 24 : 30);
       text(fit(listing(c), 26, 285), 324, y + 4, 26, "#cfe0ff");
     });

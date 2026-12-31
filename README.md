@@ -22,6 +22,7 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 | 9 | MUSIC VIDEOS — every video, at a different point in the loop |
 | 10 | LEGEND & FALLEN ANGEL — only that series; it airs on no other channel |
 | 11 | THE MAN IN THE WOODS — only the horror movie, not for kids (`adult: true`); it airs on no other channel |
+| 12 | THE LEGEND OF SHADOWS — only that series, for adults (`adult: true`); it airs on no other channel |
 | 13 | Test pattern |
 
 - After every show, on every channel except 11 (`noAds` in `tv.js`), one 30-second commercial from `ADS` in `programs.js` plays, then an 8-second station break. A channel with nothing to show, and the test pattern, get one every two minutes. The TV guide has a line for the show.

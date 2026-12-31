@@ -2,14 +2,13 @@
 
 The owner's own show for adults: Chris's daily life, played out in real scenes. **There is no narrator.** The story comes from the owner.
 
-**The owner stopped the show after episode 2 and gave its channel, 11, to their horror movie, `../the-man-in-the-woods/`, where the people live on.
-Then they brought it back for two episodes, 3 and 4.** Nothing of the show is on the air until they say yes to a finished episode. Make and air nothing else of it without asking.
+**Episodes 1 to 4 are on the air, only on the show's own channel, 12.** The owner had stopped the show and given its first channel, 11, to their horror movie,
+`../the-man-in-the-woods/`, then brought it back the same day. Make and air nothing else of it without asking.
 
-**It is its own show.** No shared looks, voices, world or music with the others, even where names are the same. It had its own channel, 11, and never belongs on KIDS TV.
+**It is its own show.** No shared looks, voices, world or music with the others, even where names are the same. It never belongs on KIDS TV.
 
-- Episode 1, "I'm Okay" (9:09), and episode 2, "3 AM" (8:28): approved by the owner, on the air on December 31, 2026 until the movie took the channel.
-  The files are kept. To bring them back, uncomment them in `../programs.js` and give the show a channel in `../tv.js`.
-- Episode 3, "The Mirror" (6:37), and episode 4, "My Sister" (6:12): finished on December 31, 2026 and sent to the owner. Not on the air until their yes; they need a channel (11 belongs to the movie).
+- Episode 1, "I'm Okay" (8:41), stored as `legend-of-shadows-im-okay-2`: the second version, without losing a friend. The first one (9:09, `legend-of-shadows-im-okay`) is kept, but never air it again.
+- Episode 2, "3 AM" (8:28), episode 3, "The Mirror" (6:37), and episode 4, "My Sister" (6:12).
 - Episodes 5 and 6 were finished and 10 to 12 were written before the show was stopped. Not on the air.
 - An earlier film with the same people, "Still Here", was turned down for its story. Never air it. It is in the git history.
 
@@ -24,7 +23,7 @@ Everything is drawn and composed in code. Font: Lora (Open Font License). Voices
 - `story.js` what is said and when; `art.js` the people; `places.js` the places; `film.js` the scenes
 - `voice.py` voices, `music.py` music, sounds and the mix; `looks.js` the look sheets of Chris and Maria
 - `hear.py`, `hearmix.py` can a speech recogniser follow the lines, alone and in the mix?
-- `ep2/`, `ep3/`, `ep4/` the files that are different for that episode: copy this folder, then copy `ep2/*` over it (`ep3/` and `ep4/` are not in `main`: they never aired)
+- `ep2/`, `ep3/`, `ep4/` the files that are different for that episode: copy this folder, then copy `ep2/*` over it
 
 Work in a copy outside the repository. `../studio/README.md` explains how to get the voice model.
 

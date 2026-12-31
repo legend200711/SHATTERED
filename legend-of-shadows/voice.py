@@ -7,7 +7,7 @@ from kokoro_onnx import Kokoro
 SR,FPS=44100,24; d=sys.argv[1]; tts=Kokoro(d+'/kokoro.onnx',d+'/voices.npz'); vz=np.load(d+'/voices.npz'); vz={k:vz[k] for k in vz.files}
 CH={'am_michael':.6,'am_adam':.2,'am_onyx':.2}; MA={'af_sarah':.45,'af_nicole':.2,'af_heart':.35}
 CAST={'C':(CH,.95,.92),'S':(CH,.95,.94),'M':(MA,.96,.96),'D':({'af_nova':.4,'af_bella':.35,'af_kore':.25},.94,1.0),'K':({'am_fenrir':.5,'am_echo':.3,'am_puck':.2},.93,1.02),
- 'J':({'af_sky':.5,'af_river':.3,'af_alloy':.2},1.0,.88),'R':({'am_puck':.5,'am_liam':.5},.97,1.02)}
+ 'J':({'af_sky':.5,'af_river':.3,'af_alloy':.2},1.0,.88)}
 SOFT={'floor':.88,'storm':.9,'doubt':.92}                         # quieter scenes are spoken more slowly
 PACE={"C:Just... get up.":.8,"C:Come on, man. Get up.":.85,"C:You're already up.":.85,"C:I'm not okay.":.78,"C:You got a minute?":.8,"M:Don't give up. I love you, bro.":.82,"M:Not a thumbs up.":.9,"J:Thanks. I needed that.":.82}
 SAY={"Just... get up.":"Just, get up.","Thanks. I needed that.":"Thanks. I needed that."}

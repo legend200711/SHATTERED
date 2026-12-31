@@ -103,9 +103,7 @@ theme(a('clouds')+.6,z('clouds')-1,1.25,MIN,.4,left=.5,pat='one'); S(a('clouds')
 for q,n in((1,'Eb4'),(3.4,'D4')): P(a('alone')+q,n,.32)
 for q,n in((2,'G4'),(4.2,'Ab4'),(6.4,'G4'),(9.4,'Eb4'),(12,'D4')): P(a('type')+q,n,.33)
 S(a('type')+1,10,['C3','G3'],.24,3,3)
-t=L('ray2',1)['t']+L('ray2',1)['dur']+.8
-for q,n in((0,'Eb4'),(1.7,'G4'),(3.4,'Bb4')): P(t+q,n,.34)
-t=a('should')+4; S(t-1,z('covers')-t-1,['C2','C3','Ab3','Eb4'],.36,4,2.5); theme(a('covers')+.4,z('covers')-1.6,1.3,MIN,.5,left=.6,pat='one')
+t=a('covers'); S(t-1,z('covers')-t-1,['C2','C3','Ab3','Eb4'],.36,4,2.5); theme(a('covers')+.4,z('covers')-1.6,1.3,MIN,.5,left=.6,pat='one')
 # the kitchen floor: nearly no music, the words stand alone. The piano comes back when he has said it
 P(a('laughcry')+3.6,'G4',.27); P(a('laughcry')+6.2,'Eb4',.26)
 t=L('notokay')['t']+L('notokay')['dur']+.7; P(t,'G4',.3); P(t+1.5,'Eb4',.26)
@@ -170,12 +168,12 @@ while q<a('site')+4.6: tick(q,.018,rng.uniform(1500,2600)); q+=rng.uniform(.09,.
 tick(a('play')+.7,.05,1500); tick(pb+BAR+1.45*beat,.06,1200); tick(a('delete')+3.3,.06,1300); n=int(.8*SR); q=np.arange(n)/SR; add(a('delete')+3.7,np.sin(2*np.pi*(420*q-190*q*q))*np.exp(-q/.3)*np.minimum(1,q/.01),.05)
 rumble(a('clouds')+1.5,.11,4); rumble(a('clouds')+7,.14,4)
 bed(a('clouds')+5,a('slam')+.3,rain,.021,4,.6); bed(a('slam'),z('eat'),rain,.0085,.5,5)
-rumble(a('type')+5,.07,4); rumble(a('should')+3.4,.08,4); rumble(a('covers')+4.5,.09,5)
+rumble(a('type')+5,.07,4); rumble(a('covers')+4.5,.09,5)
 buzz(a('alone')+.6,.04,.5); buzz(a('alone')+3,.04,.5); buzz(a('bro')+.2,.04,.5)
 q=a('type')+1.4
 for i in range(13): tick(q+i*.3,.022,1900)
 for i in range(13): tick(a('type')+8.4+i*.13,.018,1500)
-pop(z('type')-3.1,620,.035); tick(a('ray')+1.2,.04,1700); tick(L('ray')['t']-.4,.045,1500)
+pop(z('type')-3.1,620,.035);
 door(a('slam')+.5,1.3); 
 for i in range(4): step(a('slam')+1.1+i*.55,.09)
 cloth(a('slam')+4.2,.04); thump(a('slam')+3.2,75,.2,.06)
@@ -201,7 +199,7 @@ music=drums*2.2+piano+.30*wet(piano)+strings*.9+.4*wet(strings)
 V=np.load('voice.npz'); vo=np.zeros(len(piano)); duck=np.ones(len(piano))
 for s in st['SHOTS']:
     for l in s['L']:
-        v=np.array(V[l['key']],float); i=int(l['t']*SR); far=l['who']=='M' and s['id'] in('pound','songs','building','hot') and 0; line=l['who']=='R' or s['mood']=='storm' and l['who'] in 'DK' or s['id']=='answer' and l['who']=='D'
+        v=np.array(V[l['key']],float); i=int(l['t']*SR); far=l['who']=='M' and s['id'] in('pound','songs','building','hot') and 0; line=s['mood']=='storm' and l['who'] in 'DK' or s['id']=='answer' and l['who']=='D'
         if line: v=np.tanh(sosfilt(butter(2,[320,3300],'band',fs=SR,output='sos'),v)*2.2)*.62        # through a phone
         elif s['mood']=='family' and l['who']!='C': v=sosfilt(butter(1,[160,6500],'band',fs=SR,output='sos'),v)*1.05
         vo[i:i+len(v)]+=v; duck[max(0,i-int(.3*SR)):i+len(v)+int(.25*SR)]=.42 if l['who']=='S' else .3
