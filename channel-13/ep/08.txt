@@ -1,0 +1,446 @@
+title Up Too Late
+night 8
+gap .5
+! jackets on
+# ---------------------------------------------------------------- sit down
+= vault | work | soft .5 | WALT -300 idle sad >, CHRIS -60 idle mad <, MARIA 60 idle worried <, DEE 190 idle worried <, MARCUS 310 idle worried <, SAM 430 hug worried <, JO 550 20 write worried <
+> WALT hold filmcan front
+@ wide
+. .6
+WALT flat: I've had this under my bed for twenty-six years.
+SAM worried: Under your bed? With the...
+WALT plain: He doesn't mind it.
+@ #can 9
+. 1.6
+@ WALT CHRIS
+CHRIS mad: Why didn't you tell us? On the first night?
+WALT sad: Would you have stayed?
+. .8
+@ all
+MARIA worried: ...I would've.
+DEE flat: You'd have stayed for free pizza.
+MARIA shy: I'm just saying.
+. .5
+@ WALT!
+WALT soft: It's the last show. Nobody's seen it. Not even me.
+. .5
+MARCUS huh: Why not?
+WALT sad: I was asleep. Everybody was asleep.
+. .8
+@ all
+JO soft: Play it.
+! fadeout .5
+. .4
+= opening | work | theme 1 |
+@ #opening
+. 24
+# ---------------------------------------------------------------- the film begins
+= vault | dark | soft .4 | WALT -300 off >
+@ #leader
+* filmbreak
+. 3.4
+! white .3
+. .1
+= late | show | groove .8 | GUS 0 off >, TDAD 760 off <
+@ wide
+. .6
+ANNOUNCER: From Mill Creek! It's midnight! It's, Up, Too, Late!
+* clap
+> GUS on
+> GUS enter -520 -40
+. 1.1
+GUS happy open >cam: Good evening, legends! You're up too late!
+. .4
+GUS grin >cam: I'm Gus Holloway. If you can see me, go to bed. If you can't sleep, stay right here.
+@ GUS
+GUS plain >cam: Tonight, the news. A cow got out.
+. .5
+GUS plain >cam: She's back.
+. .5
+GUS happy >cam: That's the news!
+@ GUS
+GUS plain: We have mail. It says, dear Gus. I have a ticket for your show tonight, but I have the flu. I am nine. Is that fair? Signed, Pike.
+. .5
+GUS soft >cam: No, Pike. That is not fair. You keep that ticket. It's good any night you want.
+. .7
+@ wide
+GUS happy: Say hello to the fella behind the camera!
+> TDAD on
+> TDAD enter 760 520
+. .5
+@ TDAD GUS 140
+TDAD shy: Gus, I'm not supposed to be on the show.
+GUS grin: Nobody's watching! It's midnight! How are those two kids of yours?
+TDAD happy: In bed by nine. Every night.
+GUS laugh: That's what they tell you!
+. .3
+> TDAD walk 780 120
+. .9
+> TDAD off
+@ wide
+* clap
+GUS grin: Now, it's a cold one tonight. And some of our friends came in, because the school bus broke down in the snow.
+! kids 1
+. .3
+GUS happy open: And their folks can't get up the hill till morning. So! They're on the show!
+* whip
+! flip .5
+. .2
+= late kids | show | soft .7 | KCHRIS -330 sit shy >, KMARCUS -210 sit happy >, KMARIA -90 sit happy <, KDEE 50 sit happy <, KSAM 170 sit worried <, KJO 290 sit soft <, GUS 470 idle happy <
+! kids 1
+@ wide
+. .5
+GUS happy: Legends, tell the folks your names!
+@ KCHRIS KMARIA
+KCHRIS shy: Chris.
+KMARIA happy: I'm Maria! I'm his sister! I'm older!
+@ KMARCUS KDEE
+KMARCUS happy: Is there food?
+KDEE mad: I was here first!
+@ KSAM KJO
+KSAM scared: Is there a bathroom?
+KJO shy: I'm new.
+. .6
+@ GUS
+GUS happy: Any questions, before we start?
+@ KDEE
+KDEE huh: Are you famous?
+GUS plain: In this room, I'm in the top seven.
+@ KMARCUS
+KMARCUS happy: Is a hot dog a sandwich?
+@ GUS KSAM
+GUS huh: Son, that's a question that could take a man his whole life.
+@ KSAM
+KSAM shy: Don't you get scared? At night? All alone?
+. .6
+@ GUS!
+GUS soft: I'm not alone. There's always somebody who can't sleep. I just can't see them. So I say good night to them anyway.
+. .9
+@ GUS KJO
+GUS soft: And what are you new to?
+KJO sad: Everything. We're moving again. On Sunday.
+GUS soft: Well. Then we'd better make tonight a good one.
+. .7
+@ #back 0
+. 1.2
+# back in the film room, for a moment
+MARIA cry -: I had a snaggle tooth.
+CHRIS soft -: You still do.
+. .4
+# ---------------------------------------------------------------- the story, one piece each
+= late kids | show | dusk .7 | KCHRIS -330 sit shy >, KMARCUS -210 sit happy >, KMARIA -90 sit happy <, KDEE 50 sit happy <, KSAM 170 sit worried <, KJO 290 sit soft <, GUS 470 idle happy <
+! kids 1
+! two 0
+@ GUS
+GUS grin: Here's how it works. One story. Six pieces. Everybody gets one. There's just one rule.
+@ all
+KDEE huh: Is it, no running?
+@ GUS!
+GUS soft: Whatever you start, finish.
+. .8
+@ KCHRIS GUS
+GUS happy: Chris! You're up! Once upon a time...
+@ KCHRIS!
+KCHRIS shy: There was a wolf. Made out of shadow. And he was lonely. Because, when you turned on the light, he was gone.
+. .6
+@ GUS
+GUS soft: That's a beautiful wolf.
+@ KMARCUS
+KMARCUS happy: And he was hungry! So there was a waterfall! Of peanut butter!
+GUS laugh: Of course there was!
+@ KMARIA
+KMARIA grin: And there were ninjas! And they worked for me!
+@ KDEE
+KDEE happy: And there's a castle! And you have to race! And I win!
+@ KSAM
+KSAM scared: And, um. There was something under the bed.
+. .5
+GUS huh: Was it bad?
+KSAM shy: I don't know. I didn't look.
+@ KJO
+. .5
+KJO soft: And there was a bus. It goes anywhere. So nobody has to move away.
+. 1
+@ GUS!
+GUS soft: ...And how does it end?
+. .7
+@ all
+KCHRIS sleepy: ...I don't know.
+KMARIA sleepy: We didn't...
+* chime
+. .6
+@ #back 1
+. .4
+MARCUS soft -: I still have that question.
+SAM soft -: We fell asleep.
+. .8
+JO soft -: All six of us. In the middle.
+. .6
+# ---------------------------------------------------------------- a commercial
+= bells | show | jingle .8 | BELL 190 idle happy >
+@ wide
+ANNOUNCER: Up Too Late, is brought to you by, Bell's!
+BELL happy >cam: Hi, honey. I'm Bell. Without an E. This is a pie.
+@ #pie
+BELL: It's a good pie. It was a better pie this morning.
+ANNOUNCER: Bell's! Five five five, oh one three oh!
+@ wide
+BELL happy >cam: I have a twin sister. She has a motel. I don't want to talk about it.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- two in the morning, 26 years ago
+= late asleep | dim | off | KCHRIS -330 sit asleep >, KMARCUS -210 sit asleep >, KMARIA -90 sit asleep <, KDEE 50 sit asleep <, KSAM 170 sit asleep <, KJO 290 sit asleep <, GUS 470 idle soft <, TDAD -620 off >
+@ wide
+. .8
+GUS soft -: Good night, legends.
+. .6
+GUS huh -: They're all asleep. The whole town's asleep. It's just me.
+@ #oldclock
+* flip
+. 1.4
+! white .7
+* twoam
+! shake 1.2 6
+= late asleep | two | sneaky .7 | KCHRIS -330 sit asleep >, KMARCUS -210 sit asleep >, KMARIA -90 sit asleep <, KDEE 50 sit asleep <, KSAM 170 sit asleep <, KJO 290 sit asleep <, GUS 470 idle shock <, TDAD -620 off >
+! beast 1
+@ wide
+. 1.6
+GUS awe: Well, would you look at that.
+. .5
+@ 0 -330 1.1
+. 1.8
+GUS awe: It's their story. It got up.
+@ wide
+* whoosh
+! beast 2
+: KCHRIS idle awe
+KCHRIS happy: Wolf!
+. .3
+@ KCHRIS
+GUS scared: Chris! Chris, hold on!
+KCHRIS happy: I'm coming, Wolf!
+> KCHRIS run 60 260
+. 1.1
+* poof
+> KCHRIS off
+! white .4
+@ GUS!
+: GUS idle shock
+. .8
+GUS scared: He went in. He went in the picture.
+. .5
+> GUS run 60 420
+. 1.3
+* poof
+> GUS off
+! white .4
+@ wide
+. .9
+* doorslam
+> TDAD on
+> TDAD run -430 300
+. .8
+TDAD scream !: Gus! What's happening? Gus!
+@ TDAD
+TDAD scared: One, two, three, four, five... Five! There were six!
+. .3
+@ wide
+* poof
+! white .3
+> KCHRIS on
+> KCHRIS at -40
+: KCHRIS idle awe
+@ TDAD KCHRIS
+KCHRIS: The tall man carried me.
+TDAD cry: Six. That's six. Okay. One, two, three, four, five, six.
+. .4
+* rumble
+! shake 1 6
+TDAD scared: I have to turn it off!
+@ #switch
+. 1.1
+* clunk
+. .2
+~ off
+! light dim .1
+! beast 0
+! white .5
+. 1.3
+@ #gustv
+. 1.6
+GUS /far: Wait...
+* tvoff
+. 1.8
+@ #back 2
+. 1.6
+# ---------------------------------------------------------------- the truth
+= vaultw | work | soft .5 | WALT -300 idle cry >, CHRIS -60 idle cry <, MARIA 60 idle cry <, DEE 190 idle sad <, MARCUS 310 idle cry <, SAM 430 hug cry <, JO 550 20 idle cry <, DAD -640 off >, MOM -760 off >, PIKE -860 off >
+! lamps 8
+@ wide
+. 1
+CHRIS cry: He carried me out. That was the dream.
+. .8
+@ CHRIS!
+CHRIS cry: He went back... he was in there, because of me.
+. .9
+> DAD on
+> DAD enter -900 -470
+@ wide
+. .5
+DAD soft: No, son.
+@ DAD MOM 220
+: ALL shock
+> MOM on
+> MOM enter -900 -640
+. .9
+DAD cry: Because of me. I pulled the switch. I counted six kids. I counted twice.
+. .7
+@ DAD!
+DAD cry: I didn't count him.
+. 1.2
+@ DAD CHRIS 200
+CHRIS cry: You never told us.
+DAD sad: You woke up. You said, you had a dream about a tall man. And I said... that's a nice dream.
+. .8
+@ MOM MARIA 180
+MARIA cry: You're the one viewer.
+MOM cry: Every night, honey. For twenty-six years, that channel only had one picture on it. And we kept it on.
+. .6
+MOM soft: In case he needed somebody to be watching.
+. 1.1
+@ all
+WALT soft: And I kept the light on.
+. .7
+DEE sad: And the postcards. From Florida.
+WALT sad: I didn't want folks to worry.
+. .4
+MARCUS cry: You've never been to Florida.
+WALT flat: I hear it's humid.
+. .8
+* knock3
+: ALL huh
+. .5
+SAM scared: Is that him?
+> PIKE on
+> PIKE enter -900 -800
+. .7
+@ PIKE
+PIKE flat: The door was open. That's a violation.
+@ all
+MARIA huh: Mr. Pike? It's three in the morning.
+@ PIKE!
+. .5
+PIKE shy: I was watching. From my car.
+. .6
+> PIKE hold ticket1 r
+PIKE sad: I had a ticket. For that night. I had the flu.
+. .8
+@ PIKE DAD
+PIKE cry: He said it was good any night I want.
+. .7
+DAD soft: Sit down, son. There's room.
+. .8
+@ JO!
+JO focus: So that's it. The story never got an ending. So he can't come home.
+. .5
+@ all
+SAM worried: But we did it. We finished the wolf. And the waterfall.
+DEE focus: And the ninjas, the castle...
+SAM soft: The thing under the bed. The bus. That's six. That's all six.
+. .6
+@ CHRIS JO
+JO worried: Those are six pieces. That's not, the end.
+. .7
+CHRIS huh: Then what's the end?
+. .7
+@ all
+MARIA focus: He always said it. At the end of every show. Good night, legends. And wherever you are, stay...
+. .7
+DEE huh: Stay what?
+. .5
+@ DAD MOM 200
+MOM worried: Nobody knows. Everybody was always asleep by then.
+DAD sad: I ran his camera for nine years. I fell asleep every time.
+. .6
+PIKE soft: I always thought it was, stay warm.
+MARCUS soft: Stay hungry?
+DEE shy: Stay, in line?
+. .5
+@ WALT!
+WALT soft: He asks me, every night. With the light.
+. .4
+MARIA huh /far: What does he ask?
+WALT soft: If anybody's still up.
+. 1.1
+# ---------------------------------------------------------------- the card
+@ wide
+* tvon
+~ off
+! shake .8 4
+@ #standby
+. 1
+STANDBY: Hello. I was watching too.
+: ALL scared
+@ all
+CHRIS mad: Give him back.
+@ #standby
+STANDBY: Oh, but I look after things. That's what I do. Nothing ends, on my channel. Nobody leaves. Nobody says, good night.
+. .5
+STANDBY: Isn't that nice?
+@ JO!
+JO soft: ...No.
+. .3
+@ all
+MARIA mad: You kept him on hold for twenty-six years!
+@ #standby
+STANDBY: He kept saying he had to go. They always do. So I play a little song, and I say, please stand by. And they stand by.
+. .6
+@ #standby 1
+STANDBY: Two more nights. Then the story runs out. And you'll all hold.
+. .5
+STANDBY: Your show. Is very important. To me.
+* tvoff
+@ all
+. 1.3
+SAM scared -: I don't like him. He's worse than the thing. The thing was nice.
+. .6
+@ MARIA!
+MARIA mad: Tomorrow night, we're getting Gus back.
+CHRIS focus: Live.
+@ all
+DEE focus: Live.
+MARCUS focus: Live.
+SAM scared: ...Do we have to say it?
+. .4
+SAM scared: Live.
+. .4
+@ #lamps6 8
+* flame
+. 1.6
+! fadeout .6
+. .7
+= ext | two | soft .4 | WALT 230 sitl flat <, DAD 60 off >
+! blink 0
+% checkers on
+! fadein .5
+@ 200 -290 .95
+. .8
+WALT soft -: Your move, Gus.
+. .8
+> DAD on
+> DAD enter -400 60
+. 1.4
+DAD shy: Is this seat taken?
+. .8
+WALT soft: He'd like that.
+. .6
+@ tower
+! blink .3
+* checker
+. 2.2
+! fadeout .5
+. .5
+= credits | work | theme .8 |
+@ #credits
+. 13

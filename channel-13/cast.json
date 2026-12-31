@@ -209,5 +209,64 @@
 "pitch": 0.96,
 "pace": 0.92,
 "fx": "robot"
+},
+"KCHRIS": {
+"mix": {
+"am_puck": 0.35,
+"af_sky": 0.35,
+"af_jessica": 0.3
+},
+"pitch": 1.2,
+"pace": 0.9
+},
+"KMARIA": {
+"mix": {
+"af_sarah": 0.5,
+"af_jessica": 0.5
+},
+"pitch": 1.2,
+"pace": 1.04
+},
+"KDEE": {
+"mix": {
+"af_nova": 0.5,
+"af_kore": 0.5
+},
+"pitch": 1.2,
+"pace": 1.08
+},
+"KMARCUS": {
+"mix": {
+"am_puck": 0.4,
+"af_sky": 0.3,
+"am_fenrir": 0.3
+},
+"pitch": 1.24,
+"pace": 1.08
+},
+"KSAM": {
+"mix": {
+"af_jessica": 0.4,
+"af_river": 0.6
+},
+"pitch": 1.24,
+"pace": 1.0
+},
+"KJO": {
+"mix": {
+"af_sky": 0.7,
+"af_alloy": 0.3
+},
+"pitch": 1.18,
+"pace": 0.9
+},
+"TDAD": {
+"mix": {
+"am_onyx": 0.35,
+"am_eric": 0.35,
+"am_liam": 0.3
+},
+"pitch": 0.97,
+"pace": 1.05
 }
 }

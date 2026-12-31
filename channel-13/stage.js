@@ -14,7 +14,7 @@ function compile(txt){
  const scenes=[],lines=[],sfx=[],music=[],vars=[],over=[];let t=0,sc=null,jk=0,last=0,n=0;
  const A=k=>{const a=sc.act[k];if(!a)throw Error(`${k} is not in the scene "${sc.name}" (line ${n})`);return a};
  const put=(L,o)=>{L.push(o);return o};
- const mk=(k,x,z)=>sc.act[k]={k,s:PUP[k]?.s||PUP[k.replace(/\d+$/,'')]?.s||(k==='GUS'?.485:S0),jk:CREW.includes(k)&&jk,pos:[{t0:-1,t1:-1,x0:x,x1:x,z0:z,z1:z}],pose:[{t:-1,p:'idle',d:.01}],face:[{t:-1,f:'plain',d:.01}],look:[],dir:[{t:-1,d:0}],vis:[{t:-1,v:1}],item:[],flag:[],jump:[],mood:'plain',stay:'idle'};
+ const mk=(k,x,z)=>sc.act[k]={k,s:PUP[k]?.s||PUP[k.replace(/\d+$/,'')]?.s||(k==='GUS'?.485:/^K[A-Z]/.test(k)?.27:S0),jk:CREW.includes(k)&&jk,pos:[{t0:-1,t1:-1,x0:x,x1:x,z0:z,z1:z}],pose:[{t:-1,p:'idle',d:.01}],face:[{t:-1,f:'plain',d:.01}],look:[],dir:[{t:-1,d:0}],vis:[{t:-1,v:1}],item:[],flag:[],jump:[],mood:'plain',stay:'idle'};
  const posAt=(a,T)=>{const p=[...a.pos].reverse().find(q=>q.t0<=T);return T>=p.t1?[p.x1,p.z1]:[lerp(p.x0,p.x1,seg(T,p.t0,p.t1)),lerp(p.z0,p.z1,seg(T,p.t0,p.t1))]};
  const setPose=(a,p,T,d=.32,arg)=>{const S=ACT.SITS(p);if(S)a.seat={sit:S,sitDir:ACT.POSE[p].sitDir||0};else if(p==='idle')a.seat=null;return put(a.pose,{t:T,p,d,arg,seat:a.seat})},setFace=(a,f,T,d=.2)=>put(a.face,{t:T,f,d});
  const mod=(a,w,T)=>{let m=w.match(/^(\w+)\((.*)\)$/),k=m?m[1]:w,arg=m?m[2]:undefined;                    // one word that changes a person
@@ -172,6 +172,7 @@ function paint(T,opt={}){T=clamp(T,0,out.len-.001);const g=mg;K.use(g);g.setTran
  if(sc.set.pixel&&!ins)pixel(g,sc.set.pixel);
  for(const f of sc.fx)if(T>=f.t0&&T<f.t1&&FX[f.n].hud){env.k=T-f.t0;env.d=f.t1-f.t0;env.a=f.a;g.save();FX[f.n].hud(g,env);g.restore()}
  if(FX.hud)FX.hud.over(g,env);
+ if(sc.set.film&&!ins)FX.oldfilm.paint(g,T,env.lw('two'));
  // soft light around bright things, dark corners, a little grain
  {const S=K.layer('bloom',240,180),m=S.x;m.imageSmoothingEnabled=true;m.drawImage(main,0,0,240,180);m.globalCompositeOperation='multiply';m.drawImage(S.c,0,0);m.drawImage(S.c,0,0);const U=K.layer('bloom2',60,45),u=U.x;u.imageSmoothingEnabled=true;u.drawImage(S.c,0,0,60,45);g.save();g.globalCompositeOperation='lighter';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.globalAlpha=.3;g.drawImage(S.c,0,0,W,H);g.globalAlpha=.34;g.drawImage(U.c,0,0,W,H);g.restore()}
  g.drawImage(vig(),0,0);{const G=K.grain(),i=Math.floor(T*12)%4;g.save();g.globalCompositeOperation='overlay';g.globalAlpha=.03;g.drawImage(G[i],-(T*977%200),-(T*577%160),W+240,H+180);g.restore()}
