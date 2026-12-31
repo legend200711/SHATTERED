@@ -146,5 +146,23 @@
 },
 "pitch": 0.9,
 "pace": 0.84
+},
+"DOT5": {
+"mix": {
+"bf_emma": 0.6,
+"af_nova": 0.4
+},
+"pitch": 0.9,
+"pace": 0.86,
+"fx": "robot"
+},
+"DRAGON": {
+"mix": {
+"bm_george": 0.5,
+"am_santa": 0.5
+},
+"pitch": 0.84,
+"pace": 0.84,
+"fx": "echo"
 }
 }

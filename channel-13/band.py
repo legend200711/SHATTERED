@@ -161,4 +161,11 @@ def kungfu(d):
         s.line('uku',t,[[(0,'D5',.4),(.5,'F5',.4),(1,'G5',.4),(1.5,'A5',.9),(3,'G5',.4),(3.5,'F5',.4)],[(0,'G5',.4),(.5,'F5',.4),(1,'D5',.9),(2.5,'C5',.4),(3,'D5',.9)]][b%2],.75,-.25)
         if b%4==3: s.line('brass',t,[(2,('D4','G4','A4'),.3),(2.75,('D4','G4','A4'),.3),(3.25,('D4','G4','C5'),.6)],.6)
     return loop(d,108,['Dm','Dm','Gm','Dm'],f)
-MOODS=dict(court=court,kungfu=kungfu,dusk=dusk,theme=theme,sneaky=sneaky,groove=groove,soft=soft,puppet=puppet,wolf=wolf,chase=chase,win=win,jingle=jingle)
+def race(d):
+    def f(s,t,b,r,ch):
+        s.drum(t,{'k':'9...9...9...9...','s':'....7.......7...','h':'5.7.5.7.5.7.5.7.'},.5)
+        for q in range(8): s.n('bass',t+q*.5,r+(12 if q%2 else 0),.3,.6)
+        for q in range(16): s.n('vib',t+q*.25,ch[[0,1,2,1][q%4]],.18,.26,.3 if q%2 else -.3)
+        s.line('uku',t,[[(0,'C5',.4),(.75,'E5',.4),(1.5,'G5',.9),(3,'E5',.4)],[(0,'A5',.6),(1,'G5',.4),(1.5,'E5',.9),(3,'D5',.6)],[(0,'F5',.4),(.75,'A5',.4),(1.5,'C6',.9),(3,'A5',.4)],[(0,'G5',.6),(1,'F5',.4),(2,'D5',1.4)]][b%4],.55,0)
+    return loop(d,150,['C','Am','F','G'],f,.15)
+MOODS=dict(race=race,court=court,kungfu=kungfu,dusk=dusk,theme=theme,sneaky=sneaky,groove=groove,soft=soft,puppet=puppet,wolf=wolf,chase=chase,win=win,jingle=jingle)

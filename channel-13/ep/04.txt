@@ -1,0 +1,609 @@
+title Thirty-Five Levels
+night 4
+! jackets on
+# ---------------------------------------------------------------- Dee and Milo
+= ext | dusk | groove .6 | DEE -120 idle happy >, MILO 760 off < s:.31 +kid +party, WALT -520 lean flat >
+@ wide
+. .4
+> MILO on
+> MILO run -10
+MILO happy !: Aunt Dee! Aunt Dee! I'm seven!
+. .3
+@ DEE MILO 120
+DEE happy: You are not. Prove it.
+MILO proud: I have a hat.
+DEE laugh: That's proof.
+@ MILO
+MILO happy: I ran the whole parking lot in nine seconds!
+@ DEE
+DEE smug: I can do it in eight.
+@ DEE MILO 120
+. .8
+MILO flat: It's my birthday.
+. .5
+DEE shy: ...I can do it in ten.
+MILO happy: Mom says you write it down. Who wins. Every time.
+DEE worried: Just for fun.
+MILO huh: Is it fun?
+@ DEE!
+. 1
+DEE huh: ...Get inside, birthday boy.
+@ wide
+> MILO run -420
+> DEE walk -300
+WALT flat: Happy birthday.
+MILO !: Thank you! What are you waiting for?
+. .7
+@ WALT
+WALT huh: ...Nobody ever asks me that.
+! fadeout .4
+. .4
+= opening | work | theme 1 |
+@ #opening
+. 24
+# ---------------------------------------------------------------- the old game
+= studio | work | groove .5 | CHRIS -60 idle focus >, MARIA 110 hips happy <, MARCUS 270 idle happy <, JO 420 20 write plain <, DEE -430 off >, MILO -520 off > s:.31 +kid +party
+! sign 1
+! clock 11:52
+@ wide
+> CHRIS hold pad front
+. .4
+> DEE enter -900 -240
+> MILO enter -980 -380
+MARCUS happy cheer: There he is! The birthday man!
+MILO happy: Uncle Marcus! Did you make a cake?
+MARCUS smug: I made a sandwich, with frosting.
+. .3
+MILO awe: ...That's the best cake there is.
+@ CHRIS MARIA
+MARIA huh: Chris? What is that thing?
+CHRIS happy: It was behind the film cans. It's a game. Somebody made it, by hand.
+@ #cart
+CHRIS: Race to the Castle. Thirty-five levels. By, D.
+. .8
+@ DEE
+DEE huh: Huh.
+. .5
+@ DEE MARCUS
+MARCUS huh: What?
+DEE flat: Nothing. There's a lot of D's in the world.
+@ JO!
+. .3
+JO huh write: ...
+. .5
+@ all
+MARIA grin fist: Okay! Tonight's show! Dee plays the whole game, live. All thirty-five levels!
+MILO awe: Can I stay up?
+DEE happy: Till midnight.
+MILO flat: It's almost midnight.
+DEE smug: Then you better hurry up and be awake.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- Dot is a grandma
+= control | work | soft .5 | SAM -60 sit happy >, MILO 330 idle awe < s:.31 +kid +party
+! dot 5
+! lamps 3
+@ all
+MILO awe: Who's that?
+SAM shy: That's Dot. I pressed a button. Now she's a grandma.
+@ #dot
+DOT5: Oh, look at you. You're nothing but elbows. Are you eating?
+@ MILO
+MILO happy: I had a sandwich with frosting.
+@ #dot
+DOT5: Good boy. Sam, dear? Where is your sweater?
+@ SAM
+SAM shy: This is my sweater.
+DOT5: That is a sweater with a hole in it. I can see the hole from here.
+@ all
+MILO huh -: What happens at two in the morning?
+. .6
+SAM worried: ...How much does your aunt tell you?
+MILO plain: Everything.
+SAM flat: Then you know more than I do.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- a commercial
+= county | work | jingle .6 | SOL -240 sitr flat >, PIKE 270 idle flat <
+% wchair on 1
+> SOL hold ticket front
+@ wide
+ANNOUNCER: Do you like, waiting? Then you'll love, the County Office!
+@ PIKE
+PIKE flat: Number four.
+. .7
+@ SOL
+SOL flat: I'm number nine hundred and twelve.
+@ all
+ANNOUNCER: Come in! Sit down! And, that's it!
+PIKE flat: Number four.
+SOL huh: There's nobody else here.
+PIKE plain: Then it's going very well.
+@ #wait
+ANNOUNCER: The County Office! Now, with a second chair!
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- why do you always win
+= studio | dark | soft .6 | DEE -60 floor soft >, MILO 90 floor sleepy < s:.31 +kid
+! sign 1
+! clock 12:31
+@ DEE MILO 170
+. 1
+MILO sleepy: Aunt Dee? Can I tell you a secret?
+DEE soft: Always.
+MILO sleepy: I let you win at checkers.
+. .7
+DEE shock: You what?
+MILO sleepy: You get so happy.
+. .9
+@ DEE
+DEE soft: You know, when I was your size, they picked teams at school. And I was always last. Every day. I just stood there, by the wall.
+@ MILO
+MILO worried: That's mean.
+@ DEE
+DEE soft: So I decided. If I win everything, nobody can leave me by the wall.
+. .8
+@ DEE MILO 170
+MILO soft: I'd pick you first.
+. 1
+@ DEE!
+DEE cry: ...Yeah?
+@ DEE MILO 170
+MILO sleepy: Yeah. You have a van.
+DEE laugh: Go to sleep, Milo.
+MILO asleep: Wake me up for the dragon.
+. .6
+DEE huh: What dragon?
+. .8
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- live
+= studio | air | court .7 | DEE 100 idle grin <, MARCUS -450 idle happy >, MARIA -600 idle happy >, CHRIS 470 idle plain <, JO 610 20 write plain <
+! sign 1
+! onair 1
+! clock 1:22
+! mon air
+! viewers 11
+! lvl 1
+% big on
+> DEE hold pad front
+* onair
+@ wide
+MARCUS grin open >cam: Welcome back, to Race to the Castle! Our player has three lives, one controller, and no chill!
+DEE grin: I heard that!
+@ #play
+MARCUS: Level one! She runs! She jumps! She ate a floating sandwich!
+! lvl 7
+MARCUS: Level seven! Oh, she did not wait for the elevator!
+@ DEE
+DEE focus: Too easy.
+@ #play
+! lvl 19
+* flame
+MARCUS: Level nineteen! It's the one with the fire!
+@ CHRIS JO
+CHRIS huh: Has she blinked?
+JO flat write: Not since level four.
+@ MARIA MARCUS
+MARIA worried: Marcus. The clock.
+@ clock
+! clock 1:59
+. .7
+@ DEE!
+DEE mad: Don't talk to me! I'm winning!
+@ clock
+! clock 2:00
+* flip
+~ off
+. .8
+@ wide
+! light two .8
+* twoam
+! shake 1 5
+: DEE,MARCUS,MARIA,CHRIS,JO worried
+. 1.2
+DEE huh: Um. The controller's getting warm.
+CHRIS worried: Put it down!
+DEE scream !: It won't let me!
+* powerup
+% flashin 1 0
+: DEE,MARCUS,MARIA,CHRIS,JO shock cheeks
+. .7
+! white .6
+> DEE off
+> MARCUS off
+> MARIA off
+> CHRIS off
+> JO off
+* poofbig
+. 1.4
+@ wide
+. .8
+# ---------------------------------------------------------------- Sam has the controller
+= control | two | sneaky .5 | SAM -60 sit scared >
+! dot 5
+! mon 13
+! clock 2:01
+@ SAM
+SAM scared: Guys? ...Guys?
+@ #dot
+DOT5: They're in the television, dear.
+@ SAM!
+SAM scream: They're in the what?
+* clunk
+> SAM hold pad
+@ SAM
+SAM scared: Why is this here? Why do I have this?
+@ #dot
+DOT5: Somebody has to press the buttons. Sit up straight.
+* powerup
+! white .5
+. .3
+# ---------------------------------------------------------------- level 20
+= game grass | work | race 1 | DEE 40 idle shock >, MARCUS -120 idle shock >, MARIA -280 idle shock >, CHRIS 200 idle shock <, JO 360 20 write huh <, CAT -520 off >
+% score on
+! lvl 20
+! hearts 3
+@ wide
+. 1
+MARIA awe: No way.
+MARCUS awe: We're so... square.
+CHRIS huh: My headphones are eight blocks.
+@ JO
+JO flat write: I can feel, my corners.
+@ DEE
+DEE grin fist: This is the best night of my life. Follow me!
+@ all
+. .3
+* boing
+> DEE,MARCUS,MARIA,CHRIS,JO jump 150 .7
+. .9
+MARCUS scared: Why did I do that?
+SAM /echo: Sorry! That was me! What does B do?
+. .2
+* boing
+> DEE,MARCUS,MARIA,CHRIS,JO jump 210 .8
+> DEE,MARCUS,MARIA,CHRIS,JO <
+. 1
+DEE mad: Sam? Are you driving?
+SAM /echo scared: I don't want to be driving!
+@ MARCUS!
+MARCUS awe: Floating sandwiches.
+> MARCUS jump 160 .7
+* munch
+. .9
+MARCUS cry: It's perfect. It's a perfect square.
+@ MARIA CAT 160
+> CAT on
+* mew
+. .8
+MARIA happy: Oh! There's a cat. Hi, cat.
+JO soft: Of course there's a cat.
+@ all
+> CAT walk -400
+DEE mad: No cats! No snacks! Fifteen levels to go! Run!
+* run
+> DEE run 1100
+> CHRIS run 1000
+> JO run 1000
+> MARCUS run 900
+> MARIA run 800
+. 1.2
+* whip
+! flip .5
+. .2
+# ---------------------------------------------------------------- the one with the fire
+= game fire | hot | race 1 | DEE -140 idle grin >, MARCUS -470 idle worried >, MARIA -590 idle worried >, CHRIS -720 idle worried >, JO -850 20 write worried >, CAT -400 idle >, CROW 1300 off <
+% score on
+! lvl 27
+! jets 1
+@ -430 -280 .78
+. .4
+MARCUS scared: Level twenty-seven. The fire one. Again.
+MARIA worried: Dee! Wait for us! It has a rhythm!
+CHRIS focus: She's right. It's in four. One, two, three, now.
+@ DEE
+DEE smug: I don't wait. I win.
+> DEE run 200
+. .6
+* flame
+* powerup
+! shake 1 6
+% flashin .7 190
+> DEE off
+! hearts 2
+. .8
+@ wide
+MARIA scream !: Dee!
+. .5
+* poof
+% flashin .5 -140
+> DEE on
+> DEE at -140
+. .5
+@ DEE!
+DEE huh: ...That tickled.
+@ all
+MARCUS mad point: That was one of our lives! We only had three!
+DEE shy: We have two. Two is a lot.
+* caw
+> CROW on
+> CROW run -100
+. 1
+@ all
+JO huh: What does the crow do?
+CHRIS worried: Crows like shiny things.
+. .3
+> CROW +heart
+! hearts 1
+* poof
+> CROW >
+> CROW run 1300
+* caw
+. .8
+MARCUS scream !: Hey! That's our heart!
+. .6
+@ DEE
+DEE scared: Okay. One is... one is fine. I can win with one.
+@ MARIA!
+MARIA mad: Dee! What if you can't?
+. 1
+~ off
+# ---------------------------------------------------------------- Milo wakes up
+= control | two | soft .5 | SAM -60 sit cry >, MILO 420 off < s:.31 +kid
+! dot 5
+! mon 13
+! clock 2:12
+> SAM hold pad
+@ SAM
+SAM cry: I can't do it. I press the button, and they fall in the fire. I'm the worst driver in the world.
+@ all
+> MILO on
+> MILO walk 330
+MILO sleepy: Is it the dragon yet?
+SAM scared: Milo! You're supposed to be asleep! I'm supposed to be asleep!
+@ MILO
+MILO huh: Is that my aunt?
+. .8
+MILO flat: She's running ahead. She always runs ahead.
+@ SAM MILO
+> SAM drop
+> MILO hold pad
+SAM worried: Can you play this?
+MILO proud: I'm seven.
+@ #dot
+DOT5: Two sweaters. Both of you. Now go get them, darling.
+* powerup
+! white .4
+. .3
+# ---------------------------------------------------------------- the gap
+= game sky | work | race .8 | DEE -110 idle worried >, MARIA -270 idle worried >, CHRIS -400 idle worried >, MARCUS -530 idle worried >, JO -650 20 write worried >, CAT -760 idle >
+% score on
+! lvl 34
+! hearts 1
+@ wide
+. .6
+MARIA awe: There's the castle!
+@ gap
+CHRIS worried: And there's the hole.
+@ DEE
+DEE focus: I can make it. If I run fast enough...
+MILO /echo: Aunt Dee?
+DEE shock: Milo?
+@ all
+MILO /echo: Stop running. You can't jump it by yourself. I already looked.
+DEE mad: There's always a way to win!
+MILO /echo: You're not supposed to win. You're supposed to all get there.
+. 1
+@ DEE!
+. .7
+DEE soft: ...What do I do?
+MILO /echo happy: Hold hands. I'll say when.
+~ win .8
+@ DEE MARIA
+> MARIA walk -200
+. .5
+DEE shy: I don't do hands.
+MARIA soft: I know.
+: MARIA reach soft
+. .8
+: DEE reachl soft
+MARCUS happy: I've got snacks in this hand. Hold on.
+@ all
+MILO /echo: One. Two. Three. Now!
+* boing
+> DEE jump 260 1.5
+> DEE run 640
+> MARIA jump 260 1.5
+> MARIA run 560
+> CHRIS jump 250 1.6
+> CHRIS run 760
+> MARCUS jump 250 1.6
+> MARCUS run 880
+> JO jump 240 1.7
+> JO run 990
+@ 1.2s 300 -330 .8
+. 1.7
+* tada
+: DEE,MARIA,CHRIS,MARCUS,JO happy cheer
+@ DEE CHRIS
+DEE laugh: We made it! We all made it!
+. .5
+MARCUS scared: Wait. The cat!
+@ -500 -200 1.5
+. .5
+* boing
+> CAT jump 330 1.2
+> CAT run 480
+@ .9s 440 -230 1.4
+. 1.3
+* mew
+JO soft: Of course.
+* whip
+! flip .5
+. .2
+# ---------------------------------------------------------------- the dragon
+= game castle | party | sneaky .6 | DEE -420 idle worried >, MARIA -560 idle worried >, CHRIS -690 idle worried >, MARCUS -820 idle worried >, JO -940 20 write worried >, CAT -300 off >, DRAGON 560 +sad <
+% score on
+% table on
+! lvl 35
+! hearts 1
+@ 560 -330 1.2
+. .8
+@ 1.2s 60 -290 .85
+. 1.4
+* growl
+DRAGON: You're late.
+@ DEE!
+DEE scared -: I'm... late?
+@ DRAGON!
+DRAGON: Twenty-six years. I have been on level thirty-five, for twenty-six years. And nobody came.
+@ all
+MARCUS scared -: Do we fight it?
+CHRIS huh -: There are little chairs.
+@ banner
+. .9
+@ 0 -200 1.5
+. .9
+@ DRAGON
+DRAGON: She said, I will be right back. After dinner. She had to win everything. A little girl, with her hair up. Like yours.
+@ DEE!
+. 1.1
+DEE huh -: ...Lots of people have their hair up.
+@ MARIA CHRIS
+MARIA soft: It isn't a fight. It's a party.
+CHRIS soft: And nobody ever finished it.
+@ DRAGON DEE 100
+DRAGON: The rules say, there is one crown. First one to the end of the table, wins.
+~ race .8
+MARCUS worried: Dee. This is what you do.
+. .4
+DEE focus brace: Yeah. It is.
+@ wide
+DRAGON: On three. One. Two. Three!
+* run
+> DEE run 60
+> DRAGON walk 380
+. .8
+@ 160 -300 1.3
+> DEE at 60
+~ off
+. .9
+DEE soft: Hey.
+DRAGON: You stopped. You were winning. One more step.
+@ DEE!
+DEE soft: Yeah. I know what that's like. You stand up there, and you look around. And there's nobody.
+. .8
+@ DEE DRAGON 100
+: DEE reach soft
+DEE soft reach: Come on. Same time.
+. .9
+> DRAGON -sad
+> DRAGON +happy
+DRAGON: ...At the same time?
+~ win .8
+@ 160 -300 1.1
+> DEE walk 130 70
+> DRAGON walk 350 70
+. 1.2
+* tada
+! lvl END
+. .8
+MARIA happy cheer: Happy birthday!
+DRAGON: It is not my birthday.
+@ DEE
+DEE grin: It's somebody's.
+@ wide
+> DEE +party
+> MARIA +party
+> CHRIS +party
+> MARCUS +party
+> JO +party
+> MARIA at -240
+> CHRIS at -340
+> MARCUS at -440
+> JO at -540
+> CAT on
+> CAT at -90
+% cake on 0 -112 1.1
+: ALL happy
+. .4
+CREWVOICE happy: The end!
+! blow 1
+* poofbig
+% scatterpx 2.4
+> DRAGON off
+. 2.2
+! white .6
+. .3
+# ---------------------------------------------------------------- nobody won
+= control | work | win .5 | SAM -330 sit happy >, CHRIS -190 soft idle >, MARIA -40 40 happy idle, DEE 190 soft idle >, MILO 300 idle happy < s:.31 +kid +party, MARCUS 440 happy idle <, JO 580 write plain <
+! dot 5
+! lamps 3
+! clock 2:34
+@ lamps
+. .5
+! lamps 4
+* flame
+. 1
+DOT5: Four. My, my. Now everybody drink some water.
+@ DEE MILO 150
+MILO happy: Aunt Dee! Who won?
+. .8
+DEE soft: Nobody.
+MILO huh: Was it fun?
+@ DEE!
+DEE happy: It was so much fun.
+@ all
+MARCUS happy: Forty-one people watched! One of them wants the recipe for the square sandwich.
+. .3
+@ JO DEE
+JO soft: Dee? That scoreboard you keep. Can I see how you write your D?
+DEE huh: Why?
+JO flat write: No reason.
+. .8
+@ all
+> MILO walk 120 60
+MILO happy wave: Hi!
+. .5
+SAM scared: Who are you waving at?
+@ #mongus 4
+* sting2
+. 1.4
+@ all
+MARIA scared: He's in the parking lot!
+SAM scream -: He's by the van!
+@ MILO!
+MILO happy: He looks lonely.
+@ #mongus 4 wave
+. 2.6
+@ DEE CHRIS
+CHRIS huh -: ...He waved back.
+. .8
+! fadeout .7
+. .7
+= studio | dark | sneaky .4 |
+! clock 3:13
+! mon off
+! fadein .6
+@ wide
+. 1
+! mon card
+! card 2
+* tvon
+@ 1.4s monitor
+. .8
+@ #card
+. 1.6
+! card 3
+* ding
+. 2.2
+! fadeout .3
+. .3
+= credits | work | theme .8 |
+@ #credits
+. 13

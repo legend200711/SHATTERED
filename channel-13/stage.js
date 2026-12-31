@@ -151,7 +151,7 @@ function paint(T,opt={}){T=clamp(T,0,out.len-.001);const g=mg;K.use(g);g.setTran
   const Lr=K.layer('act'),y=Lr.x;K.use(y);y.save();view(y);const ord=Object.values(St).filter(o=>o.vis).sort((a,b)=>b.z-a.z);
   g.save();view(g);K.use(g);for(const o of ord)if(!o.noShadow&&!sc.set.noShadow&&!(PUP[o.who]||{}).noShadow){const r=(o.sit?120:92)*o.s*2.2;oval(o.x,o.y+2,r*.62,r*.14,al('#05060f',.42*(1-clamp((o.up||0)/160))))}g.restore();K.use(y);
   for(const o of ord){const p=PUP[o.who]||PUP[o.who.replace(/\d+$/,'')];env.o=o;const it=o.a.item.length?lastOf(o.a.item,T):null;if(it&&it.t<=T&&it.n&&FX[it.n]?.item){const I={draw:()=>FX[it.n].item(K.g,env,o),behind:FX[it.n].behind};if(it.side==='r')o.rItem=I;else if(it.side==='l')o.lItem=I;else o.front=()=>K.at(0,FX[it.n].y||212,()=>FX[it.n].item(K.g,env,o))}
-   if(!o.front&&String(lastOf(o.a.pose,T).p)==='write')o.front=()=>K.at(0,236,()=>FX.logbook.item(K.g,env,o));if(K.X.dress?.[o.who])K.X.dress[o.who](o);if(o.fl('robe')){o.chest=()=>K.X.robe();o.hat=()=>K.X.wig()}if(o.fl('mask'))o.hat=()=>K.X.mask(o.who,o.turn);if(o.fl('blanket'))o.chest=()=>K.X.blanket();if(o.fl('hp')!==undefined)o.hp=o.fl('hp')?'on':undefined;if(o.fl('headset'))o.headset=1;if(o.fl('apron'))o.apron=o.fl('apron')===1?1:o.fl('apron');if(o.fl('sweat'))o.sweat=1;
+   if(!o.front&&String(lastOf(o.a.pose,T).p)==='write')o.front=()=>K.at(0,236,()=>FX.logbook.item(K.g,env,o));if(K.X.dress?.[o.who])K.X.dress[o.who](o);if(o.fl('robe')){o.chest=()=>K.X.robe();o.hat=()=>K.X.wig()}if(o.fl('kid'))o.kid=1.22;if(o.fl('party'))o.hat=()=>K.X.party(o.who);if(o.fl('mask'))o.hat=()=>K.X.mask(o.who,o.turn);if(o.fl('blanket'))o.chest=()=>K.X.blanket();if(o.fl('hp')!==undefined)o.hp=o.fl('hp')?'on':undefined;if(o.fl('headset'))o.headset=1;if(o.fl('apron'))o.apron=o.fl('apron')===1?1:o.fl('apron');if(o.fl('sweat'))o.sweat=1;
    if(sc.set.fixPose)sc.set.fixPose(o,env);if(p)p.draw(y,o,env);else Q.human(o)}
   for(const f of sc.fx)if(T>=f.t0&&T<f.t1&&FX[f.n].mid){env.k=T-f.t0;env.d=f.t1-f.t0;env.a=f.a;y.save();FX[f.n].mid(y,env);y.restore()}
   y.restore();
@@ -167,6 +167,8 @@ function paint(T,opt={}){T=clamp(T,0,out.len-.001);const g=mg;K.use(g);g.setTran
   g.save();view(g);sc.set.front&&sc.set.front(g,env);for(const f of sc.fx)if(T>=f.t0&&T<f.t1&&FX[f.n].front){env.k=T-f.t0;env.d=f.t1-f.t0;env.a=f.a;g.save();FX[f.n].front(g,env);g.restore()}g.restore()}
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
  for(const f of sc.fx)if(T>=f.t0&&T<f.t1&&FX[f.n].over){env.k=T-f.t0;env.d=f.t1-f.t0;env.a=f.a;g.save();FX[f.n].over(g,env);g.restore()}
+ if(sc.set.pixel&&!ins)pixel(g,sc.set.pixel);
+ for(const f of sc.fx)if(T>=f.t0&&T<f.t1&&FX[f.n].hud){env.k=T-f.t0;env.d=f.t1-f.t0;env.a=f.a;g.save();FX[f.n].hud(g,env);g.restore()}
  if(FX.hud)FX.hud.over(g,env);
  // soft light around bright things, dark corners, a little grain
  {const S=K.layer('bloom',240,180),m=S.x;m.imageSmoothingEnabled=true;m.drawImage(main,0,0,240,180);m.globalCompositeOperation='multiply';m.drawImage(S.c,0,0);m.drawImage(S.c,0,0);const U=K.layer('bloom2',60,45),u=U.x;u.imageSmoothingEnabled=true;u.drawImage(S.c,0,0,60,45);g.save();g.globalCompositeOperation='lighter';g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.globalAlpha=.3;g.drawImage(S.c,0,0,W,H);g.globalAlpha=.34;g.drawImage(U.c,0,0,W,H);g.restore()}
@@ -175,6 +177,7 @@ function paint(T,opt={}){T=clamp(T,0,out.len-.001);const g=mg;K.use(g);g.setTran
  if(T<.4){g.fillStyle=al('#04050c',1-T/.4);g.fillRect(0,0,W,H)}
  return main}
 // ---- the whole picture through something: an old tape, an old film, a TV
+const pixel=(g,n)=>{const l=K.layer('px',W/n,H/n),x=l.x;x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(main,0,0,W/n,H/n);g.save();g.setTransform(1,0,0,1,0,0);g.imageSmoothingEnabled=false;g.drawImage(l.c,0,0,W,H);g.restore()};K.X&&(K.X.pixel=pixel);
 const copy=n=>{const l=K.layer(n);l.x.drawImage(main,0,0);return l.c};
 const FILT={
  tv(g,k,T){g.save();g.globalAlpha=.16;g.fillStyle='#02030a';for(let y=0;y<H;y+=4)g.fillRect(0,y,W,1.6);g.restore();const m=copy('f');g.save();g.globalCompositeOperation='lighter';g.globalAlpha=.10;g.drawImage(m,3,0);g.restore()},

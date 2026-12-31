@@ -117,6 +117,10 @@ def blip(): return np.sin(2*np.pi*1568*T(.3))*np.exp(-T(.3)/.1)*.3
 @D
 def checker(): return seq((0,click(1700,.04),1.1),(0,thud(260,.07),.6))
 @D
+def mew(): t=T(.42); f=620+260*np.sin(np.pi*np.minimum(1,t/.42)); return sum(np.sin(2*np.pi*np.cumsum(f*k)/SR)/k**1.4 for k in(1,2,3))*np.sin(np.pi*t/.42)**.7*.3
+@D
+def caw(): return seq(*[(i*.3,band(np.sign(np.sin(2*np.pi*np.cumsum(430-90*T(.22)/.22)/SR))*.5+nz(T(.22))*.5,500,2600)*np.sin(np.pi*T(.22)/.22)**.5*.6,1) for i in(0,1)])
+@D
 def munch(): return seq(*[(i*.13,band(nz(T(.07)),900,4500)*np.exp(-T(.07)/.02),.5) for i in range(7)])
 def steps(d,run=0,v=.13):
     k=.27 if run else .46; return seq(*[(i*k,thud(120+15*(i%2),.09),v) for i in range(max(1,int(d/k)))])
