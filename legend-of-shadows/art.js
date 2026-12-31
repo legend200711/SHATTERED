@@ -61,7 +61,11 @@ Object.assign(LOOK,{
  JO:{...LOOK.DOCTOR,skin:'#e8bd9c',shade:'#c49373',hair:'#a4502e',hair2:'#cf7a50',iris:'#3f5a3a',iris2:'#86a870',knit:'#c79a5b',knit2:'#a37b44',glasses:0},
  SAM:{...LOOK.MARIA,base:'MARIA',skin:'#7d5038',shade:'#603a29',hair:'#17110f',hair2:'#3a2c28',iris:'#33211a',iris2:'#6b4632',knit:'#8a6a9a',knit2:'#6b5078'},
  ELDER:{...LOOK.COWORKER,clean:0,skin:'#d9a680',shade:'#b57f5c',hair:'#b9b6b2',hair2:'#dddad5',top:'#8a5a50',top2:'#6b443d',top3:'#a06c60'}});
-const HAIRS=()=>{HAIR.JO=HAIR.DOCTOR;HAIR.SAM=HAIR.MARIA;HAIR.ELDER=HAIR.COWORKER};
+Object.assign(LOOK,{
+ DEE:{...LOOK.MARIA,base:'MARIA',skin:'#6f4630',shade:'#55331f',lip:'#7d3f3a',hair:'#1a1112',hair2:'#3b2a2a',iris:'#2f1d14',iris2:'#6a4630',knit:'#d9a13f',knit2:'#b5822b'},
+ MARCUS:{...LOOK.COWORKER,clean:0,skin:'#b9825c',shade:'#966343',hair:'#231917',hair2:'#4a3833',top:'#7a4a4a',top2:'#5c3636',top3:'#94605f'},
+ JOY:{...LOOK.MARIA,base:'MARIA',skin:'#ecc6a6',shade:'#c99d7c',lip:'#a8625c',hair:'#9a5a34',hair2:'#c98a5c',iris:'#4a6a5a',iris2:'#8fb09a',knit:'#7f8fae',knit2:'#63728f'}});
+const HAIRS=()=>{HAIR.DEE=HAIR.DOCTOR;HAIR.MARCUS=HAIR.COWORKER;HAIR.JOY=HAIR.MARIA;HAIR.JO=HAIR.DOCTOR;HAIR.SAM=HAIR.MARIA;HAIR.ELDER=HAIR.COWORKER};
 HAIR.DOCTOR={back:'M-40-96C-46-146 46-146 40-96C84-70 84-10 72 30L-72 30C-84-10-84-70-40-96Z',front:'M-72 26C-88-20-82-90-20-110C40-122 86-80 74 26C72-10 62-46 30-70C0-50-50-50-64-14C-70 0-70 14-72 26Z',shine:['M-66-46C-50-84-20-98 16-98','M40-84C58-70 66-50 68-26','M-20-104C0-108 20-106 34-98']};
 HAIRS();
 const hairFront=who=>{const h=HAIR[who],c=LOOK[who];draw(h.front,c.hair,2.4,'#1d1214');inside(h.front,()=>h.shine.forEach((d,i)=>line(d,i<1?9:5,c.hair2+(i<1?'aa':'88'))))};
