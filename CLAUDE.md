@@ -14,7 +14,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The 30-second commercials for the show (`studio/ads/`, `ADS` in `programs.js`) air on every channel, also 11 and 12 (the owner's choice); the show itself does not.
 - Number them in order (season, episode) in `programs.js` with `kids: true`. They air only on channel 7, KIDS TV.
 - Phone numbers shown must be made up (555-01xx), and card creatures must be original drawings.
-- Season 1: episodes 1 and 2 are out, and the owner approved 3 to 12 (the four-week trip to Canada, `studio/trip/`), which come on by themselves from December 31, 2026 to January 7, 2027. The tools and upload steps are in `studio/README.md`; the files live in Cloudflare R2, with a second copy in Supabase and a third in the owner's Google Drive (`studio/drive/`), not in this repository.
+- Season 1: episodes 1 and 2 are out, and the owner approved 3 to 12 (the four-week trip to Canada, `studio/trip/`), which all come on by themselves on December 31, 2026 at 12:30 PM Central (the owner's New Year's Eve marathon, a one-time exception to the limit of two new episodes a day). The tools and upload steps are in `studio/README.md`; the files live in Cloudflare R2, with a second copy in Supabase and a third in the owner's Google Drive (`studio/drive/`), not in this repository.
 
 ## Battling Through the Odds
 
@@ -22,7 +22,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - Chris has flames and a blue belt, Maria has lightning and a yellow belt, both teleport; mentors Shadow and Salem; minions are zombies and evil ninjas; a new animal boss each episode. The opening plays before every episode, they transform into ninja uniforms every time, and battles end with "Stay legendary!"
 - From episode 2 on they transform by calling their spirit animals (Chris: a wolf, Maria: a black cat) and fight with samurai swords. The swords never hurt anyone: they only break dark magic (minions go "poof").
 - From episode 3 on they are a team of five: Diego (tiger, wind, green belt), Jade (snake, water, purple belt) and Marcus (lion, earth, red belt) teleport too. Jade invented the Legend Links, devices like cell phones; Shadow and Salem need none, they talk through the Links with their minds.
-- It airs only on its own channel, 8 (the owner's choice), not on KIDS TV. Episodes 1 to 3 are approved and come on by themselves on December 31, 2026, January 1 and January 4, 2027.
+- It airs only on its own channel, 8 (the owner's choice), not on KIDS TV. Episodes 1 to 3 are approved: 1 is on the air, and 2 and 3 come on by themselves on December 31, 2026 at 12:30 PM Central, in the same marathon.
 - Season 1: 30 episodes of 10 minutes. The same rules apply: safe for kids, one episode at a time after the owner's yes, and on the air only after they say yes to that finished episode.
 
 ## Legend & Fallen Angel
