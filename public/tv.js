@@ -7,6 +7,7 @@
  *     tuned to the same channel joins the same video at the same point
  *   - a VCR: any video can be inserted as a VHS tape and played, paused,
  *     rewound and fast-forwarded on demand
+ *   - a DVD player: one disc per season plays every episode in order
  *
  * app.js owns the data (Firestore) and passes getters in; tv.js never writes.
  */
@@ -18,6 +19,7 @@ const QUIET = 90;          // on a channel with nothing else to show: seconds be
 const FONT = "VT323, 'Courier New', monospace";
 const DUR_KEY = "shattered-tv-durations";
 const PREF_KEY = "shattered-tv-prefs";
+const DVD_KEY = "shattered-dvd";       // where each disc was stopped: { [disc]: { id, at } }
 const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
 
 export const isVideo = t => t?.mediaType === "video";
@@ -50,6 +52,19 @@ const LAST = CHANNELS.at(-1).n;
 /** Which videos belong together: a series with its own channel airs only there, kids shows only on KIDS TV, the rest everywhere else. */
 const ownSeries = new Set(CHANNELS.map(c => c.series).filter(Boolean));
 export const block = t => ownSeries.has(t.series) ? t.series : t.kids ? "kids" : "";
+
+/** One disc per season, episodes in order. A film of a series gets its own disc. Only shows that are out are in `tracks`. */
+export const discKey = t => `${t.series}|${t.season || "movie"}`;
+export function discsOf(tracks) {
+  const discs = new Map();
+  for (const t of tracks) if (t.series && isVideo(t)) {
+    const key = discKey(t);
+    if (!discs.has(key)) discs.set(key, { key, series: t.series, season: t.season || 0, part: t.season ? `Season ${t.season}` : "The Movie", kids: !!t.kids, adult: !!t.adult, episodes: [] });
+    discs.get(key).episodes.push(t);
+  }
+  for (const d of discs.values()) d.episodes.sort((a, b) => (a.episode || 0) - (b.episode || 0));
+  return [...discs.values()];
+}
 
 // ── Small helpers ────────────────────────────────────────────────────────────
 function stamp(t) {
@@ -185,6 +200,14 @@ function markup() {
           ${btn("rew", "◀◀", "Rewind")}${btn("play", "▶", "Play tape")}${btn("ff", "▶▶", "Fast forward")}${btn("pause", "❚❚", "Pause tape")}${btn("stop", "■", "Stop tape")}${btn("eject", "⏏", "Eject tape")}
         </div>
       </div>
+      <div class="dvd" id="dvdPlayer">
+        <div class="dvd-tray"><i class="disc" id="dvdDisc" hidden></i><b id="dvdTitle"></b><span>DVD</span></div>
+        <div class="vcr-display" id="dvdDisplay" aria-hidden="true">NO DISC</div>
+        <div class="vcr-buttons">
+          ${btn("dvd-prev", "|◀", "Previous episode")}${btn("dvd-play", "▶", "Play disc")}${btn("dvd-next", "▶|", "Next episode")}${btn("dvd-pause", "❚❚", "Pause disc")}${btn("dvd-stop", "■", "Stop disc")}${btn("dvd-eject", "⏏", "Eject disc")}
+        </div>
+        <div class="dvd-eps" id="dvdEps" role="group" aria-label="Episodes on this disc" hidden></div>
+      </div>
       <button type="button" class="tv-full-open" data-tv="full">FULL SCREEN</button>
       <p class="tv-status" id="tvStatus" role="status"></p>
     </div>
@@ -193,7 +216,7 @@ function markup() {
       ${btn("ch-up", "CH +", "Channel up")}${btn("ch-down", "CH −", "Channel down")}
     </div>
     <aside class="remote" aria-label="Remote control">
-      <div class="remote-top">${btn("power", POWER, "TV power", "r-power")}${btn("guide", "GUIDE", "Show TV guide")}${btn("input", "TV/VCR", "Switch between TV and VCR")}</div>
+      <div class="remote-top">${btn("power", POWER, "TV power", "r-power")}${btn("guide", "GUIDE", "Show TV guide")}${btn("input", "INPUT", "Switch between TV, VCR and DVD")}</div>
       <div class="remote-rock">
         <div>${btn("vol-up", "+", "Volume up")}<span>VOL</span>${btn("vol-down", "−", "Volume down")}</div>
         <div>${btn("ch-up", "▲", "Channel up")}<span>CH</span>${btn("ch-down", "▼", "Channel down")}</div>
@@ -202,6 +225,10 @@ function markup() {
       <div class="remote-brand" aria-hidden="true">SHATTERED</div>
     </aside>
   </div>
+  <section class="tape-shelf" id="discShelf" aria-labelledby="discTitle" hidden>
+    <div class="section-head"><div><div class="eyebrow">WATCH IT ALL, IN ORDER</div><h2 id="discTitle">DVD box sets</h2></div></div>
+    <div class="tape-row" id="discRow"></div>
+  </section>
   <section class="tape-shelf" aria-labelledby="shelfTitle">
     <div class="section-head"><div><div class="eyebrow">BE KIND, REWIND</div><h2 id="shelfTitle">Pick a tape</h2></div><button class="text-link" data-page="music">Whole library ↗</button></div>
     <div class="tape-row" id="tapeRow"></div>
@@ -209,7 +236,7 @@ function markup() {
 }
 
 // ── The set ──────────────────────────────────────────────────────────────────
-export function createTV({ root, audio: songPlayer, getTracks, getAds = () => [], getLyrics, getPosts, getCollabs, srcOf, toast, onState, onProgress }) {
+export function createTV({ root, audio: songPlayer, getTracks, getAds = () => [], getSeasonSize = () => 0, getLyrics, getPosts, getCollabs, srcOf, toast, onState, onProgress }) {
   root.innerHTML = markup();
   const $ = s => root.querySelector(s);
   const videoPlayer = $("#tvVideo"), players = [songPlayer, videoPlayer];
@@ -221,9 +248,11 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   let power = false, visible = true;
   let ch = Number(prefs.ch) >= 2 && Number(prefs.ch) <= LAST ? Number(prefs.ch) : 3, lastCh = 2;
   let vol = Number.isFinite(prefs.vol) ? Math.min(10, Math.max(0, prefs.vol)) : 7, muted = false;
-  let mode = "tv";                 // "tv" | "vcr"
+  let mode = "tv";                 // "tv" | "vcr" | "dvd"
   let tape = null, deck = "stop";  // deck: stop | play | pause | rew | ff
   let tapePos = 0;
+  let disc = null, ep = null, dvd = "stop", dvdPos = 0;   // disc: its key; ep: the episode it is on; dvd: stop | play | pause | end
+  const marks = readStore(DVD_KEY);
   let cur = null, gen = 0;         // track loaded in <audio>, and a token that invalidates stale loads
   let ready = false, warmRun = 0;
   let staticUntil = 0, rollUntil = 0, osdUntil = 0, osd = "", digits = "", digitTimer = 0;
@@ -296,6 +325,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
       if (mine !== gen || err.name === "AbortError" || err.name === "NotSupportedError") return; // the error event reports bad media
       console.error("[SHATTERED TV] play() rejected:", err.name, err.message);
       if (mode === "vcr") deck = "pause";
+      if (mode === "dvd") dvd = "pause";
       toast("Your browser paused the sound. Press play to continue.");
       announce();
     });
@@ -306,8 +336,8 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   function useBackup() {
     const src = cur?.backupURL;
     if (!src || audio.src === src) return false;
-    const at = deck === "play" || deck === "pause" ? audio.currentTime || tapePos : tapePos;
-    return load(cur, () => mode === "tv" ? onAir()?.at : at, mode === "tv" || deck === "play", src);
+    const at = mode === "dvd" ? audio.currentTime || dvdPos : deck === "play" || deck === "pause" ? audio.currentTime || tapePos : tapePos;
+    return load(cur, () => mode === "tv" ? onAir()?.at : at, mode === "tv" || (mode === "dvd" ? dvd : deck) === "play", src);
   }
   // A connection lost mid-show freezes the picture without any error. Ten seconds with nothing arriving counts as lost.
   let frozen = 0;
@@ -323,6 +353,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     if (useBackup()) return;
     silence();
     if (mode === "tv") { bad.add(failed.id); flash(700); announce(); return; }
+    if (mode === "dvd") { dvd = "stop"; toast(`"${failed.title}" could not be played. Check your connection, or skip to another episode.`); announce(); return; }
     deck = "stop";
     toast(code === 4 ? "This tape could not be played. The file may be missing or in a format your browser does not support."
       : code === 2 ? "Network error — check your connection and try again."
@@ -332,9 +363,12 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   listen("ended", () => {
     if (!cur) return;
     if (mode === "vcr") { tapePos = audio.duration || durOf(tape); deck = "rew"; showOSD("AUTO REWIND"); }
+    if (mode === "dvd") return discEnded();
     announce();
   });
   ["play", "pause", "loadedmetadata"].forEach(ev => listen(ev, () => emit()));
+  listen("timeupdate", () => { if (mode === "dvd" && dvd === "play" && Math.abs(audio.currentTime - dvdPos) > 5) saveDisc(); });
+  addEventListener("pagehide", () => saveDisc());
   ["timeupdate", "loadedmetadata"].forEach(ev => listen(ev, () => onProgress(audio.currentTime, audio.duration)));
 
   // Sound effects are synthesised, so there is nothing to download.
@@ -381,6 +415,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     if (!power) return;
     stopFlight();
     if (mode === "vcr") { saveTapePos(); deck = "stop"; }
+    leaveDisc();
     power = false; silence(); sfx("clunk"); announce();
   }
   function saveTapePos() { if (tape && cur?.id === tape.id && (deck === "play" || deck === "pause")) tapePos = audio.currentTime || tapePos; }
@@ -388,7 +423,8 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   function tune(n) {
     stopFlight();
     powerOn();
-    if (mode === "vcr") { saveTapePos(); deck = "stop"; mode = "tv"; }
+    if (mode === "vcr") { saveTapePos(); deck = "stop"; }
+    leaveDisc(); mode = "tv";
     n = n < 2 ? LAST : n > LAST ? 2 : n;
     if (n !== ch) { lastCh = ch; ch = n; }
     silence(); flash(); sfx("hiss");
@@ -396,7 +432,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     savePrefs(); announce();
   }
   function step(dir) {
-    if (mode === "vcr") return tune(ch);
+    if (mode !== "tv") return tune(ch);
     let n = ch;
     do { n = n + dir; if (n > LAST) n = 2; if (n < 2) n = LAST; } while (!channel(n));
     tune(n);
@@ -468,7 +504,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     if (!srcOf(track)) { toast("Audio is not yet available for streaming. The owner may still be uploading."); return; }
     if (flight?.track.id === track.id && from) return;          // already on its way
     stopFlight();
-    powerOn();
+    powerOn(); leaveDisc();
     if (from && visible && !calm.matches) return fly(track, from);
     land(track);
   }
@@ -499,7 +535,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     if (!tape) { toast("Pick a tape from the shelf first."); return; }
     powerOn();
     const switched = mode !== "vcr";
-    if (switched) { mode = "vcr"; silence(); flash(300); }
+    if (switched) { leaveDisc(); mode = "vcr"; silence(); flash(300); }
     if (deck === "play" || deck === "pause") saveTapePos();
     if (act === "play") {
       if (cur?.id === tape.id) { audio.currentTime = tapePos; playAudio(); }
@@ -526,22 +562,89 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   }
   function toggleInput() {
     powerOn();
-    if (mode === "vcr") return tune(ch);
+    if (mode === "dvd") return tune(ch);
+    if (mode === "vcr") { stopFlight(); saveTapePos(); deck = "stop"; mode = "dvd"; silence(); flash(300); showOSD("DVD"); announce(); return; }
     mode = "vcr"; deck = "stop"; silence(); flash(300); showOSD("VIDEO 1"); announce();
   }
+
+  // ── DVD player ─────────────────────────────────────────────────────────────
+  const discs = () => discsOf(getTracks());
+  const discNow = () => discs().find(d => d.key === disc) || null;
+  /** Remember the episode and the spot, so the disc can carry on later. */
+  function saveDisc() {
+    if (!disc || !ep || mode !== "dvd" || cur?.id !== ep.id || dvd !== "play" && dvd !== "pause" || audio.src === SILENT_WAV) return;
+    dvdPos = audio.currentTime || dvdPos;
+    marks[disc] = { id: ep.id, at: Math.floor(dvdPos) }; writeStore(DVD_KEY, marks);
+  }
+  function leaveDisc() { if (mode !== "dvd") return; saveDisc(); if (dvd !== "end") dvd = "stop"; }
+  /** Put a disc in and play everything on it, from the first episode or from where it was stopped. */
+  function insertDisc(key, resume = false) {
+    const d = discs().find(x => x.key === key); if (!d) return;
+    const mark = resume && marks[key], from = mark && d.episodes.find(e => e.id === mark.id);
+    stopFlight(); powerOn(); leaveDisc();
+    const fresh = disc !== key;
+    disc = key; sfx("clunk");
+    if (fresh) { const el = $("#dvdDisc"); el.classList.remove("in"); void el.offsetWidth; el.classList.add("in"); }
+    playEpisode(from || d.episodes[0], from ? mark.at : 0);
+    renderDiscs();
+  }
+  function playEpisode(track, at = 0) {
+    if (!srcOf(track)) { toast("That episode is not available right now."); return; }
+    if (mode === "vcr") { stopFlight(); saveTapePos(); deck = "stop"; }
+    mode = "dvd"; ep = track; dvdPos = at; dvd = "play";
+    showOSD(ep.season ? `EPISODE ${ep.episode} ►` : "PLAY ►");
+    load(ep, () => at);
+    if (disc) { marks[disc] = { id: ep.id, at: Math.floor(at) }; writeStore(DVD_KEY, marks); }
+    announce();
+  }
+  function discStep(dir) {
+    const d = discNow(); if (!d || !ep) { toast("Pick a disc from the DVD shelf first."); return; }
+    powerOn();
+    const i = d.episodes.findIndex(e => e.id === ep.id), to = d.episodes[i + dir];
+    // Like a real player: "previous" first goes back to the start of this episode
+    if (dir < 0 && (!to || mode === "dvd" && cur?.id === ep.id && audio.currentTime > 5)) return playEpisode(ep);
+    if (!to) { toast("That was the last episode on this disc."); return; }
+    playEpisode(to);
+  }
+  function discEnded() {
+    const d = discNow(), i = d ? d.episodes.findIndex(e => e.id === ep?.id) : -1, next = d?.episodes[i + 1];
+    if (next) return playEpisode(next);
+    delete marks[disc]; writeStore(DVD_KEY, marks);
+    dvd = "end"; ep = d?.episodes[0] || null; dvdPos = 0; silence(); renderDiscs(); announce();
+  }
+  function discAction(act) {
+    if (!discNow() || !ep) { toast("Pick a disc from the DVD shelf first."); return; }
+    powerOn();
+    if (act === "play" || act === "pause" && dvd === "pause" && mode === "dvd") {
+      if (mode === "dvd" && dvd === "play") return;
+      if (mode === "dvd" && cur?.id === ep.id) { dvd = "play"; showOSD("PLAY ►"); playAudio(); announce(); }
+      else playEpisode(ep, dvdPos);
+    } else if (mode !== "dvd" || dvd !== "play" && dvd !== "pause") return;
+    else if (act === "pause") { audio.pause(); saveDisc(); dvd = "pause"; showOSD("PAUSE ❚❚"); announce(); }
+    else { saveDisc(); dvd = "stop"; silence(); renderDiscs(); announce(); }
+  }
+  function ejectDisc() {
+    if (!disc) { toast("There is no disc in the DVD player."); return; }
+    leaveDisc(); disc = null; ep = null; dvd = "stop"; dvdPos = 0; sfx("clunk"); renderDiscs();
+    if (mode === "dvd") { mode = "tv"; if (power) tune(ch); }
+    announce();
+  }
+
   function toggle() {
     if (!power) return tune(ch);
     if (mode === "vcr") return deckAction(deck === "play" ? "pause" : "play");
+    if (mode === "dvd") return discAction(dvd === "play" ? "pause" : "play");
     if (cur && !audio.paused) { audio.pause(); showOSD("PAUSE ❚❚"); announce(); }
     else tune(ch);                 // live TV does not wait: rejoin the broadcast
   }
   function skip(dir) {
+    if (mode === "dvd" && disc) return discStep(dir);
     if (mode !== "vcr" || !tape) return step(dir);
     const list = getTracks().filter(t => isVideo(t) && block(t) === block(tape)); if (!list.length) return;   // a kids tape is followed by another kids tape
     const i = list.findIndex(t => t.id === tape.id);
     insert(list[(i + dir + list.length) % list.length]);
   }
-  function seek(fraction) { if (mode === "vcr" && cur && audio.duration) { tapePos = audio.duration * fraction; audio.currentTime = tapePos; } }
+  function seek(fraction) { if (mode === "vcr" && cur && audio.duration) { tapePos = audio.duration * fraction; audio.currentTime = tapePos; } else if (mode === "dvd" && cur && audio.duration) { audio.currentTime = audio.duration * fraction; saveDisc(); } }
 
   const actions = {
     power: () => power ? powerOff() : tune(ch),
@@ -551,6 +654,8 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     guide: () => tune(2), last: () => tune(lastCh), input: toggleInput,
     play: () => deckAction("play"), pause: () => deckAction("pause"), stop: () => deckAction("stop"),
     rew: () => deckAction("rew"), ff: () => deckAction("ff"), eject,
+    "dvd-play": () => discAction("play"), "dvd-pause": () => discAction("pause"), "dvd-stop": () => discAction("stop"),
+    "dvd-prev": () => discStep(-1), "dvd-next": () => discStep(1), "dvd-eject": ejectDisc,
     full: enterFull, "exit-full": exitFull, "full-view": () => { wide = !wide; savePrefs(); drawFull(); },
   };
   root.addEventListener("click", e => {
@@ -560,6 +665,10 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
       if (track) { insert(track, t.getBoundingClientRect()); reveal(); }
       return;
     }
+    const box = e.target.closest("[data-disc]");
+    if (box) { insertDisc(box.dataset.disc, box.hasAttribute("data-resume")); reveal(); return; }
+    const pick = e.target.closest("[data-ep]");
+    if (pick) { const track = discNow()?.episodes.find(x => x.id === pick.dataset.ep); if (track) { powerOn(); playEpisode(track); reveal(); } return; }
     const b = e.target.closest("[data-tv]");
     if (b) {
       const a = b.dataset.tv;
@@ -599,21 +708,25 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   function describe() {
     if (!power) return { title: "", artist: "" };
     if (mode === "vcr") return tape ? { title: tape.title, artist: `${tape.artist} · VHS` } : { title: "VCR", artist: "Insert a tape" };
+    if (mode === "dvd") return disc && ep ? { title: ep.title, artist: `${ep.artist} · DVD` } : { title: "DVD player", artist: "Insert a disc" };
     const c = channel(), label = `CH ${pad(ch)} ${c ? c.name : "No signal"}`;
     return cur && !audio.ended ? { title: cur.title, artist: `${cur.artist} · ${label}` } : { title: label, artist: c?.kind === "music" && lineup(c).length ? "Station break" : "SHATTERED TV" };
   }
   function emit() { onState({ power, mode, playing: power && !!cur && !audio.paused, trackId: cur?.id || null, ...describe() }); }
+  let wasDvd = false;
   function announce() {
     const d = describe();
     root.classList.toggle("tv-is-on", power);
+    if (root.classList.toggle("tv-dvd", mode === "dvd") !== wasDvd) { wasDvd = !wasDvd; fitSet(); }   // full screen shows only the player in use
     let line = !power ? "The TV is off. Turn it on, or pick a tape."
       : mode === "vcr" ? (flight ? `Loading tape: ${flight.track.title}` : tape ? `VCR ${({ stop: "stopped", play: "playing", pause: "paused", rew: "rewinding", ff: "fast-forwarding" })[deck]}: ${tape.title} by ${tape.artist}` : "VCR selected. Pick a tape from the shelf.")
+      : mode === "dvd" ? (!disc || !ep ? "DVD selected. Pick a disc from the DVD shelf." : dvd === "end" ? "The end! That was the last episode on this disc." : `DVD ${({ stop: "stopped", play: "playing", pause: "paused" })[dvd]}: ${ep.title}, ${ep.artist}`)
       : `${d.title} — ${d.artist}`;
     const s = $("#tvStatus"); if (s.textContent !== line) s.textContent = line;
     $("#tvChKnob").style.setProperty("--turn", `${(ch - 2) * 30}deg`);
     $("#tvVolKnob").style.setProperty("--turn", `${muted ? -135 : vol * 27 - 135}deg`);
     const el = $("#vcrTape"); el.hidden = !tape; el.textContent = tape ? tape.title : "";
-    markShelf(); updateDeck(); emit();
+    markShelf(); markDisc(); updateDeck(); emit();
   }
   /** The tape in the VCR leaves a gap on the shelf. */
   function markShelf() { const id = (flight?.track || tape)?.id; for (const t of root.querySelectorAll("[data-tape]")) t.classList.toggle("out", t.dataset.tape === id); }
@@ -621,6 +734,28 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     const d = $("#vcrDisplay"), running = power && mode === "vcr" && tape;
     d.textContent = running ? counter(position()) : "12:00";
     d.classList.toggle("blink", !running);
+    const on = power && mode === "dvd" && disc && ep;
+    $("#dvdDisplay").textContent = !disc ? "NO DISC" : !on || dvd === "stop" || dvd === "end" ? (dvd === "end" ? "THE END" : "STOP") : `${ep.season ? `E${ep.episode} ` : ""}${counter(cur?.id === ep.id ? audio.currentTime : dvdPos).replace(/^0:/, "")}`;
+  }
+  /** The disc in the player: its name, and a button for every episode on it. */
+  function markDisc() {
+    const d = discNow(), strip = $("#dvdEps");
+    $("#dvdDisc").hidden = !d; $("#dvdTitle").textContent = d ? `${d.series}: ${d.part}` : "";
+    strip.hidden = !d || d.episodes.length < 2;
+    const html = strip.hidden ? "" : d.episodes.map(e => `<button type="button" data-ep="${esc(e.id)}" aria-label="Play episode ${e.episode}: ${esc(e.title)}" title="${esc(e.title)}"${e.id === ep?.id && dvd !== "end" ? ' aria-current="true"' : ""}>${e.episode}</button>`).join("");
+    if (strip.dataset.html !== html) { const focused = strip.contains(document.activeElement) && document.activeElement.dataset.ep; strip.innerHTML = strip.dataset.html = html; if (focused) [...strip.children].find(b => b.dataset.ep === focused)?.focus(); }
+    for (const c of root.querySelectorAll(".dvd-case")) c.classList.toggle("in", c.dataset.key === disc);
+  }
+  function renderDiscs() {
+    const list = discs();
+    $("#discShelf").hidden = !list.length;
+    $("#discRow").innerHTML = list.map((d, i) => {
+      const n = d.episodes.length, all = Math.max(n, getSeasonSize(d.key)), mins = Math.round(d.episodes.reduce((s, e) => s + durOf(e), 0) / 60);
+      const count = !d.season ? "The whole movie" : all > n ? `${n} of ${all} episodes out so far` : n === 1 ? "1 episode so far" : `${n} episodes`;
+      const mark = marks[d.key], at = mark && d.episodes.find(e => e.id === mark.id), going = at && (mark.at > 5 || at !== d.episodes[0]);
+      return `<article class="dvd-case c${i % 5}" data-key="${esc(d.key)}"><i class="disc" aria-hidden="true"></i><div><h3>${esc(d.series)}</h3><p><b>${esc(d.part)}</b>${d.kids ? ' <span class="kids">KIDS SHOW</span>' : d.adult ? ' <span class="kids adult">FOR ADULTS</span>' : ""}</p><p>${count}${mins ? ` · ${mins} min` : ""}</p><button type="button" class="dvd-go" data-disc="${esc(d.key)}" aria-label="Play all of ${esc(d.series)}, ${esc(d.part)}, in order">▶ ${d.season ? "Play all" : "Play"}</button>${going ? `<button type="button" class="dvd-go more" data-disc="${esc(d.key)}" data-resume aria-label="Continue ${esc(d.series)}, ${esc(d.part)}, at ${at.season ? "episode " + at.episode : "the same spot"}">Continue${at.season ? ` Ep ${at.episode}` : ""}</button>` : ""}</div></article>`;
+    }).join("");
+    markDisc();
   }
   const position = () => deck === "play" || deck === "pause" ? (cur ? audio.currentTime : tapePos) : tapePos;
 
@@ -830,6 +965,27 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     text(`SP ${counter(position())}`, W - 40, 34, 40, "#fff", "right");
   }
 
+  function drawDVD(now) {
+    if (disc && ep && (dvd === "play" || dvd === "pause")) {
+      drawSong(ep, cur?.id === ep.id ? audio.currentTime : dvdPos);
+      if (dvd === "pause") text("PAUSE ❚❚", 40, 34, 40); else if (now < osdUntil && !/^(VOL|MUTE|SOUND)/.test(osd)) text(osd, 40, 34, 40);
+      return;
+    }
+    fill("#05060f");
+    if (dvd === "end" && disc) {
+      const d = discNow(), more = d && getSeasonSize(d.key) > d.episodes.length;
+      text("THE END", W / 2, 130, 110, "#ffd34d", "center");
+      text(more ? "More episodes are on the way!" : d?.season ? "You watched every episode!" : "Thanks for watching!", W / 2, 260, 34, "#fff", "center");
+      return;
+    }
+    // The idle screen every kid used to watch, waiting for the corner
+    const t = calm.matches ? 0 : now / 1000, bounce = (v, max) => { v %= max * 2; return v > max ? max * 2 - v : v; };
+    const x = calm.matches ? 230 : bounce(t * 70, W - 180), y = calm.matches ? 170 : bounce(t * 52, H - 150);
+    const hue = Math.floor(t * 70 / (W - 180)) + Math.floor(t * 52 / (H - 150));
+    text("S/ DVD", x + 90, y, 74, ["#ffd34d", "#7dff8a", "#ff8a4d", "#8fc8ff", "#ff7ab8"][hue % 5], "center");
+    text(disc ? "PRESS PLAY" : "PICK A DISC", x + 90, y + 70, 30, "#fff", "center");
+  }
+
   let last = 0;
   function frame(now) {
     requestAnimationFrame(frame);
@@ -839,6 +995,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     if (!visible) { if (mode === "vcr" && (deck === "rew" || deck === "ff")) drawVCR(dt); return; }
     if (now < staticUntil) drawStatic();
     else if (mode === "vcr") drawVCR(dt);
+    else if (mode === "dvd") drawDVD(now);
     else {
       const c = channel(), air = onAir(c), playing = cur && !audio.ended;
       if (!c) drawStatic();
@@ -862,19 +1019,20 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   requestAnimationFrame(frame);
   document.fonts?.load(`20px VT323`).catch(() => {});
 
-  renderShelf(); announce();
+  renderShelf(); renderDiscs(); announce();
 
   return {
-    insert, toggle, skip, seek, powerOff,
+    insert, insertDisc, reveal, toggle, skip, seek, powerOff,
     isTape: () => mode === "vcr",
     setVisible(v) { if (!v) exitFull(); visible = v; root.hidden = !v; },
     /** Call whenever tracks change. The song on screen is never interrupted. */
-    dataChanged() { renderShelf(); if (power) warmUp(); },
+    dataChanged() { renderShelf(); renderDiscs(); if (power) warmUp(); },
     removeTrack(id) {
       if (flight?.track.id === id) { stopFlight(); silence(); }
       if (tape?.id === id) { tape = null; deck = "stop"; tapePos = 0; }
+      if (ep?.id === id) { ep = discNow()?.episodes[0] || null; dvd = "stop"; dvdPos = 0; if (!ep) disc = null; }
       if (cur?.id === id) silence();
-      renderShelf(); announce();
+      renderShelf(); renderDiscs(); announce();
     },
   };
 }
