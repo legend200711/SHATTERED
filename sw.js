@@ -1,4 +1,4 @@
-const CACHE="shattered-shell-v49";
+const CACHE="shattered-shell-v52";
 const ASSETS=[
   "./",
   "./index.html",
@@ -13,6 +13,8 @@ const ASSETS=[
   "./boombox.js",
   "./programs.js",
   "./admin.js",
+  "./chat.js",
+  "./chat.css",
   "./login.js",
   "./auth-guard.js",
   "./firestore-service.js",

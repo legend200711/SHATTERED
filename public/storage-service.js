@@ -130,6 +130,11 @@ export const adminAction = async (action, id, name) => stationCall("admin/action
 /** Turn phone alerts on or off for one device, or send a test. */
 export const adminAlerts = async (action, endpoint) => stationCall("admin/alerts", { method: "POST", token: await getIdToken(), body: { action, endpoint } });
 
+/** The feedback chat. Reading is open to everyone; writing needs an account. */
+export const fetchChat = async signedIn => stationCall("chat", signedIn ? { token: await getIdToken() } : {});
+export const sendChat = async (text, show) => stationCall("chat", { method: "POST", token: await getIdToken(), body: { text, show } });
+export const deleteChat = async id => stationCall(`chat/${encodeURIComponent(id)}`, { method: "DELETE", token: await getIdToken() });
+
 /* ── Get Firebase ID token ───────────────────────────────────────────────── */
 async function getIdToken(fresh = false) {
   const { auth } = await getShatteredAuth();
