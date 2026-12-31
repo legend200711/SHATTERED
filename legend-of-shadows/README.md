@@ -6,7 +6,7 @@ of about 10 minutes, then a movie. The story comes from the owner; the script of
 **It is its own show.** No shared looks, voices, world or music with the others, even where names are the same. It airs only on channel 11, never on KIDS TV.
 
 - Episode 1, "I'm Okay" (9:09): approved by the owner and on the air on channel 11.
-- Episode 2, "3 AM" (8:28): made from the approved script, waiting for the owner's yes to the finished film. Not on the air.
+- Episode 2, "3 AM" (8:28): approved by the owner and on the air on channel 11.
 - An earlier film with the same people, "Still Here", was turned down for its story. Never air it. It is in the git history.
 
 Rules: never show or describe self-harm, or how a friend died. No instant cure. Every episode has light moments too, starts with a heads-up card and
