@@ -46,6 +46,14 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The owner asked for the intro first and approved it: it opens every episode.
 - It airs only on its own channel, 13 (the owner's choice; the test pattern moved to 14), not on KIDS TV. Episodes 1 to 3 ("Free TV Station", "Is It a Sandwich?", "The Ninjas Work for Me") are approved and on the air. Send each other finished episode to the owner; it airs only after their yes to that episode.
 
+## Shadow Force 6
+
+- The owner's team-of-heroes show, in `shadow-force-6/`. Always write the full name with the 6. It must not use anything from Power Rangers (name, suits, coins, morphers, robots, catchphrases), and it is its own show: never share looks, voices, world or music with the others. No ninjas.
+- Five teenagers: Mateo (red, shadow fire), Zoe (pink, speed), Malik (yellow, strength), Naomi (blue, shields), Eli (black, walks through shadows). A sixth joins later; the owner decides who. Sensei Hoshi and his black cat Onyx guide them. They wear Shadow Bands and call "Shadows, rise!"
+- The villain is Benny, the pizza place owner, who doesn't know Lord Hollow lives inside him. The heroes don't know either. The zombies (Hollows) are townspeople under a spell: they are never hurt, and always set free.
+- Every episode has the intro and ends at Starlight Slice, the pizza place. Maybe 30 episodes of 30 minutes; the owner decides after the pilot. Planned for a new channel, 15.
+- The pilot's script, "Do Not Open", waits for the owner's yes. Make nothing before that, and air it only after their yes to the finished pilot.
+
 ## The Man in the Woods
 
 - The owner's horror movie, in `the-man-in-the-woods/`, 22 minutes: one story made of three of theirs, with the people from The Legend of Shadows. It is its own story: no mental-health theme, no heads-up card, no 988, no other show's title.
