@@ -3,7 +3,7 @@ const A=require('./art.js');const W=960,H=720,{sin,cos,PI,floor,min,max}=Math;le
 const R=i=>{const v=sin(i*127.1+11.7)*43758.5453;return v-floor(v)};
 const rect=(x,y,w,h,c,r=0,ink=0)=>{g.beginPath();g.roundRect(x,y,w,h,r);if(c){g.fillStyle=c;g.fill()}if(ink){g.lineWidth=ink;g.strokeStyle=A.INK;g.stroke()}};
 const grad=(x,y,w,h,...cs)=>{const q=g.createLinearGradient(0,y,0,y+h);cs.forEach((c,i)=>q.addColorStop(i/(cs.length-1),c));g.fillStyle=q;g.fillRect(x,y,w,h)};
-const mul=(c,a=1)=>{g.save();g.globalCompositeOperation='multiply';g.globalAlpha=a;g.fillStyle=c;g.fillRect(-200,-200,W+400,H+400);g.restore()};
+const mul=(c,a=1)=>{g.save();g.globalCompositeOperation='multiply';g.globalAlpha=a;g.fillStyle=c;g.fillRect(-200,-200,W+800,H+400);g.restore()};
 const fill=(c,a=1)=>{g.save();g.globalAlpha=a;g.fillStyle=c;g.fillRect(-200,-200,W+400,H+400);g.restore()};
 const lamp=(x,y,r,c='#ffcf8a',a=.55)=>{g.save();g.globalCompositeOperation='screen';A.soft(x,y,r,c,a);g.restore()};
 const text=(s,x,y,z,c='#fff',o={})=>{g.font=`${z}px ${o.i?'LI':'LR'}`;g.textAlign=o.a||'center';g.textBaseline='alphabetic';if(o.ink){g.lineJoin='round';g.lineWidth=o.w||6;g.strokeStyle=o.ink;g.strokeText(s,x,y)}g.fillStyle=c;g.fillText(s,x,y)};
