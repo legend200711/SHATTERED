@@ -16,7 +16,7 @@ function compile(txt){
  const put=(L,o)=>{L.push(o);return o};
  const mk=(k,x,z)=>sc.act[k]={k,s:PUP[k]?.s||PUP[k.replace(/\d+$/,'')]?.s||S0,jk:CREW.includes(k)&&jk,pos:[{t0:-1,t1:-1,x0:x,x1:x,z0:z,z1:z}],pose:[{t:-1,p:'idle',d:.01}],face:[{t:-1,f:'plain',d:.01}],look:[],dir:[{t:-1,d:0}],vis:[{t:-1,v:1}],item:[],flag:[],jump:[],mood:'plain',stay:'idle'};
  const posAt=(a,T)=>{const p=[...a.pos].reverse().find(q=>q.t0<=T);return T>=p.t1?[p.x1,p.z1]:[lerp(p.x0,p.x1,seg(T,p.t0,p.t1)),lerp(p.z0,p.z1,seg(T,p.t0,p.t1))]};
- const setPose=(a,p,T,d=.32,arg)=>put(a.pose,{t:T,p,d,arg}),setFace=(a,f,T,d=.2)=>put(a.face,{t:T,f,d});
+ const setPose=(a,p,T,d=.32,arg)=>{const S=ACT.SITS(p);if(S)a.seat={sit:S,sitDir:ACT.POSE[p].sitDir||0};else if(p==='idle')a.seat=null;return put(a.pose,{t:T,p,d,arg,seat:a.seat})},setFace=(a,f,T,d=.2)=>put(a.face,{t:T,f,d});
  const mod=(a,w,T)=>{let m=w.match(/^(\w+)\((.*)\)$/),k=m?m[1]:w,arg=m?m[2]:undefined;                    // one word that changes a person
   if(k==='<'||k==='>')put(a.dir,{t:T,d:k==='<'?-1:1});else if(k==='off')put(a.vis,{t:T,v:0});else if(k==='on')put(a.vis,{t:T,v:1});
   else if(k.startsWith('wear:'))put(a.flag,{t:T,k:'wear',v:k.slice(5)});else if(k.startsWith('s:'))a.s=+k.slice(2);else if(k==='nojk')a.jk=0;else if(k==='jk')a.jk=1;
@@ -38,9 +38,9 @@ function compile(txt){
   if(c==='~'){const[a,f]=r.split(/\s+/);put(music,{t,n:a,f:+(f||.8)});continue}
   if(c==='!'){const[k,...a]=r.split(/\s+/);if(k==='light')put(sc.light,{t,n:a[0],d:+(a[1]||.01)});else if(k==='jackets'){jk=a[0]==='on'?1:0;if(sc)for(const q of CREW)if(sc.act[q])put(sc.act[q].flag,{t,k:'jk',v:jk})}else if(['shake','fadein','fadeout','flip','glitch','white','zoompunch','vhs','film','tv','bw'].includes(k))put(over,{t,k,d:+(a[0]||.5),a:a.slice(1).map(Number)});else put(vars,{t,k,v:a.join(' ')});continue}
   if(c==='%'){const bl=l[1]==='%',[k,d,...a]=l.replace(/^%+/,'').trim().split(/\s+/);if(!FX[k])throw Error('No picture called '+k+' (line '+n+')');if(d==='off'){for(const f of sc.fx)if(f.n===k&&f.t1>t)f.t1=t}else{put(sc.fx,{n:k,t0:t,t1:d==='on'?1e9:t+ +d,a});if(bl)t+=+d}continue}
-  if(c===':'){m=r.match(/^(\S+)\s+(.*)$/);for(const k of names(m[1])){const a=A(k);for(const w of m[2].split(/\s+/)){const y=mod(a,w,t+(names(m[1]).length>1?R(k.charCodeAt(0)+k.length)*.18:0));if(y==='pose')a.stay=w;if(y==='face'){a.mood=/shock|scream/.test(w)?'worried':w;if(a.mood!==w)setFace(a,a.mood,t+1.9,.4)}}}continue}
+  if(c===':'){m=r.match(/^(\S+)\s+(.*)$/);for(const k of names(m[1])){const a=A(k);for(const w of m[2].split(/\s+/)){const y=mod(a,w,t+(names(m[1]).length>1?R(k.charCodeAt(0)+k.length)*.18:0));if(y==='pose'){a.stay=w;if(w==='cheeks'||w==='bow'){a.stay='idle';setPose(a,'idle',t+(w==='bow'?1.7:2.7),.45)}}if(y==='face'){a.mood=/shock|scream/.test(w)?'worried':w;if(a.mood!==w)setFace(a,a.mood,t+1.9,.4)}}}continue}
   if(c==='>'){const bl=l[1]==='>',w=l.replace(/^>+/,'').trim().split(/\s+/);let dt=.3;for(const k of names(w[0])){const a=A(k),q=w[1],T=t;
-    if(MOVE[q]){const[x,z]=posAt(a,T),x1=+w[2],sp=w[3]&&w[3][0]!=='z'?+w[3]:MOVE[q],zz=w.find(y=>/^z-?\d/.test(y)),z1=zz?+zz.slice(1):z,d=max(.15,hypot(x1-x,z1-z)/sp);put(a.pos,{t0:T,t1:T+d,x0:x,x1,z0:z,z1,m:q});if(q!=='slide'&&abs(x1-x)>4)put(a.dir,{t:T,d:Math.sign(x1-x)});dt=d}
+    if(MOVE[q]||q==='enter')a.seat=null;if(MOVE[q]){const[x,z]=posAt(a,T),x1=+w[2],sp=w[3]&&w[3][0]!=='z'?+w[3]:MOVE[q],zz=w.find(y=>/^z-?\d/.test(y)),z1=zz?+zz.slice(1):z,d=max(.15,hypot(x1-x,z1-z)/sp);put(a.pos,{t0:T,t1:T+d,x0:x,x1,z0:z,z1,m:q});if(q!=='slide'&&abs(x1-x)>4)put(a.dir,{t:T,d:Math.sign(x1-x)});dt=d}
     else if(q==='enter'){const x0=+w[2],x1=+w[3],mo=w[4]||'walk',z=posAt(a,T)[1],d=max(.15,abs(x1-x0)/(+w[5]||MOVE[mo]));put(a.vis,{t:T,v:1});put(a.pos,{t0:T,t1:T+d,x0,x1,z0:z,z1:z,m:mo});put(a.dir,{t:T,d:Math.sign(x1-x0)});dt=d}
     else if(q==='at'){put(a.pos,{t0:T,t1:T,x0:+w[2],x1:+w[2],z0:+(w[3]||0),z1:+(w[3]||0)});dt=0}
     else if(q==='jump'){const h=+(w[2]||60),d=+(w[3]||.5);put(a.jump,{t:T,h,d});dt=d}
@@ -56,7 +56,7 @@ function compile(txt){
   if(!lines.length||lines.at(-1).sc!==sc)lead=max(lead,.25);o.t=max(t+lead,sc.t0+.05);o.sc=sc;o.key=[who,o.x,o.pace,o.fx].join('|');const v=V[o.key];o.dur=v?v.dur:est(o.x)/o.pace;o.mouth=v?v.mouth:null;
   if(a){for(const w of words)if(!/^[~\/]|^\^+$|^!+$|^-$|^>\w/.test(w)){const y=mod(a,w,o.t-.12);if(y==='pose')P=w;if(y==='face')F=w}
    if(!P&&!ACT.SITS(String(a.stay).replace(/\(.*/,''))&&a.stay==='idle'){const N=Math.floor(o.dur/1.5),G=['talkr','talkl','talkb','chest','open','talkr','talkl','finger'];for(let i=0;i<=N;i++)if(R(n*3.7+i)>.3)setPose(a,G[Math.floor(R(n*1.9+i*7.3)*G.length)],o.t+.05+i*1.45,.36);setPose(a,'idle',o.t+o.dur+.15,.45)}
-   else if(P)setPose(a,a.stay,o.t+o.dur+.3,.45);
+   else if(P){if(a.stay==='idle'&&a.seat)a.stay='sit';setPose(a,a.stay,o.t+o.dur+.3,.45)}
    if(F)setFace(a,a.mood,o.t+o.dur+.7,.4)}
   o.lk=lk;o.tight=tight;put(lines,o);t=o.t+o.dur+.1;last++}
  if(sc)sc.t1=t;
@@ -81,7 +81,7 @@ const val=(k,T,d)=>{let r=null;for(const q of out.vars)if(q.k===k&&q.t<=T)r=q;re
 const blinkAt=(T,k)=>{let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))%997;const p=(T+h*.37)%(3.1+h%5*.45);return p<.15?1-abs(p-.075)/.075:0};
 function stateOf(sc,a,T,spk){const f=PUP[a.k]?0:Q.fem(a.k),pi=(()=>{let r=0;a.pos.forEach((q,i)=>{if(q.t0<=T)r=i});return a.pos[r]})();
  const mv=T<pi.t1,k=mv?(pi.m==='slide'?sm(seg(T,pi.t0,pi.t1)):seg(T,pi.t0,pi.t1)):1,x=lerp(pi.x0,pi.x1,k),z=lerp(pi.z0,pi.z1,k),s=a.s*(1-z*.0015);
- let i=0;a.pose.forEach((q,j)=>{if(q.t<=T)i=j});const pc=a.pose[i],pp=a.pose[max(0,i-1)],arg=(q)=>({...ACT.POSE[String(q.p).replace(/\(.*/,'')]});let o=ACT.pose(f,arg(pp),arg(pc),seg(T,pc.t,pc.t+pc.d));
+ let i=0;a.pose.forEach((q,j)=>{if(q.t<=T)i=j});const pc=a.pose[i],pp=a.pose[max(0,i-1)],arg=(q)=>({...(q.seat||{}),...ACT.POSE[String(q.p).replace(/\(.*/,'')]});let o=ACT.pose(f,arg(pp),arg(pc),seg(T,pc.t,pc.t+pc.d));
  let j=0;a.face.forEach((q,m)=>{if(q.t<=T)j=m});const fc=a.face[j],fp=a.face[max(0,j-1)];const e=ACT.face(ACT.FACE[fp.f],ACT.FACE[fc.f],seg(T,fc.t,fc.t+fc.d));
  const fl=k2=>{let r;for(const q of a.flag)if(q.k===k2&&q.t<=T)r=q.v;return r};
  Object.assign(o,{who:a.k,a,x,y:-z,z,s,e,vis:lastOf(a.vis,T).v,wear:fl('wear'),jacket:fl('jk')??a.jk,fl});
@@ -100,6 +100,7 @@ function stateOf(sc,a,T,spk){const f=PUP[a.k]?0:Q.fem(a.k),pi=(()=>{let r=0;a.po
  if(ln&&env>.12){const b=env*10;if(o.rh[1]<240)o.rh=[o.rh[0]+wob(T*2.6,h)*12,o.rh[1]-b];if(o.lh[1]<240)o.lh=[o.lh[0]+wob(T*2.4,h+5)*12,o.lh[1]-b]}
  const shv=max(e.shiver||0,fl('shiv')||0);if(shv>.2){o.hx+=sin(T*46+h)*3.2*shv;o.tilt+=sin(T*39)*.01*shv}
  const bl=blinkAt(T,a.k);if(e.open>.3)e.open=lerp(e.open,.03,bl);
+ if(fl('float')){o.up=(o.up||0)+X_ramp({T,out})*.62+sin(T*1.8+o.x)*7;o.rot=(o.rot||0)+sin(T*1.3)*.06}
  o.a=a;return ACT.elbows(o)}
 const headOf=o=>{const p=PUP[o.who]||PUP[o.who.replace(/\d+$/,'')];return p?[o.x+(p.hx||0)*o.s*(o.dir0||1),o.y-(o.up||0)-(p.h||200)*o.s]:Q.headAt(o)};
 function look(sc,St,T,spk,idx){ // eyes and head follow whoever talks, or what the text says
@@ -150,7 +151,7 @@ function paint(T,opt={}){T=clamp(T,0,out.len-.001);const g=mg;K.use(g);g.setTran
   const Lr=K.layer('act'),y=Lr.x;K.use(y);y.save();view(y);const ord=Object.values(St).filter(o=>o.vis).sort((a,b)=>b.z-a.z);
   g.save();view(g);K.use(g);for(const o of ord)if(!o.noShadow&&!sc.set.noShadow&&!(PUP[o.who]||{}).noShadow){const r=(o.sit?120:92)*o.s*2.2;oval(o.x,o.y+2,r*.62,r*.14,al('#05060f',.42*(1-clamp((o.up||0)/160))))}g.restore();K.use(y);
   for(const o of ord){const p=PUP[o.who]||PUP[o.who.replace(/\d+$/,'')];env.o=o;const it=o.a.item.length?lastOf(o.a.item,T):null;if(it&&it.t<=T&&it.n&&FX[it.n]?.item){const I={draw:()=>FX[it.n].item(K.g,env,o),behind:FX[it.n].behind};if(it.side==='r')o.rItem=I;else if(it.side==='l')o.lItem=I;else o.front=()=>K.at(0,FX[it.n].y||212,()=>FX[it.n].item(K.g,env,o))}
-   if(!o.front&&String(lastOf(o.a.pose,T).p)==='write')o.front=()=>K.at(0,236,()=>FX.logbook.item(K.g,env,o));if(K.X.dress?.[o.who])K.X.dress[o.who](o);if(o.fl('robe')){o.chest=()=>K.X.robe();o.hat=()=>K.X.wig()}if(o.fl('mask'))o.hat=()=>K.X.mask(o.who,o.turn);if(o.fl('float')){o.up=(o.up||0)+X_ramp(env)*.62+sin(T*1.8+o.x)*7;o.rot=sin(T*1.3)*.06}if(o.fl('blanket'))o.chest=()=>K.X.blanket();if(o.fl('hp')!==undefined)o.hp=o.fl('hp')?'on':undefined;if(o.fl('headset'))o.headset=1;if(o.fl('apron'))o.apron=o.fl('apron')===1?1:o.fl('apron');if(o.fl('sweat'))o.sweat=1;
+   if(!o.front&&String(lastOf(o.a.pose,T).p)==='write')o.front=()=>K.at(0,236,()=>FX.logbook.item(K.g,env,o));if(K.X.dress?.[o.who])K.X.dress[o.who](o);if(o.fl('robe')){o.chest=()=>K.X.robe();o.hat=()=>K.X.wig()}if(o.fl('mask'))o.hat=()=>K.X.mask(o.who,o.turn);if(o.fl('blanket'))o.chest=()=>K.X.blanket();if(o.fl('hp')!==undefined)o.hp=o.fl('hp')?'on':undefined;if(o.fl('headset'))o.headset=1;if(o.fl('apron'))o.apron=o.fl('apron')===1?1:o.fl('apron');if(o.fl('sweat'))o.sweat=1;
    if(sc.set.fixPose)sc.set.fixPose(o,env);if(p)p.draw(y,o,env);else Q.human(o)}
   for(const f of sc.fx)if(T>=f.t0&&T<f.t1&&FX[f.n].mid){env.k=T-f.t0;env.d=f.t1-f.t0;env.a=f.a;y.save();FX[f.n].mid(y,env);y.restore()}
   y.restore();

@@ -59,6 +59,37 @@ MARIA grin: Sam. It is the only reason to do it.
 = opening | work | theme 1 |
 @ #opening
 . 24
+# ---------------------------------------------------------------- the film room
+= vault | work | sneaky .5 | MARIA -60 hips awe >, SAM -230 hug worried >, CHRIS 760 off <
+! sign 1
+@ wide
+. .8
+MARIA awe -: Look at all of them.
+SAM worried: Why is it always, a basement?
+@ #can 1
+MARIA: The Long Stairs. Last reel, missing.
+@ #can 4
+MARIA: Robot Aunt. Last reel, missing.
+@ MARIA SAM
+MARIA sad: Sam, there's hundreds. Somebody started every one of these. And nobody finished.
+SAM soft: That's the saddest shelf I ever saw.
+> CHRIS enter 760 220
+CHRIS soft: Dee says you've been down here for an hour.
+MARIA shy: I was looking for one with an ending. I thought, there has to be one.
+. .6
+@ gap
+CHRIS huh: What was here?
+@ MARIA CHRIS
+MARIA huh: Nothing. Just a clean spot, in the dust.
+SAM scared: So somebody took one? When?
+. .7
+CHRIS plain: Come on. We have a show to do. Bring the soup one.
+MARIA happy: Yes! The soup one!
+@ gap
+. 1.1
+* whip
+! flip .6
+. .3
 # ---------------------------------------------------------------- masks
 = studio | work | groove .5 | MARIA -40 idle happy, DEE 160 idle happy <, MARCUS 330 idle happy <, JO 490 20 write plain <, CHRIS -250 cross flat >, SAM -430 hug worried >
 ! sign 1
@@ -135,7 +166,7 @@ ANNOUNCER: Door! Call five five five, oh one four oh. Knock first.
 ! flip .6
 . .3
 # ---------------------------------------------------------------- movie night
-= studio | air | court .5 | MARIA -300 idle grin >, CHRIS -440 idle flat >, DEE 300 idle happy <, MARCUS 440 idle happy <, JO 580 20 write plain <, SAM 730 hug worried <, NINJA1 -90 off >, NINJA2 60 off <, NINJA3 180 off <, ZED1 -30 20 off >, ZED2 120 30 off <
+= studio | air | court .5 | MARIA -430 idle grin >, CHRIS -570 idle flat >, DEE 470 idle happy <, MARCUS 610 idle happy <, JO 740 20 write plain <, SAM 870 hug worried <, NINJA1 -170 off >, NINJA2 40 off <, NINJA3 250 off <, ZED1 160 off >, ZED2 -65 off >
 > CREW +mask
 ! sign 1
 ! onair 1
@@ -180,17 +211,17 @@ MARIA soft -: Here they come.
 SAM scared -: You could sound less happy.
 . .4
 * whoosh
-% flashin .5 -90
+% flashin .5 -170
 > NINJA1 on
 > NINJA1 brace
 . .5
 * whoosh
-% flashin .5 60
+% flashin .5 40
 > NINJA2 on
 > NINJA2 brace
 . .4
 * whoosh
-% flashin .5 180
+% flashin .5 250
 > NINJA3 on
 > NINJA3 brace
 . .6
@@ -233,9 +264,20 @@ SAM scream cheer !: Chicken! Chicken! Chicken!
 NINJA3 /old scream: What is that thing?
 NINJA2 /old scared: I was not trained for this!
 . .3
-> SAM run 500
+> SAM run 870
 * cluck
 . .6
+@ MARCUS NINJA3
+MARCUS brace scared !: Tiger! Still a tiger!
+> NINJA3 hold star
+NINJA3 /old mad hold: Taste, my star!
+. .5
+MARCUS huh: ...Is that a cookie?
+NINJA3 /old shy: The film had a very small budget.
+> NINJA3 drop
+> MARCUS hold star
+* munch
+MARCUS happy: Oh, that's good. Is that cinnamon?
 @ wide
 > ZED1 on
 > ZED2 on
@@ -248,7 +290,7 @@ DEE flat: No, thank you.
 ZED2: All right, then. Have a good night.
 @ all
 MARCUS huh: They're so polite.
-> ZED1 walk 300
+> ZED1 walk 370
 ZED1: Is that peanut butter? In your hair?
 MARCUS shy: Possibly.
 . .4
@@ -256,7 +298,7 @@ MARCUS shy: Possibly.
 ! glitch .3
 > NINJA1 at 60
 > NINJA2 at -190
-> NINJA3 at 180
+> NINJA3 at 260
 @ NINJA1 NINJA2 NINJA3
 : NINJA1,NINJA2,NINJA3 brace mad
 . 1.4
@@ -296,7 +338,8 @@ MARIA grin finger: Great! From now on, the ninjas work for me!
 @ all
 : NINJA1,NINJA2,NINJA3 bow
 * gong
-. .9
+. 1.2
+: NINJA1,NINJA2,NINJA3 idle happy
 @ ZED1 ZED2
 ZED1: What about us?
 MARIA happy: You're the wedding guests!
@@ -307,19 +350,121 @@ MARIA grin: The master and the soup. I don't know! We have eight minutes! Lights
 * whip
 ! flip .5
 . .2
+# ---------------------------------------------------------------- the ninjas at work
+> MARIA at -300
+> CHRIS at -440
+> MARCUS drop
+> NINJA1 at -120
+> NINJA2 at 60
+> NINJA3 at 230
+> ZED1 at 400
+> ZED2 at 540
+> DEE at 700
+> MARCUS at -600
+> SAM at -860
+> JO at -720
+: MARIA present happy
+@ all
+MARIA grin finger: Boom!
+* whoosh
+> NINJA1 hold mic
+NINJA1 /old proud hold: It is held.
+MARIA grin finger: Lights!
+* whoosh
+% lights on
+NINJA2 /old proud point: They are hung. I was never there.
+MARIA grin finger: Napkins!
+NINJA3 /old proud: Four hundred, boss.
+@ MARIA!
+MARIA awe -: They called me boss.
+@ ZED1 ZED2
+> ZED1 hold flower
+ZED1: Do I stand on her side, or the soup's side?
+ZED2: Shh. I always cry at these.
+@ CHRIS MARCUS
+CHRIS laugh: I haven't seen her like this since we were kids.
+MARCUS happy: Scary?
+CHRIS soft: Happy.
+# lessons
+@ DEE ZED2
+> NINJA1 drop
+> NINJA1 at 1200
+. .3
+DEE flat: Okay. Which one of you teaches the disappearing?
+. .9
+* whoosh
+> NINJA1 at 850
+@ DEE NINJA1
+NINJA1 /old: I have been here the whole time.
+DEE scream !: Aah!
+DEE mad: Do that again. Slower.
+NINJA1 /old: If it is slower, it is only walking.
+. .3
+NINJA1 /old finger: Close your eyes. Think, of a room that nobody looks at.
+DEE asleep: ...The laundry room.
+NINJA1 /old: Good. Now, be the laundry room.
+. 1.2
+@ all
+* whoosh
+! glitch .3
+> DEE off
+. .9
+MARCUS shock: Dee?
+. .7
+DEE - /far: I'm behind the curtain. It's not magic. I just walked.
+NINJA1 /old proud: She is ready.
+> DEE on
+* whoosh
+> NINJA1 at -120
+. .3
+# the phone
+* phone
+@ CHRIS MARIA
+> CHRIS hold phone
+: CHRIS phone
+CHRIS phone: Channel Thirteen.
+@ CHRIS
+DAD /phone: Son. Is that, Fists of the Midnight Soup?
+CHRIS huh: Dad? It's two in the morning!
+DAD /phone: Your mother and I saw that in nineteen ninety four. We left early. There was traffic.
+@ CHRIS MARIA
+CHRIS smug: He wants to know how it ends.
+. .7
+MARIA mad phone: You owe me an ending, Dad!
+DAD /phone: That's why I'm calling! Nobody touch the channel!
+* hangup
+> CHRIS drop
+: CHRIS idle
+. .3
+@ NINJA3 MARIA
+. .3
+NINJA3 /old sad: Boss? When it is finished. Do we have to go?
+. .8
+MARIA soft: I think you get to go. I think that's what it's for.
+NINJA3 /old soft: ...I would like to see my mother. She is in reel one.
+. .8
+@ MARIA!
+MARIA cry: Okay. Okay! Nobody cry! We're losing the moon! Places!
+* clap
+* whip
+! flip .5
+. .2
+> NINJA1 drop
+> ZED1 drop
 > NINJA1 at -190
 > NINJA2 at 10
 > NINJA3 at 200
 > ZED1 at -330
 > ZED2 at 340
-> MARIA at -60
-> CHRIS at -560
+> MARIA at -470
+> CHRIS at -610
 > DEE at 520
 > MARCUS at 660
 > SAM at 800
 > JO at -700
 : NINJA1,NINJA2,NINJA3 hips happy
-% lights on
+: ZED1,ZED2 idle happy
+: MARIA,CHRIS,DEE,MARCUS,SAM idle happy
 @ 0 -290 1
 MARIA happy cam: Scene one. The last one. Action!
 * clap
@@ -344,6 +489,7 @@ MARIA soft: And the master came down from his mountain. And he brought soup. And
 : ZED1,ZED2 cheer
 CREWVOICE: The end.
 * poofbig
+% movie off
 % scatter 3
 > NINJA1 off
 > NINJA2 off
@@ -356,7 +502,15 @@ CREWVOICE: The end.
 . .5
 @ MARIA!
 MARIA soft: So that's what an ending looks like.
-. 1
+. .8
+* phone
+> CHRIS hold phone
+: CHRIS phone
+@ CHRIS MARIA
+MOM /phone soft: Chris? Tell your sister, your father is crying about the swan.
+DAD /phone: I am not! It's allergies!
+MARIA laugh: Good night, Dad.
+. .8
 # ---------------------------------------------------------------- the third lamp
 = control | work | win .4 | SAM -330 sit proud > +mask, MARIA -180 hips happy >, CHRIS -20 40 soft idle, DEE 140 happy idle <, MARCUS 400 happy idle <, JO 560 write soft <
 ! dot 4
@@ -376,6 +530,7 @@ SAM smug: No.
 . .6
 DEE huh: Hey. What's this?
 > DEE hold paper
+> DEE at 215 50
 @ DEE MARCUS
 DEE huh: One of the ninjas left it. A napkin.
 JO worried: What does it say?
@@ -401,17 +556,19 @@ CHRIS huh: What does he want?
 ! mon off
 ! fadein .6
 @ wide
-. .8
+. 1
 ! mon card
 ! card 1
 * tvon
 @ 1.4s monitor
-. .6
+. .8
 @ #card
 . 1.6
 ! card 2
 * ding
-. 2.2
+. 1.2
+* gong
+. 1.6
 ! fadeout .3
 . .3
 = credits | work | theme .8 |

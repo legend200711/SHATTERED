@@ -365,7 +365,7 @@ DEE ew: I'll never get that out of my head.
 . .6
 HOTDOG: I'm a terrible swimmer!
 > HOTDOG +float
-@ HOTDOG DEE
+@ HOTDOG MARCUS DEE
 HOTDOG: Wait. If I'm in peanut butter. Am I, a peanut butter sandwich?
 DEE mad finger: Don't you change the case!
 @ CHRIS MARIA
@@ -460,6 +460,7 @@ MARCUS soft >DEE: Second grade?
 DEE smug: You ate my sandwich.
 MARCUS smug: So you admit there was a sandwich.
 . .4
+> DEE at 215 50
 @ DEE MARCUS
 > DEE hold plate
 DEE soft hold: Here. I made one more.
