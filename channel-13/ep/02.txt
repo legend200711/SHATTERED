@@ -1,0 +1,502 @@
+title Is It a Sandwich?
+night 2
+! jackets on
+# ---------------------------------------------------------------- before the opening: Bell's, the next evening
+= diner | dusk | dusk .5 | BELL -420 60 idle soft >, SAM 60 slump asleep, CHRIS 190 sit sleepy, MARCUS 330 sit happy <, DEE 470 sit flat <, MARIA 610 sit happy <, JO 740 sit soft <, PIKE -900 off flat >
+! fadein .8
+@ wide
+. 1
+BELL soft >CHRIS: You kids look terrible.
+CHRIS sleepy: Thank you, Ms. Bell.
+BELL happy: I watched your show. I liked the rabbit.
+@ all
+: MARIA,DEE,MARCUS shock
+MARIA awe: You're our viewer? You're the one?
+BELL huh: Me? No, honey. My TV was off by one. My cook told me.
+MARIA sad: Oh.
+SAM - asleep: ...No more butter... it's too high...
+DEE huh: Is she talking in her sleep?
+JO soft write: She does that. I have a whole chapter.
+@ CHRIS BELL
+CHRIS huh >BELL: Ms. Bell? What was that place? Before?
+BELL soft: Oh, honey. That was the best show in town. Everybody stayed up for it.
+CHRIS awe: What was it called?
+. .8
+@ BELL
+BELL sad: ...Who needs more coffee?
+@ all
+. .5
+JO flat write: She, did, not, answer.
+@ MARCUS DEE
+MARCUS focus finger: Okay. Important question. Is this hot dog a sandwich?
+DEE flat: No.
+MARCUS happy: It's bread! With something in it!
+DEE mad: Then a pocket is a sandwich, Marcus!
+. .7
+@ MARCUS!
+MARCUS awe: ...Is it?
+@ all
+JO flat: Please don't make him think about pockets.
+* door
+> PIKE enter -760 -250
+@ PIKE BELL
+. .6
+PIKE flat read: Which one of you is, Channel 13?
+@ all
+MARIA happy: All of us! Hi! Maria.
+PIKE flat: Pike. From the county. I inspect.
+CHRIS worried: What do you inspect?
+PIKE flat: Yes.
+. .8
+PIKE read focus: One night done. If you miss one, the tower comes down. I have the form. I have the crane. I have a hard hat.
+BELL huh: Coffee, Mr. Pike?
+PIKE flat: I'm on duty.
+. .7
+PIKE shy: ...Is there pie?
+@ MARIA!
+MARIA grin: You should come watch tonight! It's going to be great!
+CHRIS worried -: What's the show tonight?
+MARIA grin -: No idea.
+@ MARCUS!
+. .5
+MARCUS awe: ...Oh, I have an idea.
+@ #hotdog
+* tada
+. 1.6
+! fadeout .4
+. .4
+= opening | work | theme 1 |
+@ #opening
+. 24
+# ---------------------------------------------------------------- the court
+= studio | work | groove .5 | MARCUS 0 40 idle proud +robe, DEE 280 cross mad <, CHRIS -300 idle flat >, JO 480 20 write plain <, MARIA -520 idle happy >, SAM -760 hug worried >
+! sign 1
+! clock 12:49
+% court on
+@ wide
+. .8
+MARIA happy: It's a court! For food!
+MARCUS proud: One question. One judge. Every night, justice.
+CHRIS huh: Who made you the judge?
+MARCUS smug: I brought the robe.
+DEE mad finger: I'm against. Whatever it is, I'm against.
+MARCUS happy >DEE: You don't know the case yet.
+DEE smug: And I'm already winning.
+@ JO
+JO huh: What is in the big box?
+@ all
+MARCUS grin: Exhibit C. It's a surprise. Nobody touch it.
+. .4
+SAM scared: I don't like surprises. I also don't like boxes. Or C.
+MARIA happy: Sam! Did you fix the computer?
+@ SAM
+SAM shy: I got her off, drama. Now she's on something else.
+* whip
+! flip .5
+. .3
+= control | work | groove .3 | SAM -60 sit worried, CHRIS 330 idle plain <
+! dot 3
+@ #dot
+DOT3: Well, howdy, partner. Name's Dot. This here station ain't big enough for the both of us.
+@ all
+. .4
+CHRIS huh: Is that better?
+SAM worried: She called me, a yellow-bellied button pusher.
+DOT3: And I stand by it.
+. .5
+CHRIS plain: Sam? That wolf last night. Did it feel like... you'd seen him before?
+@ SAM
+SAM worried: Everything scary feels like I've seen it before. Why?
+@ CHRIS
+CHRIS soft: No reason.
+. .8
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- Walt and his friend
+= ext | night | soft .5 | WALT 230 sitl flat <, MARIA -500 off happy >
+! blink 0.08
+% checkers on
+@ 1.5s 250 -300 .95
+> MARIA enter -380 20
+. 2.6
+MARIA happy: Hi, Walt! Playing by yourself?
+WALT flat: No.
+@ tower
+! blink 1
+* blip
+. .5
+! blink 0.08
+. .5
+@ WALT MARIA 150
+WALT flat focus: Hm. Good move.
+* checker
+. .8
+MARIA huh: Who are you playing with?
+WALT flat: Friend of mine.
+MARIA happy: Where is he?
+. .7
+@ WALT
+WALT flat look: Florida.
+@ tower
+! blink 1
+* blip
+. .35
+! blink 0.08
+. .3
+! blink 1
+* blip
+. .35
+! blink 0.08
+. .5
+@ WALT MARIA 150
+WALT smug: He says hi.
+MARIA worried: ...Walt? What does rule four say?
+@ WALT!
+. 1
+WALT worried: You're the first one who asked twice.
+. .6
+WALT flat: Good night.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- a commercial
+= shop | work | jingle .8 | DAD 0 idle plain
+@ wide
+. .6
+ANNOUNCER: Are you tired? Try, Bed!
+@ #bed
+ANNOUNCER: Bed! It's like the floor, but it likes you. From the makers of, Floor.
+@ DAD
+DAD flat >cam: I used to sleep on a chair. Now I own, Bed.
+. .5
+@ #bed 1
+ANNOUNCER: Bed! Call five five five, oh one three oh. Do not call at night. We're asleep.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- five sandwiches
+= studio | dark | soft .6 | MARCUS -60 40 hold soft, DEE 760 off <
+! sign 1
+! clock 1:04
+% court on
+% plates on 5
+@ wide
+. .9
+> DEE enter 760 190
+. 1.7
+@ all
+DEE huh: What are you doing?
+MARCUS happy: Dinner. Chris doesn't eat when he's nervous. Maria forgets. Jo only eats the corners. Sam falls asleep in hers.
+DEE smug: And me?
+MARCUS smug: Extra pickle. You'd fight somebody for a pickle.
+DEE happy: I did fight somebody for a pickle.
+MARCUS laugh: That was me!
+. .7
+@ #plates
+. 1.4
+@ DEE
+DEE huh: Marcus? That's five.
+@ MARCUS
+MARCUS huh: Huh?
+DEE worried: There's six of us. That's five sandwiches.
+. .9
+MARCUS happy: Oh. Ha. I'm fine! I'm just... the bread guy.
+. .7
+@ DEE!
+. 1
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- on the air
+= studio | air | off | MARCUS 0 40 idle proud +robe, DEE 280 cross mad <, CHRIS -300 idle flat >, JO 480 20 write plain <, MARIA -520 idle happy >, SAM -700 hug worried >, PIKE 1000 off flat <, HOTDOG -140 off >
+! sign 1
+! onair 1
+! clock 1:20
+! mon air
+! viewers 2
+% court on
+* onair
+@ wide
+~ court .8
+MARIA grin open >cam: Good evening, Mill Creek! It's time for the show where bread meets the law!
+CREWVOICE: Is it a sandwich?
+DOT3 /echo: All rise for Judge Marcus. Hats off. That means you, partner.
+* gavel
+MARCUS proud >cam: Sit down. I mean, you're at home. You're already sitting. Good job.
+@ JO
+JO plain read: Case one. The people, against a bowl of cereal.
+@ all
+DEE smug talkr: Your honor, it's a bowl.
+CHRIS plain: Your honor, it's soup.
+MARCUS shock: It's what?
+CHRIS smug shrug: It's food, in a liquid, with a spoon. It's cold breakfast soup.
+@ MARCUS!
+. .9
+MARCUS worried: I need a minute.
+* gavel
+. .4
+@ all
+JO plain read: Case two. A taco.
+DEE mad finger: Not a sandwich! It's open on top!
+CHRIS plain: So is a convertible. It's still a car.
+SAM worried: What if... a taco is a sandwich, that gave up?
+. .8
+@ MARCUS!
+MARCUS cry: That's beautiful, Sam. And so sad.
+* gavel
+MARCUS happy: Snack break!
+@ DEE
+DEE mad: You didn't say the answer!
+@ all
+JO plain read: Case three. The hot dog.
+MARCUS happy: My favorite. Dee?
+@ DEE
+DEE mad finger: One piece of bread! One! It has a hinge. You can't have a sandwich with a hinge!
+@ CHRIS
+CHRIS plain talkb: A door has a hinge. It's still a door.
+@ DEE
+DEE mad >CHRIS: What does that even mean?
+@ CHRIS
+CHRIS shy: I got excited.
+@ SAM
+SAM awe: Two people are watching. We doubled!
+@ all
+: MARIA,CHRIS cheer grin
+* door
+> PIKE enter 1000 800
+. 1
+PIKE flat: Inspection.
+: MARIA idle worried
+MARIA worried: Mr. Pike! You came!
+PIKE focus read: Fire exits. Blocked by a box.
+MARCUS proud: That's Exhibit C, sir. The biggest jar of peanut butter in the state.
+% jar on
+* boxopen
+@ #jar
+. 1.8
+@ all
+PIKE huh: Why?
+MARCUS huh shrug: Why is anything a jar?
+@ DEE MARCUS
+DEE mad: So? What's the verdict on the hot dog?
+MARCUS shy: Well... it's complicated.
+DEE flat: Marcus. You have to say it. You never say it. You always make a joke and leave.
+MARCUS happy: That's not true. Hey, look, a clock!
+@ clock
+! clock 2:00
+* flip
+~ off
+. .9
+@ all
+CHRIS worried: Nobody. Touch. Anything.
+! light two .8
+* twoam
+! shake 1 5
+: CREW worried idle
+. 1.6
+@ JO
+JO worried >MARCUS: Marcus. You didn't finish the case.
+@ 0 -300 1.1
+* pop
+% pophot 1.4
+. .8
+> HOTDOG on
+> HOTDOG jump 90 .5
+. .8
+@ HOTDOG
+~ puppet .5
+HOTDOG: Hello! Am I a sandwich?
+. .7
+@ all
+: CREW scream cheeks
+: PIKE shock
+* sting
+. 1.2
+PIKE worried read: That's... a violation.
+@ HOTDOG MARCUS
+HOTDOG: I need to know. I can't sleep. Which shelf do I go on?
+MARCUS worried: Buddy. I... it's complicated.
+HOTDOG: That's what my mother said!
+* rumble
+! shake 1.2 6
+@ JO
+. .5
+JO flat: Did somebody close the jar?
+@ all
+. .8
+MARCUS shy: Define, close.
+@ jarspot
+* rumble
+% gush on
+! pb 60 3
+* gush
+. 1.6
+SAM scream !: It's coming out! It's all coming out!
+@ wide
+~ chase .6
+! pb 150 9
+: CREW shock halt
+. 1
+# ---------------------------------------------------------------- the waterfall
+MARIA mad point: Close the lid!
+DEE mad: There is no lid! There's only more!
+CHRIS huh: How big is that jar?
+MARCUS awe: I've seen this before.
+CHRIS worried >MARCUS: What?
+@ MARCUS!
+MARCUS awe -: When I was little. I had this dream. A waterfall. All peanut butter. I thought... if there was enough for everybody, nobody would leave the table.
+. .9
+@ CHRIS MARCUS
+CHRIS soft: ...Marcus.
+MARCUS happy: Anyway! I'm getting in.
+> MARCUS up grin
+@ SAM
+SAM scream finger !: Do not! Take a bath! In the peanut butter!
+> MARCUS at 0 -10
+> MARCUS +float
+* splat
+@ MARCUS
+. 1
+MARCUS proud: It's warm.
+@ DEE
+DEE ew: I'll never get that out of my head.
+@ all
+. .6
+HOTDOG: I'm a terrible swimmer!
+> HOTDOG +float
+@ HOTDOG DEE
+HOTDOG: Wait. If I'm in peanut butter. Am I, a peanut butter sandwich?
+DEE mad finger: Don't you change the case!
+@ CHRIS MARIA
+CHRIS worried: Maria? There's peanut butter in my headphones.
+MARIA happy: How does it sound?
+CHRIS soft: ...Smooth.
+@ JO SAM
+SAM scared: It's up to my jacket! I just got this jacket!
+@ all
+PIKE worried: My shoes are from the county!
+: PIKE halt scared
+JO worried read: Rule three! Whatever you start, finish! He has to finish the case!
+@ MARIA
+MARIA mad open: Marcus! Is it a sandwich?
+! pb 215 6
+* gush
+@ MARCUS
+MARCUS worried: I can't! If I say no, he's sad. If I say yes, Dee's mad. If I make a joke, everybody laughs, and nobody has to be anything!
+@ DEE
+DEE soft: Marcus. I'm not going to leave because of a hot dog.
+. .8
+@ MARCUS!
+MARCUS huh -: ...You promise?
+@ DEE
+DEE soft - ~.94: I've been mad at you since second grade. I'm still here.
+. 1
+@ all
+~ win .5
+MARCUS soft: Okay. Order. Order in the court!
+* gavel
+@ 1.5s HOTDOG MARCUS
+MARCUS soft ~.95: A sandwich isn't bread. It's not the hinge. It's when something soft holds something together, so it doesn't fall apart.
+HOTDOG: ...Oh.
+MARCUS soft: So, yeah. You're a sandwich. This is a sandwich.
+@ all
+MARCUS soft open: These six idiots, are a sandwich.
+. .6
+PIKE shy: Seven?
+. .5
+MARCUS happy >PIKE: Seven.
+* gavel
+CREWVOICE: The end!
+* poofbig
+% pbgo 3.2
+> MARCUS -float
+% gush off
+! pb 0 2.6
+@ wide
+. 1
+@ HOTDOG
+HOTDOG: I'm going to tell my mother!
+% hotgo 1.6
+> HOTDOG off
+> HOTDOG -float
+* poof
+. 1.4
+! light work 1
+% court on
+@ all
+: CREW idle happy
+. .8
+PIKE flat read: No sandwich license. No swimming license.
+MARIA worried: Are you going to close us?
+. .6
+@ PIKE
+PIKE flat: ...I'll need to see tomorrow's show. To be sure.
+> PIKE walk 1000
+. .8
+@ all
+MARIA grin -: He liked it!
+. .3
+# ---------------------------------------------------------------- the second lamp
+= control | work | win .4 | SAM -330 sit happy >, MARIA -180 hips happy >, CHRIS -20 40 soft idle, DEE 140 happy idle <, MARCUS 400 happy idle <, JO 560 write soft <
+! dot 3
+! lamps 1
+! clock 2:41
+@ lamps
+. .5
+! lamps 2
+* flame
+. 1.5
+DOT3: Two down. Eight to go. Reckon I'm proud of ya.
+@ all
+SAM happy: Three people watched! Three!
+CHRIS huh: How? Who is it?
+MARIA smug: One of them is a man who said he was on duty.
+JO huh: Has anybody noticed there's peanut butter in my log book?
+MARCUS happy: Lick it.
+JO flat: No.
+. .6
+MARCUS soft >DEE: Second grade?
+DEE smug: You ate my sandwich.
+MARCUS smug: So you admit there was a sandwich.
+. .4
+@ DEE MARCUS
+> DEE hold plate
+DEE soft hold: Here. I made one more.
+. .9
+@ MARCUS!
+MARCUS shy -: ...Six.
+. .8
+@ all
+> DEE drop
+. .5
+SAM worried: You guys? He's back.
+@ #mongus 2
+* sting2
+. 2
+@ SAM!
+SAM scared -: He's closer.
+. .8
+! fadeout .7
+. .7
+= studio | dark | sneaky .4 |
+! clock 3:13
+! mon off
+! fadein .6
+@ wide
+. 1
+! mon card
+! card 0
+* tvon
+@ 1.4s monitor
+. .8
+@ #card
+. 1.8
+! card 1
+* ding
+. 2.4
+! fadeout .3
+. .3
+= credits | work | theme .8 |
+@ #credits
+. 13

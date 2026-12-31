@@ -1,0 +1,150 @@
+{
+"DOT": {
+"mix": {
+"af_nova": 0.5,
+"bf_emma": 0.5
+},
+"pitch": 1.06,
+"pace": 0.95,
+"fx": "robot"
+},
+"DOT2": {
+"mix": {
+"bf_isabella": 0.6,
+"bf_alice": 0.4
+},
+"pitch": 0.93,
+"pace": 0.86,
+"fx": "robot"
+},
+"ANNOUNCER": {
+"mix": {
+"am_puck": 0.5,
+"am_fenrir": 0.3,
+"am_eric": 0.2
+},
+"pitch": 0.98,
+"pace": 1.08
+},
+"GUS": {
+"mix": {
+"bm_fable": 0.35,
+"am_santa": 0.25,
+"am_eric": 0.4
+},
+"pitch": 0.9,
+"pace": 0.9,
+"warm": 1
+},
+"STANDBY": {
+"mix": {
+"am_eric": 0.5,
+"am_liam": 0.3,
+"bm_daniel": 0.2
+},
+"pitch": 1.03,
+"pace": 0.96,
+"fx": "card"
+},
+"PIKE": {
+"mix": {
+"am_echo": 0.5,
+"bm_lewis": 0.5
+},
+"pitch": 0.98,
+"pace": 0.98
+},
+"MILO": {
+"mix": {
+"af_sky": 0.5,
+"am_puck": 0.2,
+"af_jessica": 0.3
+},
+"pitch": 1.24,
+"pace": 1.0
+},
+"CREWVOICE": {
+"all": [
+"CHRIS",
+"MARIA",
+"DEE",
+"MARCUS",
+"JO",
+"SAM"
+]
+},
+"DOT3": {
+"mix": {
+"am_onyx": 0.5,
+"am_santa": 0.5
+},
+"pitch": 0.92,
+"pace": 0.86,
+"fx": "robot"
+},
+"DOT4": {
+"mix": {
+"am_puck": 0.5,
+"am_fenrir": 0.5
+},
+"pitch": 1.08,
+"pace": 1.14,
+"fx": "robot"
+},
+"HOTDOG": {
+"mix": {
+"am_puck": 0.6,
+"am_liam": 0.4
+},
+"pitch": 1.17,
+"pace": 1.0
+},
+"MASTER": {
+"mix": {
+"bm_george": 0.5,
+"am_onyx": 0.5
+},
+"pitch": 0.92,
+"pace": 0.95
+},
+"NINJA1": {
+"mix": {
+"am_eric": 0.6,
+"am_echo": 0.4
+},
+"pitch": 0.96,
+"pace": 1.0
+},
+"NINJA2": {
+"mix": {
+"am_liam": 0.6,
+"bm_lewis": 0.4
+},
+"pitch": 1.03,
+"pace": 1.0
+},
+"NINJA3": {
+"mix": {
+"am_echo": 0.6,
+"am_puck": 0.4
+},
+"pitch": 1.1,
+"pace": 0.97
+},
+"ZED1": {
+"mix": {
+"bm_fable": 0.5,
+"bm_daniel": 0.5
+},
+"pitch": 0.88,
+"pace": 0.8
+},
+"ZED2": {
+"mix": {
+"bf_lily": 0.5,
+"bf_alice": 0.5
+},
+"pitch": 0.9,
+"pace": 0.84
+}
+}

@@ -1,0 +1,662 @@
+title Free TV Station
+night 1
+# ---------------------------------------------------------------- before the opening
+= ext | dusk | dusk .7 | MARIA -150 grin >, CHRIS 60 plain <, WALT 760 off flat
+! fadein 1.2
+@ 0 -300 .8
+@ 2s all
+. 1.6
+> MARIA open
+* tada .5
+MARIA grin open >CHRIS: Ta-da!
+. .7
+CHRIS flat: Maria. That's a building.
+MARIA happy: It's a TV station!
+CHRIS huh talkb: You said you found a free TV.
+MARIA smug: I said, free TV... station. I just said the second part quieter.
+@ #ad
+* paper
+. 2.4
+@ auto
+CHRIS worried: Why is it free?
+MARIA happy shrug: Why is anything free?
+CHRIS flat finger: That's my question. That is exactly my question.
+> WALT on
+> WALT at 300
+> WALT look CHRIS
+@ all
+WALT flat ^: You the ones from the ad?
+* sting
+! zoompunch .4
+: CHRIS,MARIA scream cheeks >
+@ CHRIS MARIA 110
+. 1.1
+WALT flat: Keys.
+> WALT hold keys l
+> WALT reachl
+* keys
+. .5
+: CHRIS idle worried
+> MARIA idle happy
+MARIA happy: Do we get a tour?
+> WALT drop
+WALT pointl >MARIA: That's the building.
+@ tower
+. 1
+WALT: That's the tower.
+@ all
+. .8
+WALT flat: That was the tour.
+CHRIS worried: Sir? Why is it free?
+> WALT hold paper l
+> WALT reachl
+WALT flat: Rules.
+* paper
+> WALT drop
+> WALT idle
+> CHRIS read
+@ #rules
+CHRIS: One. Ten nights, in a row.
+MARIA: Easy!
+CHRIS: Two. Keep the blue flame lit. Three. Whatever you start... finish. That one's underlined. Three times.
+MARIA: What's number four?
+@ CHRIS MARIA WALT
+CHRIS huh read: Number four is coffee.
+WALT worried: Four's the important one.
+CHRIS worried: What does it say?
+. .9
+WALT flat shrug: It says coffee.
+> WALT walk 760
+. .4
+> WALT look CHRIS
+WALT flat: Oh. And be done by two.
+MARIA huh: Two what?
+> WALT walk 1100
+. 1.3
+@ MARIA!
+MARIA worried: ...Two what?!
+@ 1.6s tower
+* lampbuzz
+~ off
+. 2.2
+! fadeout .4
+. .4
+# ---------------------------------------------------------------- the opening
+= opening | work | theme 1 |
+@ #opening
+. 24
+# ---------------------------------------------------------------- everybody comes
+= studio | dark | sneaky .5 | MARIA 60 off >, CHRIS -60 off worried >, DEE 200 off <, MARCUS 330 off <, JO 460 20 off <, SAM 640 off sleepy <
+@ wide
+* door
+> MARIA enter 760 40
+> CHRIS enter 860 170
+. 1.8
+MARIA grin open: Hello, Studio A!
+* echo
+. .8
+CHRIS worried: It said hello back.
+MARIA happy point: Light switch! 
+* clunk
+! light work .4
+! sign 1
+* lampbuzz
+. 1
+CHRIS huh: Why does the wall say, too late?
+MARIA happy: The rest burned out. It probably said, never too late.
+CHRIS flat: Or, much too late.
+* door
+> DEE enter 760 -110
+> MARCUS enter 860 -250
+> JO enter 960 330
+@ 1.5s all
+. 1.6
+DEE huh hips: Okay. Who did we rob?
+MARIA happy: Nobody! It's ours! For ten nights. Then we keep it.
+MARCUS focus: Smells like soup in here.
+CHRIS worried >MARCUS: Is that good?
+MARCUS smug think: Depends on the soup.
+> JO hold logbook front
+> JO write
+DEE huh >JO: What are you writing?
+JO plain write: Everything.
+DEE grin >JO: Ooh. Read it.
+JO flat write: No.
+CHRIS huh: Wait. Where's Sam?
+MARCUS plain: Asleep in the van.
+MARIA shock: You left her in the van?
+MARCUS smug: I left her a note. And half a sandwich.
+* door
+> SAM +blanket
+> SAM enter 900 500 sneak
+@ SAM
+. 1
+SAM sleepy: I had the weirdest dream. We got a TV station.
+@ all
+: MARIA grin open
+: DEE,MARCUS happy idle
+: CHRIS worried shrug
+: JO flat write
+. 1.2
+@ SAM!
+SAM scared: No. No, no, no, no.
+* plink
+. .5
+# the jackets
+@ 1s left
+> DEE walk -430
+> DEE focus lean
+DEE happy: You guys? There's a box over here!
+* boxopen
+% crate on
+. .6
+DEE awe: Jackets!
+@ all
+> MARCUS walk -290
+MARCUS huh: How many?
+DEE huh: Six.
+CHRIS worried: Six. For six of us.
+DEE shy: With our sizes.
+SAM scared: Can we talk about that? Can somebody please talk about that?
+MARIA grin fist: Crew jackets!
+* whip
+! flip .7
+. .35
+! jackets on
+% crate off
+> SAM -blanket
+> CHRIS at -330
+> MARIA at -170
+> DEE at 0
+> MARCUS at 170
+> JO at 330
+> SAM at 480
+: CREW happy hips
+: SAM worried hug
+: JO soft write
+~ groove .7
+@ all
+. 1.6
+MARCUS proud: Okay. We look amazing.
+MARIA happy: Everybody, do a pose!
+: CREW cheer grin
+: SAM hug worried
+* tada
+! white .4
+. 1.5
+: CREW idle happy
+: SAM hug worried
+SAM worried hug: We look like we're in something.
+# ---------------------------------------------------------------- the computer
+= control | work | groove .4 | SAM -60 sit worried, MARIA -230 hips happy >, MARCUS 250 idle happy <, CHRIS 400 cross plain <
+@ wide
+. .8
+SAM awe type: This is master control. Everything goes through here. It's... kind of beautiful.
+MARCUS happy reachl: What does this do?
+SAM scared halt: Don't press...
+* button
+! dot 1
+@ #dot
+. .8
+DOT: Good evening. I am the station computer. You may call me Dot.
+@ SAM MARCUS MARIA
+SAM scared: It talks. Why does it talk?
+DOT: I have twelve buttons and twelve moods. This one is, polite.
+MARCUS grin reachl: What's this one?
+* button
+! dot 2
+@ #dot
+DOT2: Leave me! ...No. Come back! ...Why did you leave me?
+@ all
+CHRIS worried: What was that?
+MARIA awe: Drama. I love her.
+SAM worried: It's stuck. You broke it on drama!
+DOT2: I was broken long before you, darling.
+CHRIS huh point: What's with the blue fire?
+@ lamps
+. .9
+SAM worried: Rule two. Keep the blue flame lit. I don't know what it burns. There's no gas. There's no plug. There's no anything.
+@ all
+MARCUS happy: So we don't sneeze.
+SAM mad: So we don't breathe near it!
+MARCUS focus: Can I make toast on it?
+SAM scared halt !: No!
+. .5
+@ CHRIS MARCUS
+MARCUS soft >CHRIS: She didn't say no to soup.
+. .4
+MARIA happy: Dot, what do we need to do to keep the station?
+DOT2: Ten nights! In a row! Miss one, and the county takes my tower. My beautiful tower!
+CHRIS huh: And how many have we done?
+DOT2: Zero. It is almost one in the morning. And you have no show.
+. .4
+@ all
+. .8
+MARIA grin fist: Then let's make one!
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- a commercial from Mill Creek
+= storage | work | jingle .8 | WALT 0 flat
+@ wide
+. 1.2
+WALT flat cam >cam: You got stuff? Too much stuff? Bring it here. I'll watch it.
+. .9
+@ WALT
+WALT flat >cam: Not, watch it, watch it. It's stuff. It doesn't do anything.
+@ #storage
+ANNOUNCER: Walt's Storage. It's a room. Call five five five, oh one one three.
+. .7
+WALT flat: And please come get the piano, Doug.
+. .8
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- brother and sister
+= studio | dark | soft .6 | CHRIS -60 sit soft >, MARIA 420 off <
+! sign 1
+! clock 12:31
+% crates on
+@ wide
+* notes4
+. 2.6
+@ CHRIS
+. .5
+* notes4b
+. 1.6
+@ all
+> MARIA enter 760 130 walk
+. 2.4
+MARIA soft: Is that a new one?
+CHRIS shy: It's four notes. It's not a song.
+> MARIA sit
+MARIA soft: How many songs do you have on that laptop?
+CHRIS shy: Finished?
+MARIA flat: Any.
+CHRIS shy: Two hundred.
+MARIA huh: And finished?
+. .8
+@ CHRIS
+CHRIS sad look: ...I have a really good folder.
+@ all
+. .7
+CHRIS soft: Why did you answer that ad? Really?
+@ 1s MARIA
+MARIA soft - ~.95: Because everybody I love is up at two in the morning. In six different houses. Being tired by themselves. I thought... we could be tired together.
+. .8
+@ CHRIS MARIA
+CHRIS soft: That's a terrible business plan.
+MARIA happy: I know!
+. .5
+MARIA smug: Play the four notes again.
+* notes4
+. 2.4
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- the first show
+= studio | work | off | MARIA -60 worried cross >, DEE 90 idle plain <, MARCUS -300 idle flat >, JO 300 20 write plain <, CHRIS -440 +hp idle >, SAM 460 worried hug <, WOLF 60 off <
+! sign 1
+! clock 12:58
+@ all
+MARIA worried: Two minutes! Ideas! Anything!
+MARCUS happy finger: Me eating a sandwich.
+MARIA flat: For an hour?
+MARCUS proud: It's a big sandwich.
+SAM worried: The big lights don't work. We have one lamp. One!
+. .5
+@ DEE
+DEE think smug: One lamp? ...I can work with one lamp.
+MARIA huh: You can?
+DEE happy: My nephew Milo doesn't sleep. You know what works? Every time?
+* clunk
+! light air .5
+! onair 1
+! mon air
+! clock 1:00
+% puppets on rabbit
+* onair
+~ puppet .7
+> MARIA walk -360
+> MARCUS at -560
+> JO at 560
+> SAM at 700
+> CHRIS at -700
+> DEE walk 250
+> DEE cam happy
+@ SAM
+SAM worried finger: Okay. In five. Four. Three. I don't know what comes after three!
+MARCUS happy ^: Go!
+* onair
+@ wide
+. .5
+MARIA grin open >cam: Good evening, Mill Creek! This is Channel 13. And we are... on the air!
+@ 1s 60 -300 1.05
+DEE happy cam: This is Rabbit. Rabbit is late with the rent.
+* boing
+DEE cam sad: Oh no, says Rabbit. All I have is carrots.
+* boing
+. .5
+% puppets off
+% puppets on bird
+DEE smug cam: And this is Bird. Bird owns the building. And Bird, does not take carrots.
+* flutter
+. .4
+@ SAM
+SAM shock: You guys. The counter. Somebody's watching!
+@ CHRIS
+CHRIS awe >SAM: How many?
+SAM awe finger: One!
+@ all
+: MARIA,MARCUS cheer grin
+: CHRIS happy fist
+. .9
+: MARIA,MARCUS idle happy
+: CHRIS idle soft
+* phone
+. 1.3
+: ALL shock
+SAM shock: Somebody's calling!
+> MARIA hold phone
+@ MARIA
+MARIA happy phone >cam: Channel 13, you're on the air!
+MOM /phone: Hello. Is that rabbit going to be all right?
+MARIA huh phone: ...Yes, ma'am. He'll be fine.
+MOM /phone: Oh, good. And you kids wear a jacket. It's cold by those woods.
+* hangup
+. .8
+> MARIA drop
+@ CHRIS MARIA
+MARIA worried: She said to wear a jacket.
+CHRIS huh: We are wearing jackets.
+. .5
+% puppets off
+% puppets on wolf
+~ wolf .7
+@ 60 -300 1.05
+DEE happy cam: And here comes the big, bad...
+. .5
+@ CHRIS
+CHRIS soft: He's not bad.
+DEE huh cam >CHRIS: What?
+@ 1s CHRIS!
+CHRIS soft: The wolf. He's not bad. He's looking for somebody. He's just been looking... for a really long time.
+. .6
+@ JO
+JO huh write >CHRIS: ...How do you know that?
+@ CHRIS
+CHRIS worried: I don't know.
+. .5
+@ clock
+! clock 1:59
+. 1.4
+! clock 2:00
+* flip
+~ off
+. 1
+# ---------------------------------------------------------------- two in the morning
+@ wide
+! light two .8
+* twoam
+! shake 1 5
+: CREW worried idle
+. 1.5
+MARCUS worried: Did anybody else feel that?
+SAM worried: Dee? You can put your hands down now.
+@ DEE
+DEE scared idle: Sam... My hands are down.
+@ 60 -300 1
+. 1.2
+% puppets off
+% peel 2.4 wolf
+* peel
+. 2.2
+> WOLF on
+@ all
+> WOLF jump 30 .4
+. .7
+: CREW scream cheeks
+* sting
+~ chase .8
+! shake .6 9
+. .5
+MARIA scream !: Go! Go, go, go!
+> MARIA run 1250
+> DEE run 1300
+> SAM run 1350
+> MARCUS run 1280
+> JO run 1320
+> CHRIS run -900
+> WOLF run -500
+* run
+@ wide
+. 1.5
+# hiding
+= control | two | chase .5 | SAM 60 sit scared, MARIA -330 brace scared >, MARCUS 400 brace scared <, DEE -180 scared cheeks >, JO 560 write worried <, RABBIT 640 -30 off <
+! dot 2
+@ all
+* doorslam
+! shake .4 6
+. .5
+SAM scared type: Shadows! What do shadows hate?
+MARCUS grit finger: Light! Shadows hate light! Turn on everything!
+* clunk
+! light work .2
+* powerup
+. .5
+@ #monwolf
+. 1.6
+@ DEE
+DEE mad >MARCUS: Marcus. It got bigger.
+MARCUS worried: It did.
+JO flat: More light makes a darker shadow. That's how shadows work.
+MARIA mad >MARCUS: Why did you sound so sure?
+MARCUS shy shrug: I always sound sure!
+* boing
+> RABBIT on
+> RABBIT walk 285 420
+> RABBIT jump 60 .4
+. .5
+@ RABBIT MARCUS 170
+> RABBIT jump 50 .4
+* boing
+. .9
+MARCUS shock: That's... Rabbit.
+DEE awe: That's my rabbit!
+> RABBIT look MARCUS
+@ RABBIT MARCUS 120
+. .5
+MARCUS worried reachl >RABBIT: Do you want half a sandwich?
+* munch
+> RABBIT jump 40 .35
+. .4
+> RABBIT jump 40 .35
+. .6
+MARCUS soft: He's a good listener.
+* clunk
+! light two .3
+DOT2: Oh, this is the best night of my life!
+. .3
+DEE worried: Wait. Where's Chris?
+@ all
+: ALL shock
+* plink
+. .9
+MARIA mad: I'm going to get my brother. Who's coming with me?
+. 1.2
+MARCUS shy: Emotionally? All of us.
+MARIA flat: With your feet, Marcus.
+DEE worried chest: I made that thing with my own two hands. I'm in.
+MARCUS grit fist: Fine. But I walk in the middle.
+JO plain write: I'll walk behind you. For the notes.
+SAM scared: I'll stay here. In the dark. With the talking computer. By myself.
+DOT2: At last. We are alone, Samantha.
+@ SAM!
+. .7
+SAM scream !: I'm coming with you!
+. .3
+# ---------------------------------------------------------------- the wolf
+= studio | two | off | CHRIS -470 scared cheeks >, WOLF 40 <, DEE 900 off <, MARIA 1000 off <, MARCUS 1080 off <, JO 1160 20 off <, SAM 1240 off <
+! clock 2:09
+! sign 1
+@ wide
+* growl .5
+. 1.4
+@ CHRIS
+CHRIS scared: Okay. Okay. Nice wolf. Nice, enormous wolf.
+> WOLF walk -90 60
+@ 1s CHRIS WOLF
+* paw
+. 1.6
+CHRIS scared: I'm mostly bones. And I had onions.
+. .5
+: WOLF +sit
+~ wolf .8
+* whine
+. 1.6
+@ CHRIS!
+: CHRIS huh idle
+. .8
+CHRIS soft - ~.92: ...Hey. 
+@ WOLF
+. 1.4
+@ CHRIS WOLF
+CHRIS soft reach: Do I know you?
+: CHRIS soft reach
+> CHRIS walk -410
+. 1.2
+* chime
+. .8
+@ CHRIS WOLF
+CHRIS awe - ~.92: I know you.
+. .8
+@ door
+* door
+> JO enter 1000 350
+> MARIA enter 1060 450
+> DEE enter 1140 545
+> MARCUS enter 1220 645
+> SAM enter 1300 745
+MARIA worried !: Chris!
+> CHRIS halt
+@ 150 -300 .8
+CHRIS soft halt: Wait! He's okay. He's not mad. He's stuck.
+SAM scared: Stuck? How is a shadow stuck?
+@ JO
+JO huh: Rule three.
+> JO hold paper front
+> JO read
+JO awe read: Whatever you start, finish.
+@ DEE
+DEE shock: I never finished. I never said, the end!
+MARIA happy point: Then get up there!
+> DEE run 235
+@ 1s 0 -300 1
+. .5
+% puppets on both
+~ puppet .6
+DEE worried cam: Okay. Um. So, Bird said, keep the rent. Just come to dinner.
+* flutter
+DEE happy cam: And Rabbit brought carrots. A lot of carrots. The end.
+* poof
+% puppets off
+% sparks 2
+. 1.4
+@ 150 -300 .8
+SAM worried: It worked! Why is the big one still here?
+@ WOLF CHRIS
+: WOLF +sit
+* whine
+. .9
+MARCUS worried -: Maybe he didn't like the carrots.
+DEE sad: I don't have an ending for him. I don't know his story.
+. .7
+@ CHRIS
+CHRIS soft: I think I do.
+~ wolf 1
+@ 2s CHRIS WOLF
+CHRIS soft chest - ~.94: There was a wolf, who was looking for somebody. For a long, long time. Everybody ran away. And nobody ever asked who he was looking for.
+. .5
+@ CHRIS!
+CHRIS soft - ~.92: And one night... somebody stayed.
+. 1.2
+@ WOLF
+: WOLF +happy
+. 1.4
+@ 150 -300 .8
+DEE soft chest: And they all went home.
+CREWVOICE soft: The end.
+* poofbig
+% wolfgo 3.4
+: WOLF off
+~ win .8
+: CREW awe up
+. 3.6
+! light work 1.5
+: CREW happy idle
+@ CHRIS
+CHRIS soft: Good night, buddy.
+. .8
+# ---------------------------------------------------------------- the first lamp
+= control | work | win .5 | MARIA -180 happy hips >, CHRIS -20 40 soft idle, DEE 140 happy idle <, MARCUS 290 happy idle <, SAM -330 sit happy >, JO 430 write soft <
+! dot 2
+! lamps 0
+@ lamps
+. .6
+! lamps 1
+* flame
+. 1.6
+DOT2: One night. Nine to go. I may weep.
+@ all
+MARCUS grin: How many people saw that?
+SAM soft type: Still one. They never turned it off.
+MARIA soft: Who watches TV at two in the morning?
+CHRIS soft: ...Somebody who's up too late.
+. .5
+MARIA happy >JO: Jo? What did you write?
+JO soft write: Everything.
+MARIA grin: Will you read it to us?
+JO smug: No.
+. .4
+DEE grin: So. Same time tomorrow?
+SAM scared: No!
+MARIA grin fist ^: Yes!
+MARCUS grin fist ^^: Yes!
+. .7
+SAM worried: Um. You guys?
+@ SAM
+SAM scared finger: There's a man out there.
+@ #mongus 1
+* sting2
+. 1.3
+@ all
+: MARIA,CHRIS,DEE,MARCUS worried idle
+DEE worried: What man?
+@ #mongus 0
+. 1
+SAM worried: ...There's not a man.
+JO flat write: I'm writing down, no man.
+. .6
+! fadeout .7
+. .7
+# ---------------------------------------------------------------- the last picture: nobody there
+= studio | dark | sneaky .4 |
+! clock 3:13
+! mon off
+! fadein .6
+@ wide
+. 1.4
+! mon card
+* tvon
+@ 1.6s monitor
+. .8
+@ #card
+. 3
+! card 2
+* ding
+. 1.6
+! fadeout .3
+. .3
+= credits | work | theme .8 |
+@ #credits
+. 13

@@ -1,0 +1,36 @@
+// The shadows, and the pictures people make with their hands.
+module.exports=(reg,K,Q,ACT)=>{const {W,H,sin,cos,PI,min,max,abs,clamp,lerp,sm,R,wob,mix,al,lit,drk,lin,box,poly,oval,pen,fill,at,clip,clipBox,glow,alpha,text,X,Path2D}=K;
+// the wolf, facing right, standing on 0,0. About 330 tall, 460 long. o: t, walk (steps), sit, happy, growl, talk, flat (no light around it), c
+X.wolf=o=>{const t=o.t||0,c=o.c||'#0a0f2c',w=o.walk||0,am=o.amp||0,sit=o.sit||0,br=sin(t*2)*2,g=K.g,T=[];
+ const leg=(x,y,u,back)=>{const a=sin(u)*34*am,l=max(0,cos(u))*20*am,fx=x+a+(back?-8:6),fy=-l;T.push(['t',[x,y],[x+(back?-22:12)+a*.4,y*.46-l*.4],[fx,fy-6],back?66:50,30,20]);T.push(['o',fx+11,fy-8,20,9])};
+ const hx=sit?96:150,hy=(sit?-300:-262)+br+(o.nod||0)*22,back=sit?-60:-128,by=sit?-90:-190;
+ if(sit){T.push(['o',-52,-70,80,72]);T.push(['p',`M-70 -20C-100 -140 -20 -250 66 -262L128 -214C120 -140 90 -80 84 0L20 0Z`]);T.push(['t',[72,-160],[86,-80],[88,-6],58,34,24]);T.push(['o',98,-9,24,10]);T.push(['o',-10,-10,64,13])}
+ else{leg(-128,-170,w+PI,1);leg(96,-170,w+.4,0);T.push(['p',`M-176 ${-196+br}C-150 -262 -40 -236 40 -252C110 -272 170 -262 172 -200C170 -140 130 -108 80 -112C20 -108 -40 -126 -90 -112C-150 -102 -190 -140 -176 ${-196+br}Z`]);leg(-104,-168,w,1);leg(122,-168,w+PI+.4,0)}
+ // tail
+ const wag=o.happy?sin(t*13)*46:sin(t*1.6)*12;T.push(['p',`M${back-36} ${by-16}C${back-100} ${by-30+wag*.4} ${back-150} ${by+30+wag} ${back-168} ${by+96+wag*1.2}C${back-110} ${by+88+wag} ${back-60} ${by+50} ${back-14} ${by+26}Z`]);
+ // neck fur
+ T.push(['p',`M${hx-104} ${hy+58}C${hx-80} ${hy-16} ${hx-40} ${hy-46} ${hx} ${hy-34}L${hx+36} ${hy+34}C${hx+22} ${hy+70} ${hx+8} ${hy+104} ${hx-22} ${hy+130}L${hx-34} ${hy+104}L${hx-52} ${hy+126}L${hx-62} ${hy+96}Z`]);
+ const j=(o.talk||0)*16+(o.growl?5:0);
+ T.push(['p',`M${hx-34} ${hy+20}C${hx-44} ${hy-30} ${hx-14} ${hy-56} ${hx+26} ${hy-48}C${hx+58} ${hy-42} ${hx+70} ${hy-24} ${hx+118} ${hy-12}C${hx+132} ${hy-8} ${hx+130} ${hy+6} ${hx+118} ${hy+10}L${hx+48} ${hy+18+j*.3}L${hx+100} ${hy+20+j}C${hx+92} ${hy+32+j} ${hx+40} ${hy+44+j*.6} ${hx+6} ${hy+44}Z`]);
+ const er=o.sad?-.35:0;for(const q of[0,1])T.push(['e',hx-6+q*30-er*20,hy-36+q*2,q?-.06:-.32+er]);
+ const draw=(col,ex)=>{for(const s of T){if(s[0]==='o')oval(s[1],s[2],s[3]+ex,s[4]+ex,col);else if(s[0]==='p'){fill(s[1],col,ex*2,col)}else if(s[0]==='t')fill(K.tube(s[1],s[2],s[3],s[4]+ex*2,s[5]+ex*2,s[6]+ex*2,.7),col);else at(s[1],s[2],()=>fill('M-18 12C-14 -30 -4 -62 4 -72C16 -50 24 -22 22 12Z',col,ex*2,col),1,s[3])}};
+ if(!o.flat){draw('#6fd8ff',4.5);draw('#2f6fe0',2)}draw(c,.6);
+ if(!o.flat){const e=(K.env&&(t*.7)%4<.12)?.1:1;for(const[dx,s]of[[42,1]]){const X0=hx+dx,Y=hy-16;glow(X0,Y,46,'#bfeaff',.6);if(o.happy)pen(`M${X0-12} ${Y+4}Q${X0} ${Y-12} ${X0+12} ${Y+4}`,'#f2fcff',6);else{at(X0,Y,()=>{oval(0,0,12,10*e,'#f2fcff');if(o.growl)poly([[-16,-14],[16,-4],[14,-14]],c)},1)}}oval(hx+122,hy-2,8,7,'#31508e');if(o.growl)for(let i=0;i<4;i++)poly([[hx+58+i*14,hy+14],[hx+68+i*14,hy+12],[hx+63+i*14,hy+25]],'#eaf8ff')}};
+reg.PUP.WOLF={s:1.02,h:285,hx:120,z:.62,draw(g,o,e){const a=o.a,p=[...a.pos].reverse().find(q=>q.t0<=e.T)||a.pos[0],mv=e.T<p.t1,D=o.dir0||(-1),dist=abs(o.x-p.x0),f=k=>o.fl(k);const r=e.v('wolfgone',0);
+  at(o.x,o.y-(o.up||0),()=>X.wolf({t:e.T,walk:dist/(p.m==='run'?52:34),amp:mv?(p.m==='run'?1.7:1):0,sit:f('sit')&&!mv,happy:f('happy'),growl:!f('sit')&&!f('happy'),nod:f('sit')?.4:0,sad:f('sit')&&!f('happy')}),o.s*D,0,o.s)}};
+// hands that make a shadow on the wall
+const RAB=t=>{const h=sin(t*3)*4;oval(0,-60,52,44,'#1a1026');oval(46,-108,36,32,'#1a1026');for(const q of[0,1])at(36+q*22,-128,()=>oval(0,-46,12,48,'#1a1026'),1,-.18+q*.3+sin(t*4+q)*.07);oval(-52,-66,17,17,'#1a1026');oval(34,-16,30,13,'#1a1026');oval(-22,-14,40,14,'#1a1026');oval(56,-112,5,5,'#ffcf9a');pen(`M70 -96l${16+h} 3`,'#1a1026',3)};
+const BRD=t=>{const f=sin(t*6)*.5;oval(0,-96,46,30,'#1a1026',.2);oval(48,-126,24,22,'#1a1026');poly([[66,-132],[98,-122],[66,-114]],'#1a1026');oval(52,-130,4,4,'#ffcf9a');for(const q of[-1,1])at(-6,-110,()=>{fill('M0 0C-20 -70 -70 -110 -130 -108C-110 -86 -112 -76 -120 -66C-96 -62 -94 -52 -98 -42C-70 -38 -40 -14 0 18Z','#1a1026')},1,q*.25+f*(q>0?1:.7)+(q>0?.5:-.1));poly([[-40,-88],[-96,-70],[-84,-96]],'#1a1026')};
+reg.PUP.RABBIT={s:.8,h:120,draw(g,o,e){at(o.x,o.y-(o.up||0),()=>{glow(0,-80,170,'#5fc8ff',.55);const c=K.sheet('rabb',x=>{x.translate(150,260);RAB(e.T)},300,300),d=K.sheet('rabb2',x=>{for(let i=0;i<10;i++)x.drawImage(c,cos(i*.628)*5,sin(i*.628)*5);x.globalCompositeOperation='source-in';x.fillStyle='#7fdcff';x.fillRect(0,0,300,300)},300,300);g.drawImage(d,-150,-260);g.drawImage(c,-150,-260)},o.s*(o.dir0||1),0,o.s)}};
+const wall=(k,t,e)=>{const s=1.75+wob(t*.7)*.03;at(-80+wob(t*.8,3)*14,-150,()=>{const pic=K.sheet('pup',x=>{x.translate(480,560);if(k==='rabbit')at(0,sin(t*7)*7-6,()=>RAB(t),s);else if(k==='bird')at(0,sin(t*3)*16-40,()=>BRD(t),s);else if(k==='wolf')at(-10,40,()=>X.wolf({t,flat:1,c:'#1a1026',sad:1}),1.12);else if(k==='both'){at(-170,sin(t*7)*6,()=>RAB(t),s*.8);at(120,sin(t*3)*14-60,()=>BRD(t),s*.8)}});alpha(.88,()=>K.g.drawImage(pic,-480,-560))})};
+reg.FX.puppets={back(g,e){const t=e.T;g.save();g.beginPath();g.rect(-428,-600,856,640);g.clip();const two=e.lw('two')>.5;g.fillStyle=K.rad(-60,-300,390,[0,two?'#e8f6ffee':'#fff6d8ee'],[.72,two?'#a8d8ffcc':'#ffe2a0cc'],[.8,'#ffcf8a22'],[1,'#ffcf8a00']);g.fillRect(-430,-700,860,700);wall(e.a[0],t,e);g.restore()},
+ front(g,e){ // the lamp on the floor
+  at(110,14,()=>{box(-24,-10,48,14,'#262a3e',4,3);poly([[-20,-12],[14,-44],[30,-26],[4,-6]],'#3a3f5c',3);oval(-2,-36,12,16,'#fff3c8',.8)},1.1);glow(104,-28,110,'#ffe6a0',.7)}};
+// the wolf steps off the wall
+reg.FX.peel={back(g,e){const u=clamp(e.k/e.d),k=sm(u);g.save();g.fillStyle=K.rad(-60,-300,390,[0,'#e8f6ff'],[.72,'#a8d8ff'],[.8,'#8fc8ff22'],[1,'#8fc8ff00']);g.globalAlpha=.95*(1-k*.5);g.fillRect(-430,-700,860,700);g.restore();for(let i=0;i<5;i++){const q=(e.k*1.1+i*.2)%1;g.save();g.globalAlpha=(1-q)*.7;g.strokeStyle='#8fe0ff';g.lineWidth=6*(1-q)+1;g.beginPath();g.ellipse(-90,-300,120+q*330,90+q*260,0,0,7);g.stroke();g.restore()}},
+ mid(g,e){const u=clamp(e.k/e.d),k=sm(u);at(lerp(-90,60,k)+sin(e.k*40)*(1-k)*4,lerp(-110,0,k),()=>X.wolf({t:e.T,flat:k<.45,growl:k>.5,c:mix('#1a1026','#0a0f2c',k)}),lerp(1.1,1.02,k));}};
+const spark=(x,y,n,k,d,r,c='#bfeaff')=>{for(let i=0;i<n;i++){const a=R(i*3)*6.3,q=clamp(k/d)*(0.4+R(i)*.6),z=q*r;alpha((1-clamp(k/d))*1.2,()=>{const px=x+cos(a)*z,py=y+sin(a)*z*.8-q*60;oval(px,py,2+R(i*7)*5*(1-q*.6),2+R(i*7)*5*(1-q*.6),R(i*5)>.5?c:'#ffffff');if(i%4===0)glow(px,py,26,c,.7)})}};X.spark=spark;
+reg.FX.sparks={front(g,e){spark(-180,-300,70,e.k,e.d,360);spark(60,-360,60,e.k,e.d,340,'#ffe2a0')}};
+// the wolf goes home: he turns into light
+reg.FX.wolfgo={mid(g,e){const u=clamp(e.k/e.d),o=e.St.WOLF;if(u<.5)alpha(1-sm(u*2),()=>at(o.x,o.y,()=>X.wolf({t:e.T,sit:1,happy:1,c:mix('#0a0f2c','#8fdcff',sm(u*2.4))}),1.02*(o.dir0||-1),0,1.02))},front(g,e){const o=e.St.WOLF,u=clamp(e.k/e.d);glow(o.x,-170,420*sin(u*PI),'#7fd0ff',.8);for(let i=0;i<110;i++){const d=R(i*3)*.35,q=clamp((u-d)/.62);if(q<=0||q>=1)continue;const a=R(i*7)*6.3,x=o.x+(R(i*5)-.5)*260*(1-q*.4)+sin(q*7+a)*46,y=-20-R(i*9)*280-q*q*620;alpha((1-q)*1.3,()=>{oval(x,y,3+R(i)*5,3+R(i)*5,R(i*2)>.4?'#bfeaff':'#ffffff');if(i%3===0)glow(x,y,34,'#6fc8ff',.7)})}}};
+};

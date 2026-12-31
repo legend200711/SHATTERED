@@ -1,0 +1,419 @@
+title The Ninjas Work for Me
+night 3
+! jackets on
+# ---------------------------------------------------------------- before the opening: an old film
+= temple | dusk | kungfu .8 | MASTER -190 hips flat >, NINJA1 170 brace mad <, NINJA2 330 brace mad <
+! film 26
+@ wide
+* gong
+. 1.4
+MASTER /old finger: You have insulted my soup.
+NINJA1 /old fist: Your soup, insulted us first.
+. .4
+@ MASTER!
+MASTER /old: For ten years I have trained. On a mountain. With no snacks.
+@ NINJA1 NINJA2
+NINJA2 /old: That is why you are so angry.
+@ all
+* whoosh
+! glitch .3
+> NINJA1 at -20
+. .4
+* whoosh
+! glitch .3
+> NINJA1 at -400
+> MASTER <
+MASTER /old huh: How did you do that?
+NINJA1 /old: Do what?
+* whoosh
+! glitch .3
+> NINJA1 at 170
+. .4
+MASTER /old mad brace: Enough! Now we fight. And only one of us, will...
+* filmbreak
+! white .4
+= studio | dark | off | MARIA -120 sitr happy >, CHRIS 30 sit flat, DEE 180 sit happy, MARCUS 330 sit grin, JO 480 write soft, SAM -290 sitr hug worried >
+! sign 1
+! clock 12:20
+% chairs on
+% movie on
+@ all
+. .8
+MARIA mad: Will what? Only one of us will what?
+DEE huh: That's it. The last reel is missing.
+MARCUS happy: Ten out of ten. No notes.
+CHRIS huh: Where did you find this?
+MARIA happy: In the basement! There's a whole wall of films. They all stop before the end.
+@ CHRIS!
+CHRIS worried: All of them?
+@ all
+. .6
+MARIA grin fist: So tonight, is Movie Night! We show the movie.
+JO flat: And at two in the morning?
+. .9
+MARIA happy: At two in the morning, we'll have ninjas.
+SAM scared: That is not a reason to do it!
+MARIA grin: Sam. It is the only reason to do it.
+! fadeout .4
+. .4
+= opening | work | theme 1 |
+@ #opening
+. 24
+# ---------------------------------------------------------------- masks
+= studio | work | groove .5 | MARIA -40 idle happy, DEE 160 idle happy <, MARCUS 330 idle happy <, JO 490 20 write plain <, CHRIS -250 cross flat >, SAM -430 hug worried >
+! sign 1
+! clock 12:44
+@ wide
+. .5
+MARIA happy point: Okay. Marcus says shadows, hot dogs, whatever comes out, it comes out confused.
+MARCUS proud: It's my theory.
+MARIA happy: So we need to look like we belong in the movie. I made masks!
+* tada
+! flip .5
+. .2
+> MARIA +mask
+> DEE +mask
+> MARCUS +mask
+> JO +mask
+> CHRIS +mask
+> SAM +mask
+: CREW hips happy
+@ all
+. 1.8
+DEE proud: Lion. Obviously.
+MARCUS happy fist: Tiger!
+JO plain: Snake. It's quiet. I like it.
+CHRIS flat: Why am I a bear?
+MARIA happy: Because you sleep all winter. I'm the fox.
+@ SAM
+. 1.2
+SAM flat idle: Why am I a chicken?
+@ all
+. .5
+MARIA shy: We ran out of dangerous ones.
+MARCUS smug: Hey. You ever seen an angry chicken?
+@ SAM
+. .6
+SAM flat: You're about to.
+* cluck
+. .6
+@ all
+! flip .5
+. .2
+# ---------------------------------------------------------------- Dot and the door
+= control | work | groove .3 | SAM -60 sit worried +mask, JO 330 write plain < +mask
+! dot 4
+@ #dot
+DOT4: Breaking news! I have a new mood, and it is, sports!
+@ all
+SAM flat: I just wanted to turn the volume down.
+DOT4: And she goes for the button! She's got the finger out! What a finger!
+JO happy: I like this one.
+SAM worried: Jo? When you write in that book... do you write down what I look like when I'm scared?
+@ JO
+JO soft: I write down that you came anyway.
+. 1
+@ SAM
+SAM shy: ...Oh.
+DOT4: And the crowd, goes, quiet.
+. .6
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- a commercial
+= shop | work | jingle .8 | BELL -330 idle happy >, SOL 330 idle flat <
+@ wide
+ANNOUNCER: New! From the people who brought you, Bed! It's, Door!
+@ #door
+ANNOUNCER: Go in! Go out! It's up to you!
+@ BELL SOL
+BELL happy: Before Door, I just stood there.
+SOL flat: I was outside for nine years.
+@ #door 1
+ANNOUNCER: Door! Call five five five, oh one four oh. Knock first.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- movie night
+= studio | air | court .5 | MARIA -300 idle grin >, CHRIS -440 idle flat >, DEE 300 idle happy <, MARCUS 440 idle happy <, JO 580 20 write plain <, SAM 730 hug worried <, NINJA1 -90 off >, NINJA2 60 off <, NINJA3 180 off <, ZED1 -30 20 off >, ZED2 120 30 off <
+> CREW +mask
+! sign 1
+! onair 1
+! clock 1:41
+! mon air
+! viewers 3
+% movie on
+* onair
+@ wide
+MARIA grin open >cam: Welcome to Movie Night! Tonight. Fists of the Midnight Soup!
+@ #movie
+NINJA1 /old: We will meet again, at the temple of doors.
+MASTER /old: Which door?
+NINJA1 /old: You will know it. It is a door.
+@ CHRIS MARIA
+CHRIS soft: You know what? This is terrible. I love it.
+MARIA soft: You used to watch these with me. Every Sunday. We always fell asleep before the end.
+CHRIS huh: Did we ever see an end?
+. .7
+@ MARIA!
+MARIA worried: ...No. Traffic. Dad always wanted to leave early. Because of the traffic.
+@ DEE MARCUS
+DEE happy: There are zombies too?
+MARCUS grin: It's a very full movie.
+@ #movie 1
+* groan
+ZED1 /old: Braaains.
+NINJA2 /old: You are in the wrong movie.
+ZED1 /old: Oh. Sorry.
+@ clock
+! clock 2:00
+* flip
+~ off
+. .9
+@ wide
+! light two .8
+* twoam
+! shake 1 5
+: CREW worried brace
+. 1.4
+MARIA soft -: Here they come.
+SAM scared -: You could sound less happy.
+. .4
+* whoosh
+% flashin .5 -90
+> NINJA1 on
+> NINJA1 brace
+. .5
+* whoosh
+% flashin .5 60
+> NINJA2 on
+> NINJA2 brace
+. .4
+* whoosh
+% flashin .5 180
+> NINJA3 on
+> NINJA3 brace
+. .6
+@ all
+. .8
+MARIA grin wave: Hi!
+* gong
+~ kungfu .9
+@ NINJA1!
+NINJA1 /old mad: Now, we fight!
+# ---------------------------------------------------------------- the fight
+@ all
+: CREW scream cheeks
+. .7
+* whoosh
+! glitch .3
+> NINJA1 at -190
+MARIA mad brace: Everybody, animal style!
+@ DEE
+* roar
+DEE mad fist !: Lion!
+@ MARCUS
+MARCUS mad fist !: Tiger!
+@ JO
+. .3
+JO flat: Snake.
+@ CHRIS
+CHRIS shy: Bear? ...Rawr?
+@ SAM
+. .4
+SAM scream cheer !: Chicken! Chicken! Chicken!
+> SAM run 60 700
+* cluck
+@ 0 -290 .85
+: NINJA1,NINJA2,NINJA3 shock halt
+> NINJA2 run -200
+> NINJA3 run 330
+* run
+. .8
+NINJA3 /old scream: What is that thing?
+NINJA2 /old scared: I was not trained for this!
+. .3
+> SAM run 500
+* cluck
+. .6
+@ wide
+> ZED1 on
+> ZED2 on
+* groan
+. .8
+@ ZED1 ZED2
+ZED1: Excuse me. Brains?
+@ DEE ZED2
+DEE flat: No, thank you.
+ZED2: All right, then. Have a good night.
+@ all
+MARCUS huh: They're so polite.
+> ZED1 walk 300
+ZED1: Is that peanut butter? In your hair?
+MARCUS shy: Possibly.
+. .4
+* whoosh
+! glitch .3
+> NINJA1 at 60
+> NINJA2 at -190
+> NINJA3 at 180
+@ NINJA1 NINJA2 NINJA3
+: NINJA1,NINJA2,NINJA3 brace mad
+. 1.4
+: NINJA1,NINJA2,NINJA3 idle huh
+~ off
+. .9
+NINJA1 /old: ...What do we do now?
+NINJA2 /old shrug: The reel stops here. It always stops here.
+NINJA3 /old sad: I have been about to kick somebody, for forty years.
+@ MARIA
+. .8
+MARIA soft: You don't have an ending.
+NINJA1 /old sad: Do you know what it is like, to stand like this? For forty years? My leg is asleep.
+@ JO CHRIS
+JO huh: Whatever you start.
+CHRIS soft: Finish.
+~ soft .5
+@ MARIA!
+MARIA worried -: I don't know how movies end. I never saw one.
+. .6
+@ CHRIS MARIA
+CHRIS soft: So make one up. You got six people into a haunted TV station. You're kind of the director.
+. .8
+MARIA soft: ...I'm the director.
+. .5
+MARIA grin fist: I'm the director! Okay! Everybody! Places!
+* clap
+# ---------------------------------------------------------------- the director
+~ groove .9
+@ all
+MARIA happy point: You! Ninjas! What are you good at?
+NINJA1 /old: Sneaking.
+NINJA2 /old: Climbing.
+NINJA3 /old shy: I fold napkins.
+@ MARIA
+MARIA grin finger: Great! From now on, the ninjas work for me!
+@ all
+: NINJA1,NINJA2,NINJA3 bow
+* gong
+. .9
+@ ZED1 ZED2
+ZED1: What about us?
+MARIA happy: You're the wedding guests!
+ZED2: Oh! I love weddings.
+@ all
+DEE huh: Who's getting married?
+MARIA grin: The master and the soup. I don't know! We have eight minutes! Lights!
+* whip
+! flip .5
+. .2
+> NINJA1 at -190
+> NINJA2 at 10
+> NINJA3 at 200
+> ZED1 at -330
+> ZED2 at 340
+> MARIA at -60
+> CHRIS at -560
+> DEE at 520
+> MARCUS at 660
+> SAM at 800
+> JO at -700
+: NINJA1,NINJA2,NINJA3 hips happy
+% lights on
+@ 0 -290 1
+MARIA happy cam: Scene one. The last one. Action!
+* clap
+@ NINJA1
+NINJA1 /old proud: We came here to fight. But we are very far from home. And nobody asked if we were tired.
+@ NINJA2 NINJA3
+NINJA2 /old: I am so tired.
+NINJA3 /old soft hold: I folded you a swan.
+. .7
+@ NINJA2!
+NINJA2 /old cry: It is the most beautiful swan.
+@ CHRIS
+CHRIS soft: What are they fighting about, anyway?
+@ MARIA
+MARIA soft: Nobody remembers. So they stop.
+. .6
+@ 0 -290 1
+MARIA soft: And the master came down from his mountain. And he brought soup. And this time, they stayed until the very end.
+@ all
+~ win .7
+: NINJA1,NINJA2,NINJA3 bow
+: ZED1,ZED2 cheer
+CREWVOICE: The end.
+* poofbig
+% scatter 3
+> NINJA1 off
+> NINJA2 off
+> NINJA3 off
+> ZED1 off
+> ZED2 off
+. 2.6
+! light work 1.2
+: CREW idle happy
+. .5
+@ MARIA!
+MARIA soft: So that's what an ending looks like.
+. 1
+# ---------------------------------------------------------------- the third lamp
+= control | work | win .4 | SAM -330 sit proud > +mask, MARIA -180 hips happy >, CHRIS -20 40 soft idle, DEE 140 happy idle <, MARCUS 400 happy idle <, JO 560 write soft <
+! dot 4
+! lamps 2
+! clock 2:38
+@ lamps
+. .5
+! lamps 3
+* flame
+. 1.3
+DOT4: And that is three in a row! Unbelievable! They said it couldn't be done! I said it couldn't be done!
+@ all
+SAM proud: Eleven people watched. And one of them called me, the brave chicken.
+MARCUS grin: Told you.
+CHRIS huh: You can take the mask off now.
+SAM smug: No.
+. .6
+DEE huh: Hey. What's this?
+> DEE hold paper
+@ DEE MARCUS
+DEE huh: One of the ninjas left it. A napkin.
+JO worried: What does it say?
+@ #napkin
+. 2.6
+@ MARIA CHRIS
+MARIA huh: Holl... ow. Hollow Archives. What's a hollow archive?
+CHRIS worried: Something with nothing in it.
+@ all
+. .6
+SAM scared: Um. Outside.
+@ #mongus 3
+* sting2
+. 1.8
+MARIA worried: He's by the tower.
+@ CHRIS!
+CHRIS huh: What does he want?
+. .9
+! fadeout .7
+. .7
+= studio | dark | sneaky .4 |
+! clock 3:13
+! mon off
+! fadein .6
+@ wide
+. .8
+! mon card
+! card 1
+* tvon
+@ 1.4s monitor
+. .6
+@ #card
+. 1.6
+! card 2
+* ding
+. 2.2
+! fadeout .3
+. .3
+= credits | work | theme .8 |
+@ #credits
+. 13
