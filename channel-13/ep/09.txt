@@ -1,6 +1,6 @@
 title Please Stand By
 night 9
-gap .5
+gap .72
 < intro
 ! jackets on
 # ---------------------------------------------------------------- before the show

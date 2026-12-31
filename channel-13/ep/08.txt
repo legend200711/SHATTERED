@@ -1,6 +1,6 @@
 title Up Too Late
 night 8
-gap .5
+gap .78
 < intro
 ! jackets on
 # ---------------------------------------------------------------- sit down
