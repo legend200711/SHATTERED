@@ -26,10 +26,10 @@ const PF={ZOMBIE:['#d8ffd0','#8fd97a'],NINJA:['#e8d8f0','#8a5a90']};
 const foe=(kind,i,u,h,x,dir,gy,s,t,o={})=>{const v=u-h;if(v<0){const go=o.go??1.6,fx=x+dir*(o.dx??420)*cl(-v/go);const far=-v/go>1.05;if(far&&!o.wait)return;const jump=kind==='NINJA'&&-v<go?abs(sin((-v)*5))*40:0;fig(kind,fx,gy,s,{p:kind==='NINJA'?(-v<.35?'wind':'run'==='x'?0:run(u*15+i)):shamble(u*6+i*2),flip:dir>0,t:t+i,y:jump,c:kind==='ZOMBIE'?TINT[i%4]:{},e:{m:.3+.3*sin(t*9+i)}});return}
  const X=x+dir*(60+v*560),Y=v*560-v*v*800;if(v<.6)fig(kind,X,gy,s,{p:lerpP(POSE.hurt,POSE.cheer,cl(v*3)),flip:dir>0,t:t+i,y:max(0,Y),rot:(dir>0?-1:-1)*v*7,c:kind==='ZOMBIE'?TINT[i%4]:{}});poof(x+dir*(60+.6*560),gy-90*s-60,v-.55,PF[kind],s*1.1)};
 const WORDS=['POW!','BAM!','WHAM!','KA-POW!','BOOM!','ZAP!','THWACK!','BONK!'];
-const FARM={flame:1,zap:1};
+const FARM={flame:1,zap:1,gust:1,wave:1,rock:1};const PC={CHRIS:'#ff8a2a',MARIA:'#7ddcff',DIEGO:'#6aff9a',JADE:'#4fb4ff',MARCUS:'#ffc24a'};const FB={gust:['#4ae070','#b8ffc8','#ffffff'],wave:['#2f8fff','#7fd4ff','#e8fbff']};
 // hits: [time,x,dir,move,kind]. The hero runs, jumps or teleports from one to the next.
-const brawl=(n,u,t,hits,o={})=>{const gy=o.gy||640,s=o.s||.95,C=n==='CHRIS'?'#ff8a2a':'#7ddcff';const K=[[-1,'guard',o.x0??480,0,0,hits[0][2]<0]];
- hits.forEach((h,i)=>{const[T,x,d,mv]=h,far=FARM[mv],X=x-d*(far?300:mv==='fly'?96:84),fl=d<0,pre=i?hits[i-1]:null;const S=mv==='flame'||mv==='zap'?'thrust':mv==='fly'?'fly':mv;
+const brawl=(n,u,t,hits,o={})=>{const gy=o.gy||640,s=o.s||.95,C=PC[n];const K=[[-1,'guard',o.x0??480,0,0,hits[0][2]<0]];
+ hits.forEach((h,i)=>{const[T,x,d,mv]=h,far=FARM[mv],X=x-d*(far?300:mv==='fly'?96:84),fl=d<0,pre=i?hits[i-1]:null;const S=far?'thrust':mv==='fly'?'fly':mv;
   if(mv==='fly')K.push([T-.42,'land',X-d*190,0,0,fl],[T-.2,'jump',X-d*90,95,0,fl],[T,S,X,80,0,fl],[T+.28,'land',X+d*24,0,0,fl]);
   else if(mv==='spin')K.push([T-.45,'land',X-d*140,0,0,fl],[T-.22,'tuck',X-d*60,120,-P*d*0+(-P),fl],[T-.04,'tuck',X-d*16,40,-P*2,fl],[T,'kick',X,0,0,fl],[T+.22,'kick',X,0,0,fl]);
   else K.push([T-.24,far?'power':mv==='cut'?'over':'wind',X-d*(far?0:26),0,0,fl],[T-(far?.12:0),S,X,mv==='upper'?46:0,0,fl],[T+.2,S,X,mv==='upper'?60:0,0,fl])});
@@ -39,7 +39,7 @@ const brawl=(n,u,t,hits,o={})=>{const gy=o.gy||640,s=o.s||.95,C=n==='CHRIS'?'#ff
  const rn=!o.tp&&K.findIndex(a=>a[0]>u);let p=q.p;if(rn>0&&rn<K.length&&abs(K[rn][2]-K[rn-1][2])>150&&!q.y)p=run(u*17);
  hits.forEach((h,i)=>foe(h[4]||'ZOMBIE',i+(o.seed||0),u,h[0],h[1],h[2],gy+((i%2)*10-5),s*(.92+R(i+9)*.12),t,o));
  tele(q.x,gy,s,cl(v),C,k=>{M.g.save();if(k[0]<1){M.g.translate(q.x,gy);M.g.scale(...k);M.g.translate(-q.x,-gy)}fig(n,q.x,gy,s,{p,y:q.y/s,rot:q.rot,flip:q.flip,t,e:{angry:1,grit:sin(t*2)>0},fx:o.fx?o.fx:o.nofx?0:n==='CHRIS'?(x,y)=>flame(x,y,.42,t):(x,y)=>zap(x,y,.42,t)});M.g.restore()});
- hits.forEach((h,i)=>{const w=u-h[0],x=h[1]+h[2]*6,y=gy-150*s,X=h[1]-h[2]*230;if(h[3]==='flame'&&w>-.12&&w<.12)beam(X,gy-178*s,x,gy-160*s,52,['#ff4a12','#ff9a1f','#fff0a0'],t);if(h[3]==='zap'&&w>-.1&&w<.16)for(let j=0;j<3;j++)bolt(X,gy-178*s,x,gy-150*s,4,floor(t*12)*3+j*31);burst(x,y,w,h[3]==='zap'||n==='MARIA'?'#8fe8ff':'#ffb52e',.95);if(i%2===0||o.words)word(WORDS[(i*3+(o.seed||0))%8],x+h[2]*20,y-110,w,n==='MARIA'?'#9beaff':'#ffe23d',62,h[2]*-.1)});return q};
+ hits.forEach((h,i)=>{const w=u-h[0],x=h[1]+h[2]*6,y=gy-150*s,X=h[1]-h[2]*230;if(h[3]==='flame'&&w>-.12&&w<.12)beam(X,gy-178*s,x,gy-160*s,52,['#ff4a12','#ff9a1f','#fff0a0'],t);if(FB[h[3]]&&w>-.12&&w<.14)beam(X,gy-178*s,x,gy-160*s,58,FB[h[3]],t);if(h[3]==='rock'&&w>-.2&&w<0){const v=(w+.2)/.2;at(lp(X,x,v),lp(gy-178*s,gy-150*s,v),1.5,()=>shape([[-28,6],[-18,-22],[8,-28],[28,-8],[22,20],[-8,28]],'#a8743c',3),t*14)}if(h[3]==='zap'&&w>-.1&&w<.16)for(let j=0;j<3;j++)bolt(X,gy-178*s,x,gy-150*s,4,floor(t*12)*3+j*31);burst(x,y,w,n==='CHRIS'?'#ffb52e':n==='MARIA'?'#8fe8ff':PC[n],.95);if(i%2===0||o.words)word(WORDS[(i*3+(o.seed||0))%8],x+h[2]*20,y-110,w,n==='MARIA'?'#9beaff':n==='CHRIS'?'#ffe23d':PC[n],62,h[2]*-.1)});return q};
 const shakeOf=(u,hits,a=16)=>{let s=0;for(const h of hits){const v=u-h[0];if(v>=0&&v<.2)s=a*(1-v/.2)}return s};
-const hitFx=hits=>hits.map(h=>`${h[3]==='zap'?'zap':h[3]==='flame'?'fire':'hit'}@${h[0].toFixed(2)} whoosh@${(h[0]-.25).toFixed(2)} poof@${(h[0]+.55).toFixed(2)}`).join(' ');
-module.exports={...M,get g(){return M.g},cl,lp,ez,out,seg,cam,fill,grad,rays,dash,word,burst,poof,star,tele,ring,beam,aura,lerpP,pose,tr,actor,foe,brawl,shakeOf,hitFx,TINT};
+const hitFx=hits=>hits.map(h=>`${h[3]==='zap'?'zap':h[3]==='flame'?'fire':h[3]==='gust'?'gust':h[3]==='wave'?'splash':h[3]==='rock'?'rock':'hit'}@${h[0].toFixed(2)} whoosh@${(h[0]-.25).toFixed(2)} poof@${(h[0]+.55).toFixed(2)}`).join(' ');
+module.exports={...M,get g(){return M.g},cl,lp,ez,out,seg,cam,fill,grad,rays,dash,word,burst,poof,star,tele,ring,beam,aura,lerpP,pose,tr,actor,foe,brawl,shakeOf,hitFx,TINT,PC};
