@@ -175,4 +175,7 @@ const lr=reg.SETS.lroom;reg.SETS.lroom=a=>{const s=lr(a),l=s.live;s.live=(g,e)=>
 const tb=X.table;X.table=e=>{tb(e);const v=e.v('table','').split(' ');if(v.includes('bat'))W.at(480,540,1,()=>{W.E(0,4,118,14,'#a8a2b0');K.g.save();K.g.scale(.62,.24);bat(170);K.g.restore()});if(v.includes('lan'))ORD.forEach((n,i)=>W.at([300,395,560,665,712][i],548,.36,()=>X.pocketLantern(COL[n])));if(v.includes('half'))W.at(610,545,.12,()=>halfpage(1,.1))};
 // the mill from outside: she is up there, and so are they
 const mill=reg.SETS.mill;reg.SETS.mill=a=>{const s=mill(a),l=s.live;s.live=(g,e)=>{l(g,e);if(+e.v('lordup',0))W.lord(-60,-960,1.5,e.T,{a:.9*ease(e.since('lordup'),0,1)});if(+e.v('pr',0)){[-280,-210,-140,100,170,240].forEach((x,i)=>X.mini(['MAIL','COOK','DRIVER','CHEER1','CHEER2','JANITOR'][i],x,-985,.17,'zomb','plain',{gray:1}));X.mini('PRYCE',-20,-985,.18,'cross','mad',{chair:1},1)}};s.noShadow=0;return s};
+const SK={MATEO:'#d08a5c',ZOE:'#f6cfae',MALIK:'#7a4a30',NAOMI:'#8a5638',ELI:'#f4dcd0'};
+// a raised cup stands straight in the hand, with the fingers around it
+item('mug',(g,e,o)=>{g.save();g.scale(2.5,2.5);W.cup(0,8,1,COL[o.who]||'#e2453c');g.restore();if(!o.fl('arm'))for(let i=0;i<3;i++)K.box(-24,-32+i*15,27,14,(X.PEOPLE&&X.PEOPLE[o.who]&&X.PEOPLE[o.who].skin)||SK[o.who],7,3,INK)});
 };

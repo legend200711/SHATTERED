@@ -2334,22 +2334,23 @@ NAOMI worried: That's where it's torn. He has the other half.
 @ ZOE
 > ALL look auto
 ZOE soft: Well. I already had a costume.
-> ZOE hold cup
-: ZOE toast grin
+! table plate lan half
+> ZOE hold mug
+: ZOE cheers grin
 @ 0 -340 .88
 : MATEO,MALIK,NAOMI,ELI laugh
 * laughs5 .9
 . 1.9
-> MATEO hold cup
-> MALIK hold cup
-> NAOMI hold cup
-> ELI hold cup
-: MATEO,ZOE,MALIK,NAOMI,ELI toast happy
+> MATEO hold mug
+> MALIK hold mug
+> NAOMI hold mug
+> ELI hold mug
+: MATEO,ZOE,MALIK,NAOMI,ELI cheers happy
 . .7
 @ MATEO
-MATEO soft toast: To Ms. Pryce.
+MATEO soft cheers: To Ms. Pryce.
 @ 0 -340 .88
-FIVE happy toast !: Ms. Pryce!
+FIVE happy cheers !: Ms. Pryce!
 * plink .8
 * plink .7 +.1
 . .9
