@@ -51,10 +51,10 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The owner's team-of-heroes show, in `shadow-force-6/`. Always write the full name with the 6. It must not use anything from Power Rangers (name, suits, coins, morphers, robots, catchphrases), and it is its own show: never share people, voices, world or music with the others. No ninjas.
 - Five teenagers: Mateo (red, shadow fire), Zoe (pink, speed), Malik (yellow, strength), Naomi (blue, shields), Eli (black, walks through shadows). A sixth joins later; the owner decides who. Sensei Hoshi and his black cat Onyx guide them. They wear Shadow Bands and call "Shadows, rise!"
 - The villain is Benny, the pizza place owner, who doesn't know Lord Hollow lives inside him. The heroes don't know either. The zombies (Hollows) are townspeople under a spell: they are never hurt, and always set free.
-- Every episode has the intro and ends at Starlight Slice, the pizza place. Maybe 30 episodes of 30 minutes; the owner decides after the pilot. Planned for a new channel, 15.
+- Every episode has the intro and ends at Starlight Slice, the pizza place. Maybe 30 episodes of 30 minutes; the owner decides after the pilot.
 - The people must look real, drawn like the characters of Channel 13 (the owner's choice; no flat shapes), but they are this show's own people.
 - When they transform they wear bright full-color hero suits in the style of animated ranger teams (the owner's wish): visor helmet, gloves, boots, belt. The designs are our own, with the eclipse as the team's sign.
-- The pilot's script, "Do Not Open", is approved and the pilot is being made. Air it only after the owner's yes to the finished pilot.
+- It airs only on its own channel, 15 (the owner's choice; the test pattern stays on 14), not on KIDS TV. The pilot, "Do Not Open" (27 minutes), is approved and on the air. Make and air each next episode only after the owner's yes.
 
 ## The Man in the Woods
 

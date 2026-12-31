@@ -2,7 +2,7 @@
  * tv.js — the SHATTERED television set.
  *
  * Owns everything about playback:
- *   - a wooden TV with channels 2–14, drawn on a canvas "picture tube"
+ *   - a wooden TV with channels 2–15, drawn on a canvas "picture tube"
  *   - live broadcast channels: videos run on a clock-based schedule, so anyone
  *     tuned to the same channel joins the same video at the same point
  *   - a VCR: any video can be inserted as a VHS tape and played, paused,
@@ -45,6 +45,7 @@ export const CHANNELS = [
   { n: 12, name: "THE LEGEND OF SHADOWS", kind: "music", pick: LINEUPS.all, series: "The Legend of Shadows", slogan: "Nobody fights alone.", empty: "Back soon." },
   { n: 13, name: "CHANNEL 13", kind: "music", pick: LINEUPS.all, series: "Channel 13", slogan: "It's 2:00 AM. Stay legendary.", empty: "The next night is coming soon." },
   { n: 14, name: "TEST PATTERN",    kind: "bars" },
+  { n: 15, name: "SHADOW FORCE 6", kind: "music", pick: LINEUPS.all, series: "Shadow Force 6", slogan: "Shadows, rise!", empty: "The next episode is coming soon." },
 ];
 
 const LAST = CHANNELS.at(-1).n;
@@ -768,7 +769,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────────
-  const GUIDE_TOP = 78, GUIDE_ROW = 24, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 2;
+  const GUIDE_TOP = 78, GUIDE_ROW = 22, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 2;
   const noise = document.createElement("canvas"); noise.width = 160; noise.height = 120;
   const ng = noise.getContext("2d"), nImg = ng.createImageData(160, 120), nPix = new Uint32Array(nImg.data.buffer);
   const low = document.createElement("canvas"); low.width = 64; low.height = 48;
@@ -906,8 +907,8 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     CHANNELS.forEach((c, i) => { g.fillStyle = i % 2 ? "#1633b0" : "#10279c"; g.fillRect(16, GUIDE_TOP + i * GUIDE_ROW, W - 32, GUIDE_ROW - 3); });
     CHANNELS.forEach((c, i) => {
       const y = GUIDE_TOP + i * GUIDE_ROW;
-      text(pad(c.n), 28, y, 28, "#7dff8a"); text(c.name, 78, y + (c.name.length > 18 ? 2 : 0), c.name.length > 18 ? 24 : 28);
-      text(fit(listing(c), 26, 285), 324, y + 1, 26, "#cfe0ff");
+      text(pad(c.n), 28, y - 1, 26, "#7dff8a"); text(c.name, 78, y + (c.name.length > 18 ? 0 : -1), c.name.length > 18 ? 24 : 26);
+      text(fit(listing(c), 24, 285), 324, y, 24, "#cfe0ff");
     });
     const promo = getAds().length > 0;
     if (promo) {
