@@ -692,10 +692,9 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     const n = Math.floor(Date.now() / 1000 / GAP) % 4;
     fill(["#b5451f", "#17605a", "#c98a17", "#3a1f52"][n]);
     ["#f3e7cf", "#e9a92b", "#d8572a"].forEach((c, i) => { g.fillStyle = c; g.fillRect(0, 330 + i * 18, W, 18); });
-    if (n === 1 && air?.next) { text("UP NEXT", W / 2, 90, 60, "#ffd34d", "center"); wrap(air.next.title, 44, 560).slice(0, 2).forEach((l, i) => text(l, W / 2, 165 + i * 44, 44, "#fff", "center")); text(fit(air.next.artist, 30, 560), W / 2, 265, 30, "#f3e7cf", "center"); }
-    else if (channel()?.kids && n !== 3) { text("KIDS TV", W / 2, 90, 110, "#ffd34d", "center"); text("More fun is on the way!", W / 2, 215, 36, "#fff", "center"); }
+    if (n % 2 && air?.next) { text("UP NEXT", W / 2, 90, 60, "#ffd34d", "center"); wrap(air.next.title, 44, 560).slice(0, 2).forEach((l, i) => text(l, W / 2, 165 + i * 44, 44, "#fff", "center")); text(fit(air.next.artist, 30, 560), W / 2, 265, 30, "#f3e7cf", "center"); }
+    else if (channel()?.kids) { text("KIDS TV", W / 2, 90, 110, "#ffd34d", "center"); text("More fun is on the way!", W / 2, 215, 36, "#fff", "center"); }
     else if (n === 2) { text("GOT A VIDEO?", W / 2, 110, 72, "#fff", "center"); text("Put it on the air. Submit it today.", W / 2, 200, 32, "#fff", "center"); }
-    else if (n === 3) { text("BE KIND.", W / 2, 90, 80, "#fff", "center"); text("REWIND.", W / 2, 170, 80, "#ffd34d", "center"); }
     else { text("SHATTERED", W / 2, 90, 96, "#fff", "center"); text("YOUR SOUND. YOUR RULES. YOUR STATION.", W / 2, 200, 32, "#f3e7cf", "center"); }
   }
   function drawGuide() {
