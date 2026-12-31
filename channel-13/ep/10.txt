@@ -1,6 +1,6 @@
 title Stay
 night 10
-gap .5
+gap .52
 < intro
 ! jackets on
 # ---------------------------------------------------------------- the whole town
