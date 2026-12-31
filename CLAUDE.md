@@ -51,7 +51,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 
 - A spooky comedy with the characters from `characters/`: six friends get a free old TV station, and at 2:00 AM what is on the air comes out. The owner gave full power for one season of 10 episodes of 10 minutes, made from their ideas. It is its own show, never narrated, with no lost friend.
 - The owner asked for the intro first and approved it: it opens every episode.
-- It airs only on its own channel, 13 (the owner's choice; the test pattern moved to 14), not on KIDS TV. Episodes 1 to 5 ("Free TV Station", "Is It a Sandwich?", "The Ninjas Work for Me", "Thirty-Five Levels", "Three Knocks") are approved and on the air. Send each other finished episode to the owner; it airs only after their yes to that episode.
+- It airs only on its own channel, 13 (the owner's choice; the test pattern moved to 14), not on KIDS TV. Episodes 1 to 6 ("Free TV Station", "Is It a Sandwich?", "The Ninjas Work for Me", "Thirty-Five Levels", "Three Knocks", "Save My Number") are approved and on the air. Send each other finished episode to the owner; it airs only after their yes to that episode.
 
 ## The Man in the Woods
 
