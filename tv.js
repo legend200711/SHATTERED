@@ -39,7 +39,7 @@ export const CHANNELS = [
   { n: 8,  name: "BATTLING THROUGH THE ODDS", kind: "music", pick: LINEUPS.all, series: "Battling Through the Odds", slogan: "Stay legendary!", empty: "The first episode is coming soon!" },
   { n: 9,  name: "MUSIC VIDEOS",    kind: "music", pick: LINEUPS.all, empty: "No videos yet. Submit the first one!" },
   { n: 10, name: "LEGEND & FALLEN ANGEL", kind: "music", pick: LINEUPS.all, series: "Legend & Fallen Angel", slogan: "Legend, no! Legend, YES!", empty: "The next adventure is coming soon!" },
-  { n: 11, name: "THE MAN IN THE WOODS", kind: "music", pick: LINEUPS.all, series: "The Man in the Woods", slogan: "Don't knock back.", empty: "The movie is coming soon." },
+  { n: 11, name: "THE MAN IN THE WOODS", kind: "music", pick: LINEUPS.all, series: "The Man in the Woods", slogan: "Don't knock back.", empty: "The movie is coming soon.", noAds: true },
   { n: 13, name: "TEST PATTERN",    kind: "bars" },
 ];
 
@@ -235,7 +235,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   }
   const live = c => c?.kind === "music" || c?.kind === "bars";      // channels that follow the clock
   function onAir(c = channel()) {
-    const air = live(c) ? scheduleAt(lineup(c), dayClock(), c.n * 97, getAds()) : null;
+    const air = live(c) ? scheduleAt(lineup(c), dayClock(), c.n * 97, c.noAds ? [] : getAds()) : null;
     // A commercial that won't play here leaves a longer station break, so the shows stay on time
     return air?.ad && bad.has(air.track.id) ? air.next ? { bumper: true, next: air.next } : null : air;
   }
