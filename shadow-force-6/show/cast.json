@@ -141,5 +141,14 @@
 "NAOMI",
 "ELI"
 ]
+},
+"JANITOR": {
+"mix": {
+"am_michael": 0.5,
+"bm_daniel": 0.5
+},
+"pitch": 0.86,
+"pace": 0.62,
+"fx": "cold"
 }
 }

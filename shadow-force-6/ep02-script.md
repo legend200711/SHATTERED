@@ -1,7 +1,7 @@
 # SHADOW FORCE 6
 ## Episode 2: "The Night Before Halloween"
 
-*Script, first draft, for the owner's approval. About 30 minutes. Safe for kids: nobody gets hurt, and everyone under the spell is set free.*
+*Script, approved by the owner on December 31, 2026. About 30 minutes. Safe for kids: nobody gets hurt, and everyone under the spell is set free.*
 
 ### New in this episode
 
