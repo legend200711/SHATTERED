@@ -9,7 +9,8 @@ CAST={'CHRIS':({'am_liam':.55,'am_eric':.45},1.13,.93,'en-us',''),'MARIA':({'af_
 'SHADOW':({'am_michael':.5,'bm_daniel':.5},.94,.88,'en-us','cave'),'SALEM':({'bf_emma':.75,'bf_alice':.25},.95,.88,'en-gb',''),
 'ZOMBIE':({'am_santa':.5,'am_echo':.5},.84,.8,'en-us','rough'),'NINJA':({'am_adam':.5,'am_echo':.5},1.02,1.0,'en-us','rough'),
 'DRAGON':({'bm_george':.5,'am_fenrir':.5},.84,.88,'en-us','beast'),'DRAGONET':({'bm_george':.5,'am_fenrir':.5},1.38,.95,'en-us',''),
-'VENDOR':({'am_fenrir':.6,'am_santa':.4},1.05,1.05,'en-us',''),'NARRATOR':({'am_michael':.5,'bm_daniel':.5},.96,1.02,'en-us','')}
+'VENDOR':({'am_fenrir':.6,'am_santa':.4},1.05,1.05,'en-us',''),'TIGER':({'am_puck':.45,'am_onyx':.55},1.0,1.08,'en-us','rough'),'CUB':({'am_puck':.6,'af_kore':.4},1.24,.9,'en-us',''),'GIRL':({'af_river':.7,'af_alloy':.3},1.04,.98,'en-us',''),
+'NARRATOR':({'am_michael':.5,'bm_daniel':.5},.96,1.02,'en-us','')}
 def words(x):
     x=re.sub(r'\b([A-Z]{2,})\b',lambda m:m[1] if m[1]=='I' else m[1].lower(),x)
     return x.replace('Taaaaacooooos','Tah coes').replace('cooooos','coes').strip('.') if 'Taaa' in x else x.lstrip('.')

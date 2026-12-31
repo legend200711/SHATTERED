@@ -131,6 +131,15 @@ def seg(m,a,b):
             if s<b-1:
                 for q in ch:put(mus,note('str',q,min(3.3,b-s)),s,.35+.03*i)
         theme('flute',a+1.6,.4,[8,10,12,14],.3,0,b)
+    elif m=='spirit':
+        for i in range(int(d/3.2)+1):
+            s=a+i*3.2;ro,ch=CH[['Am','F','C','G'][i%4]]
+            for j,q in enumerate((ch[0],ch[1],ch[2],ch[0]+12,ch[2],ch[1],ch[2],ch[1])):
+                if s+j*.4<b-.3:put(mus,note('koto',q+12,.8),s+j*.4,.32,.4*(-1)**j)
+            if s<b-1:
+                for q in ch:put(mus,note('choir',q,min(3.3,b-s)),s,.42);put(mus,note('str',q+12,min(3.3,b-s)),s,.25)
+                put(mus,note('bass',ro if ro<46 else ro-12,min(3.1,b-s)),s,.4)
+        theme('flute',a+3.2,.4,[4,6,16,18,20,22],.34,0,b)
     elif m=='storm':
         bt=.4;rock(a,b-1.2,bt,['F','G','Am','C'],.78,'chorus');theme('brass',a,bt,[16,18,20,34],.5,0,b-1);theme('choir',a,bt,[16,18,20,34],.6,0,b-1)
     elif m=='light':
@@ -190,6 +199,9 @@ S={'hit':lambda q:(E(q,bang(.16,300,5000,28),1.0),E(q,np.tanh(kick*1.5),.6),E(q,
 'shine':lambda q:[E(q+i*.05,tone(F(m),1,4),.13) for i,m in enumerate((84,88,91,96))],'star':lambda q:E(q,swoosh(.35,3500,9000)*(1+np.sin(2*np.pi*40*tt(.35))),.3),'roar':lambda q:(E(q,voicey(95,60,2.4,34),.62),E(q,bang(2.4,60,700,1.2),.5)),
 'beam':lambda q:(E(q,nz(2.2,100,1800)*env(2.2,.05,.7)*(1+.4*np.sin(2*np.pi*30*tt(2.2))),.42),E(q,sweep(180,90,2.2),.16)),'gulp':lambda q:(E(q,sweep(420,120,.18),.5),E(q+.2,sweep(200,90,.16),.5)),'burp':lambda q:E(q,voicey(85,60,1.1,24),.75),
 'ding':lambda q:[E(q,tone(F(m),1,5),.2) for m in(84,91)],'thump':lambda q:E(q,taiko,.9),'bigboom':lambda q:(E(q,bang(3,30,300,1.6)*3,.6),E(q,crash,.8),E(q,taiko,1)),'cheer':lambda q:E(q,sum(nz(3,a,a*1.8)*(1+.4*np.sin(2*np.pi*(3+i)*tt(3)+i)) for i,a in enumerate((500,900,1500)))*env(3,.4,1.4),.3),
+'howl':lambda q:[E(q+.0*i,filt(np.sin(2*np.pi*np.cumsum(np.interp(tt(2.4),[0,.5,1.5,2.4],[300*r,520*r,500*r,380*r])+4*np.sin(2*np.pi*5*tt(2.4)))/SR)+.35*np.sin(4*np.pi*np.cumsum(np.interp(tt(2.4),[0,.5,1.5,2.4],[300*r,520*r,500*r,380*r]))/SR),2200)*env(2.4,.25,.8),g) for i,(r,g) in enumerate(((1,.3),(1.005,.18)))],
+'meow':lambda q:E(q,filt(sum(np.sin(h*2*np.pi*np.cumsum(np.interp(tt(.7),[0,.15,.4,.7],[520,820,760,480]))/SR)/h for h in range(1,7))*env(.7,.05,.25),[500,3600],'band'),.5),'purr':lambda q:E(q,bang(1.6,60,420,.4)*(.5+.5*np.sign(np.sin(2*np.pi*24*tt(1.6))))*env(1.6,.2,.5),.9),
+'slash':lambda q:(E(q,swoosh(.2,2500,11000),.6,rng.uniform(-.3,.3)),E(q+.05,tone(2900,.5,9)+tone(4350,.5,11)*.6,.07)),'clang':lambda q:(E(q,sum(tone(f,.8,6+i)/(i+1) for i,f in enumerate((1480,2210,3170,4630))),.24),E(q,bang(.08,2000,9000,50),.6)),'cart':lambda q:E(q,nz(1.6,900,3800)*env(1.6,.2,.4)*(.5+.5*np.sin(2*np.pi*13*tt(1.6))),.2),'crack':lambda q:E(q,bang(.12,1500,8000,40),.6),
 'gong':lambda q:E(q,sum(tone(f,3.5,1.1+i*.3)/(i+1) for i,f in enumerate((98,147,211,262,340,455))),.5)}
 for e in st['fx']:
     if e['n'] not in S:raise SystemExit('no sound '+e['n'])

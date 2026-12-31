@@ -32,13 +32,13 @@ const brawl=(n,u,t,hits,o={})=>{const gy=o.gy||640,s=o.s||.95,C=n==='CHRIS'?'#ff
  hits.forEach((h,i)=>{const[T,x,d,mv]=h,far=FARM[mv],X=x-d*(far?300:mv==='fly'?96:84),fl=d<0,pre=i?hits[i-1]:null;const S=mv==='flame'||mv==='zap'?'thrust':mv==='fly'?'fly':mv;
   if(mv==='fly')K.push([T-.42,'land',X-d*190,0,0,fl],[T-.2,'jump',X-d*90,95,0,fl],[T,S,X,80,0,fl],[T+.28,'land',X+d*24,0,0,fl]);
   else if(mv==='spin')K.push([T-.45,'land',X-d*140,0,0,fl],[T-.22,'tuck',X-d*60,120,-P*d*0+(-P),fl],[T-.04,'tuck',X-d*16,40,-P*2,fl],[T,'kick',X,0,0,fl],[T+.22,'kick',X,0,0,fl]);
-  else K.push([T-.24,far?'power':'wind',X-d*(far?0:26),0,0,fl],[T-(far?.12:0),S,X,mv==='upper'?46:0,0,fl],[T+.2,S,X,mv==='upper'?60:0,0,fl])});
+  else K.push([T-.24,far?'power':mv==='cut'?'over':'wind',X-d*(far?0:26),0,0,fl],[T-(far?.12:0),S,X,mv==='upper'?46:0,0,fl],[T+.2,S,X,mv==='upper'?60:0,0,fl])});
  K.push([hits[hits.length-1][0]+.6,'guard',K[K.length-1][2],0,0,hits[hits.length-1][2]<0]);K.sort((a,b)=>a[0]-b[0]);
  // between hits: run if far, or blink away with teleport
  let v=0;const q=tr(u,K);if(o.tp)for(let i=0;i<hits.length;i++){const T=hits[i][0]-(hits[i][3]==='fly'||hits[i][3]==='spin'?.5:.32);if(u>T-.16&&u<T+.12)v=1-abs((u-T+.02)/.15);}
  const rn=!o.tp&&K.findIndex(a=>a[0]>u);let p=q.p;if(rn>0&&rn<K.length&&abs(K[rn][2]-K[rn-1][2])>150&&!q.y)p=run(u*17);
  hits.forEach((h,i)=>foe(h[4]||'ZOMBIE',i+(o.seed||0),u,h[0],h[1],h[2],gy+((i%2)*10-5),s*(.92+R(i+9)*.12),t,o));
- tele(q.x,gy,s,cl(v),C,k=>{M.g.save();if(k[0]<1){M.g.translate(q.x,gy);M.g.scale(...k);M.g.translate(-q.x,-gy)}fig(n,q.x,gy,s,{p,y:q.y/s,rot:q.rot,flip:q.flip,t,e:{angry:1,grit:sin(t*2)>0},fx:o.nofx?0:n==='CHRIS'?(x,y)=>flame(x,y,.42,t):(x,y)=>zap(x,y,.42,t)});M.g.restore()});
+ tele(q.x,gy,s,cl(v),C,k=>{M.g.save();if(k[0]<1){M.g.translate(q.x,gy);M.g.scale(...k);M.g.translate(-q.x,-gy)}fig(n,q.x,gy,s,{p,y:q.y/s,rot:q.rot,flip:q.flip,t,e:{angry:1,grit:sin(t*2)>0},fx:o.fx?o.fx:o.nofx?0:n==='CHRIS'?(x,y)=>flame(x,y,.42,t):(x,y)=>zap(x,y,.42,t)});M.g.restore()});
  hits.forEach((h,i)=>{const w=u-h[0],x=h[1]+h[2]*6,y=gy-150*s,X=h[1]-h[2]*230;if(h[3]==='flame'&&w>-.12&&w<.12)beam(X,gy-178*s,x,gy-160*s,52,['#ff4a12','#ff9a1f','#fff0a0'],t);if(h[3]==='zap'&&w>-.1&&w<.16)for(let j=0;j<3;j++)bolt(X,gy-178*s,x,gy-150*s,4,floor(t*12)*3+j*31);burst(x,y,w,h[3]==='zap'||n==='MARIA'?'#8fe8ff':'#ffb52e',.95);if(i%2===0||o.words)word(WORDS[(i*3+(o.seed||0))%8],x+h[2]*20,y-110,w,n==='MARIA'?'#9beaff':'#ffe23d',62,h[2]*-.1)});return q};
 const shakeOf=(u,hits,a=16)=>{let s=0;for(const h of hits){const v=u-h[0];if(v>=0&&v<.2)s=a*(1-v/.2)}return s};
 const hitFx=hits=>hits.map(h=>`${h[3]==='zap'?'zap':h[3]==='flame'?'fire':'hit'}@${h[0].toFixed(2)} whoosh@${(h[0]-.25).toFixed(2)} poof@${(h[0]+.55).toFixed(2)}`).join(' ');
