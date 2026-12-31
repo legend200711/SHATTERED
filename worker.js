@@ -384,7 +384,7 @@ async function handleAlerts(request, env, origin) {
 /**
  * One JSON file in R2: { messages: [{ id, uid, name, station, show, text, at }] }, oldest first.
  * A message is gone 5 days after it was written: it is never sent out after that, and
- * the hourly cron (wrangler.jsonc) erases it from storage. Children use this site, so
+ * it is erased from storage the next time anyone opens the site (sweepChat). Children use this site, so
  * messages can't hold links, email addresses or phone numbers.
  */
 const CHAT_KEY = "admin/chat.json";
@@ -453,7 +453,7 @@ async function handleChat(request, env, origin, method, id) {
   }
 }
 
-/** Hourly: erase what is older than 5 days, even when nobody opens the chat. */
+/** Erase what is older than 5 days. Runs whenever someone opens the site, not only the chat. */
 async function sweepChat(env) {
   if ((await readChat(env)).expired) await updateChat(env, list => list);
 }
@@ -949,7 +949,10 @@ export default {
       return handleVideo(request, env, origin, video[1], url, ctx);
     }
 
-    if (path === "/api/station" && method === "GET") return handleStation(env, origin);
+    if (path === "/api/station" && method === "GET") {
+      ctx.waitUntil(sweepChat(env).catch(err => console.error("Chat sweep error:", err)));
+      return handleStation(env, origin);
+    }
     if (path === "/api/admin/me" && method === "GET") return handleAdmin(request, env, origin, "me");
     if (path === "/api/admin/alerts" && method === "POST") return handleAlerts(request, env, origin);
     if (path === "/api/admin/action" && method === "POST") return handleAdmin(request, env, origin, "action");
@@ -979,9 +982,5 @@ export default {
 
     // Static assets (Cloudflare Pages / Worker Assets)
     return handleSite(request, url);
-  },
-
-  async scheduled(event, env, ctx) {
-    ctx.waitUntil(sweepChat(env));
   },
 };

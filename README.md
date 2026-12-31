@@ -36,7 +36,7 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 - FULL SCREEN, under the set, fills the display with the whole TV or, with PICTURE ONLY, just the picture. On iPhones, which don't allow real full screen for a page, it fills the browser window.
 - `tv.js` / `tv.css` hold the TV, `retro.css` the site-wide theme. Channels are defined at the top of `tv.js`.
 - `programs.js` lists the shows the station made itself; the files are in R2 under `video/programs/`, stored through `PUT /api/program/:name` with a one-time ticket. A show with `needsApproval: true` stays hidden until the administrator presses Release in Station control.
-- `chat.js` / `chat.css` hold the Chat page: everyone can read it, members can write, and each message is erased 5 days after it was written. The messages are in `admin/chat.json` in R2, kept by `/api/chat` in `worker.js`; an hourly cron does the erasing. No links, email addresses or phone numbers. The administrator can delete any message and block its writer.
+- `chat.js` / `chat.css` hold the Chat page: everyone can read it, members can write, and each message is erased 5 days after it was written. The messages are in `admin/chat.json` in R2, kept by `/api/chat` in `worker.js`; old ones are erased from storage whenever someone opens the site. No links, email addresses or phone numbers. The administrator can delete any message and block its writer.
 - `boombox.js` / `boombox.css` hold the boombox page: cassettes, 8-tracks and the radio stations. Only one machine plays at a time (`machineState` in `app.js`).
 - The site is served from both the repository root and `public/`; keep the two copies identical.
 
