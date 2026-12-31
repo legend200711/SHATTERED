@@ -273,10 +273,53 @@ def rattle(): return seq(*[(i*.07,click(900+200*(i%3),.04),.7) for i in range(9)
 def cutblack(): return seq((0,thud(40,1),1.6),(0,click(600,.1),.8))
 @D
 def logohit(): return seq((0,thud(45,1),1.6),(0,DR['c'],1),(0,wh(.5,3000,300),.5))
+@D
+def roar(): t=T(2.6); y=voicey(2.6,[70,118,96,52],[(260,1),(700,.8),(1500,.35)],.8,11); return seq((0,y*1.5,1.3),(0,flt(nz(t),700)*np.sin(np.pi*t/2.6)**.6*(.6+.4*np.sin(t*70)),1),(.1,wh(2.3,400,2600),.6),(.05,sweep(2.2,90,42)*np.sin(np.pi*T(2.2)/2.2),.6))
+@D
+def wings(): return seq(*[(i*.52,flt(wh(.46,260,900,.6),1300),1.6) for i in range(4)],*[(i*.52,thud(46,.3),.7) for i in range(4)])
+@D
+def flap(): return seq((0,flt(wh(.5,220,1000,.6),1400),1.8),(.02,thud(44,.35),.9))
+@D
+def bellbong(): t=T(5); return sum(np.sin(2*np.pi*f*t*(1+.0008*np.sin(t*9)))*g*np.exp(-t/d) for f,g,d in((110,.6,2.6),(220,.5,2.1),(262,.4,1.7),(330,.3,1.3),(440,.24,1),(660,.16,.6),(987,.1,.35)))*np.minimum(1,t/.004)*.9+np.pad(thud(58,.6),(0,len(t)-int(.6*SR)))*1.2
+@D
+def wallbzz(): t=T(.75); return band(np.sign(np.sin(2*np.pi*82*t))*.6+np.sign(np.sin(2*np.pi*87*t))*.5+nz(t)*.35,70,1500)*np.minimum(1,np.minimum(t,.75-t)/.03)*.7
+@D
+def elevator(): t=T(6); return band(nz(t),60,420)*np.minimum(1,np.minimum(t/.5,(6-t)/.8))*1.1*(.8+.2*np.sin(t*11))+creak(6,70)[:len(t)]*.5
+@D
+def zap(): t=T(.5); return band(np.sign(np.sin(2*np.pi*np.cumsum(120+900*rng.random(len(t)//441+1).repeat(441)[:len(t)])/SR))+nz(t),600,9000)*np.exp(-t/.13)*.7+np.pad(click(3000,.05),(0,len(t)-int(.05*SR)))*.8
+@D
+def lightning(): return seq((0,S['zap'],1.3),(.05,S['zap'],1),(.02,flt(nz(T(1.6)),800)*np.exp(-T(1.6)/.4),1.8),(0,thud(48,.9),1.4))
+@D
+def splash(): return seq((0,band(nz(T(1.1)),500,6500)*np.exp(-T(1.1)/.22),1.3),(.04,flt(nz(T(.5)),400)*np.exp(-T(.5)/.1),1.6),*[(.2+rng.uniform(0,.9),sweep(.06,rng.uniform(500,900),rng.uniform(1100,1900)),.16) for _ in range(12)])
+@D
+def drips(): return seq(*[(rng.uniform(0,2.4),sweep(.06,rng.uniform(600,1000),rng.uniform(1200,2200)),.2) for _ in range(14)])
+@D
+def frostbreath(): t=T(3); return band(nz(t),1500,11000)*np.minimum(1,np.minimum(t/.3,(3-t)/.5))*.55+wh(3,300,1600,.3)*.9+seq(*[(rng.uniform(0,2.4),bell(k,.5,.3),.22) for k in ['E7','B6','G6','D7','F#6']*4])[:len(t)]
+@D
+def flutter(): return seq(*[(i*.11+rng.uniform(0,.04),band(nz(T(.09)),1500,7000)*np.exp(-T(.09)/.03),.45) for i in range(26)])
+@D
+def alarm(): return seq(*[(i*.055,bell('B6' if i%2 else 'E7',.12,.5),.8) for i in range(26)])
+@D
+def radio(): return band(seq(*[(i*.17,note('vib',m(k),.3,.7),.6) for i,k in enumerate(['E5','G5','A5','B5','A5','G5','E5','D5','E5','E5','G5','B5','D6','B5','A5','G5'])]),500,3200)*1.6
+@D
+def comet(): return seq((0,wh(1.7,300,7500,.7),1.2),(0,sweep(1.7,160,1700,2)*np.linspace(0,1,int(1.7*SR))**1.6,.28),(.2,shimmer(1.3),.7),(1.6,thud(50,.9),1.8),(1.6,chord('vib',['E5','B5','E6','G6'],1.8,.9,.03),.9),(1.6,DR['c'],.7))
+@D
+def cometquiet(): return seq((0,wh(1.8,900,240,.6),.5),(.4,note('choir',m('E3'),2.2,.7),.5),(1.2,chord('vib',['E4','G4','B4','D5'],1.8,.6,.05),.6))
+@D
+def ribbonwhip(): return seq((0,wh(.7,900,7000,.6),1.1),(.1,shimmer(.8),.5))
+@D
+def firewheel(): t=T(3); return flt(nz(t),1500)*(.55+.45*np.sin(2*np.pi*4.4*t))*np.minimum(1,np.minimum(t/.2,(3-t)/.4))*1.3
+@D
+def icecrack(): return seq(*[(rng.uniform(0,.8),click(rng.uniform(2500,7000),.04),.9) for _ in range(16)],(0,band(nz(T(.5)),2000,9000)*np.exp(-T(.5)/.1),.8))
+@D
+def sleephum(): return seq(*[(t*1.1,voicey(.95,[f,f*1.01,f*.99],[(300,1),(650,.25)],.05,5),.9) for t,f in((0,164.8),(.8,196),(1.2,247),(2,220),(2.8,196),(3.2,164.8))])
+@D
+def candleout(): return seq((0,band(nz(T(.4)),700,3500)*np.exp(-T(.4)/.09),.6),(.05,sweep(.3,700,260)*np.exp(-T(.3)/.1),.12))
 def room(k,n):                                              # what a place sounds like when nobody talks
     t=np.arange(n)/SR; w=np.random.default_rng(5).normal(size=(n,2)); f=lambda a,b:np.stack([band(w[:,i],a,b) for i in(0,1)],1)
-    if k in('square','street','alley','school','woods','front','stream','town'): return f(120,700)*.045*(1+.5*np.sin(t*.5))[:,None]
+    if k in('square','street','alley','school','woods','front','stream','town','roof','pstreet','sky'): return f(120,700)*.045*(1+.5*np.sin(t*.5))[:,None]
     if k=='cabin': return f(60,320)*.03+f(900,5000)*.016*(np.random.default_rng(4).random(n)[:,None]>.9993)*6
+    if k in('mill','milltop'): return f(200,3000)*.05+f(60,240)*.05
     if k=='trans': return f(60,200)*.0
     return f(60,320)*.04
 def steps(d,run=0,v=.13):

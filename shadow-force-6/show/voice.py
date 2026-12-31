@@ -20,6 +20,8 @@ def fx(a,k):
     if k=='hollow':                                          # like wind in a bottle: a low voice, one under it, and breath
         low=world(a,lambda f,s,p:(f*.75,s,p)); br=world(a,lambda f,s,p:(f*0,s,np.ones_like(p))); n=min(map(len,(a,low,br))); y=a[:n]*.9+low[:n]*.38+level(bnd(br,900,8000),.05)[:n]; y=y+.35*bnd(y,1800,4500); return level(echo(y,[(.024,.22),(.19,.13),(.37,.09)]),.12)
     if k=='cold': b=world(a,lambda f,s,p:(f*(1-.12*np.linspace(0,1,len(f)))*(1+.03*np.sin(np.arange(len(f))*.12)),s,np.clip(p*1.4+.1,0,1))); return level(echo(b,[(.06,.3),(.17,.2)]),.085)
+    if k=='lan': return level(echo(np.tanh(bnd(a,420,3400)*4)*.3,[(.012,.3)]),.1)   # out of a Pocket Lantern
+    if k=='twin': o=np.zeros(len(a)+int(.2*SR)); o[:len(a)]+=a; o[int(.2*SR):]+=level(np.tanh(bnd(a,420,3400)*4)*.3,.09); return o   # the real one, and the lantern a little late
     if k=='far': return level(echo(bnd(a,200,3600),[(.16,.35),(.33,.2)]),.08)
     return a
 class Voices:

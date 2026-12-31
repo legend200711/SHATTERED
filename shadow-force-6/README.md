@@ -17,3 +17,5 @@ flat shapes. The people themselves are this show's own; nobody from Channel 13 a
 
 Work in a copy outside the repository. `EP=01 OUT=folder` goes in front of every command; the voice model (`kokoro.onnx`, `voices.npz`) is not in here.
 The pilot is approved and on the air on channel 15.
+
+Episode 2, "The Night Before Halloween": script in `ep02-script.md`, stage directions in `show/ep/02.txt`, its places, people and dragon in `show/sets/70ep02.js` and `75ep02b.js`. Made, but not on the air: it waits for the owner's yes to the finished episode.

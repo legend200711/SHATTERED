@@ -223,7 +223,33 @@ def endsting(d):
     s=Song(d,60); s.n('pad',0,['E2','B2'],d,.6); s.n('choir',2.4,['E3','F3','B3'],d-2,.5); s.line('harp',0,[(1,'B4',2),(2.5,'C5',2),(4,'B4',2),(6,'G5',2),(7.5,'F#5',2),(9,'F5',3)],.45); s.n('str',6,['B4','C5'],6,.5); s.n('taiko',9.2,'E1',1,1); s.n('brass',9.2,['E2','A#2','E3'],2.4,.7); return s
 def tag(d):
     s=Song(d,132); power(s,0,m('E2'),3,.9); s.n('taiko',0,'E2',1,1); s.put(0,DR['c']); s.line('str',0,CALL,.7,0,12); s.n('str',2.75,'E6',4,.6); s.n('choir',2.75,['E3','B3','E4','G4'],5,.6); s.n('taiko',2.75,'E2',1,1); power(s,2.75,m('E2'),5,.8); s.put(2.75,DR['c']); return s
-MOODS={k.strip('_'):v for k,v in dict(theme=theme,force=force,fight=fight,giant=giant,chase=chase,dread=dread,mystery=mystery,town=town,school=school,slice=slice_,lonely=lonely,promise=promise,onyx=onyx,cabin=cabin,old=old,wonder=wonder,comic=comic,hope=hope,rise=rise,dawn=dawn,endsting=endsting,tag=tag).items()}
+def training(d):                                            # the song from the opening, played by somebody who is still learning it
+    def f(s,t,b,r,ch):
+        r0=np.random.default_rng(b); L=[(q+float(r0.uniform(-.05,.07)),(k if r0.random()>.13 else 'F4'),l*.8) for q,k,l in TUNE[b%4]]
+        s.line('harp' if b%8<4 else 'uku',t,L,.75); s.line('vib',t,[(q,k,l) for q,k,l in L[::2]],.3,.2,12)
+        for q in(0,1.02,2,2.96): s.n('bass',t+q,r+12+(7 if q>.5 and q<1.5 else 0),.3,.6)
+        for q in(.5,1.53,2.5,3.5): s.n('uku',t+q,ch,.25,.5,.2)
+        s.drum(t,{'k':'7.......7.......','s':'....5.......5..4' if b%4<3 else '....5...5.5.5555','r':'4.4.4.4.4.4.4.4.'},.6)
+    return loop(d,116,PC,f)
+def descent(d):
+    def f(s,t,b,r,ch):
+        s.n('str',t,ch,3.9,.3); s.n('choir',t,ch,3.9,.16+.03*min(b,4))
+        for q in range(8): s.n('harp',t+q/2,m(ch[q%3])+12*(q//3%2),.5,.34,.3*(-1)**q)
+        s.n('bass',t,r+12-min(b,4)*0,3.6,.4)
+    return loop(d,96,['Em','D','C','B'],f,.3)
+def beat(d):                                                 # what the lights in the hallway dance to
+    def f(s,t,b,r,ch):
+        s.drum(t,{'k':'9...9...9...9...','s':'....8.......8...','h':'5.5.7.5.5.5.7.55'},.9); s.line('chip',t,TUNE[b%4],.4)
+        for q in range(8): s.n('bass',t+q/2,r+12+(12 if q%2 else 0),.3,.7)
+    return loop(d,126,PC,f)
+def sneak(d):
+    def f(s,t,b,r,ch):
+        for q,x in((0,0),(1,3),(2,5),(3,6)): s.n('bass',t+q,r+12+x,.2,.6)
+        for q in(.5,1.5,2.5): s.n('mute',t+q,r+24+(7 if q>1 else 3),.2,.5,.3)
+        s.drum(t,{'h':'3...3...3...3.3.'},.5)
+        if b%2: s.line('vib',t,[(0,'E5',.3),(.75,'F5',.3),(1.5,'E5',.3),(2.25,'B4',.9)],.3,.2)
+    return loop(d,108,['Em','Em','C','B'],f)
+MOODS={k.strip('_'):v for k,v in dict(beat=beat,sneak=sneak,training=training,descent=descent,theme=theme,force=force,fight=fight,giant=giant,chase=chase,dread=dread,mystery=mystery,town=town,school=school,slice=slice_,lonely=lonely,promise=promise,onyx=onyx,cabin=cabin,old=old,wonder=wonder,comic=comic,hope=hope,rise=rise,dawn=dawn,endsting=endsting,tag=tag).items()}
 # what they sing: (beat, how long, notes, word); v = verse voices, a = everybody, r = the answer
 W=lambda at,who,*q:[(at*4+b,d,n.split(),w,who) for b,d,n,w in q]
 SONG=W(4,'v',(0,.5,'E4','When'),(.5,.5,'E4','the'),(1,1,'G4','lights'),(2,.5,'F#4','go'),(2.5,1,'E4','out'),(3.5,.5,'D4','and'),(4,.5,'E4','the'),(4.5,1,'G4','cold'),(5.5,.5,'A4','comes'),(6,1.75,'B4','near'))+\
