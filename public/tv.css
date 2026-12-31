@@ -62,6 +62,28 @@
 .vcr-buttons button:active,.remote button:active,.tv-knob-row button:active{transform:translateY(1px);filter:brightness(1.35)}
 .tv-status{min-height:22px;margin:16px 4px 0;text-align:center;font-size:14px;color:var(--text);overflow-wrap:anywhere}
 
+/* DVD player and its box sets */
+.dvd{display:grid;grid-template-columns:minmax(120px,1fr) auto auto;gap:10px 14px;align-items:center;margin:10px 3% 0;padding:12px 18px;border-radius:6px;background:linear-gradient(#d9dce0,#8f959c);border:1px solid #000;box-shadow:inset 0 1px #fff,0 14px 24px #0009}
+.dvd-tray{position:relative;display:flex;align-items:center;gap:9px;height:40px;padding:0 46px 0 7px;border-radius:4px;overflow:hidden;background:#14171b;box-shadow:inset 0 4px 8px #000}
+.dvd-tray b{min-width:0;font:19px VT323,monospace;color:#e8edf2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dvd-tray>span{position:absolute;right:8px;bottom:3px;font:15px VT323,monospace;color:#aab3bd}
+.disc{display:block;flex:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#14171b 0 11%,#f4f7fa 12% 20%,transparent 21%),conic-gradient(#cfd8e0,#9fe3ff,#e4c8ff,#fff,#ffd9c2,#b9ffd9,#cfd8e0,#9fb4ff,#cfd8e0)}
+.disc[hidden]{display:none}
+.dvd-tray .disc.in{animation:disc-in .7s ease-out}
+@keyframes disc-in{from{transform:translateX(90px) rotate(240deg);opacity:.2}}
+.dvd .vcr-display{color:#8fd4ff;background:#020a14;text-shadow:0 0 9px #58b8ffaa;min-width:112px}
+.dvd-eps{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}.dvd-eps[hidden]{display:none}
+.dvd-eps button{min-width:38px;height:36px;border:1px solid #333a42;border-radius:6px;background:#23282e;color:#fff;font:21px/1 VT323,monospace}
+.dvd-eps button[aria-current]{background:#ffd34d;color:#1c120b}
+.dvd-case{flex:0 0 300px;display:flex;gap:12px;align-items:center;padding:12px;border-radius:6px;border:1px solid #000;border-left:12px solid var(--c);background:linear-gradient(#2c323a,#12151a);box-shadow:inset 0 1px #ffffff2e,0 5px 9px #000a;--c:#d8572a}
+.dvd-case.c1{--c:#2b8a80}.dvd-case.c2{--c:#e9a92b}.dvd-case.c3{--c:#6b4bd8}.dvd-case.c4{--c:#c43a5e}
+.dvd-case .disc{width:74px;height:74px}.dvd-case.in>.disc{opacity:.2}
+.dvd-case>div{min-width:0;flex:1}
+.dvd-case h3{margin:0;font:23px/1.05 VT323,monospace;color:#fff}
+.dvd-case p{margin:4px 0;font-size:12px;color:#cdd5de}
+.dvd-go{min-height:36px;margin:5px 6px 0 0;padding:6px 11px;border:1px solid #000;border-radius:6px;background:#ffd34d;color:#1c120b;font-size:13px;font-weight:800}
+.dvd-go.more{background:#39424d;color:#fff}
+
 /* Remote */
 .remote{display:flex;flex-direction:column;gap:14px;padding:18px 14px;border-radius:20px;background:linear-gradient(100deg,#2b2724,#171412);border:1px solid #000;box-shadow:inset 0 1px #ffffff2e,0 16px 30px #000a}
 .remote button{min-height:42px;border:1px solid #000;border-radius:8px;background:linear-gradient(#5a5048,#332c27);color:#f7ead0;font-size:16px;font-weight:700}
@@ -103,12 +125,13 @@
   .tv-grille{display:none}.tv-plate{font-size:18px}.tv-plate small{font-size:11px}
   .tv-power{padding:6px 9px;font-size:10px}
   .vcr{grid-template-columns:1fr auto;gap:10px;padding:11px;margin:0 2%}
+  .dvd{grid-template-columns:1fr auto;gap:10px;padding:11px;margin:10px 2% 0}.dvd-case{flex-basis:270px}.dvd-eps button{min-width:44px;height:44px}.dvd-go{min-height:44px}
   .vcr-buttons{grid-column:1/-1}.vcr-buttons button{flex:1;min-width:0;height:44px}
   .remote{grid-template-columns:1fr 1fr;gap:12px}
   .remote-top{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}.remote .r-power{grid-column:auto}
   .remote-rock button{min-height:56px}
 }
-@media(prefers-reduced-motion:reduce){.vcr-display.blink,.vcr-tape.in{animation:none}.tape:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.vcr-display.blink,.vcr-tape.in,.dvd-tray .disc.in{animation:none}.tape:hover{transform:none}}
 .kids{display:inline-block;padding:3px 7px 2px;border-radius:4px;background:#ffd34d;color:#2a1b11;font:16px/1 VT323,monospace;letter-spacing:.04em;vertical-align:middle;white-space:nowrap}
 .tape em.kids{right:7px;bottom:7px;padding:2px 4px 1px;font-size:14px;letter-spacing:0;color:#2a1b11}
 .tape:has(em.kids) .tape-window{margin-left:10px}

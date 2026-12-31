@@ -80,7 +80,7 @@ import {
 } from "./storage-service.js";
 import { createBoombox } from "./boombox.js";
 import { PROGRAMS, ADS, isReleased } from "./programs.js";
-import { createTV, isVideo, probeDuration, probeVideo } from "./tv.js";
+import { createTV, discKey, isVideo, probeDuration, probeVideo } from "./tv.js";
 import { adminView, adminUploads } from "./admin.js";
 
 "use strict";
@@ -750,7 +750,7 @@ function shelves(videos){
   for(const t of videos)if(t.series){ const k=t.season?`${t.series}: Season ${t.season}`:`${t.series}: The Movie`; seasons.set(k,[...(seasons.get(k)||[]),t]); }
   if(!seasons.size)return tapeGrid(rest);
   const shows=[...seasons].sort(([a],[b])=>a.localeCompare(b,undefined,{numeric:true}));
-  return shows.map(([name,list])=>`<div class="section-head"><h2>${esc(name)}${list[0].kids?` <span class="kids">KIDS SHOW</span>`:list[0].adult?` <span class="kids adult">FOR ADULTS</span>`:""}</h2></div>${tapeGrid(list.sort((a,b)=>a.episode-b.episode))}`).join("")
+  return shows.map(([name,list])=>`<div class="section-head"><h2>${esc(name)}${list[0].kids?` <span class="kids">KIDS SHOW</span>`:list[0].adult?` <span class="kids adult">FOR ADULTS</span>`:""}</h2><button class="btn outline btn-sm" data-play-disc="${esc(discKey(list[0]))}">▶ ${list[0].season?"Play the whole season":"Play the movie"} on DVD</button></div>${tapeGrid(list.sort((a,b)=>a.episode-b.episode))}`).join("")
     +(rest.length?`<div class="section-head"><h2>More videos</h2></div>${tapeGrid(rest)}`:"");
 }
 function musicView(){
@@ -1351,7 +1351,7 @@ function showPlayerState(st){
   $("#playerTitle").textContent=st.title;
   $("#playerArtist").textContent=st.artist;
   $("#togglePlay").textContent=st.playing?"Ⅱ":"▶";
-  $("#seek").disabled=st.mode!=="vcr";   // live channels cannot be scrubbed
+  $("#seek").disabled=st.mode==="tv";   // live channels cannot be scrubbed
 }
 function showProgress(at,length){
   $("#currentTime").textContent=time(at);
@@ -1361,7 +1361,7 @@ function showProgress(at,length){
 function initTV(){
   tv=createTV({
     root:$("#tvRoom"), audio:$("#audio"), srcOf:trackSrc, toast, onState:st=>machineState("tv",st), onProgress:(a,l)=>{if(active==="tv")showProgress(a,l);},
-    getTracks:()=>tracks, getAds:()=>ADS.filter(a=>!station.removed.includes(a.id)), getLyrics:()=>lyrics, getPosts:()=>posts, getCollabs:()=>collabs,
+    getTracks:()=>tracks, getAds:()=>ADS.filter(a=>!station.removed.includes(a.id)), getSeasonSize:key=>PROGRAMS.filter(p=>discKey(p)===key&&!station.removed.includes(p.id)).length, getLyrics:()=>lyrics, getPosts:()=>posts, getCollabs:()=>collabs,
   });
   boom=createBoombox({
     root:$("#boomRoom"), audio:$("#boomAudio"), srcOf:trackSrc, toast, getTracks:()=>tracks,
@@ -1384,6 +1384,7 @@ document.addEventListener("click",async e=>{
     try{ await runAdmin(ad.dataset.admin,ad.dataset.id,ad.dataset.name); }finally{ ad.disabled=false; }
     return;
   }
+  const box=e.target.closest("[data-play-disc]");if(box){setPage("home");tv.insertDisc(box.dataset.playDisc);return;}
   const play=e.target.closest("[data-play]");if(play){playTrack(play.dataset.play,play);return;}
 
   // ── Track owner ⋮ menu toggle ──────────────────────────────────────────────

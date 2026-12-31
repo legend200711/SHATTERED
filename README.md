@@ -30,6 +30,7 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 - Visitors see only the TV and the VHS library. Members can submit songs and videos, and nothing airs until the administrator approves it (enforced by the list in `admin/station.json` in R2).
 - The administrator gets a **Station control** page (take uploads off the air, delete them, block creators). It is unlocked by the Worker secret `ADMIN_EMAIL` (`wrangler secret put ADMIN_EMAIL`), and that account's email must be verified.
 - The administrator can turn on phone alerts for new submissions in Station control (Web Push, signed with the Worker secret `VAPID_KEY`).
+- The DVD player has one disc per season (`discsOf` in `tv.js`) that plays every episode in order without commercials. Only episodes that are out are on it; new ones join by themselves. The place where a disc was stopped is kept on the viewer's device.
 - Videos can be played on demand as VHS tapes in the VCR. Songs are on cassette and 8-track at the boombox, not on VHS.
 - `tv.js` / `tv.css` hold the TV, `retro.css` the site-wide theme. Channels are defined at the top of `tv.js`.
 - `programs.js` lists the shows the station made itself; the files are in R2 under `video/programs/`, stored through `PUT /api/program/:name` with a one-time ticket. A show with `needsApproval: true` stays hidden until the administrator presses Release in Station control.
