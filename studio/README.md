@@ -116,13 +116,18 @@ run `start` once to turn it on. Every hour it reads `programs.js` and `/api/stat
 into the folder "SHATTERED storage", also the movie, which Supabase can't hold. It never deletes. So nothing extra is needed for a
 new episode: it is copied after step 4 above is merged. After a change to `Code.gs` the owner has to paste it in again.
 
-## Free copies in Backblaze B2 and Tigris
+## Fourth copy in Cloudinary
 
-Asked for by the owner; both wait for the owner's accounts and keys. Use only the free plans (B2 10 GB, Tigris 5 GB), and never move
-to a paid one without their yes. The B2 bucket stays private, because Backblaze wants a payment before a bucket can be public: it is
-a safe copy only. The Tigris bucket is public, so the TV can play from it once `backupURL` in `programs.js` points there.
+The owner's free Cloudinary account (cloud `mcecwwuz`) has every show and commercial except the movie: 100 MB a file is the limit.
+Copy a new one with the Cloudinary connector, `upload-asset`: `resource_type` video, `file` the show's address on the station
+(`/api/media/video%2Fprograms%2Fthe-name.mp4`), `public_id` `shattered/the-name`, `asset_folder` shattered, `overwrite` false.
+The `etag` in the answer is the file's md5 and must match the finished film.
 
-The Supabase function `copy-episode` (`supabase/copy-episode.ts`) copies one file, also the movie. Its secrets, which the owner types
-into Supabase and never into a chat: `B2_KEY_ID`, `B2_SECRET`, `B2_BUCKET`, `B2_ENDPOINT`, `TIGRIS_KEY_ID`, `TIGRIS_SECRET`,
-`TIGRIS_BUCKET`. Start it like `backup-episode` above, with the body `{"name":"the-name","to":"b2"}` (or `"tigris"`). An answer with
-`more` means it is not finished: send that object as the next body, until the answer says `stored`.
+The TV does not use these copies yet. When Supabase is full, a new episode's `backupURL` can be
+
+    https://res.cloudinary.com/mcecwwuz/video/upload/fl_original/shattered/the-name.mp4
+
+Keep `fl_original`: without it Cloudinary shrinks the video, and the first viewer can't skip into it. The plan has 25 credits a month,
+one for each GB stored or watched; look with `get-usage-details`. Never move to a paid plan without the owner's yes.
+
+`supabase/copy-episode.ts` can copy to Backblaze B2 or Tigris, but the owner passed on those: it has no keys and does nothing.
