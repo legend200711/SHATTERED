@@ -16,4 +16,4 @@ flat shapes. The people themselves are this show's own; nobody from Channel 13 a
 - `make.sh` makes the film, `station.sh` the copy under 50 MB for the station
 
 Work in a copy outside the repository. `EP=01 OUT=folder` goes in front of every command; the voice model (`kokoro.onnx`, `voices.npz`) is not in here.
-The pilot airs only after the owner's yes to the finished film.
+The pilot is finished (27 minutes) and was sent to the owner. It airs only after the owner's yes to the finished film.
