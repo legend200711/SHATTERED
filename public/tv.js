@@ -39,7 +39,7 @@ export const CHANNELS = [
   { n: 8,  name: "BATTLING THROUGH THE ODDS", kind: "music", pick: LINEUPS.all, series: "Battling Through the Odds", slogan: "Stay legendary!", empty: "The first episode is coming soon!" },
   { n: 9,  name: "MUSIC VIDEOS",    kind: "music", pick: LINEUPS.all, empty: "No videos yet. Submit the first one!" },
   { n: 10, name: "LEGEND & FALLEN ANGEL", kind: "music", pick: LINEUPS.all, series: "Legend & Fallen Angel", slogan: "Legend, no! Legend, YES!", empty: "The next adventure is coming soon!" },
-  { n: 11, name: "THE LEGEND OF SHADOWS", kind: "music", pick: LINEUPS.all, series: "The Legend of Shadows", slogan: "Nobody fights alone.", empty: "The first episode is coming soon." },
+  { n: 11, name: "THE MAN IN THE WOODS", kind: "music", pick: LINEUPS.all, series: "The Man in the Woods", slogan: "Don't knock back.", empty: "The movie is coming soon." },
   { n: 13, name: "TEST PATTERN",    kind: "bars" },
 ];
 

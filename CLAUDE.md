@@ -35,4 +35,13 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The owner's show about their own life with depression, in `legend-of-shadows/`. For adults: never `kids: true`, never on KIDS TV, and the kids rules above don't apply to its story. It is its own show: never share looks, voices, world or music with the others.
 - Daily life in real scenes, never narrated. The story is the owner's: ask, don't guess, and keep what they mark "not for TV" out of the script and this repository.
 - The owner approves the script first, then the finished episode; only then does it air. 5 to 10 minutes. Starts with a heads-up card, ends with 988. Never show self-harm or how someone died.
-- It airs only on its own channel, 11. Episodes 1, "I'm Okay", and 2, "3 AM", are approved and on the air. Season 1 is 12 episodes, then a movie, after the owner's other movies.
+- Leave out losing a friend: no lost friend, voicemail from one, empty seat or grief in any episode (the owner's choice).
+- Keep every episode in the style of the first two, "I'm Okay" and "3 AM", and leave the owner's published songs out (their choice).
+- The owner stopped this show and gave its channel, 11, to The Man in the Woods: nothing of it is on the air. Unless they bring it back themselves, make no more episodes and no movie of it, and air nothing that was made for it. Keep the files; episodes 1 and 2 are commented out in `programs.js`.
+
+## The Man in the Woods
+
+- The owner's horror movie, in `the-man-in-the-woods/`, 22 minutes: one story made of three of theirs, with the people from The Legend of Shadows. It is its own story: no mental-health theme, no heads-up card, no 988, no other show's title.
+- Not for kids: never `kids: true`, never on KIDS TV. Scary, but no blood, nobody dies on screen, and never show what happened to anybody.
+- The script is approved word for word: change or add no spoken words without asking.
+- It is approved and on the air, only on its own channel, 11 (the owner's choice, in place of The Legend of Shadows).
