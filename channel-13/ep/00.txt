@@ -1,0 +1,27 @@
+title Test
+night 0
+! jackets on
+= studio | dark | off | CHRIS -240 >, MARIA -90 <, SAM 420 60 sleepy, MARCUS 160 <, DEE 290 <, JO 40 40
+@ wide
+CHRIS smug >MARIA: So this is it.
+MARIA grin open >CHRIS: This is everything!
+! light work .5
+! sign 1
+CHRIS huh shrug: It smells like a basement.
+MARCUS laugh belly: It smells like opportunity. And soup.
+> DEE walk 420
+DEE happy: Is soup a smell?
+@ all
+SAM sleepy: Five more minutes.
+! light air 1
+! onair 1
+! mon card
+> CREW cheer
+. 2
+! light two 1
+: CREW scared scared
+! clock 2:00
+. 2
+> MARIA run -600
+> DEE run 700
+. 2

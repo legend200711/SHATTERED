@@ -24,6 +24,7 @@ const FACE={CHRIS:'M-70-20C-71 18-70 44-60 64C-46 86-24 102 0 102C24 102 46 86 6
  MARIA:'M-66-20C-68 18-62 42-46 64C-32 82-14 95 0 95C14 95 32 82 46 64C62 42 68 18 66-20C64-72 36-96 0-96C-36-96-64-72-66-20Z'};
 
 // e: open 0..1 (eyelids), look [-1..1, -1..1], brow -1 worried .. 1 lifted, smile -1..1, talk 0..1, tired 0..1, tear, turn -1..1
+// also: mad 0..1 (brows pulled down in the middle), pup (size of the dark of the eye, 1 = normal), mouth (a function that draws its own mouth: mouth(68, ell, line, draw, inside))
 function face(who,e={}){const c=LOOK[who],B=c.base||who,m=B==='MARIA',F=FACE[B],open=e.open??.8,lk=e.look||[0,0],tn=(e.turn||0)*13,br=e.brow||0,sm=e.smile||0,tk=e.talk||0,la=e.laugh||0,gr=e.grin||0,up=e.up||0;
  both(()=>{draw('M-64-6C-82-16-86 8-78 24C-74 36-66 38-62 32Z',c.shade,2.6)});
  draw(F,c.skin,3);
@@ -38,16 +39,17 @@ function face(who,e={}){const c=LOOK[who],B=c.base||who,m=B==='MARIA',F=FACE[B],
   if(e.tired){soft(0,17,23,'#5a3550',.62*e.tired,.42);line(`M${-w+5} 17Q0 ${23} ${w-4} 15`,1.8,'#6d3f48aa')}
   if(open<.12){const hp=sm>.4||la>.3;line(`M${-w} ${hp?6:4}Q0 ${hp?-9-la*3:12} ${w} ${hp?5:2}`,4.4+la*.6);if(la>.3){line(`M${w+4} ${2}l8 -5M${w+5} 8l8 1`,1.8,'#6d3f48aa');line(`M${-w+2} 21Q2 ${13} ${w+4} 21`,2.2,c.shade)}}
   else{const E=`M${-w} 5Q${-w*.45} ${lid} ${w*.25} ${lid}Q${w*.85} ${lid*.8} ${w+1} 0Q${w*.5} ${h*.62+3} 0 ${h*.62+4}Q${-w*.7} ${h*.5+4} ${-w} 5Z`;
-   draw(E,'#f7f0ea',0);inside(E,()=>{const x=lk[0]*8*s,y=-1+lk[1]*5;const q=g.createLinearGradient(0,y-13,0,y+13);q.addColorStop(0,'#22140f');q.addColorStop(.5,c.iris);q.addColorStop(1,c.iris2);ell(x,y,11.5,13.5,q);ell(x,y,5,6,'#150c0c');ell(x-4*s,y-5,3.3,3.8,'#fff');ell(x+4*s,y+5,1.7,1.8,'#ffffffaa');g.fillStyle='#4a2a3a55';g.fillRect(-40,lid-4,80,7)});
+   draw(E,'#f7f0ea',0);inside(E,()=>{const x=lk[0]*8*s,y=-1+lk[1]*5;const q=g.createLinearGradient(0,y-13,0,y+13);q.addColorStop(0,'#22140f');q.addColorStop(.5,c.iris);q.addColorStop(1,c.iris2);const pu=e.pup??1;ell(x,y,11.5*pu,13.5*pu,q);ell(x,y,5*pu,6*pu,'#150c0c');ell(x-4*s,y-5,3.3,3.8,'#fff');ell(x+4*s,y+5,1.7,1.8,'#ffffffaa');g.fillStyle='#4a2a3a55';g.fillRect(-40,lid-4,80,7)});
    line(`M${-w} 5Q${-w*.45} ${lid} ${w*.25} ${lid}Q${w*.85} ${lid*.8} ${w+(m?5:2)} ${m?-3:0}`,m?4.8:4);line(`M${-w*.4} ${h*.62+4}Q${w*.3} ${h*.62+5} ${w*.75} ${h*.4+2}`,1.6);
    line(`M${-w*.6} ${lid-5}Q${w*.2} ${lid-9} ${w*.9} ${lid-1}`,1.6,'#6d3f4899')}
-  const by=-29-br*3+(1-open)*3,inn=by+(br<0?br*8:2),out=by+(br<0?-br*3:1);
+  const by=-29-br*3+(1-open)*3,inn=by+(br<0?br*8:2)+(e.mad||0)*13,out=by+(br<0?-br*3:1)-(e.mad||0)*3;
   draw(`M-22 ${inn+3}Q-2 ${by-9} 25 ${out+1}Q0 ${by-(m?4:2)} -21 ${inn+(m?7:9)}Z`,c.hair,1,c.hair);
   if(e.tear){g.globalAlpha=e.tear;line(`M4 ${h*.62+8}Q9 34 5 ${46}`,3.4,'#e8f6ff');ell(5,49,3.6,5,'#e8f6ff');g.globalAlpha=1}
   g.restore()}
  line(`M${4+tn*.3} 24Q${11+tn*.4} 37 ${8+tn*.3} 42Q3 47 -5 44`,2.4,'#7a4638');
  const my=68;
- if(la>.04){const w=(m?18:19)+8*la,o=8+(m?21:24)*la,t=my-6-4*la,M=`M${-w} ${t}Q0 ${t+10} ${w} ${t}C${w+2} ${t+o*.8} ${w*.6} ${t+o+5} 0 ${t+o+5}C${-w*.6} ${t+o+5} ${-w-2} ${t+o*.8} ${-w} ${t}Z`; // a real laugh
+ if(e.mouth)e.mouth(my,ell,line,draw,inside);
+ else if(la>.04){const w=(m?18:19)+8*la,o=8+(m?21:24)*la,t=my-6-4*la,M=`M${-w} ${t}Q0 ${t+10} ${w} ${t}C${w+2} ${t+o*.8} ${w*.6} ${t+o+5} 0 ${t+o+5}C${-w*.6} ${t+o+5} ${-w-2} ${t+o*.8} ${-w} ${t}Z`; // a real laugh
   draw(M,'#54202a',3);inside(M,()=>{ell(0,t+o+7,w*.66,4+o*.42,'#d0706a');if(e.full){for(const[x,y,q]of[[-9,.5,.3],[4,.62,-.4],[13,.44,.8],[-1,.36,.1]]){g.save();g.translate(x,t+4+o*y);g.rotate(q);g.fillStyle='#ecc760';g.strokeStyle='#a9802c';g.lineWidth=1.4;g.beginPath();g.roundRect(-8,-4,16,8,2);g.fill();g.stroke();g.restore()}}g.fillStyle='#fbf5ee';g.fill(P(`M${-w-4} ${t-8}L${w+4} ${t-8}L${w+4} ${t}Q0 ${t+21+7*la} ${-w-4} ${t}Z`))});draw(M,0,3);
   for(const s of[-1,1]){line(`M${s*(w+3)} ${t-11}Q${s*(w+12)} ${t+1} ${s*(w+7)} ${t+15}`,2.2,c.shade);line(`M${s*(w-1)} ${t-3}q${s*4} -1 ${s*5} -5`,2.6,'#5d2f30')}
   }
