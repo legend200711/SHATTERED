@@ -56,7 +56,7 @@ class Song:
                 if x!='.': s.put(t+i*4/len(p),DR[c]*g*(int(x)/9 if x.isdigit() else .7)*(1+rng.normal()*.05),{'h':.3,'o':.3,'s':-.05,'r':-.3,'p':.1,'c':-.3,'b':.1}.get(c,0))
     def line(s,i,t,seq,v=.6,pan=0,up=0):                    # [(beat,note,length)]
         for q in seq: s.n(i,t+q[0],[m(x)+up for x in(q[1] if isinstance(q[1],tuple) else (q[1],))],q[2],v*(q[3] if len(q)>3 else 1),pan)
-CH={'Dm9':('D2',['F3','A3','C4','E4']),'Gm9':('G2',['F3','Bb3','D4','A4']),'C13':('C2',['Bb3','E4','A4']),'FM9':('F2',['E3','A3','C4','G4']),'BbM7':('Bb1',['D3','F3','A3','C4']),'A7':('A1',['G3','Db4','F4']),'Am7':('A1',['G3','C4','E4']),'Dm':('D2',['F3','A3','D4']),'F':('F2',['F3','A3','C4']),'C':('C2',['E3','G3','C4']),'Bb':('Bb1',['D3','F3','Bb3']),'Gm':('G1',['D3','G3','Bb3']),'Bbm6':('Bb1',['Db3','F3','G3','Db4']),'E7':('E2',['Gb3','B3','D4']),'Eb9':('Eb2',['G3','Bb3','Db4','F4']),'Ab':('Ab1',['Eb3','Ab3','C4']),'D':('D2',['Gb3','A3','D4']),'G':('G1',['D3','G3','B3']),'Csus':('C2',['F3','G3','C4']),'Dm6':('D2',['F3','A3','B3']),'Bo':('B1',['F3','Ab3','D4'])}
+CH={'Cmaj7':('C2',['E3','G3','B3','D4']),'Dm7':('D2',['F3','A3','C4']),'G7':('G1',['F3','B3','D4']),'Dm9':('D2',['F3','A3','C4','E4']),'Gm9':('G2',['F3','Bb3','D4','A4']),'C13':('C2',['Bb3','E4','A4']),'FM9':('F2',['E3','A3','C4','G4']),'BbM7':('Bb1',['D3','F3','A3','C4']),'A7':('A1',['G3','Db4','F4']),'Am7':('A1',['G3','C4','E4']),'Dm':('D2',['F3','A3','D4']),'F':('F2',['F3','A3','C4']),'C':('C2',['E3','G3','C4']),'Bb':('Bb1',['D3','F3','Bb3']),'Gm':('G1',['D3','G3','Bb3']),'Bbm6':('Bb1',['Db3','F3','G3','Db4']),'E7':('E2',['Gb3','B3','D4']),'Eb9':('Eb2',['G3','Bb3','Db4','F4']),'Ab':('Ab1',['Eb3','Ab3','C4']),'D':('D2',['Gb3','A3','D4']),'G':('G1',['D3','G3','B3']),'Csus':('C2',['F3','G3','C4']),'Dm6':('D2',['F3','A3','B3']),'Bo':('B1',['F3','Ab3','D4'])}
 FOUR=[(0,'A4',.5),(.5,'C5',.5),(1,'F5',1),(2,'E5',2)]
 # the melody that grows out of the four notes, 8 bars
 TUNE=FOUR+[(4,'D5',.5),(4.5,'F5',.5),(5,'G5',1),(6,'E5',1.75),(8,'A4',.5),(8.5,'C5',.5),(9,'F5',1),(10,'A5',1.5),(11.5,'G5',.5),(12,'F5',1),(13,'E5',.5),(13.5,'D5',.5),(14,'C5',1.75),
@@ -168,4 +168,11 @@ def race(d):
         for q in range(16): s.n('vib',t+q*.25,ch[[0,1,2,1][q%4]],.18,.26,.3 if q%2 else -.3)
         s.line('uku',t,[[(0,'C5',.4),(.75,'E5',.4),(1.5,'G5',.9),(3,'E5',.4)],[(0,'A5',.6),(1,'G5',.4),(1.5,'E5',.9),(3,'D5',.6)],[(0,'F5',.4),(.75,'A5',.4),(1.5,'C6',.9),(3,'A5',.4)],[(0,'G5',.6),(1,'F5',.4),(2,'D5',1.4)]][b%4],.55,0)
     return loop(d,150,['C','Am','F','G'],f,.15)
-MOODS=dict(race=race,court=court,kungfu=kungfu,dusk=dusk,theme=theme,sneaky=sneaky,groove=groove,soft=soft,puppet=puppet,wolf=wolf,chase=chase,win=win,jingle=jingle)
+def elevator(d):
+    def f(s,t,b,r,ch):
+        s.drum(t,{'k':'5.....4...5.....','h':'3...4...3...4...'},.35)
+        for q,x in((0,0),(1.5,7),(2,12),(3.5,7)): s.n('bass',t+q,r+12+x,.6,.4)
+        for q in(.5,1.5,3): s.n('org',t+q,ch[:4],.5,.32,.2)
+        s.line('vib',t,[[(0,'E5',1),(1.5,'G5',.4),(2,'B5',1.6)],[(0,'A5',1),(1.5,'G5',.4),(2,'E5',1.6)],[(0,'F5',1),(1.5,'E5',.4),(2,'D5',1.6)],[(0,'G5',.6),(1,'F5',.6),(2,'D5',1.8)]][b%4],.45,-.1)
+    return loop(d,104,['Cmaj7','Am7','Dm7','G7'],f,.3)
+MOODS=dict(elevator=elevator,race=race,court=court,kungfu=kungfu,dusk=dusk,theme=theme,sneaky=sneaky,groove=groove,soft=soft,puppet=puppet,wolf=wolf,chase=chase,win=win,jingle=jingle)

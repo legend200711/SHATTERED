@@ -1,5 +1,6 @@
 title Thirty-Five Levels
 night 4
+gap .42
 ! jackets on
 # ---------------------------------------------------------------- Dee and Milo
 = ext | dusk | groove .6 | DEE -120 idle happy >, MILO 760 off < s:.31 +kid +party, WALT -520 lean flat >
@@ -296,6 +297,31 @@ DEE mad: No cats! No snacks! Fifteen levels to go! Run!
 * whip
 ! flip .5
 . .2
+# ---------------------------------------------------------------- the elevator
+= game sky | work | off | MARIA -190 idle plain >, DEE -40 cross flat >, MARCUS 80 idle happy <, CHRIS -330 idle plain >, JO -470 20 write plain >, CAT -600 idle >
+% score on
+% lift on
+! lvl 22
+@ -190 -300 .95
+~ elevator .7
+. 2.4
+DEE flat: How long is this elevator?
+JO plain read: The sign says, level twenty-two. Please enjoy the ride.
+. 1.6
+DEE mad: Can we take the stairs?
+CHRIS plain: There's no stairs. There's no anything.
+. 1.2
+@ CHRIS!
+CHRIS shy: I kind of like the song.
+@ DEE MARIA
+MARIA smug: You can't win an elevator, Dee.
+. .9
+DEE smug: I'm standing closest to the door.
+. .8
+* ding
+* whip
+! flip .5
+. .2
 # ---------------------------------------------------------------- the one with the fire
 = game fire | hot | race 1 | DEE -140 idle grin >, MARCUS -470 idle worried >, MARIA -590 idle worried >, CHRIS -720 idle worried >, JO -850 20 write worried >, CAT -400 idle >, CROW 1300 off <
 % score on
@@ -532,6 +558,15 @@ DEE grin: It's somebody's.
 % cake on 0 -112 1.1
 : ALL happy
 . .4
+@ DEE DRAGON 100
+DRAGON: I made this. For whoever came first. But I did not know, how to spell first.
+> DEE hold ribbon front
+@ #ribbon
+. 2.2
+@ DEE!
+DEE cry: It's the best one I ever got.
+@ wide
+. .3
 CREWVOICE happy: The end!
 ! blow 1
 * poofbig

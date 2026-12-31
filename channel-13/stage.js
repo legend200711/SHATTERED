@@ -31,6 +31,7 @@ function compile(txt){
    for(const e of ca.split(',').map(q=>q.trim()).filter(Boolean)){const w=e.split(/\s+/),k=w.shift(),x=+w.shift();let z=0;if(w.length&&!isNaN(w[0]))z=+w.shift();const a=mk(k,x,z);for(const q of w){const y=mod(a,q,-1);if(y==='pose')a.stay=q;if(y==='face')a.mood=q}}
    continue}
   if(l.startsWith('title ')){out.title=l.slice(6);continue}
+  if(l.startsWith('gap ')){out.gap=+l.slice(4);continue}
   if(l.startsWith('night ')){out.night=+l.slice(6);continue}
   if(c==='.'){t+=+r||.4;continue}
   if(c==='@'){const d=(m=r.match(/^([\d.]+)s\s+(.*)$/))?+m[1]:0,s=m?m[2]:r,hold=/^!/.test(s);if(s==='auto'){put(sc.cam,{t,auto:1});continue}cam(s.replace(/^!\s*/,''),t,d,{man:1,hold});continue}
@@ -51,7 +52,7 @@ function compile(txt){
    if(bl)t+=dt;continue}
   m=l.match(/^([A-Z][A-Z0-9_]*)([^:]*):\s*(.+)$/);if(!m)throw Error('What does this mean? line '+n+': '+l);
   // somebody speaks
-  const who=m[1],a=sc.act[who];let lead=.27,o={who,x:m[3],pace:1,vol:1,fx:''},P=0,F=0,tight=0,lk=null;const T0=()=>o.t;
+  const who=m[1],a=sc.act[who];let lead=out.gap||.27,o={who,x:m[3],pace:1,vol:1,fx:''},P=0,F=0,tight=0,lk=null;const T0=()=>o.t;
   const words=m[2].trim().split(/\s+/).filter(Boolean);for(const w of words){if(w==='^')lead=-.38;else if(w==='^^')lead=-.8;else if(w[0]==='~')o.pace=+w.slice(1);else if(w[0]==='/')o.fx+=(o.fx?'+':'')+w.slice(1);else if(w==='!')o.vol=1.25;else if(w==='-')o.vol=.7;else if(/^>\w/.test(w))lk=w.slice(1);else if(w==='!!')tight=1}
   if(!lines.length||lines.at(-1).sc!==sc)lead=max(lead,.25);o.t=max(t+lead,sc.t0+.05);o.sc=sc;o.key=[who,o.x,o.pace,o.fx].join('|');const v=V[o.key];o.dur=v?v.dur:est(o.x)/o.pace;o.mouth=v?v.mouth:null;
   if(a){for(const w of words)if(!/^[~\/]|^\^+$|^!+$|^-$|^>\w/.test(w)){const y=mod(a,w,o.t-.12);if(y==='pose')P=w;if(y==='face')F=w}

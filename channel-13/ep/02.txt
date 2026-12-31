@@ -1,5 +1,6 @@
 title Is It a Sandwich?
 night 2
+gap .4
 ! jackets on
 # ---------------------------------------------------------------- before the opening: Bell's, the next evening
 = diner | dusk | dusk .5 | BELL -420 60 idle soft >, SAM 60 slump asleep, CHRIS 190 sit sleepy, MARCUS 330 sit happy <, DEE 470 sit flat <, MARIA 610 sit happy <, JO 740 sit soft <, PIKE -900 off flat >
@@ -261,6 +262,31 @@ DEE mad >CHRIS: What does that even mean?
 CHRIS shy: I got excited.
 @ SAM
 SAM awe: Two people are watching. We doubled!
+@ all
+MARCUS grin finger: The lines are open! Hot dog! Sandwich? Yes, or no?
+* phone
+. .3
+@ MARIA CHRIS
+> MARIA hold phone
+: MARIA phone happy
+DAD /phone: It's a sandwich.
+MOM /phone: It is not a sandwich.
+DAD /phone: There's bread.
+MOM /phone: There's bread on the floor too. Is that a sandwich?
+@ MARIA!
+MARIA smug phone: Hi, Mom.
+@ MARIA CHRIS
+* phone
+BELL /phone: It's a hot dog, honey. That's why it has a name.
+. .4
+* phone
+PIKE /phone flat: Is this the emergency line?
+MARIA worried phone: No, sir.
+PIKE /phone: It should be.
+* hangup
+> MARIA drop
+: MARIA idle worried
+CHRIS huh: How does he have our number?
 @ all
 : MARIA,CHRIS cheer grin
 * door

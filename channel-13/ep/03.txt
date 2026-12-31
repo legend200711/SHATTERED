@@ -1,5 +1,6 @@
 title The Ninjas Work for Me
 night 3
+gap .4
 ! jackets on
 # ---------------------------------------------------------------- before the opening: an old film
 = temple | dusk | kungfu .8 | MASTER -190 hips flat >, NINJA1 170 brace mad <, NINJA2 330 brace mad <
@@ -417,6 +418,29 @@ NINJA1 /old proud: She is ready.
 * whoosh
 > NINJA1 at -120
 . .3
+# the tower
+@ JO NINJA2
+> NINJA2 at -590
+> JO at -720
+> MARCUS at 130
+. .3
+JO huh write: So what's it like? Being in a story with no ending?
+NINJA2 /old: You are always almost done.
+JO soft: Huh. I know that one.
+. .5
+NINJA2 /old look: Tell me. Who is the man, by the tower?
+@ JO!
+JO worried: ...What man?
+@ JO NINJA2
+NINJA2 /old: Very tall. A hat. I was climbing. He looked up, and he bowed to me.
+JO scared -: He bowed?
+NINJA2 /old soft: The proper way. Nobody has bowed to me in forty years.
+. .9
+@ JO!
+JO worried write: I'm writing that down.
+. .4
+> NINJA2 at 60
+> MARCUS at -600
 # the phone
 * phone
 @ CHRIS MARIA
