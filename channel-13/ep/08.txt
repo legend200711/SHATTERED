@@ -1,6 +1,7 @@
 title Up Too Late
 night 8
 gap .5
+< intro
 ! jackets on
 # ---------------------------------------------------------------- sit down
 = vault | work | soft .5 | WALT -300 idle sad >, CHRIS -60 idle mad <, MARIA 60 idle worried <, DEE 190 idle worried <, MARCUS 310 idle worried <, SAM 430 hug worried <, JO 550 20 write worried <
@@ -31,9 +32,6 @@ WALT sad: I was asleep. Everybody was asleep.
 JO soft: Play it.
 ! fadeout .5
 . .4
-= opening | work | theme 1 |
-@ #opening
-. 24
 # ---------------------------------------------------------------- the film begins
 = vault | dark | soft .4 | WALT -300 off >
 @ #leader

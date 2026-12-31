@@ -80,6 +80,33 @@ def theme(d,g=1):
             s.n('pad',t,['D3','A3','E4'],6,.4)
     s.n('bass',42.4,'F1',6,1); s.n('brass',42.4,['F3','A3','C4','E4','G4'],2.2,.8); s.n('str',42.4,['F3','C4','A4','E5'],6,.6); s.put(42.4,DR['c']*1.1); s.put(42.4,DR['T']); s.put(42.4,DR['k']); s.line('vib',43.4,[(0,'A5',.5),(.5,'C6',.5),(1,'F6',1),(2,'E6',3)],.7); s.line('ep',43.4,FOUR,.7)
     return s
+def intro(d,g=1):                                           # the opening of the show: 20 bars, the same melody as the theme
+    s=Song(d,126); P=['Dm9','BbM7','FM9','C13','Dm9','BbM7','Gm9','C13']
+    def beat(b,t,root,ch,big=1):
+        s.drum(t,{'k':'9..6..9...9..6..','s':'....9.......9..3','h':'7.5.7.5.7.5.7.5.','o':'..............6.','c':'8...............' if b in(4,8,10,12) else '.'},.85*big); s.n('ep',t,ch,1.4,.55,-.2); s.n('ep',t+1.5,ch,.8,.5,-.2); s.n('ep',t+2.75,ch,1,.45,-.2)
+        k=m(root)
+        for q,x,l in((0,0,.7),(.75,0,.2),(1.5,12,.4),(2,0,.4),(2.5,7,.4),(3,10,.3),(3.5,12,.3)): s.n('bass',t+q,k+x,l,.8)
+        for q in(.5,1.25,2.25,3.25): s.n('mute',t+q,ch[1:3],.2,.5,.4)
+    def tune(b,t,i,v=.55):
+        L=[(q[0]-i*4,q[1],q[2]) for q in TUNE if i*4<=q[0]<i*4+4]; s.line('brass',t,L,v,.12); s.line('vib',t,L,.45,-.3)
+    for b in range(20):
+        t=b*4; root,ch=CH[P[b%8]]
+        if b<2: s.line('ep',t,FOUR,.7); s.n('pad',t,ch,4,.35); s.drum(t,{'h':'4.3.4.3.4.3.4.36','k':'9.......9.......'},.6)
+        elif b==2: s.n('pad',t,ch,4,.35); s.drum(t,{'r':'5...5...5...5...'},.7)
+        elif b==3: s.put(t,DR['c']*1.1); s.put(t,DR['k']*1.2); s.n('brass',t,['D3','A3','D4','F4'],1.6,.8); s.n('bass',t,'D1',2,1); s.drum(t,{'s':'........5.6.7899'},.8)
+        elif b<10: beat(b,t,root,ch); tune(b,t,b-4)
+        elif b<14:
+            r2,c2=CH[['Dm9','C13','BbM7','A7'][b-10]]; beat(b,t,r2,c2,1.05); s.drum(t,{'h':'9797979797979797','p':'..7...7...7...7.'},.6)
+            for q in range(8): s.n('gtr',t+q*.5,m(c2[q%len(c2)])+12,.4,.5,.25)
+            s.line('lead',t,[(0,'D5',.5),(.5,'F5',.5),(1,'G5',.5),(1.5,'Ab5',.25),(1.75,'G5',.25),(2,'F5',.5),(2.5,'D5',.5),(3,'C5' if b%2 else 'A5',.9)],.4)
+        elif b<16:
+            s.n('pad',t,['D3','A3','E4'],4,.5); s.n('bass',t,'D1',3.6,.6)
+            if b==14: s.line('box',t,FOUR,.5)
+            else: s.drum(t,{'s':'........4.5.6789'},.8); s.n('str',t+1,['A3','E4','Bb4'],2.8,.5)
+        elif b<18: r2,c2=CH[['FM9','C13'][b-16]]; beat(b,t,r2,c2,1.1); tune(b,t,b-16,.6); s.n('str',t,c2,4,.5); s.n('brass',t,c2,1,.7) if b==16 else None
+        elif b==18: s.n('brass',t,['F3','A3','C4','E4','G4'],2.4,.8); s.n('str',t,['F3','C4','A4','E5'],7,.6); s.n('bass',t,'F1',6,1); s.put(t,DR['c']*1.1); s.put(t,DR['T']); s.put(t,DR['k']); s.line('vib',t+1,FOUR,.6)
+    s.put(64,DR['c']*1.1); s.put(64,DR['T'])
+    return s
 def loop(d,bpm,chords,f,sw=0):
     s=Song(d,bpm,sw)
     for b in range(int(s.beats//4)+1): r,ch=CH[chords[b%len(chords)]]; f(s,b*4,b,m(r),ch)
@@ -175,4 +202,4 @@ def elevator(d):
         for q in(.5,1.5,3): s.n('org',t+q,ch[:4],.5,.32,.2)
         s.line('vib',t,[[(0,'E5',1),(1.5,'G5',.4),(2,'B5',1.6)],[(0,'A5',1),(1.5,'G5',.4),(2,'E5',1.6)],[(0,'F5',1),(1.5,'E5',.4),(2,'D5',1.6)],[(0,'G5',.6),(1,'F5',.6),(2,'D5',1.8)]][b%4],.45,-.1)
     return loop(d,104,['Cmaj7','Am7','Dm7','G7'],f,.3)
-MOODS=dict(elevator=elevator,race=race,court=court,kungfu=kungfu,dusk=dusk,theme=theme,sneaky=sneaky,groove=groove,soft=soft,puppet=puppet,wolf=wolf,chase=chase,win=win,jingle=jingle)
+MOODS=dict(intro=intro,elevator=elevator,race=race,court=court,kungfu=kungfu,dusk=dusk,theme=theme,sneaky=sneaky,groove=groove,soft=soft,puppet=puppet,wolf=wolf,chase=chase,win=win,jingle=jingle)

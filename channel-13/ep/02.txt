@@ -1,6 +1,7 @@
 title Is It a Sandwich?
 night 2
-gap .49
+gap .43
+< intro
 ! jackets on
 # ---------------------------------------------------------------- before the opening: Bell's, the next evening
 = diner | dusk | dusk .5 | BELL -420 60 idle soft >, SAM 60 slump asleep, CHRIS 190 sit sleepy, MARCUS 330 sit happy <, DEE 470 sit flat <, MARIA 610 sit happy <, JO 740 sit soft <, PIKE -900 off flat >
@@ -66,9 +67,6 @@ MARCUS awe: ...Oh, I have an idea.
 . 1.6
 ! fadeout .4
 . .4
-= opening | work | theme 1 |
-@ #opening
-. 24
 # ---------------------------------------------------------------- the court
 = studio | work | groove .5 | MARCUS 0 40 idle proud +robe, DEE 280 cross mad <, CHRIS -300 idle flat >, JO 480 20 write plain <, MARIA -520 idle happy >, SAM -760 hug worried >
 ! sign 1

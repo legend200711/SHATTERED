@@ -24,7 +24,8 @@ for s in J['sfx']:
     if y is None: miss.add(s['n']); continue
     add(fx,s['t'],y,.42*s['v']); add(rv,s['t'],y if np.ndim(y)==1 else y.mean(1),.42*s['v']*.25)
 if miss: print('NO SOUND CALLED',sorted(miss))
-for q in J['steps']: add(fx,q['t'],sounds.steps(q['d'],q['run']),1)
+for q in J['steps']:                                            # many feet together must not drown the rest
+    k=sum(1 for z in J['steps'] if z['t']<q['t']+q['d'] and q['t']<z['t']+z['d']); add(fx,q['t'],sounds.steps(q['d'],q['run']),1 if k<4 else 1.4/k)
 for s in J['scenes']:
     n=int((s['t1']-s['t0'])*SR)
     if s['name'] in('opening','credits') or n<10: continue

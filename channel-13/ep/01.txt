@@ -1,5 +1,7 @@
 title Free TV Station
 night 1
+gap .22
+< intro
 # ---------------------------------------------------------------- before the opening
 = ext | dusk | dusk .7 | MARIA -150 grin >, CHRIS 60 plain <, WALT 760 off flat
 ! fadein 1.2
@@ -81,10 +83,6 @@ MARIA worried: ...Two what?!
 . 2.2
 ! fadeout .4
 . .4
-# ---------------------------------------------------------------- the opening
-= opening | work | theme 1 |
-@ #opening
-. 24
 # ---------------------------------------------------------------- everybody comes
 = studio | dark | sneaky .5 | MARIA 60 off >, CHRIS -60 off worried >, DEE 200 off <, MARCUS 330 off <, JO 460 20 off <, SAM 640 off sleepy <
 @ wide

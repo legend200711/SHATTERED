@@ -3,6 +3,7 @@
 const fs=require('fs'),path=require('path'),K=require('./kit.js'),Q=require('./rig.js'),ACT=require('./act.js');
 const {W,H,sin,cos,PI,min,max,abs,hypot,atan2,clamp,lerp,sm,ease,seg,back,R,wob,mix,al,lin,rad,box,oval,at,text,glow}=K;
 const EP=process.env.EP||'01',OUT=process.env.OUT||path.join(__dirname,'out');
+const BAR=60/126*4;                                                                               // one bar of the opening music, in seconds
 const SETS={},FX={},INS={},PUP={};                                                             // places, pictures over the scene, full pictures, everybody who is not a person
 const reg={SETS,FX,INS,PUP};
 const CREW=['CHRIS','MARIA','DEE','MARCUS','JO','SAM'],S0=.42;
@@ -33,11 +34,11 @@ function compile(txt){
   if(l.startsWith('title ')){out.title=l.slice(6);continue}
   if(l.startsWith('gap ')){out.gap=+l.slice(4);continue}
   if(l.startsWith('night ')){out.night=+l.slice(6);continue}
-  if(c==='.'){t+=+r||.4;continue}
+  if(c==='.'){if(r[0]==='@'){t=max(t,(out.mark||0)+ +r.slice(1)*BAR)}else t+=+r||.4;continue}
   if(c==='@'){const d=(m=r.match(/^([\d.]+)s\s+(.*)$/))?+m[1]:0,s=m?m[2]:r,hold=/^!/.test(s);if(s==='auto'){put(sc.cam,{t,auto:1});continue}cam(s.replace(/^!\s*/,''),t,d,{man:1,hold});continue}
   if(c==='*'){m=r.match(/^(\S+)(?:\s+(-?[\d.]+))?(?:\s+\+(-?[\d.]+))?$/);if(!m)throw Error('sound? line '+n);put(sfx,{t:t+(+m[3]||0),n:m[1],v:+(m[2]??1)});continue}
   if(c==='~'){const[a,f]=r.split(/\s+/);put(music,{t,n:a,f:+(f||.8)});continue}
-  if(c==='!'){const[k,...a]=r.split(/\s+/);if(k==='light')put(sc.light,{t,n:a[0],d:+(a[1]||.01)});else if(k==='jackets'){jk=a[0]==='on'?1:0;if(sc)for(const q of CREW)if(sc.act[q])put(sc.act[q].flag,{t,k:'jk',v:jk})}else if(['shake','fadein','fadeout','flip','glitch','white','zoompunch','vhs','film','tv','bw'].includes(k))put(over,{t,k,d:+(a[0]||.5),a:a.slice(1).map(Number)});else put(vars,{t,k,v:a.join(' ')});continue}
+  if(c==='!'){const[k,...a]=r.split(/\s+/);if(k==='mark'){out.mark=t;continue}if(k==='light')put(sc.light,{t,n:a[0],d:+(a[1]||.01)});else if(k==='jackets'){jk=a[0]==='on'?1:0;if(sc)for(const q of CREW)if(sc.act[q])put(sc.act[q].flag,{t,k:'jk',v:jk})}else if(['shake','fadein','fadeout','flip','glitch','white','zoompunch','vhs','film','tv','bw'].includes(k))put(over,{t,k,d:+(a[0]||.5),a:a.slice(1).map(Number)});else put(vars,{t,k,v:a.join(' ')});continue}
   if(c==='%'){const bl=l[1]==='%',[k,d,...a]=l.replace(/^%+/,'').trim().split(/\s+/);if(!FX[k])throw Error('No picture called '+k+' (line '+n+')');if(d==='off'){for(const f of sc.fx)if(f.n===k&&f.t1>t)f.t1=t}else{put(sc.fx,{n:k,t0:t,t1:d==='on'?1e9:t+ +d,a});if(bl)t+=+d}continue}
   if(c===':'){m=r.match(/^(\S+)\s+(.*)$/);for(const k of names(m[1])){const a=A(k);for(const w of m[2].split(/\s+/)){const y=mod(a,w,t+(names(m[1]).length>1?R(k.charCodeAt(0)+k.length)*.18:0));if(y==='pose'){a.stay=w;if(w==='cheeks'||w==='bow'){a.stay='idle';setPose(a,'idle',t+(w==='bow'?1.7:2.7),.45)}}if(y==='face'){a.mood=/shock|scream/.test(w)?'worried':w;if(a.mood!==w)setFace(a,a.mood,t+1.9,.4)}}}continue}
   if(c==='>'){const bl=l[1]==='>',w=l.replace(/^>+/,'').trim().split(/\s+/);let dt=.3;for(const k of names(w[0])){const a=A(k),q=w[1],T=t;
@@ -189,5 +190,5 @@ const FILT={
  vhs(g,k,T){const m=copy('f');g.save();g.globalAlpha=.5;g.drawImage(m,2.5,0);g.globalCompositeOperation='lighter';g.globalAlpha=.12;g.drawImage(m,-4,1);g.globalCompositeOperation='source-over';g.globalAlpha=1;const y=H-46+wob(T*3)*6;for(let i=0;i<9;i++)g.drawImage(m,0,y+i*6,W,6,(R(i+Math.floor(T*12)*3)-.5)*46,y+i*6,W,6);const b=((T*.13)%1.4-.2)*H;g.globalAlpha=.13;g.fillStyle='#fff';g.fillRect(0,b,W,26);g.globalAlpha=.12;g.fillStyle='#02030a';for(let i=0;i<H;i+=4)g.fillRect(0,i,W,1.6);g.globalAlpha=.1;g.globalCompositeOperation='overlay';g.fillStyle='#ffb070';g.fillRect(0,0,W,H);g.restore()},
  bw(g){g.save();g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(0,0,W,H);g.restore()},
  film(g,k,T){g.save();const f=Math.floor(T*12);g.globalAlpha=.16;g.globalCompositeOperation='overlay';g.fillStyle='#ffb35a';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';g.globalAlpha=.35;for(let i=0;i<3;i++){const x=R(i*7+Math.floor(f/5)*3)*W;g.fillStyle=R(i+f)>.5?'#fff6':'#0006';g.fillRect(x+wob(T*3,i)*3,0,1.5,H)}g.globalAlpha=.6;for(let i=0;i<4;i++)if(R(f*3+i)>.55)oval(R(f+i*9)*W,R(f*2+i*5)*H,1+R(i+f)*4,1+R(i*2+f)*3,'#120c08');g.restore();g.fillStyle='#04050c';g.fillRect(0,0,W,58);g.fillRect(0,H-58,W,58)}};
-const load=()=>{const f=path.join(__dirname,'ep',EP);for(const q of fs.readdirSync(path.join(__dirname,'sets')).sort())if(q.endsWith('.js'))require('./sets/'+q)(reg,K,Q,ACT);if(fs.existsSync(f+'.js'))require(f+'.js')(reg,K,Q,ACT);compile(fs.readFileSync(f+'.txt','utf8'));prep(out);return out};
+const load=()=>{const f=path.join(__dirname,'ep',EP);for(const q of fs.readdirSync(path.join(__dirname,'sets')).sort())if(q.endsWith('.js'))require('./sets/'+q)(reg,K,Q,ACT);if(fs.existsSync(f+'.js'))require(f+'.js')(reg,K,Q,ACT);compile(fs.readFileSync(f+'.txt','utf8').replace(/^< (\w+)$/gm,(q,n)=>fs.readFileSync(path.join(__dirname,'ep',n+'.txt'),'utf8')));prep(out);return out};
 module.exports={load,out,paint,reg,FILT,EP,OUT,V,stateOf,headOf,S0,CREW};

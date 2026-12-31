@@ -1,6 +1,7 @@
 title Thirty-Five Levels
 night 4
-gap .52
+gap .46
+< intro
 ! jackets on
 # ---------------------------------------------------------------- Dee and Milo
 = ext | dusk | groove .6 | DEE -120 idle happy >, MILO 760 off < s:.31 +kid +party, WALT -520 lean flat >
@@ -39,9 +40,6 @@ MILO !: Thank you! What are you waiting for?
 WALT huh: ...Nobody ever asks me that.
 ! fadeout .4
 . .4
-= opening | work | theme 1 |
-@ #opening
-. 24
 # ---------------------------------------------------------------- the old game
 = studio | work | groove .5 | CHRIS -60 idle focus >, MARIA 110 hips happy <, MARCUS 270 idle happy <, JO 420 20 write plain <, DEE -430 off >, MILO -520 off > s:.31 +kid +party
 ! sign 1

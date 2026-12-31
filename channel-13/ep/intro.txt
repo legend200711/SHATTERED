@@ -1,0 +1,126 @@
+# The opening of every episode. It is written in bars of music (. @4 = wait until bar 4), 20 bars, about 38 seconds.
+! mark
+= ext | night | intro 1.5 | MARIA -760 idle grin >, MARCUS -880 idle happy >, DEE -1000 idle happy >, CHRIS -1120 idle plain >, JO -1240 hug happy >, SAM -1350 hug worried >
+! jackets on
+> MARIA run -30 430
+> MARCUS run -160 430
+> DEE run 90 430
+> CHRIS run -280 420
+> JO run 210 430
+> SAM run -400 410
+@ 720 -930 .9
+@ 2.4s 0 -330 .86
+. @1.7
+@ .5s 0 -260 1.5
+. @2
+@ #studioclock
+. .7
+* flip
+. @3
+* twoam
+! white .5
+! light two
+@ .2s 0 -300 1.1
+: ALL shock
+* whoosh
+. @3.6
+! flip .35
+. @4
+# ---------------- everybody, with what they made up
+= studio | two | | CHRIS 90 idle focus >, WOLF -190 60 idle s:.8 >
+% piano on 90
+% tag on CHRIS SOUND #43b08c l
+@ 0 -290 1.25
+. @5
+! white .15
+= studio | air | | MARIA 0 hips grin >, NINJA1 -190 30 idle >, NINJA2 190 30 idle <, NINJA3 -330 60 idle >
+% tag on MARIA RUNS_THE_SHOW #e2714a r
+@ 0 -290 1.3
+: NINJA1,NINJA2,NINJA3 bow
+. @6
+! white .15
+= game castle | work | | DEE -260 idle smug >, DRAGON 420 idle <
+% tag on DEE CAMERA_ONE #f0b533 l
+> DEE run 60 260
+@ 60 -300 1.05
+. .8
+> DEE jump 130 .8
+. @7
+! white .15
+= studio | work | | MARCUS -60 cheer laugh >
+% pbfall on 170
+% tag on MARCUS CAMERA_TWO._AND_FOOD #d4525c r
+@ 0 -290 1.3
+. @8
+! white .15
+= bus | two | | JO -60 sitr happy >
+! land sea
+! drive 1
+% tag on JO THE_LOG_BOOK #6fa8ea l
+: JO read
+@ -20 -310 1.55
+. @9
+! white .15
+= under | night | | SAM -120 hug scared >, THING 170 idle s:.8 <
+% tag on SAM NIGHT_ENGINEER #a886da r
+@ 0 -240 1.3
+. .8
+: SAM cheeks scream
+. @10
+# ---------------- the chase, there and back
+! flip .3
+= street | night | | MARIA -760 idle scream >, CHRIS -880 idle shock >, DEE -640 idle grit >, MARCUS -1000 idle scream >, JO -1110 idle shock >, SAM -520 idle scream >, WOLF -1500 idle >, NINJA1 -1780 idle >, NINJA2 -1900 idle >, ZED1 -2060 idle >, CROW -1650 idle >
+> SAM run 2400 640
+> DEE run 2400 640
+> MARIA run 2400 640
+> CHRIS run 2400 640
+> MARCUS run 2400 640
+> JO run 2400 640
+> WOLF run 2400 640
+> CROW run 2400 640
+> NINJA1 run 2400 640
+> NINJA2 run 2400 640
+> ZED1 run 2400 640
+@ 0 -290 .9
+* run
+. @12
+= street | night | | WOLF 800 idle <, NINJA1 930 idle <, NINJA2 1050 idle <, ZED1 1180 idle <, CROW 860 idle <, MARCUS 1430 idle laugh <, DEE 1550 idle grin <, MARIA 1670 idle grin <, JO 1780 idle laugh <, CHRIS 1890 idle happy <, SAM 2010 idle laugh <
+> MARCUS hold plate r
+> WOLF run -2400 760
+> CROW run -2400 760
+> NINJA1 run -2400 760
+> NINJA2 run -2400 760
+> ZED1 run -2400 760
+> MARCUS run -2400 760
+> DEE run -2400 760
+> MARIA run -2400 760
+> JO run -2400 760
+> CHRIS run -2400 760
+> SAM run -2400 760
+@ 0 -290 .9
+* run
+. @14
+# ---------------- somebody is watching
+= ext | night | |
+% gusdark on 720
+@ 560 -310 1.05
+. .05
+@ 1.8s 720 -300 1.7
+. @15
+@ #standby 1
+. @15.7
+! glitch .5
+* glitchbig
+. @16
+# ---------------- the name of the show
+= opening | work | | 
+@ #title
+! white .4
+MARIA !: Channel Thirteen!
+CHRIS &: Channel Thirteen!
+DEE &: Channel Thirteen!
+MARCUS & !: Channel Thirteen!
+JO &: Channel Thirteen!
+SAM &: Channel Thirteen!
+. @20.2
+! jackets off

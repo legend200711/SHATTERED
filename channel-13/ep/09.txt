@@ -1,6 +1,7 @@
 title Please Stand By
 night 9
 gap .5
+< intro
 ! jackets on
 # ---------------------------------------------------------------- before the show
 = studio | work | sneaky .4 | MARIA -60 hips focus >, CHRIS 70 idle focus <, DEE 200 idle focus <, MARCUS -200 idle worried >, JO -330 20 write plain >, SAM 330 idle sleepy <, WALT 470 idle flat <
@@ -36,9 +37,6 @@ MARCUS soft: Then lie down, Sam. We'll be loud.
 . .5
 ! fadeout .4
 . .4
-= opening | work | theme 1 |
-@ #opening
-. 24
 # ---------------------------------------------------------------- one by one
 = studio | night | sneaky .5 | MARIA -60 idle happy >, CHRIS 70 idle plain <, DEE 200 idle plain <, MARCUS -200 idle worried >, JO -330 20 write plain >, WALT 470 idle flat <
 ! mon off

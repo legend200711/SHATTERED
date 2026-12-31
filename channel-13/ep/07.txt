@@ -1,6 +1,7 @@
 title Six Chairs
 night 7
-gap .5
+gap .61
+< intro
 ! jackets on
 # ---------------------------------------------------------------- the number
 = control | work | sneaky .4 | JO -180 idle worried >, SAM -330 sit scared >, CHRIS -30 40 idle plain <, MARIA 200 idle plain <, MARCUS 370 idle plain <, DEE 520 cross plain <
@@ -39,9 +40,6 @@ MARIA grin: You know what we have to do.
 SAM scream !: Move away?
 ! fadeout .4
 . .4
-= opening | work | theme 1 |
-@ #opening
-. 24
 # ---------------------------------------------------------------- the plan
 = ext | dusk | groove .5 | MARIA 60 hips grin >, CHRIS -90 idle plain >, MARCUS -230 idle plain >, DEE -360 idle plain >, SAM -490 hug scared >, JO -640 20 write plain >, WALT 620 lean flat <
 ! blink .1

@@ -1,6 +1,7 @@
 title Stay
 night 10
 gap .5
+< intro
 ! jackets on
 # ---------------------------------------------------------------- the whole town
 = ext | dusk | dusk .6 | MARIA 60 idle awe >, CHRIS -90 idle awe >, MARCUS -230 idle awe >, DEE -360 idle awe >, SAM -490 idle awe >, JO -640 20 hug soft >, WALT 230 idle soft <, BELL 1300 off <, PIKE 1400 off <, SOL 1500 off <, MILO 1600 off s:.31 +kid <
@@ -28,9 +29,6 @@ WALT soft: I'll get the chairs.
 . .5
 ! fadeout .4
 . .4
-= opening | work | theme 1 |
-@ #opening
-. 24
 # ---------------------------------------------------------------- on the air
 = tonight kids | show | groove .7 | MARCUS -210 tiny happy >, DEE 50 tiny happy <, SAM 170 tiny worried <, JO 290 tiny worried <, CHRIS -330 tiny plain >, MARIA -40 40 idle grin >
 ! kids 1

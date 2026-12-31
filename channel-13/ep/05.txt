@@ -1,6 +1,7 @@
 title Three Knocks
 night 5
-gap .55
+gap .49
+< intro
 ! jackets on
 # ---------------------------------------------------------------- nobody has seen Sam sleep in a bed
 = control | dark | soft .5 | SAM -60 sit scared >, JO 330 off <
@@ -36,9 +37,6 @@ SAM scream cheeks !: That!
 JO flat: Sam. That's the front door.
 ! fadeout .4
 . .4
-= opening | work | theme 1 |
-@ #opening
-. 24
 # ---------------------------------------------------------------- a delivery
 = studio | work | groove .5 | MARIA -150 idle happy >, MARCUS 60 idle happy <, DEE 230 idle plain <, CHRIS -330 idle plain >, SAM 420 hug sleepy <, JO 580 20 write plain <
 ! sign 1

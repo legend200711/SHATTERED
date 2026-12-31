@@ -147,6 +147,8 @@ def notes5(): return seq(*[(t*.62,note('pno',m(k),d*.62,.75),.8) for t,k,d in((0
 @D
 def horn(): t=T(.9); return flt(sum(np.sign(np.sin(2*np.pi*f*t)) for f in(311,392))*.2,1500)*np.minimum(1,t/.03)*np.minimum(1,(.9-t)/.1)
 @D
+def tvoff(): t=T(.6); return np.sin(2*np.pi*np.cumsum(np.interp(t,[0,.25,.6],[2400,300,60]))/SR)*np.exp(-t/.16)*.3+nz(t)*np.exp(-t/.05)*.25
+@D
 def text1(): return seq((0,np.sin(2*np.pi*1318*T(.2))*np.exp(-T(.2)/.06),.32),(.09,np.sin(2*np.pi*1760*T(.35))*np.exp(-T(.35)/.09),.32))
 @D
 def munch(): return seq(*[(i*.13,band(nz(T(.07)),900,4500)*np.exp(-T(.07)/.02),.5) for i in range(7)])

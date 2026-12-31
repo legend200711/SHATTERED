@@ -1,0 +1,6 @@
+# The opening alone, to look at: EP=90
+title Free TV Station
+night 1
+< intro
+= opening | work | off |
+. .1

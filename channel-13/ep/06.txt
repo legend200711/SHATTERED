@@ -1,6 +1,7 @@
 title Save My Number
 night 6
-gap .6
+gap .54
+< intro
 ! jackets on
 # ---------------------------------------------------------------- the bus behind the station
 = ext | dusk | groove .7 | MARIA 60 hips grin >, CHRIS -90 cross flat >, MARCUS -230 idle happy >, DEE -360 idle happy >, SAM -490 hug sleepy >, JO -640 20 write plain >, WALT 860 idle flat <
@@ -38,9 +39,6 @@ WALT plain: Bring it back.
 WALT worried: And be on it, when it comes back.
 ! fadeout .4
 . .4
-= opening | work | theme 1 |
-@ #opening
-. 24
 # ---------------------------------------------------------------- on the road
 = bus | work | groove .6 | DEE 330 sitr happy >, MARIA 200 idle happy <, CHRIS 60 sitr plain >, MARCUS -80 sitr happy >, SAM -220 sitr worried >, JO -430 sitr soft >
 ! land town

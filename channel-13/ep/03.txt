@@ -1,6 +1,7 @@
 title The Ninjas Work for Me
 night 3
-gap .55
+gap .49
+< intro
 ! jackets on
 # ---------------------------------------------------------------- before the opening: an old film
 = temple | dusk | kungfu .8 | MASTER -190 hips flat >, NINJA1 170 brace mad <, NINJA2 330 brace mad <
@@ -57,9 +58,6 @@ SAM scared: That is not a reason to do it!
 MARIA grin: Sam. It is the only reason to do it.
 ! fadeout .4
 . .4
-= opening | work | theme 1 |
-@ #opening
-. 24
 # ---------------------------------------------------------------- the film room
 = vault | work | sneaky .5 | MARIA -60 hips awe >, SAM -230 hug worried >, CHRIS 760 off <
 ! sign 1
