@@ -32,6 +32,7 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 - The administrator gets a **Station control** page (take uploads off the air, delete them, block creators). It is unlocked by the Worker secret `ADMIN_EMAIL` (`wrangler secret put ADMIN_EMAIL`), and that account's email must be verified.
 - The administrator can turn on phone alerts for new submissions in Station control (Web Push, signed with the Worker secret `VAPID_KEY`).
 - Videos can be played on demand as VHS tapes in the VCR. Songs are on cassette and 8-track at the boombox, not on VHS.
+- FULL SCREEN, under the set, fills the display with the whole TV or, with PICTURE ONLY, just the picture. On iPhones, which don't allow real full screen for a page, it fills the browser window.
 - `tv.js` / `tv.css` hold the TV, `retro.css` the site-wide theme. Channels are defined at the top of `tv.js`.
 - `programs.js` lists the shows the station made itself; the files are in R2 under `video/programs/`, stored through `PUT /api/program/:name` with a one-time ticket. A show with `needsApproval: true` stays hidden until the administrator presses Release in Station control.
 - `boombox.js` / `boombox.css` hold the boombox page: cassettes, 8-tracks and the radio stations. Only one machine plays at a time (`machineState` in `app.js`).

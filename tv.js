@@ -145,6 +145,8 @@ export function glide({ el, from, target, cx = .5, scale, tilt = 0, isVisible, o
 
 // ── Markup ───────────────────────────────────────────────────────────────────
 const btn = (act, label, aria, cls = "") => `<button type="button" class="${cls}" data-tv="${act}" aria-label="${aria}">${label}</button>`;
+// Drawn, because many phones and tablets have no letter for the power sign and show an empty box
+const POWER = `<svg class="tv-power-sign" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.5 6.5a8 8 0 1 0 11 0"/></svg>`;
 function markup() {
   return `
   <div class="tv-room">
@@ -156,7 +158,7 @@ function markup() {
             <video id="tvVideo" playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"></video>
             <canvas id="tvCanvas" width="${W}" height="${H}" aria-hidden="true"></canvas>
             <div class="tv-glass" aria-hidden="true"></div>
-            <button type="button" class="tv-on" data-tv="power"><b>⏻</b>Turn on the TV</button>
+            <button type="button" class="tv-on" data-tv="power"><b>${POWER}</b>Turn on the TV</button>
           </div>
         </div>
         <div class="tv-controls">
@@ -180,10 +182,15 @@ function markup() {
           ${btn("rew", "◀◀", "Rewind")}${btn("play", "▶", "Play tape")}${btn("ff", "▶▶", "Fast forward")}${btn("pause", "❚❚", "Pause tape")}${btn("stop", "■", "Stop tape")}${btn("eject", "⏏", "Eject tape")}
         </div>
       </div>
+      <button type="button" class="tv-full-open" data-tv="full">FULL SCREEN</button>
       <p class="tv-status" id="tvStatus" role="status"></p>
     </div>
+    <div class="tv-full-bar" role="group" aria-label="Full screen controls">
+      ${btn("exit-full", "EXIT", "Leave full screen", "tv-full-exit")}<button type="button" id="tvFullView" data-tv="full-view"></button>
+      ${btn("ch-up", "CH +", "Channel up")}${btn("ch-down", "CH −", "Channel down")}
+    </div>
     <aside class="remote" aria-label="Remote control">
-      <div class="remote-top">${btn("power", "⏻", "TV power", "r-power")}${btn("guide", "GUIDE", "Show TV guide")}${btn("input", "TV/VCR", "Switch between TV and VCR")}</div>
+      <div class="remote-top">${btn("power", POWER, "TV power", "r-power")}${btn("guide", "GUIDE", "Show TV guide")}${btn("input", "TV/VCR", "Switch between TV and VCR")}</div>
       <div class="remote-rock">
         <div>${btn("vol-up", "+", "Volume up")}<span>VOL</span>${btn("vol-down", "−", "Volume down")}</div>
         <div>${btn("ch-up", "▲", "Channel up")}<span>CH</span>${btn("ch-down", "▼", "Channel down")}</div>
@@ -403,9 +410,54 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   function setVol(v) { powerOn(); vol = Math.min(10, Math.max(0, v)); muted = false; applyVolume(); showOSD("VOL " + "|".repeat(vol * 2).padEnd(20, "·")); savePrefs(); announce(); }
   /** On phones the remote sits below the set, so bring the picture back into view. */
   function reveal() {
+    if (full) return;
     if ($("#tvTube").getBoundingClientRect().top < 60) $(".tv-cabinet").scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
   }
-  function savePrefs() { writeStore(PREF_KEY, { ch, vol }); }
+  function savePrefs() { writeStore(PREF_KEY, { ch, vol, wide }); }
+
+  // ── Full screen ────────────────────────────────────────────────────────────
+  // Two views: the whole set, scaled to fit, or only the picture. The page itself goes full screen
+  // where the browser can do that; where it can't (iPhone), the TV still covers the whole window.
+  let full = false, wide = prefs.wide === true, barTimer = 0;
+  const page = document.documentElement, stack = $(".tv-stack");
+  const nativeFull = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function fitSet() {
+    stack.style.transform = "";
+    if (!full || wide) return;
+    const room = $(".tv-room"), css = getComputedStyle(room);
+    const w = room.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight), h = room.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
+    stack.style.transform = `translate(-50%,-50%) scale(${Math.min(w / stack.offsetWidth, h / stack.offsetHeight)})`;
+  }
+  /** Over the bare picture the buttons fade away; a tap or a key brings them back. */
+  function showBar() {
+    root.classList.remove("tv-bar-away"); clearTimeout(barTimer);
+    if (full && wide) barTimer = setTimeout(() => root.classList.add("tv-bar-away"), 3500);
+  }
+  function drawFull() {
+    root.classList.toggle("tv-full", full); root.classList.toggle("tv-wide", full && wide);
+    page.classList.toggle("tv-full-page", full);
+    const b = $("#tvFullView"); b.textContent = wide ? "WHOLE TV" : "PICTURE ONLY"; b.setAttribute("aria-label", wide ? "Show the whole TV" : "Show only the picture");
+    fitSet(); showBar();
+  }
+  function enterFull() {
+    if (full) return;
+    full = true; drawFull();
+    $("#tvTube").focus({ preventScroll: true });
+    const ask = page.requestFullscreen || page.webkitRequestFullscreen;
+    // The installed app is held upright; in full screen the tablet may be turned on its side
+    Promise.resolve(ask?.call(page)).then(() => { if (nativeFull()) return screen.orientation?.lock?.("any"); }).catch(() => {});
+  }
+  function exitFull() {
+    if (!full) return;
+    full = false; drawFull();
+    if (nativeFull()) Promise.resolve((document.exitFullscreen || document.webkitExitFullscreen).call(document)).catch(() => {});
+    $(".tv-full-open").focus({ preventScroll: true });
+  }
+  for (const ev of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(ev, () => { if (!nativeFull()) exitFull(); });
+  document.addEventListener("keydown", e => { if (full) { showBar(); if (e.key === "Escape") exitFull(); } });
+  for (const ev of ["pointerdown", "pointermove"]) root.addEventListener(ev, () => { if (full) showBar(); });
+  new ResizeObserver(() => { if (full) fitSet(); }).observe($(".tv-room"));
+  drawFull();
 
   /** Put a tape in. Given where it was picked up, it first flies from there into the slot. */
   let flight = null;
@@ -496,6 +548,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     guide: () => tune(2), last: () => tune(lastCh), input: toggleInput,
     play: () => deckAction("play"), pause: () => deckAction("pause"), stop: () => deckAction("stop"),
     rew: () => deckAction("rew"), ff: () => deckAction("ff"), eject,
+    full: enterFull, "exit-full": exitFull, "full-view": () => { wide = !wide; savePrefs(); drawFull(); },
   };
   root.addEventListener("click", e => {
     const t = e.target.closest("[data-tape]");
@@ -811,7 +864,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   return {
     insert, toggle, skip, seek, powerOff,
     isTape: () => mode === "vcr",
-    setVisible(v) { visible = v; root.hidden = !v; },
+    setVisible(v) { if (!v) exitFull(); visible = v; root.hidden = !v; },
     /** Call whenever tracks change. The song on screen is never interrupted. */
     dataChanged() { renderShelf(); if (power) warmUp(); },
     removeTrack(id) {
