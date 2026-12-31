@@ -4,6 +4,8 @@ An action anime made by the owner of SHATTERED: Chris (flames, blue belt) and hi
 know martial arts, and beat zombies, evil ninjas and one big animal boss per episode. Their mentors are Shadow and Salem.
 Motto at the end of every battle: "Stay legendary!" Season 1 is planned as 30 episodes of 10 minutes.
 
+It airs on its own channel, 8, and nowhere else. Uploading works as in `../studio/README.md`.
+
 **It has nothing to do with Shadow & Chris** (`../studio/`): no shared looks, voices, world or music, even where names are the same.
 
 Everything is drawn, sung and composed in code. Fonts: Bangers and Lilita One (Open Font License). Voices: Kokoro (Apache 2.0),

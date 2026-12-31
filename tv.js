@@ -36,9 +36,14 @@ export const CHANNELS = [
   { n: 5,  name: "A.I. AFTER DARK", kind: "music", pick: LINEUPS.ai },
   { n: 6,  name: "HUMAN TOUCH",     kind: "music", pick: LINEUPS.human },
   { n: 7,  name: "KIDS TV",         kind: "music", pick: LINEUPS.all, kids: true },
+  { n: 8,  name: "BATTLING THROUGH THE ODDS", kind: "music", pick: LINEUPS.all, series: "Battling Through the Odds", slogan: "Stay legendary!", empty: "The first episode is coming soon!" },
   { n: 9,  name: "MUSIC VIDEOS",    kind: "music", pick: LINEUPS.all, empty: "No videos yet. Submit the first one!" },
   { n: 13, name: "TEST PATTERN",    kind: "bars" },
 ];
+
+/** Which videos belong together: a series with its own channel airs only there, kids shows only on KIDS TV, the rest everywhere else. */
+const ownSeries = new Set(CHANNELS.map(c => c.series).filter(Boolean));
+export const block = t => ownSeries.has(t.series) ? t.series : t.kids ? "kids" : "";
 
 // ── Small helpers ────────────────────────────────────────────────────────────
 function stamp(t) {
@@ -219,8 +224,9 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   // ── Schedule ───────────────────────────────────────────────────────────────
   function lineup(c) {
     if (!c.pick) return [];         // the test pattern has no shows
-    // Kids shows air on the kids channel and nowhere else, and nothing else airs there. The movie follows the episodes
-    return c.pick(getTracks().filter(t => isVideo(t) && !!t.kids === !!c.kids))
+    // Kids shows air on the kids channel and nowhere else, and nothing else airs there; the same goes for a series with its own channel.
+    // The movie follows the episodes
+    return c.pick(getTracks().filter(t => isVideo(t) && block(t) === block(c)))
       .filter(t => durOf(t) && !bad.has(t.id))
       .sort((a, b) => (a.season || 99) - (b.season || 99) || (a.episode || 0) - (b.episode || 0) || (a.id < b.id ? -1 : 1))
       .map(track => ({ track, dur: durOf(track) }));
@@ -473,7 +479,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   }
   function skip(dir) {
     if (mode !== "vcr" || !tape) return step(dir);
-    const list = getTracks().filter(t => isVideo(t) && !!t.kids === !!tape.kids); if (!list.length) return;   // a kids tape is followed by another kids tape
+    const list = getTracks().filter(t => isVideo(t) && block(t) === block(tape)); if (!list.length) return;   // a kids tape is followed by another kids tape
     const i = list.findIndex(t => t.id === tape.id);
     insert(list[(i + dir + list.length) % list.length]);
   }
@@ -568,7 +574,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────────
-  const GUIDE_TOP = 92, GUIDE_ROW = 36, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 4;
+  const GUIDE_TOP = 92, GUIDE_ROW = 32, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 4;
   const noise = document.createElement("canvas"); noise.width = 160; noise.height = 120;
   const ng = noise.getContext("2d"), nImg = ng.createImageData(160, 120), nPix = new Uint32Array(nImg.data.buffer);
   const low = document.createElement("canvas"); low.width = 64; low.height = 48;
@@ -693,6 +699,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     fill(["#b5451f", "#17605a", "#c98a17", "#3a1f52"][n]);
     ["#f3e7cf", "#e9a92b", "#d8572a"].forEach((c, i) => { g.fillStyle = c; g.fillRect(0, 330 + i * 18, W, 18); });
     if (n % 2 && air?.next) { text("UP NEXT", W / 2, 90, 60, "#ffd34d", "center"); wrap(air.next.title, 44, 560).slice(0, 2).forEach((l, i) => text(l, W / 2, 165 + i * 44, 44, "#fff", "center")); text(fit(air.next.artist, 30, 560), W / 2, 265, 30, "#f3e7cf", "center"); }
+    else if (channel()?.series) { wrap(channel().name, 72, 580).slice(0, 2).forEach((l, i) => text(l, W / 2, 80 + i * 72, 72, "#ffd34d", "center")); text(channel().slogan, W / 2, 245, 40, "#fff", "center"); }
     else if (channel()?.kids) { text("KIDS TV", W / 2, 90, 110, "#ffd34d", "center"); text("More fun is on the way!", W / 2, 215, 36, "#fff", "center"); }
     else if (n === 2) { text("GOT A VIDEO?", W / 2, 110, 72, "#fff", "center"); text("Put it on the air. Submit it today.", W / 2, 200, 32, "#fff", "center"); }
     else { text("SHATTERED", W / 2, 90, 96, "#fff", "center"); text("YOUR SOUND. YOUR RULES. YOUR STATION.", W / 2, 200, 32, "#f3e7cf", "center"); }
@@ -704,8 +711,8 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     CHANNELS.forEach((c, i) => {
       const y = GUIDE_TOP + i * GUIDE_ROW;
       g.fillStyle = i % 2 ? "#1633b0" : "#10279c"; g.fillRect(16, y, W - 32, GUIDE_ROW - 3);
-      text(pad(c.n), 28, y + 2, 30, "#7dff8a"); text(c.name, 78, y + 2, 30);
-      text(fit(listing(c), 26, 285), 318, y + 4, 26, "#cfe0ff");
+      text(pad(c.n), 28, y + 2, 30, "#7dff8a"); text(c.name, 78, y + (c.name.length > 18 ? 4 : 2), c.name.length > 18 ? 24 : 30);
+      text(fit(listing(c), 26, 285), 324, y + 4, 26, "#cfe0ff");
     });
     const promo = getAds().length > 0;
     if (promo) {
