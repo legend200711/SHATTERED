@@ -10,7 +10,6 @@ const jar=(l,t)=>{oval(0,2,110,14,al('#05060f',.4));box(-100,-230,200,230,al('#f
 FX.jar={mid(g,e){const o=e.v('pb','')!==''?clamp(e.t-FX.jar.t0||0):0;at(620,-14,()=>jar(e.gush?1:0,e.T),1)}};
 INS.jar=(g,e)=>{g.fillStyle=lin(0,0,0,H,'#6a3a5a','#2b2040');g.fillRect(0,0,W,H);glow(W/2,380,560,'#ffc070',.5);at(W/2,640,()=>jar(0,e.T),2.3+e.it*.05);text('EXHIBIT C',W/2,74,60,'#fff3da',{f:'BG',ink:12})};
 X.ramp=(e,k,d=0)=>{let v=d;for(const q of e.out.vars)if(q.k===k&&q.t<=e.T){const[a,s=.01]=q.v.split(' ').map(Number);v=lerp(v,a,clamp((e.T-q.t)/s))}return v};
-FX.checkers={mid(g,e){at(130,0,()=>{for(const q of[-1,1])pen(`M${q*44} -92L${-q*44} 0`,'#4a3a3a',7);box(-66,-104,132,13,'#8a5a3a',3,4,INK);for(let i=0;i<8;i++)box(-62+i*15.5,-110,15.5,6,i%2?'#c6433c':'#1c1a2c');for(const[x,c]of[[-40,'#c6433c'],[-8,'#1c1a2c'],[22,'#c6433c'],[46,'#1c1a2c']])box(x-8,-118,17,8,c,3,2.4,INK)});at(230,0,()=>{box(-52,-104,104,12,'#5a7a8a',3,4,INK);for(const q of[-1,1])pen(`M${q*44} -92L${-q*40} 0`,'#aab2c4',6)});glow(130,-160,150,'#ffcf90',.18)}};
 const sand=(x,y,s)=>at(x,y,()=>{oval(0,8,62,13,'#fff',0,3.4,INK);poly([[-46,2],[40,-6],[46,4],[-40,10]],'#c98a45',3,INK);poly([[-46,-10],[44,-16],[46,-6],[-44,2]],'#7fb85a',3,INK);poly([[-44,-16],[40,-26],[46,-14],[-40,-6]],'#d4525c',3,INK);poly([[-46,-30],[-4,-54],[46,-30],[44,-20],[-44,-14]],'#e8c07a',3.4,INK)},s);
 FX.plate={y:120,item(){sand(0,0,1)}};
 FX.plates={mid(g,e){for(let i=0;i<+(e.a[0]||5);i++)sand(-112+i*56,-196,.4)}};

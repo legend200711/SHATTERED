@@ -121,6 +121,16 @@ def mew(): t=T(.42); f=620+260*np.sin(np.pi*np.minimum(1,t/.42)); return sum(np.
 @D
 def caw(): return seq(*[(i*.3,band(np.sign(np.sin(2*np.pi*np.cumsum(430-90*T(.22)/.22)/SR))*.5+nz(T(.22))*.5,500,2600)*np.sin(np.pi*T(.22)/.22)**.5*.6,1) for i in(0,1)])
 @D
+def knock3(): return seq(*[(i*.42,thud(150,.2),1.1) for i in range(3)],*[(i*.42,click(620,.05),.9) for i in range(3)])
+@D
+def busstart(): t=T(2.2); f=np.interp(t,[0,.25,.5,.75,1,2.2],[60,90,60,95,70,48]); a=np.sign(np.sin(2*np.pi*np.cumsum(f)/SR))*.4+flt(nz(t),400)*1.4; return flt(a,700)*np.interp(t,[0,.05,1.9,2.2],[0,1,.7,0])*.9
+@D
+def brakes(): t=T(1.3); return band(nz(t),1800,3400)*np.exp(-t/.5)*.5+np.sin(2*np.pi*np.cumsum(np.interp(t,[0,1.3],[1900,900]))/SR)*np.exp(-t/.4)*.12+flt(nz(t),200)*np.exp(-t/.6)*1.2
+@D
+def busdoor(): return seq((0,band(nz(T(.7)),1200,6000)*np.exp(-T(.7)/.25)*.5,1),(.55,thud(120,.25),.9))
+@D
+def text1(): return seq((0,np.sin(2*np.pi*1318*T(.2))*np.exp(-T(.2)/.06),.32),(.09,np.sin(2*np.pi*1760*T(.35))*np.exp(-T(.35)/.09),.32))
+@D
 def munch(): return seq(*[(i*.13,band(nz(T(.07)),900,4500)*np.exp(-T(.07)/.02),.5) for i in range(7)])
 def steps(d,run=0,v=.13):
     k=.27 if run else .46; return seq(*[(i*k,thud(120+15*(i%2),.09),v) for i in range(max(1,int(d/k)))])

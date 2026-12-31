@@ -1,6 +1,6 @@
 title Is It a Sandwich?
 night 2
-gap .4
+gap .49
 ! jackets on
 # ---------------------------------------------------------------- before the opening: Bell's, the next evening
 = diner | dusk | dusk .5 | BELL -420 60 idle soft >, SAM 60 slump asleep, CHRIS 190 sit sleepy, MARCUS 330 sit happy <, DEE 470 sit flat <, MARIA 610 sit happy <, JO 740 sit soft <, PIKE -900 off flat >

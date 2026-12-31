@@ -164,5 +164,41 @@
 "pitch": 0.84,
 "pace": 0.84,
 "fx": "echo"
+},
+"DOT6": {
+"mix": {
+"am_onyx": 0.7,
+"bm_george": 0.3
+},
+"pitch": 0.76,
+"pace": 0.82,
+"fx": "robot"
+},
+"THING": {
+"mix": {
+"am_puck": 0.4,
+"bm_fable": 0.4,
+"af_nova": 0.2
+},
+"pitch": 0.94,
+"pace": 0.84
+},
+"DOT7": {
+"mix": {
+"af_heart": 0.3,
+"af_kore": 0.7
+},
+"pitch": 1.0,
+"pace": 0.84,
+"fx": "robot"
+},
+"BUS": {
+"mix": {
+"bf_isabella": 0.6,
+"bf_emma": 0.4
+},
+"pitch": 0.86,
+"pace": 0.84,
+"fx": "card"
 }
 }

@@ -1,6 +1,6 @@
 """Speaks an episode with the characters' own voices (../characters/voices.json) and the ones in cast.json. EP=01 python voice.py MODEL_DIR
 -> OUT/epNN/voice.json (how long, how open the mouth) and voice.npz (sound). Only lines that have no recording yet are spoken."""
-import os,sys,json,subprocess,numpy as np
+import re,os,sys,json,subprocess,numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from scipy.signal import butter,sosfiltfilt
 H=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,H+'/../characters'); import importlib.util as iu
@@ -23,6 +23,7 @@ def fx(a,k):
     return a
 def speak(l):
     who=l['who']; c=P.CAST[who]; x=SAY.get(l['x'],l['x']).lstrip('. ')
+    if not re.search(r'[A-Za-z0-9]',x): return l['key'],{'dur':.9,'mouth':[0]*22},np.zeros(int(SR*.9),np.float32)   # only dots: somebody says nothing
     if 'all' in c:
         L=[V.say(w,x,l['pace']) for w in c['all']]; n=max(map(len,L))+3000; a=np.zeros(n)
         for i,b in enumerate(L): j=i*430; a[j:j+len(b)]+=b*.5

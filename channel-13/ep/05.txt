@@ -1,0 +1,571 @@
+title Three Knocks
+night 5
+gap .42
+! jackets on
+# ---------------------------------------------------------------- nobody has seen Sam sleep in a bed
+= control | dark | soft .5 | SAM -60 sit scared >, JO 330 off <
+! sign 1
+! dot 1
+! clock 9:48
+! lamps 4
+% cups on 9
+@ wide
+. .8
+@ SAM
+SAM scared: I'm fine. I'm fine. I'm totally, completely...
+SAM asleep: ...
+. .8
+SAM shock !: Fine!
+> JO on
+> JO enter 760 330
+@ all
+JO huh: Sam. How many coffees is that?
+SAM flat: Which one? This one, or all of them?
+JO soft: When did you sleep last?
+SAM worried: What day is it?
+. .3
+JO worried: You used to sleep everywhere. You fell asleep at a red light. You were walking.
+@ SAM!
+SAM scared -: That was before. Now when I close my eyes, I hear it.
+JO huh: Hear what?
+@ all
+. .7
+* knock3
+SAM scream cheeks !: That!
+@ JO
+JO flat: Sam. That's the front door.
+! fadeout .4
+. .4
+= opening | work | theme 1 |
+@ #opening
+. 24
+# ---------------------------------------------------------------- a delivery
+= studio | work | groove .5 | MARIA -150 idle happy >, MARCUS 60 idle happy <, DEE 230 idle plain <, CHRIS -330 idle plain >, SAM 420 hug sleepy <, JO 580 20 write plain <
+! sign 1
+! clock 10:15
+% bedbox on
+@ wide
+. .5
+MARCUS awe: It's huge. Who's it from?
+MARIA happy read: It says, congratulations! You are caller number one! You have won, Bed!
+DEE huh: We called?
+MARCUS shy: I called. I was curious.
+CHRIS huh: Weren't there any other callers?
+MARCUS flat: They asked me how I got the number.
+* boxopen
+% bedbox off
+% bed on
+> MARIA at -470
+> CHRIS at -610
+> MARCUS at 440
+> DEE at 560
+> SAM at 690
+> JO at 820
+@ wide
+* tada
+. 1.2
+DEE awe: Oh, that's a good bed.
+> MARCUS at 250
+> DEE at 390
+> MARCUS +onbed
+> DEE +onbed
+: MARCUS sit happy
+: DEE sit happy
+@ wide
+MARCUS happy: Listen! Listen to it.
+* boing
+> MARCUS jump 60 .6
+. .7
+MARCUS awe: It goes boing.
+DEE grin: Do it again.
+* boing
+> MARCUS,DEE jump 90 .7
+. .9
+> MARCUS -onbed
+> DEE -onbed
+: MARCUS,DEE idle happy
+> MARCUS at 440
+> DEE at 560
+@ SAM
+SAM scared: No.
+@ all
+MARIA huh: Nobody said anything yet.
+SAM scared point: You're going to say, Sam sleeps on TV.
+. .7
+@ MARIA CHRIS
+MARIA shy: The viewers love you! They wrote in! Forty-one people want to see the brave chicken, asleep!
+@ SAM DEE
+DEE soft: Sam? What's wrong with a bed?
+SAM worried: I don't sleep in beds. I sleep on desks. And floors. There's nothing under a floor.
+MARCUS huh: What's under a bed?
+@ SAM!
+. .9
+SAM scared -: When I was little, there was something. It knocked. Three times. Every night. And I never, ever looked.
+. .8
+@ all
+CHRIS soft: You don't have to do it.
+SAM worried: ...Would you all be there?
+MARIA soft: The whole time.
+SAM scared: Then I'll do it. But nobody look under the bed, after midnight.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- Dot is a movie trailer
+= control | work | sneaky .3 | MARCUS 330 idle happy <, DEE 480 idle plain <, SAM -60 sit scared >
+! dot 6
+@ #dot
+DOT6: In a world. Where a girl. Pushed a button.
+@ all
+SAM scared: I leaned on it! It was an accident!
+@ #dot
+DOT6: One mug. Of coffee. Would change. Everything.
+@ DEE MARCUS
+MARCUS awe: I'd watch that.
+DEE huh: Can she do the weather?
+@ #dot
+DOT6: This winter. There will be. Winter.
+@ all
+MARCUS happy cheer: Chills! I have chills!
+SAM flat: Please don't let her do the bedtime story.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- a commercial
+= nook | work | jingle .6 | WALT 60 idle flat <
+! lit 0
+@ wide
+ANNOUNCER: Is it dark? Can't find your, Floor? New! From the makers of, Bed, and Door! It's!
+* plink
+! lit 1
+@ #lamp
+ANNOUNCER: Lamp!
+@ WALT
+WALT flat: I could see it before.
+@ wide
+ANNOUNCER: Turn it on!
+WALT flat: It is on.
+ANNOUNCER: Turn it off!
+* plink
+! lit 0
+. .8
+WALT: I liked this part.
+@ #lamp 1
+ANNOUNCER: Lamp! Call five five five, oh one six two. Oil not included. It's electric.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- Walt does not sleep either
+= ext | night | soft .5 | WALT 560 idle flat <, SAM -40 off >
+! blink .08
+@ 640 -330 .85
+> SAM on
+> SAM walk 380
+. 1.6
+@ SAM WALT 150
+SAM worried: Walt? Is there a bulb out?
+WALT flat: No. I just look at it. Every night. At ten.
+SAM huh: For how long?
+WALT plain: Since it's been mine to look at.
+. .6
+SAM soft: Don't you get scared? Out here? In the dark?
+@ WALT
+WALT soft: It's not dark. There's a light on.
+@ tower
+! blink 1
+* blip
+. .5
+! blink .08
+. .7
+@ SAM WALT 150
+SAM shy: My mom used to leave the hall light on.
+WALT soft: Why'd she do that?
+SAM soft: So I'd know somebody was still up.
+. .9
+@ WALT!
+WALT soft: That's all it's for.
+. 1
+WALT flat: Go to bed, kid.
+SAM worried: That's the problem.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- Chris knows about not sleeping
+= studio | dark | soft .6 | SAM -190 floor worried >, CHRIS -20 floor soft <
+! sign 1
+! clock 12:47
+% bed on 600
+@ SAM CHRIS 150
+. .8
+SAM soft: Chris? You don't sleep either.
+CHRIS soft: No.
+SAM huh: What do you hear?
+. .6
+CHRIS soft: Songs, mostly. The part I didn't finish. It just goes around.
+SAM worried: What do you do?
+CHRIS shy: I used to fight it. That's like fighting with a, washing machine. Now I count with it. Four in. Four out.
+@ CHRIS
+CHRIS soft: Try it. In, two, three, four.
+@ SAM
+. 1.6
+CHRIS soft: And out.
+. 1.8
+@ SAM CHRIS 150
+* notes4b
+. 2.2
+SAM soft: That's pretty. Is that the whole song?
+CHRIS shy: It's four notes.
+SAM happy: It's a good four.
+. .7
+@ SAM!
+SAM worried -: Chris? If it knocks... will you hold my hand?
+CHRIS soft: If it knocks, I'll be holding everybody's hand.
+. .7
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- Sleeping With Sam
+= studio | air | soft .5 | SAM -90 sit worried > +onbed +blanket, MARIA -480 idle happy >, CHRIS -620 idle soft >, MARCUS 460 idle happy <, DEE 600 idle happy <, JO 750 20 write soft <, THING 0 off
+% bed on
+! sign 1
+! onair 1
+! clock 1:18
+! mon air
+! viewers 41
+* onair
+@ wide
+. .4
+MARIA soft open >cam: Welcome to Channel Thirteen. Tonight. Our friend Sam, is going to sleep.
+. .6
+MARCUS -: That's the whole show!
+@ JO
+JO soft read: Once upon a time, there was a bed.
+@ SAM
+SAM worried: Is this a scary one?
+@ JO SAM
+JO soft: It's four pages. On page two, somebody finds a sock.
+SAM sleepy: Oh. Good.
+@ all
+JO soft read: It was a good bed. It had four legs. And it never ran anywhere.
+@ SAM
+. .5
+SAM sleepy: ...Lazy bed.
+. .6
+SAM asleep: ...
+@ wide
+. 1.2
+DEE awe -: She's out. She's really out.
+MARIA happy -: Look at the viewers.
+! viewers 260
+. .9
+CHRIS worried -: Look at the clock.
+@ clock
+! clock 2:00
+* flip
+~ off
+. .9
+! light two .8
+@ wide
+* twoam
+. 1.7
+: MARIA,CHRIS,MARCUS,DEE,JO worried
+MARCUS worried -: Nothing. Nothing's coming out.
+DEE scared -: Because nothing's on the air. It's just a bed.
+. .7
+@ 0 -120 1.5
+. 1
+* knock3
+. 1.3
+@ SAM!
+SAM shock: ...
+SAM scared -: Did somebody else hear that?
+@ all
+: MARIA,CHRIS,MARCUS,DEE,JO shock
+JO scared: Don't let your feet hang down.
+MARIA scared: Everybody! On the bed! On the bed!
+~ chase .8
+* run
+> MARIA run -230
+> CHRIS run -160
+> MARCUS run 170
+> DEE run 240
+> JO run 100
+. .5
+> MARIA at -240
+> CHRIS at -170
+> MARCUS at 75
+> DEE at 160
+> JO at 240
+> MARIA,CHRIS,MARCUS,DEE,JO +onbed
+: MARIA,CHRIS,MARCUS,DEE,JO sit scared
+* boing
+. .5
+~ off
+@ 0 -300 1.25
+. .8
+MARCUS scared: This is a very good bed.
+DEE mad: Stop moving!
+MARCUS scared: I'm not moving! I'm shaking!
+CHRIS scared -: Shh.
+. .7
+* knock3
+! shake .8 4
+. 1
+MARIA scared -: Okay. Okay. Somebody has to look.
+. .6
+DEE flat: Not it.
+MARCUS: Not it!
+JO: Not it.
+CHRIS: Not it.
+MARIA: Not it!
+. .6
+@ SAM!
+SAM scared: I was asleep. That's not fair.
+@ 0 -90 1.7
+. .8
+* paper
+% note2 on
+. 1.3
+@ 0 -300 1.25
+JO scared -: Something came out. It's paper.
+DEE huh -: It's a note.
+@ #note
+. 2.8
+@ 0 -300 1.25
+MARIA huh: Is what, still up there?
+CHRIS huh: What's up here?
+. .9
+@ SAM!
+SAM huh: ...Me.
+. .7
+SAM awe: It's scared. It's scared of me.
+@ all
+MARCUS worried: Sam. No. Sam, that's exactly what it wants you to think!
+SAM soft: Marcus? I'm scared all day long. I know what it sounds like.
+> SAM -onbed
+> SAM at -330
+: SAM idle worried
+. .5
+@ CHRIS SAM
+CHRIS scared: Sam! Take my hand!
+SAM soft: Four in.
+. .6
+SAM soft: Four out.
+@ 0 -100 1.6
+. .5
+: SAM floor worried
+. .8
+! fadeout .5
+. .5
+# ---------------------------------------------------------------- under the bed
+= under | two | off | SAM -230 floor scared >, THING 230 +scared <
+! fadein .7
+> SAM hold torch
+@ 0 -190 .95
+. 1.4
+SAM scared -: Hello?
+. .8
+@ THING!
+THING: Is it gone?
+@ SAM
+SAM scared: Is... what gone?
+@ THING
+THING: The thing. On my ceiling.
+@ SAM THING 100
+SAM huh: What does it do?
+THING: It turns over. In the night. It goes, creeeak. And it has feet. Sometimes one foot comes down.
+SAM shy: Only when it's hot.
+. .6
+@ THING!
+THING +scared: You've seen it?
+@ SAM!
+SAM shy: ...It's me. I'm the thing on the ceiling.
+. 1
+@ SAM THING 100
+~ soft .6
+THING: You're very small.
+SAM soft: You're not. But you've got really nice eyes.
+. .5
+SAM huh: Why do you knock?
+THING: To ask if you're gone. I knock three times. That means, are, you, gone?
+SAM laugh: I thought it meant, I, will, eat you!
+@ THING!
+THING: That's four.
+. .6
+@ SAM THING 100
+SAM worried: How long have you been down here?
+THING: A little girl said, there's something under the bed. And everybody leaned in to hear. And then, it stopped. She never said what I was.
+@ SAM!
+. 1
+SAM sad: So you don't know if you're scary.
+@ THING
+THING: Am I?
+@ SAM
+. .6
+SAM soft: A little. In the dark. Everybody is.
+@ SAM THING 100
+THING: What are you scared of?
+SAM shy: Everything. The dark. Phones. Elevators. Geese.
+THING +scared: What's a goose?
+SAM flat: You don't want to know.
+. .5
+THING: But you came down here.
+@ SAM!
+SAM huh: ...Yeah. I did.
+. .7
+@ SAM THING 100
+SAM happy: Hey. Do you want to see the top?
+THING +scared: Of the bed?
+SAM soft: It's nice up there. There's a blanket.
+. .7
+THING: Will you be there?
+. .5
+SAM soft: The whole time.
+. .6
+! fadeout .4
+. .4
+# ---------------------------------------------------------------- on the bed
+= studio | two | soft .6 | THING -40 +onbed +shy, SAM -400 idle happy >, MARIA -520 idle awe >, CHRIS -640 idle awe >, MARCUS 440 idle awe <, DEE 580 idle awe <, JO 730 20 write soft <
+% bed on
+! onair 1
+! mon air
+! clock 2:19
+! fadein .5
+@ wide
+. .9
+MARCUS awe -: It's fluffy.
+DEE soft -: Marcus. Do not pet it.
+THING: You may pet it.
+MARCUS cry: He said I can pet him.
+. .5
+@ THING
+THING: It's so high up here. You can see everything. There's no dust.
+@ SAM
+SAM soft: That's how the story goes. There was something under the bed. And it wasn't scary. It was just waiting, for somebody to look.
+@ JO
+JO soft: And then what?
+@ SAM!
+SAM happy: And then it got the good pillow.
+@ THING
+. .3
+THING: And who sleeps under the bed?
+@ SAM
+SAM happy: I do. There's room. I left a light on.
+. .6
+@ wide
+CHRIS soft: Should we sing something?
+SAM soft: You know one. It's four notes.
+~ off
+* notes4b
+. 2.6
+@ THING!
+> THING -shy
+> THING +sleep
+. 1.2
+THING -: Are, you, gone?
+SAM -: No.
+THING -: Good.
+. 1.2
+@ wide
+CREWVOICE -: The end.
+* poofbig
+% dreamgo 3.4
+~ win .5
+> THING off
+> SAM off
+% underlight on
+. 3.2
+! light work 1.4
+@ all
+MARCUS cry: He didn't even take the pillow.
+. .6
+MARIA soft: Where's Sam?
+@ 0 -110 1.5
+. .4
+SAM /far -: Down here.
+. .5
+SAM /far asleep -: ...It's so nice down here...
+. 1
+# ---------------------------------------------------------------- the window
+= control | work | soft .4 | MARIA -180 happy idle, CHRIS -20 40 soft idle, DEE 180 soft idle <, MARCUS 370 happy idle <, JO 520 write soft <
+! dot 6
+! lamps 4
+! clock 2:41
+@ lamps
+. .5
+! lamps 5
+* flame
+. 1.2
+DOT6: Five down. Five. To go.
+@ all
+MARCUS happy: Three hundred people watched somebody sleep. And nobody turned it off.
+* phone
+> MARIA hold phone
+: MARIA phone happy
+@ MARIA CHRIS
+MOM /phone soft: Maria? We put a blanket on the television.
+MARIA huh: Mom? Why?
+MOM /phone: She looked cold.
+. .5
+MARIA soft phone: ...I love you, Mom.
+* hangup
+> MARIA drop
+: MARIA idle soft
+@ all
+DEE huh: Is she still under there?
+CHRIS soft: She's snoring. Let her.
+. .4
+@ JO
+JO huh write: Under a bed, a wolf, a dragon, ninjas. It's like somebody told, a lot of stories. And stopped in the middle of every one.
+@ CHRIS MARIA
+CHRIS worried: All on the same night.
+. .7
+@ all
+* knock3
+. .7
+MARIA happy: Sam! You can come out!
+. .8
+@ JO!
+JO scared -: Maria. That didn't come from the bed.
+. .5
+@ #window
+* sting2
+. 2.4
+* knock3
+. 1.8
+@ all
+: MARIA,CHRIS,DEE,MARCUS,JO scream cheeks
+* clunk
+! mon off
+. .6
+MARCUS scream !: The blinds! Close the blinds!
+. .4
+@ #window 1
+* whip
+. 1.3
+@ CHRIS!
+CHRIS huh -: ...Did he knock three times?
+. 1.2
+! fadeout .7
+. .7
+= studio | dark | sneaky .4 |
+! clock 3:13
+! mon off
+% bed on
+! fadein .6
+@ wide
+. 1
+! mon card
+! card 3
+* tvon
+@ 1.4s monitor
+. .8
+@ #card
+. 1.6
+! card 4
+* ding
+. 2.6
+! fadeout .3
+. .3
+= credits | work | theme .8 |
+@ #credits
+. 13

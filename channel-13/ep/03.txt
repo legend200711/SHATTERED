@@ -1,6 +1,6 @@
 title The Ninjas Work for Me
 night 3
-gap .4
+gap .55
 ! jackets on
 # ---------------------------------------------------------------- before the opening: an old film
 = temple | dusk | kungfu .8 | MASTER -190 hips flat >, NINJA1 170 brace mad <, NINJA2 330 brace mad <

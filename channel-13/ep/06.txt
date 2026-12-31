@@ -1,0 +1,542 @@
+title Save My Number
+night 6
+gap .46
+! jackets on
+# ---------------------------------------------------------------- the bus behind the station
+= ext | dusk | groove .7 | MARIA 60 hips grin >, CHRIS -90 cross flat >, MARCUS -230 idle happy >, DEE -360 idle happy >, SAM -490 hug sleepy >, JO -640 20 write plain >, WALT 860 idle flat <
+% bus on 470
+% tarp on 470
+! blink .1
+@ wide
+MARIA grin fist: We've been in one building for five nights. Tonight, we're going on the road!
+CHRIS flat: In what?
+MARIA happy point: In that.
+* whoosh
+% tarp off
+@ 420 -230 1.05
+. .6
+* tada
+. .9
+@ MARCUS DEE
+MARCUS awe: It's a bus!
+DEE smug: It's a bus with a tree in it.
+@ WALT
+WALT flat: Mobile Unit Thirteen. Hasn't run in twenty-six years.
+MARIA happy: What's wrong with it?
+WALT flat: Nothing. It's waiting.
+. .7
+@ 420 -230 1.05
+* busstart
+! shake .9 4
+! buslit 1
+. 1.4
+@ all
+SAM scared: Nobody touched it. Nobody touched anything!
+WALT plain: Bring it back.
+@ WALT!
+. .5
+WALT worried: And be on it, when it comes back.
+! fadeout .4
+. .4
+= opening | work | theme 1 |
+@ #opening
+. 24
+# ---------------------------------------------------------------- on the road
+= bus | work | groove .6 | DEE 330 sitr happy >, MARIA 200 idle happy <, CHRIS 60 sitr plain >, MARCUS -80 sitr happy >, SAM -220 sitr worried >, JO -430 sitr soft >
+! land town
+! drive 1
+! dot 7
+@ wide
+. .7
+MARIA grin: Okay! Snacks?
+MARCUS proud: Six sandwiches. One pie. I don't want to talk about how I got the pie.
+MARIA happy: Music?
+CHRIS shy: I brought four notes.
+MARIA happy: Blue flame?
+@ SAM
+> SAM hold jarflame front
+SAM worried: In the jar. In my lap. I'm not breathing on it.
+@ #dot
+DOT7: In two hundred feet. You will be. Two hundred feet from here.
+@ DEE
+DEE huh: Who's giving directions?
+@ CHRIS MARCUS
+CHRIS flat: Dot. Marcus sat on the buttons.
+MARCUS shy: She's a map now.
+@ #dot
+DOT7: Turn left. At the big. Feeling.
+@ all
+MARIA huh: At the big what?
+DOT7: You just. Missed it.
+. .5
+@ MARIA DEE
+MARIA huh: Dee? You're driving, right?
+DEE huh: No. I'm in the front seat.
+. .8
+@ all
+. .5
+SAM scream !: Then who's driving?
+@ wheel
+. 1.4
+* mew
+. .5
+@ all
+JO flat: The cat is not driving. The cat is just sitting there.
+SAM scared: That's worse!
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- a commercial
+= arcade | work | jingle .8 | SOL 0 idle happy >
+@ wide
+SOL happy >cam: Hey. I'm Sol. I own an arcade. I have forty-one machines, and one quarter.
+@ #solad
+SOL: Come play! I'll lend you the quarter. I need it back.
+@ SOL
+SOL huh: My high score is, two hundred. My mom has a million. She's banned.
+@ wide
+SOL happy: Sol's Arcade! Open till the quarter's gone!
+@ #solad 1
+ANNOUNCER: Sol's Arcade! Five five five, oh one seven oh.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- numbers on her hand
+= bus | night | soft .6 | JO -90 sitr soft >, MARCUS 60 sitr happy <, SAM -330 sitr asleep >, DEE 330 sitr asleep >
+! land night
+! drive 1
+@ JO MARCUS 130
+. .8
+MARCUS huh: Can I ask you something? You write down everything. But you never read it out loud.
+JO shy: It's not for out loud.
+MARCUS soft: What's it for?
+. .8
+JO soft: We moved a lot. When I was a kid. Seven schools.
+@ JO
+JO soft: On the last day, everybody writes their number on your hand. And they say, call me. And you say, I will.
+. .7
+JO sad: And then you wash your hands.
+. 1.1
+@ JO MARCUS 130
+MARCUS sad: Every time?
+JO shy: So now I write in a book. You can't wash a book.
+. .6
+MARCUS soft: Jo? Is my number in there?
+@ JO!
+JO worried: ...I didn't want to ask.
+. .9
+@ JO MARCUS 130
+MARCUS soft: You could've asked.
+. .5
+JO flat write: It says here, he said, you could've asked.
+MARCUS laugh: Don't write that down!
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- the motel with the pool
+= motel | air | court .6 | MARIA -200 idle grin >, CHRIS 330 idle flat <, DEE 470 idle grin <, MARCUS -360 idle happy >, SAM -520 hug worried >, JO -660 20 write plain >, BELL 640 idle plain <
+> MARIA hold mic
+! onair 1
+@ wide
+. .5
+MARIA grin >cam: Good evening, from the road! This is Channel Thirteen, live from the, Moonlight Motel! They have a pool, and it's inside!
+MARCUS awe: Who puts a pool inside?
+@ BELL
+BELL happy: So it doesn't get rained on, honey.
+@ BELL DEE
+DEE huh: Ms. Bell? What are you doing here?
+BELL flat: I'm not Ms. Bell. I'm Belle. With an E.
+DEE worried: ...You have the same face.
+BELL happy: People say that.
+MARCUS happy: Does the pool have stars in it?
+BELL soft: Only at night.
+DEE huh: It's a ceiling. There's no sky in here.
+BELL happy: And yet.
+. .7
+@ JO SAM
+SAM worried -: The TV in the lobby. The card's on it. But there's nobody on the card.
+JO huh write: Maybe it's broken.
+SAM scared -: He was on the TV at the gas station. He was leaning.
+@ all
+MARIA happy: And now! The big game! Dee, against Chris! First one to one, wins!
+* whip
+! flip .5
+. .2
+= hoops | night | race .7 | DEE -60 hips grin >, CHRIS -260 idle flat >, MARCUS -480 cheer happy >, MARIA -620 idle happy >, JO -750 20 write plain >, SAM -870 hug worried >
+@ wide
+MARCUS happy: The crowd is on its feet!
+SAM worried: There are no chairs.
+@ DEE CHRIS
+DEE smug: I hope you brought more than four notes.
+CHRIS flat: Is this the ball?
+> DEE hold ball front
+. .4
+DEE grin: Watch and learn.
+* boing
+> DEE drop
+> DEE jump 90 .7
+% shot 1.3 -60 0
+. 1.2
+* clunk
+. .5
+DEE mad: The wind moved it.
+@ CHRIS
+> CHRIS hold ball front
+CHRIS huh: You just throw it?
+@ wide
+> CHRIS drop
+% shot 1.5 -260 1
+. 1.4
+* tada
+@ CHRIS DEE
+. .8
+DEE shock: You weren't even looking!
+CHRIS shy: I was listening.
+DEE huh: Listening to what?
+CHRIS soft: It hums. Right before it goes in.
+. .6
+DEE mad: Best of three.
+MARIA happy: You said first one to one!
+DEE mad: Best of, five.
+@ wide
+* text1
+. .3
+JO huh: It's one fifty-two. We should be on the bus.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- Walt plays alone tonight
+= ext | night | soft .5 | WALT 230 sitl flat <
+! blink .06
+% checkers on
+@ 1.5s 250 -300 .95
+. 1.4
+* checker
+. .6
+WALT flat: Your move.
+@ tower
+. 1.8
+@ WALT
+WALT huh: ...Your move.
+@ tower
+. 1.8
+@ WALT!
+. .5
+WALT worried: Where'd you go?
+. 1.2
+@ 230 -300 .8
+WALT soft: ...You went after them. Didn't you.
+. .9
+WALT flat: Good.
+. .8
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- two o'clock, on the bus
+= bus | night | sneaky .5 | DEE 330 sitr plain >, MARIA 200 idle happy <, CHRIS 60 sitr happy >, MARCUS -80 sitr happy >, SAM -220 sitr worried >, JO -430 sitr soft >
+! land night
+! drive 1
+! onair 1
+> SAM hold jarflame front
+@ wide
+. .3
+MARIA happy: Nobody say anything interesting for eight minutes. We're still on the air.
+MARCUS happy: What if Jo reads us something?
+JO worried: No.
+DEE happy: Come on! Just the first page!
+. .5
+@ JO
+JO shy read: It's silly. I wrote it down when I got here. I don't know where I heard it.
+. .5
+JO soft read: Once, there was a bus that goes anywhere. So nobody ever has to move away.
+. .8
+@ CHRIS MARIA
+CHRIS worried: Jo. Stop reading.
+@ JO!
+JO huh: Why?
+@ #busclock
+* flip
+~ off
+. 1.4
+! light two .8
+@ wide
+* twoam
+! shake 1 5
+: DEE,MARIA,CHRIS,MARCUS,SAM,JO worried
+. 1.2
+BUS: Good evening. Welcome aboard. This bus, goes anywhere.
+SAM scream: The bus is talking!
+BUS: Please hold on, to somebody.
+* powerup
+~ race .9
+! shake .8 7
+! drive 3
+. .8
+@ wide
+* whoosh
+! white .5
+! land desert
+: ALL awe
+. 1.6
+MARIA awe: That's not Mill Creek.
+DEE awe: That's a camel.
+* whoosh
+! white .5
+! land sea
+@ 0 -310 1.05
+. 1.8
+MARCUS awe: We're under the water. Why aren't we wet?
+BUS: Please keep. The window closed.
+* whoosh
+! white .5
+! land snow
+. 1.6
+CHRIS awe: Okay. That one's nice.
+* whoosh
+! white .5
+! land moon
+. 1.4
+SAM scared: Is that the moon?
+SAM shock: Are we on the moon?
+. .5
+@ JO!
+JO awe: It goes anywhere. It really goes anywhere.
+. .7
+@ all
+~ sneaky .5
+MARIA happy: Best road trip ever! Okay, bus! Take us home!
+. 1
+BUS: I'm sorry. I don't know that one.
+MARIA huh: Home. Mill Creek.
+BUS: This bus goes anywhere. Home, is not anywhere. Home, is somewhere.
+. .8
+@ CHRIS MARIA
+* phone
+> MARIA hold phone
+: MARIA phone worried
+DAD /phone: Maria. Your mother says, there's a whale behind you.
+MARIA shy phone: That was before, Dad. Now it's the moon.
+DAD /phone: Is it cold?
+MARIA huh phone: No?
+MOM /phone: Tell them to put their jackets on anyway.
+* hangup
+> MARIA drop
+: MARIA idle worried
+@ MARCUS
+MARCUS happy: I'll fix this. I'm good with buses. Hey, bus? What if we said, please?
+BUS: You're welcome.
+MARCUS flat: She's good.
+@ DEE MARIA
+DEE mad: I'm the front seat! I say, stop!
+BUS: Thank you, for riding in the front.
+. .4
+DEE scared: ...When does it stop?
+BUS: It doesn't.
+. .9
+@ all
+SAM scared: What if I need the bathroom?
+. .5
+BUS: Then you will be, very uncomfortable. Forever.
+. .8
+@ all
+* whoosh
+! white .5
+! land desert
+. .7
+SAM scared: The flame's getting low. You guys? The flame's getting low!
+# ---------------------------------------------------------------- the man on the road
+@ JO CHRIS
+CHRIS worried: Look. Out the window.
+@ window
+! roadgus 1
+. 2.6
+JO scared: That's him.
+* whoosh
+! white .5
+! land snow
+! roadgus 0
+. .6
+MARCUS scared: How is he here too?
+! roadgus 1
+. 2.2
+@ SAM MARCUS
+SAM scared: Maybe he's very, very fast.
+@ JO!
+JO huh -: He's holding something up.
+* whoosh
+! white .5
+! land moon
+! roadgus 0
+. .5
+@ window
+! roadgus 1
+. 2
+@ #gussign
+. 2.6
+@ all
+DEE scared: Keep driving! Whoever's driving, keep driving!
+@ JO!
+. .6
+JO worried: No. He's at every stop. He's the only one who's at a stop.
+. .5
+JO focus: Somebody has to ring the bell.
+@ cord
+* ding
+! drive 0
+~ off
+! shake .6 5
+* brakes
+. 1.4
+@ all
+: ALL scared
+* busdoor
+! roadgus 0
+. 1.6
+SAM scared -: Is he getting on?
+. 1.2
+@ JO
+JO huh: There's nobody there. There's just the sign.
+. .7
+# ---------------------------------------------------------------- the last stop
+BUS: Why did we stop?
+~ soft .6
+@ JO!
+JO soft: Because I didn't finish it.
+. .7
+@ wide
+> JO walk -330
+JO soft read: Once there was a bus that goes anywhere. So nobody has to move away.
+@ JO
+JO sad: But if it never stops, nobody can ever get on.
+. .9
+: ALL soft
+BUS: Oh.
+. .6
+BUS: I did wonder. All those empty seats.
+@ JO
+JO soft: I had seven schools. And I never called anybody. Because I thought, if I don't call, then nobody can say, who is this?
+. .8
+@ JO MARCUS 120
+MARCUS soft: So where does it stop?
+@ JO!
+. .8
+JO soft: It stops where they know your number.
+. .8
+@ all
+MARCUS happy: Give me the book.
+JO shock: What?
+MARCUS happy: The book. And the pen.
+. .4
+> MARCUS hold logbook front
+@ #page 1
+MARCUS: Marcus. Call me. Even if it's just about a sandwich.
+@ #page 2
+DEE: Dee. I always pick up first.
+@ #page 3
+SAM: Sam. I'm up. I'm always up.
+@ #page 4
+MARIA: Maria! With a heart. No, a bigger heart.
+@ #page 5
+CHRIS: Chris. I don't like the phone. But I'll like it if it's you.
+. .6
+@ JO!
+JO cry: You can't wash a book.
+. .8
+JO shy: Can I put mine in yours?
+@ MARCUS JO
+MARCUS soft: Jo. You've been in mine since the first night. You're under, Jo, do not lose.
+. 1.1
+@ all
+MARIA soft: Bus? Last stop, please.
+BUS: Last stop. Is that, a good stop?
+@ JO
+JO happy: It's the best one. It's where everybody gets off together.
+. .5
+: ALL happy
+BUS: Next stop. Home.
+~ win .8
+* powerup
+! drive 2
+! land town
+! white .6
+. 1.8
+CREWVOICE happy: The end!
+* poofbig
+. 1.6
+! white .6
+. .3
+# ---------------------------------------------------------------- lamp six
+= ext | two | win .4 | JO 40 idle soft >, MARCUS -100 idle happy >, MARIA 190 idle happy <, CHRIS 330 idle soft <, DEE -240 idle happy >, SAM -380 idle happy >, WALT 620 idle flat <
+% bus on -900
+! blink .1
+> SAM hold jarflame front
+@ wide
+. .5
+WALT flat: You're late.
+MARIA happy: We went to the moon!
+WALT plain: How was it?
+@ SAM WALT
+SAM happy: There was a stop.
+. .6
+WALT awe: ...Was there?
+@ #lamps6
+* flame
+. 2
+@ all
+* text1
+. .25
+* text1
+. .2
+* text1
+. .2
+* text1
+. .2
+* text1
+. .4
+@ JO
+> JO hold phone
+JO happy: Hi, it's Sam. Hi, it's Dee, I was first. Hi, it's a picture of a sandwich.
+MARCUS laugh: That's me!
+@ all
+. .4
+* phone
+. .8
+JO huh: That's... six. There's only five of you.
+@ JO!
+. .5
+JO huh: I don't know this number.
+. .4
+: JO phone worried
+JO phone worried: Hello?
+. 1.2
+GUS /phone -: You're up too late.
+* sting2
+. 1.5
+* hangup
+@ all
+MARIA worried: Who was it?
+. .7
+@ JO!
+JO scared -: Somebody who knew my number.
+! fadeout .7
+. .7
+= studio | dark | sneaky .4 |
+! clock 3:13
+! mon off
+! fadein .6
+@ wide
+. 1
+! mon card
+! card 4
+* tvon
+@ 1.4s monitor
+. 1.2
+@ #allcards
+. 3.4
+* ding
+. .5
+! fadeout .3
+. .3
+= credits | work | theme .8 |
+@ #credits
+. 13

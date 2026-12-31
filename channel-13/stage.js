@@ -65,12 +65,12 @@ function compile(txt){
  // the camera cuts by itself where the text does not say anything
  for(const s of scenes){const L=lines.filter(l=>l.sc===s),C=[];let man=s.cam.filter(c=>c.auto||c.man),cur={k:'wide'},ct=s.t0,hold=0,prev=null,cnt=0,free=1;const base=s.cam.filter(c=>!c.auto&&!c.man);C.push(...base);let mi=0;
   const eat=T=>{while(mi<man.length&&man[mi].t<=T+.02){const c=man[mi++];if(c.auto){hold=0;continue}C.push(c);cur=c;ct=c.t;hold=c.hold;free=0}};
-  L.forEach((l,i)=>{const before=mi;eat(l.t);const fresh=mi>before,a=s.act[l.who];const has=c=>c.k==='wide'||(c.k==='fit'&&(c.n==='ALL'||c.n.includes(l.who)))||(c.k==='face'&&c.n===l.who);
+  L.forEach((l,i)=>{const before=mi;eat(l.t);const fresh=mi>before,here=s.act[l.who],a=here&&lastOf(here.vis,l.t).v?here:null;const has=c=>c.k==='wide'||(c.k==='fit'&&(c.n==='ALL'||c.n.includes(l.who)))||(c.k==='face'&&c.n===l.who);
    if(!hold&&!fresh&&a){const held=l.t-ct,near=prev&&prev!==l.who&&s.act[prev],T=l.t-.06;let nw=null;
     if(cur.k==='face'&&cur.n===l.who&&held<7)nw=null;else if(has(cur)&&(l.dur<.9||held<1.5))nw=null;
     else if(++cnt%6===0)nw={k:'wide'};else if(near&&(cnt%3===1)&&!l.tight)nw={k:'fit',n:[prev,l.who],pad:120};else nw={k:'face',n:l.who,z:l.tight?4.4:2.5+R(i+n)*.5};
     if(nw){C.push(cur={t:T,d:0,...nw});ct=T}}
-   prev=l.who});eat(1e9);s.cam=C.sort((a,b)=>a.t-b.t)}
+   if(a)prev=l.who});eat(1e9);s.cam=C.sort((a,b)=>a.t-b.t)}
  return out}
 const out={title:'',night:0};
 
@@ -101,6 +101,7 @@ function stateOf(sc,a,T,spk){const f=PUP[a.k]?0:Q.fem(a.k),pi=(()=>{let r=0;a.po
  if(ln&&env>.12){const b=env*10;if(o.rh[1]<240)o.rh=[o.rh[0]+wob(T*2.6,h)*12,o.rh[1]-b];if(o.lh[1]<240)o.lh=[o.lh[0]+wob(T*2.4,h+5)*12,o.lh[1]-b]}
  const shv=max(e.shiver||0,fl('shiv')||0);if(shv>.2){o.hx+=sin(T*46+h)*3.2*shv;o.tilt+=sin(T*39)*.01*shv}
  const bl=blinkAt(T,a.k);if(e.open>.3)e.open=lerp(e.open,.03,bl);
+ if(fl('onbed'))o.up=(o.up||0)+(PUP[a.k]?150:78);
  if(fl('float')){o.up=(o.up||0)+X_ramp({T,out})*.62+sin(T*1.8+o.x)*7;o.rot=(o.rot||0)+sin(T*1.3)*.06}
  o.a=a;return ACT.elbows(o)}
 const headOf=o=>{const p=PUP[o.who]||PUP[o.who.replace(/\d+$/,'')];return p?[o.x+(p.hx||0)*o.s*(o.dir0||1),o.y-(o.up||0)-(p.h||200)*o.s]:Q.headAt(o)};
