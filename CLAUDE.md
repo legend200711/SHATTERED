@@ -36,4 +36,11 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - Daily life in real scenes, never narrated. The story is the owner's: ask, don't guess, and keep what they mark "not for TV" out of the script and this repository.
 - The owner approves the script first, then the finished episode; only then does it air. 5 to 10 minutes. Starts with a heads-up card, ends with 988. Never show self-harm or how someone died.
 - Leave out losing a friend: no lost friend, voicemail from one, empty seat or grief in any episode (the owner's choice).
-- It airs only on its own channel, 11. Episodes 1, "I'm Okay", and 2, "3 AM", are approved and on the air. Keep every episode in the style of those two, and leave the owner's published songs out (their choice). Season 1 is 12 episodes, then a movie, after the owner's other movies.
+- It airs only on its own channel, 11. Episodes 1, "I'm Okay", and 2, "3 AM", are approved and on the air. Keep every episode in the style of those two, and leave the owner's published songs out (their choice).
+- The owner stopped this show: unless they bring it back themselves, make no more episodes and no movie of it, and air nothing else that was made for it (episodes 3 to 6). Episodes 1 and 2 stay on the air (their choice).
+
+## The Man in the Woods
+
+- The owner's horror movie, in `the-man-in-the-woods/`, 22 minutes: one story made of three of theirs, with the people from The Legend of Shadows. It is its own story: no mental-health theme, no heads-up card, no 988, no other show's title.
+- Not for kids: never `kids: true`, never on KIDS TV. Scary, but no blood, nobody dies on screen, and never show what happened to anybody.
+- The script is approved word for word: change or add no spoken words without asking. The finished movie airs only after the owner's yes to it, on the channel they pick.

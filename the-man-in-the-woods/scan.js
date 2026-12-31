@@ -1,0 +1,3 @@
+// looks for broken pictures: node scan.js FROM TO STEP
+const fs=require('fs');let s=fs.readFileSync('film.js','utf8').replace(/const cam=\(([^)]*)\)=>/,(m,p)=>`const cam=(...A)=>{for(const v of A.slice(0,3))if(!Number.isFinite(v))BAD.add(NOW);return cam_(...A)};const cam_=(${p})=>`);fs.writeFileSync('scanfilm.js','const BAD=new Set();let NOW="";\n'+s+'\nmodule.exports.BAD=BAD;module.exports.setNow=n=>NOW=n;');
+const F=require('./scanfilm.js');const[a,b,d]=process.argv.slice(2).map(Number);for(let t=a;t<Math.min(b,F.LEN);t+=d){const q=F.SHOTS.find(x=>t>=x.a&&t<x.b);F.setNow(q.id+':'+(t-q.a).toFixed(1));try{F.paint(t)}catch(e){console.log(F.LEN&&q.id,(t-q.a).toFixed(1),e.message)}}console.log('BAD',[...F.BAD].join(' '),'to',b)

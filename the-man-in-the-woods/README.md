@@ -1,0 +1,31 @@
+# The Man in the Woods
+
+The owner's horror movie (22:04). One story from beginning to end, made of three stories they wrote: "The Man in the Woods",
+"At 2:00 A.M., the Shadows Come Alive" and "Never Look Under the Bed After Midnight".
+
+**Status: the script is approved and the movie is finished. It waits for the owner's yes and is not on the air.** The owner picks the channel.
+
+It uses the people from The Legend of Shadows (as children, as teenagers and grown up), but it is its own story: no mental-health theme,
+no heads-up card, no other show's title. Maria is a friend here, not a sister.
+
+Rules: **not for kids.** Never `kids: true`, never on KIDS TV. Scary, but no blood, nobody dies on screen, and we never see what happened to
+anybody. The spoken words are the approved script, word for word. The only voices that are not in it call "Sam!" and "Dee!" from far away
+while they search the woods. Chris tells the story himself, only where the script says so.
+
+Everything is drawn and composed in code. Font: Lora (Open Font License). Voices: Kokoro (Apache 2.0), blended for these characters.
+
+- `s1.js` every shot and every line, in order; `story.js` works out when each one happens
+- `art.js` the people; `p0.js` to `p3.js` the places and things; `d1.js`, `d2.js`, `d3.js` the scenes 1-8, 9-15 and 16-19; `pz.js` title cards and captions
+- `build.sh` puts them together as `film.js`
+- `voice.py` voices; `m1.py` the music and sounds of this movie; `music.py` the instruments and the mix; `kn.json` when the knocks come
+- Checks: `scan.js` broken pictures, `try.js` a few pictures of any shot, `picks.sh` four pictures of every shot, `hearmix.py` can the words be followed under the music?
+
+Work in a copy outside the repository. `places.js`, `lora.woff2`, `lora-italic.woff2` and `package.json` are the ones in `../legend-of-shadows/`,
+`flash.py` is in `../battling-through-the-odds/`. `../studio/README.md` explains how to get the voice model.
+
+    cp ../legend-of-shadows/{places.js,lora.woff2,lora-italic.woff2,package.json} ../battling-through-the-odds/flash.py .
+    npm install && pip install kokoro-onnx scipy pocketsphinx && mkdir -p c1 && echo '{}' > c1/voice.json
+    export EP=1
+    python voice.py MODEL_DIR && python music.py       # needs about 9 GB of memory
+    ./build.sh && ./make.sh                            # c1/movie.mp4, must stay under 50 MB
+    python flash.py c1/movie.mp4                       # must list nothing

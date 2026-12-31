@@ -1,15 +1,16 @@
 # The Legend of Shadows
 
-The owner's own show for adults: Chris's daily life, played out in real scenes. **There is no narrator.** Season 1 is planned as 12 episodes
-of about 10 minutes, then a movie. The story comes from the owner; the script of an episode is approved before anything is drawn.
+The owner's own show for adults: Chris's daily life, played out in real scenes. **There is no narrator.** The story comes from the owner.
+
+**The owner stopped the show after episode 2: make and air nothing more of it, unless they bring it back.** Episodes 1 and 2 stay on the air (their choice).
+The people live on in their horror movie, `../the-man-in-the-woods/`.
 
 **It is its own show.** No shared looks, voices, world or music with the others, even where names are the same. It airs only on channel 11, never on KIDS TV.
 
 - Episode 1, "I'm Okay" (9:09): approved by the owner and on the air on channel 11.
 - Episode 2, "3 AM" (8:28): approved by the owner and on the air on channel 11.
-- Episode 3, "The Mirror" (6:37): script approved, finished, waiting for the owner's yes. Not on the air.
-- Scripts approved and next to be made: 4 "My Sister", 5 "Read, Not Answered", 6 "Green Heart", 10 "The First Song", 11 "Somebody Heard It",
-  12 "Still Fighting". 7 "Heartbreak" and 8 "The Body Too" have no script yet: they need the owner's own details. The old idea for 9 was dropped: the owner wants nothing about losing a friend, so 9 needs a new idea from them.
+- Episode 3, "The Mirror" (6:37): finished before the show was stopped. Not on the air.
+- Episodes 4 to 6 were finished and 10 to 12 were written before the show was stopped. Not on the air.
 - An earlier film with the same people, "Still Here", was turned down for its story. Never air it. It is in the git history.
 
 Rules: never show or describe self-harm, or how someone died, and leave out losing a friend. No instant cure. Every episode has light moments too, starts with a heads-up card and
