@@ -44,9 +44,9 @@ export const PROGRAMS = [
  * The administrator can take one off the air in Station control.
  */
 export const ADS = [
-  { id: "station-ad-road-trip-time", title: "Road Trip Time", downloadURL: episode("ad-road-trip-time") },
-  { id: "station-ad-are-we-there-yet", title: "Are We There Yet?", downloadURL: episode("ad-are-we-there-yet") },
-  { id: "station-ad-sandwich-pillow", title: "The Sandwich Pillow", downloadURL: episode("ad-sandwich-pillow") },
+  { id: "station-ad-road-trip-time", title: "Road Trip Time", downloadURL: episode("ad-road-trip-time"), backupURL: backup("ad-road-trip-time") },
+  { id: "station-ad-are-we-there-yet", title: "Are We There Yet?", downloadURL: episode("ad-are-we-there-yet"), backupURL: backup("ad-are-we-there-yet") },
+  { id: "station-ad-sandwich-pillow", title: "The Sandwich Pillow", downloadURL: episode("ad-sandwich-pillow"), backupURL: backup("ad-sandwich-pillow") },
 ].map(a => ({ ...a, artist: "Shadow & Chris commercial", genre: "Commercial", kids: true, ad: true, program: true, durationSec: 30, mediaType: "video", publicationStatus: "published" }));
 
 /** Has its release time come, and has the owner released it if it needs that? `released` is the station's list of released ids. */

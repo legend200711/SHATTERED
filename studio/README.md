@@ -105,3 +105,13 @@ The plan is free: 1 GB in all and 50 MB a file. Check the space used each time:
 `select sum((metadata->>'size')::bigint) from storage.objects where bucket_id = 'programs';`
 From 800 MB on, tell the owner. When it is full, leave out `backupURL` for new episodes and ask
 the owner what to do. Never move to a paid plan or remove old copies without their yes.
+
+## Third copy in Google Drive
+
+The owner wants all three storages used: Cloudflare R2 plays the shows, Supabase is the backup the TV falls back on, Google Drive
+is a private archive. The website never plays from Drive.
+
+`drive/Code.gs` is a Google Apps Script that lives in the owner's own Google account. It needs the service "Google Drive API";
+run `start` once to turn it on. Every hour it reads `programs.js` and `/api/station` from the live site and copies what is new
+into the folder "SHATTERED storage", also the movie, which Supabase can't hold. It never deletes. So nothing extra is needed for a
+new episode: it is copied after step 4 above is merged. After a change to `Code.gs` the owner has to paste it in again.
