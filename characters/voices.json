@@ -1,0 +1,19 @@
+{
+ "CHRIS":{"mix":{"am_michael":0.6,"am_adam":0.2,"am_onyx":0.2},"pitch":0.95,"pace":0.92,"warm":1},
+ "MARIA":{"mix":{"af_sarah":0.45,"af_nicole":0.2,"af_heart":0.35},"pitch":0.96,"pace":0.96,"warm":1},
+ "DEE":{"mix":{"af_nova":0.4,"af_bella":0.35,"af_kore":0.25},"pitch":0.94,"pace":1.0},
+ "MARCUS":{"mix":{"am_fenrir":0.5,"am_echo":0.3,"am_puck":0.2},"pitch":0.93,"pace":1.02},
+ "JO":{"mix":{"af_sky":0.5,"af_river":0.3,"af_alloy":0.2},"pitch":1.0,"pace":0.88},
+ "SAM":{"mix":{"af_jessica":0.6,"af_river":0.4},"pitch":0.95,"pace":0.95},
+ "WALT":{"mix":{"am_onyx":0.35,"bm_george":0.65},"pitch":0.9,"pace":0.86},
+ "BELL":{"mix":{"bf_emma":0.45,"af_aoede":0.35,"af_kore":0.2},"pitch":0.93,"pace":0.88},
+ "MOM":{"mix":{"af_heart":0.3,"bf_emma":0.4,"af_aoede":0.3},"pitch":0.97,"pace":0.88},
+ "DAD":{"mix":{"am_onyx":0.45,"am_eric":0.3,"am_liam":0.25},"pitch":0.92,"pace":0.86},
+ "BOY":{"mix":{"af_sky":0.5,"am_puck":0.2,"af_jessica":0.3},"pitch":1.26,"pace":0.96},
+ "TEEN_CHRIS":{"mix":{"am_michael":0.6,"am_adam":0.2,"am_onyx":0.2},"pitch":1.0,"pace":0.95,"warm":1},
+ "TEEN_MARIA":{"mix":{"af_sarah":0.45,"af_nicole":0.2,"af_heart":0.35},"pitch":1.02,"pace":0.97,"warm":1},
+ "TEEN_DEE":{"mix":{"af_nova":0.4,"af_bella":0.35,"af_kore":0.25},"pitch":1.0,"pace":1.02},
+ "TEEN_MARCUS":{"mix":{"am_fenrir":0.5,"am_echo":0.3,"am_puck":0.2},"pitch":0.99,"pace":1.03},
+ "TEEN_SAM":{"mix":{"af_jessica":0.6,"af_river":0.4},"pitch":1.02,"pace":0.97},
+ "SOL":{"mix":{"af_alloy":0.5,"am_echo":0.5},"pitch":1.04,"pace":0.92}
+}

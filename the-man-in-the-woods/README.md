@@ -6,7 +6,7 @@ The owner's horror movie (22:04). One story from beginning to end, made of three
 **Approved by the owner and on the air, only on its own channel, 11** (the owner's choice, in place of The Legend of Shadows).
 
 It uses the people from The Legend of Shadows (as children, as teenagers and grown up), but it is its own story: no mental-health theme,
-no heads-up card, no other show's title. Maria is a friend here, not a sister.
+no heads-up card, no other show's title. Maria is a friend here, not a sister. The people are kept for new shows in `../characters/`.
 
 Rules: **not for kids.** Never `kids: true`, never on KIDS TV. Scary, but no blood, nobody dies on screen, and we never see what happened to
 anybody. The spoken words are the approved script, word for word. The only voices that are not in it call "Sam!" and "Dee!" from far away

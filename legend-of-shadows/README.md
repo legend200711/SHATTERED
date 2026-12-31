@@ -6,6 +6,7 @@ The owner's own show for adults: Chris's daily life, played out in real scenes. 
 `../the-man-in-the-woods/`, then brought it back the same day. Make and air nothing else of it without asking.
 
 **It is its own show.** No shared looks, voices, world or music with the others, even where names are the same. It never belongs on KIDS TV.
+Its people are kept for new shows of the owner in `../characters/`, the newest drawings and all voices.
 
 - Episode 1, "I'm Okay" (8:41), stored as `legend-of-shadows-im-okay-2`: the second version, without losing a friend. The first one (9:09, `legend-of-shadows-im-okay`) is kept, but never air it again.
 - Episode 2, "3 AM" (8:28), episode 3, "The Mirror" (6:37), and episode 4, "My Sister" (6:12).
