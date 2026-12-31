@@ -4,14 +4,25 @@ The owner's anime for grown-ups and teens, about 10 minutes. Chris talks us thro
 paranoia and bipolar disorder, and his sister Maria shows up for him. The story is the owner's.
 
 **It is its own show.** No shared looks, voices, world or music with the others, even where names are the same. Not for KIDS TV:
-it gets its own channel, with a heads-up card first. Status: script approved; looks waiting for the owner's yes. It goes on the air
+it gets its own channel, with a heads-up card first. Status: script and looks approved; the finished episode (9:50) waits for the owner's yes. It goes on the air
 only after the owner says yes to the finished episode.
 
 Rules: never show or describe self-harm, or how the friend died. No instant cure: he gets help and people stay. The end card shows
 988 (call or text, US), a real number on purpose. The Static is slow and soft: safe for photosensitive viewers.
 
-- `art.js` Chris, Maria and the Static; `looks.js` the look sheets: `npm install && node looks.js OUTDIR`
-- Font: Lora (Open Font License)
+Everything is drawn and composed in code. Font: Lora (Open Font License). Voices: Kokoro (Apache 2.0), blended for this show.
+
+- `story.js` what is said and when; `art.js` the people and the Static; `places.js` the places; `film.js` the scenes
+- `voice.py` voices, `music.py` piano, strings, sounds and the mix; `looks.js` the look sheets
+- `hear.py`, `hearmix.py` can a speech recogniser follow the lines, alone and in the mix?
+
+Work in a copy outside the repository. `../studio/README.md` explains how to get the voice model.
+
+    npm install && pip install kokoro-onnx scipy pocketsphinx
+    python voice.py MODEL_DIR && python music.py
+    node render.js shots check.png            # one picture of every scene
+    ./make.sh && ./join.sh                    # still-here.mp4, must stay under 50 MB and between 5 and 10 minutes
+    python ../battling-through-the-odds/flash.py still-here.mp4     # must list nothing
 
 ## Script (approved)
 
