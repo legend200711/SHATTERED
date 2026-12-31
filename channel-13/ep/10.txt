@@ -1,0 +1,531 @@
+title Stay
+night 10
+gap .5
+! jackets on
+# ---------------------------------------------------------------- the whole town
+= ext | dusk | dusk .6 | MARIA 60 idle awe >, CHRIS -90 idle awe >, MARCUS -230 idle awe >, DEE -360 idle awe >, SAM -490 idle awe >, JO -640 20 hug soft >, WALT 230 idle soft <, BELL 1300 off <, PIKE 1400 off <, SOL 1500 off <, MILO 1600 off s:.31 +kid <
+! blink .2
+@ wide
+. .4
+MARIA awe: Who are all these people?
+> BELL,PIKE,SOL,MILO on
+> BELL walk 420
+> PIKE walk 560
+> SOL walk 690
+> MILO walk 800
+. 1.8
+BELL happy: The whole town's coming, honey. We heard it's the last night.
+@ PIKE MILO
+PIKE proud: I have a ticket.
+MILO happy: I have a blanket!
+@ all
+SOL shy: I have forty-one people behind me. And one quarter.
+. .5
+DEE worried: Where's everybody gonna sit?
+MARCUS worried: What's everybody gonna eat?
+@ WALT!
+WALT soft: I'll get the chairs.
+. .5
+! fadeout .4
+. .4
+= opening | work | theme 1 |
+@ #opening
+. 24
+# ---------------------------------------------------------------- on the air
+= tonight kids | show | groove .7 | MARCUS -210 tiny happy >, DEE 50 tiny happy <, SAM 170 tiny worried <, JO 290 tiny worried <, CHRIS -330 tiny plain >, MARIA -40 40 idle grin >
+! kids 1
+! onair 1
+> MARIA hold mic r
+> JO hold logbook front
+@ wide
+. .5
+ANNOUNCER: From Mill Creek! It's midnight! It's, Up, Too, Late!
+* clap
+. .5
+MARIA grin >cam: Good evening, legends! You're up too late!
+. .5
+@ MARCUS CHRIS
+CHRIS worried -: Why are the chairs so small?
+MARCUS happy -: They're our chairs.
+CHRIS worried -: I have my knees in my ears.
+= seats | show | groove .4 | MOM -330 sit happy >, DAD -200 sit worried >, WALT -70 sit flat >, PIKE 60 sit happy <, BELL 190 sit happy <, SOL 320 sit happy <, MILO 430 sit happy s:.31 +kid +blanket <
+@ wide
+. .6
+PIKE cry: This is the best night of my life. The sound level, is a violation.
+MOM soft: Shh, honey.
+@ MOM DAD
+DAD worried -: What if it doesn't work?
+MOM soft -: Then we'll keep it on.
+= tonight kids | show | soft .5 | MARCUS -210 tiny happy >, DEE 50 tiny happy <, SAM 170 tiny worried <, JO 290 tiny worried <, CHRIS -330 tiny plain >, MARIA -90 tiny soft <
+! kids 1
+> JO hold logbook front
+@ wide
+. .3
+MARIA soft >cam: Twenty-six years ago, six kids started a story on this show. And they fell asleep in the middle.
+. .5
+MARIA soft: Tonight, we're gonna finish it. Jo?
+@ JO!
+. .7
+JO worried: I've never read it out loud.
+. .5
+@ SAM JO
+SAM soft -: You can't wash a book.
+. .8
+@ JO
+JO soft read: Okay. ...Okay.
+# ---------------------------------------------------------------- the story
+~ dusk .6
+JO soft read: Once upon a time, there was a wolf made out of shadow. And he was lonely. Because every time somebody turned on the light, he was gone.
+@ #draw 0
+. .6
+JO: So he went walking, in the dark. And he thought, I'm the only one who's awake.
+@ #draw 4
+. .4
+JO: But there was something under a bed, that was awake too. And it was scared to come out, because everybody screamed.
+@ SAM
+SAM soft: And the wolf didn't scream.
+@ JO
+JO soft read: The wolf said, do you want to come?
+@ #draw 5
+. .4
+JO: So they got on a bus. And the bus said, I go anywhere. And they said, go wherever there's a light on.
+@ DEE
+DEE happy: And there was a light on in a castle! And a dragon! She'd been waiting on level thirty-five, for somebody to come back and play!
+@ #draw 3
+. .3
+DEE: So they all lost on purpose. Three times. And had cake.
+@ MARCUS
+MARCUS happy: And they got hungry! Again! And there was a waterfall of peanut butter! And they did not, take a bath in it.
+@ #draw 1
+. .3
+MARCUS: They just had some. With everybody. That's the whole trick.
+@ MARIA
+MARIA grin: And there were ninjas, who came out of a movie that never got to end! And they said, who do we work for?
+@ #draw 2
+. .3
+MARIA: And nobody was the boss. They just all, folded the napkins.
+. .5
+@ JO!
+JO soft read: And every one of them had thought, I'm the only one who's awake.
+. .8
+JO soft: And they weren't.
+. 1.2
+@ JO CHRIS
+JO huh: That's... as far as I have. That's where it stops.
+# ---------------------------------------------------------------- a very short commercial
+= storage | work | jingle .6 | WALT 0 idle flat >
+@ wide
+ANNOUNCER: And now! The last commercial!
+WALT flat >cam: I had a free TV station.
+. .7
+WALT soft >cam: It's taken.
+. .5
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- two o'clock
+= tonight kids | show | sneaky .5 | MARCUS -210 tiny worried >, DEE 50 tiny worried <, SAM 170 tiny worried <, JO 290 tiny worried <, CHRIS -330 tiny worried >, MARIA -90 tiny worried <
+! kids 1
+> JO hold logbook front
+@ wide
+MARIA worried -: What time is it?
+@ #studioclock
+* flip
+~ off
+. 1.4
+! light two .8
+* twoam
+! shake 1 5
+@ wide
+: ALL idle scared
+! kids 2
+. 1.3
+STANDBY: Is that all?
+* poof
+! white .4
+% stand on 480
+. .9
+@ 420 -300 1.6
+STANDBY: That was lovely. But I notice, there's nothing on.
+. .5
+@ all
+DEE scared: We're on! We're right here!
+STANDBY: You stopped talking, dear. That's all it takes.
+* holdmusic
+~ elevator .5
+. .5
+= seats | two | elevator .5 | MOM -330 sit scared >, DAD -200 sit scared >, WALT -70 sit scared >, PIKE 60 sit scared <, BELL 190 sit scared <, SOL 320 sit scared <, MILO 430 sit scared s:.31 +kid +blanket <
+@ wide
+. .4
+PIKE scared: It's very catchy.
+* hold1
+> PIKE +hold
+MILO scream: Mr. Pike!
+* hold1
+> SOL,BELL +hold
+. .5
+* hold1
+> MOM +hold
+. .5
+@ DAD WALT
+DAD scared: Walt!
+WALT scared: Don't hum. Whatever you do...
+* hold1
+> WALT +hold
+. .8
+= tonight kids | two | elevator .4 | MARCUS -210 idle scared >, DEE 50 idle scared <, SAM 170 idle scared <, JO 290 idle scared <, CHRIS -330 idle worried >, MARIA -90 idle scared <
+! kids 2
+% stand on 480
+@ wide
+JO scared: Somebody say something! Anything!
+SAM scared: I can't think! It's that song!
+@ CHRIS!
+. .7
+CHRIS focus: ...It's just a song.
+. .5
+CHRIS focus: I know what to do with a song.
+@ wide
+> CHRIS walk -480 200
+% piano on -480
+. 1.3
+@ CHRIS
+CHRIS shy: I have two hundred songs. I never finished one.
+. .6
+~ off
+* notes4
+@ #hands
+. 3.4
+@ 420 -300 1.6
+STANDBY: Four notes. It doesn't go anywhere, does it?
+. .5
+@ CHRIS MARIA
+MARIA soft: You played that when we were little. On the kitchen table. With no piano.
+MARIA soft: What comes next?
+CHRIS sad: I don't know. I never know.
+. .8
+@ CHRIS!
+CHRIS soft: ...He carried me. And he was humming.
+. 1
+* notes5
+@ #hands
+. 4.4
+~ theme 1
+! white .5
+* unhold
+@ wide
+: ALL awe
+DEE awe: It's the song! It's the song from the beginning!
+= seats | show | theme 1 | MOM -330 sit cry >, DAD -200 sit happy >, WALT -70 sit happy >, PIKE 60 cheer happy <, BELL 190 sit happy <, SOL 320 sit happy <, MILO 430 cheer happy s:.31 +kid +blanket <
+@ wide
+. 1
+MILO !: It's working! Everybody's back!
+MOM cry: He finished it.
+. .7
+* horn
+. .7
+MILO huh: What was that?
+* horn
+. .5
+PIKE awe: That is a bus. It's parked in a fire lane.
+. .3
+# ---------------------------------------------------------------- the last stop
+= ext | two | theme .6 | CHRIS -330 idle awe >, MARIA -460 idle awe >, DEE -590 idle awe >, MARCUS -710 idle awe >, SAM -830 idle awe >, JO -950 idle awe >, WALT -190 idle awe >, WOLF 640 off s:.62 <, NINJA1 800 off <, NINJA2 910 off <, MASTER 1020 off <, THING 1160 off s:.7 <, GUS 470 off <
+% bus on 760
+! buslit 1
+! blink 1
+@ 130 -330 .74
+. .9
+BUS: Last stop. Everybody gets off, together.
+* busdoor
+. .5
+> NINJA1,NINJA2,MASTER on
+* whoosh
+@ NINJA1 MASTER
+MASTER: We heard, there is an ending.
+> THING on
+@ THING
+THING: I came out. Nobody screamed.
+@ SAM
+SAM happy: Hi!
+@ 130 -330 .74
+> WOLF on
+* growl
+. .8
+CHRIS soft: Hey, Wolf.
+. .7
+* door
+> GUS on
+~ soft .7
+. 1
+@ GUS!
+. .9
+GUS /old soft: Good evening... legends.
+. .6
+@ WALT!
+WALT cry: Gus.
+. .8
+@ WALT GUS
+GUS /old cry: And we're back! And we're back! And we're...
+WALT cry: Come on home.
+. .4
+> GUS walk 350
+. .8
+* poof
+! white .3
+% stand on 50
+. .7
+@ 120 -290 1.2
+STANDBY: I'm so sorry. He can't. He isn't finished.
+. .5
+@ GUS
+GUS /old worried: Good night, legends. And wherever you are, stay...
+. .5
+* glitchbig
+GUS /old scared: Stay. Stay. Please stand by. Stay...
+@ all
+MARIA scared: He's stuck! He's stuck on the last word!
+@ 60 -300 1.7
+STANDBY: He always is. Nobody ever heard it, you see. If nobody heard it, nobody can say it.
+@ all
+MARCUS scared: Stay hungry!
+DEE scared: Stay up! Stay in line! Stay, um, stay hydrated!
+STANDBY: No. No. And, no.
+. .4
+@ JO!
+JO scared: Think. Somebody was awake. Somebody had to be awake!
+. .7
+@ CHRIS!
+~ off
+. 1
+CHRIS soft: ...I was.
+. 1
+@ CHRIS MARIA
+CHRIS soft: When he carried me out. I was awake. I thought it was a dream.
+. .7
+~ soft .7
+CHRIS soft: He said, almost there. Almost there. And then he put me down. And he said it to me.
+. .8
+@ 60 -300 1.7
+STANDBY: Don't.
+. .5
+@ CHRIS!
+CHRIS cry: Good night, legend. And wherever you are...
+. .9
+@ 1.5s GUS CHRIS 170
+CHRIS cry: Stay legendary.
+. 1.2
+@ GUS!
+* chime
+. .8
+GUS cry: ...Stay legendary.
+~ win .9
+! white .7
+* unhold
+. 1
+@ 130 -330 .74
+: ALL happy
+* clap
+. .8
+@ GUS WALT
+> WALT walk 225 330
+GUS huh: My goodness. How long was I out?
+WALT cry: Twenty-six years.
+. .7
+GUS worried: Did the cow get back?
+WALT laugh: She got back.
+. .6
+GUS soft: Thanks for leaving the light on.
+WALT cry: Your move, by the way.
+. 1
+@ GUS CHRIS 170
+GUS soft: And look at you. You got tall.
+CHRIS cry: You went back in. For me.
+GUS soft: You went in for a wolf. I went in for you. That's how it works, son. Somebody's always up for somebody.
+. 1
+@ MARCUS GUS
+MARCUS shy: Mr. Holloway? You asked for something. Twenty-six years ago. I made it.
+> MARCUS walk 490 460
+> MARCUS hold plate
+. 1.6
+GUS awe: Is that a hot dog?
+MARCUS worried: Is it a sandwich?
+. .8
+@ GUS!
+GUS soft: Son... I had twenty-six years to think about it.
+. .7
+GUS soft: It's a hug, made of bread.
+. .5
+@ MARCUS
+MARCUS cry: That's the best answer I ever heard.
+. .7
+# ---------------------------------------------------------------- the end of the card
+@ 60 -300 1.7
+~ soft .5
+STANDBY: So that's it, then. It's over.
+. .7
+STANDBY: I don't like that part. When it's over, everybody goes. And then there's just me.
+. .9
+@ SAM!
+SAM soft: That's why you never let it end.
+. .6
+@ 60 -300 1.7
+STANDBY: It's very quiet, after.
+. .8
+@ all
+SAM soft: You should've just said so.
+MARIA huh: Sam?
+SAM shy: What? I know what that's like.
+. .5
+@ GUS
+GUS soft: Son, you kept my seat warm for twenty-six years. You ever say good night to anybody?
+@ 60 -300 1.7
+STANDBY: ...Nobody ever stayed up for it.
+. .6
+@ JO!
+JO soft: We're up.
+. .7
+@ 60 -300 1.7
+. .4
+STANDBY: Then. Um. Ladies and gentlemen.
+. .6
+STANDBY: The end.
+. .5
+* tada
+@ 130 -330 .74
+* clap
+. .9
+STANDBY: Oh. Oh, that's nice. That's very nice.
+* poof
+% stand off
+. 1
+~ dusk .7
+@ WOLF
+CHRIS soft: Go home, Wolf. It's okay. You're not the only one.
+* growl
+. .6
+@ NINJA1 THING
+MASTER: The end... is a good place to rest.
+THING: Good night, Sam. Look under the bed sometimes.
+@ SAM
+SAM cry: Every night.
+@ 130 -330 .74
+* poofbig
+! white .8
+> WOLF,NINJA1,NINJA2,MASTER,THING off
+% bus off
+. 1.4
+# ---------------------------------------------------------------- morning
+= ext | dawn | soft .7 | GUS 60 idle soft <, DAD -120 idle sad >, MOM -250 idle soft >, WALT 300 sitl flat <, CHRIS -400 off >
+! blink .1
+% checkers on
+@ wide
+. .8
+DAD sad: Gus. I counted six kids.
+. .5
+@ DAD!
+DAD cry: I didn't count you.
+. .9
+@ GUS DAD
+GUS soft: You counted right. I was the grown-up.
+. 1
+@ all
+DAD cry: I should have told them. Every year, I said, this year I'll tell them.
+GUS soft: You kept the television on. I could see it, you know. From in there. One little window, that never went dark.
+. .7
+MOM cry: You could see us?
+GUS soft: Every night. You two fall asleep by nine fifteen.
+. .6
+GUS happy: Do they still go to bed by nine?
+MOM laugh: That's what they tell us.
+. .5
+@ WALT GUS
+* checker
+WALT flat: Checkmate.
+GUS huh: That's a different game, Walt.
+WALT flat: I know.
+. .7
+* whip
+! flip .6
+. .3
+= control | work | soft .6 | SAM -60 sit asleep >, MARCUS -280 idle soft >, JO 200 20 write soft <, DEE 330 idle soft <
+! dot 1
+! lamps 9
+! clock 7:04
+@ wide
+MARCUS soft: Is she asleep?
+DEE soft: Everybody be loud.
+. .4
+MARCUS happy !: So! Is cereal a soup?
+DEE grin !: Absolutely not!
+@ SAM
+. .4
+SAM asleep: ...It's a sandwich.
+. .8
+@ #dot
+DOT: Good morning. Four hundred and thirteen viewers. All of them, awake.
+@ all
+DEE huh: Which button is that?
+. .4
+JO soft: That's not a button. That's just Dot.
+. .5
+@ JO!
+JO soft: Whatever you start. Finish.
+@ #theend
+. 3
+@ #lamps6 10
+* flame
+. 2
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- the first new night
+= tonight kids | show | groove .7 | GUS 300 idle happy <, MARCUS -210 idle happy >, DEE 80 idle happy <, SAM 190 idle happy <, JO -90 idle happy >, CHRIS -330 idle happy >, MARIA -20 50 idle grin >
+! kids 0
+! onair 1
+@ wide
+. .3
+MARIA grin >cam: That's our show! Ten nights. In a row!
+DEE happy: Who won?
+MARCUS happy: Everybody won. There's pie.
+. .4
+CHRIS shy: So... same time tomorrow?
+. .4
+@ GUS
+GUS happy: Whatever you start, finish. That's rule three.
+. .5
+GUS soft: But nobody said, you can't start another one.
+@ wide
+. .5
+~ theme .8
+GUS happy >cam: If you're out there, and you can't sleep. We're here. The light's on.
+. .7
+@ 2s 0 -290 1.5
+GUS soft >cam: Good night, legends. And wherever you are...
+. .8
+: ALL happy
+MARIA happy !: Stay legendary!
+CHRIS happy &: Stay legendary!
+MARCUS happy &: Stay legendary!
+DEE happy &: Stay legendary!
+JO happy &: Stay legendary!
+SAM happy &: Stay legendary!
+GUS happy &: Stay legendary!
+. 1.6
+! fadeout 1
+. 1
+= credits | work | theme 1 |
+@ #credits
+. 13
+= studio | dark | off |
+! mon card
+! card 5
+! clock 3:13
+! fadein .4
+@ 1.4s monitor
+. 1.6
+@ #goodnight
+. 2.6
+* tvoff
+. .4
+! fadeout .6
+. .6

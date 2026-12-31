@@ -1,0 +1,525 @@
+title Please Stand By
+night 9
+gap .5
+! jackets on
+# ---------------------------------------------------------------- before the show
+= studio | work | sneaky .4 | MARIA -60 hips focus >, CHRIS 70 idle focus <, DEE 200 idle focus <, MARCUS -200 idle worried >, JO -330 20 write plain >, SAM 330 idle sleepy <, WALT 470 idle flat <
+! mon off
+! clock 7:58
+@ wide
+. .4
+MARIA focus: Okay. One more time. The plan!
+CHRIS focus: We go live. We get Gus out. We find the last word.
+DEE huh: That's not a plan. That's three things we want.
+. .4
+@ WALT
+WALT flat: There's rule four.
+> WALT hold paper
+MARCUS huh: Rule four is a coffee stain.
+WALT plain: I made a new copy.
+@ #rule4
+. .4
+WALT: Do not read the card. Not out loud. Whoever reads it, is on hold.
+. .8
+@ all
+MARCUS worried: How long is, on hold?
+WALT flat: Gus is at twenty-six years.
+. .7
+SAM sleepy: I'll just... keep my eyes closed.
+@ MARCUS SAM
+MARCUS soft: Did you sleep today?
+SAM shy: I don't sleep at home.
+. .6
+SAM soft: I only sleep here. When I can hear you guys.
+. .9
+MARCUS soft: Then lie down, Sam. We'll be loud.
+. .5
+! fadeout .4
+. .4
+= opening | work | theme 1 |
+@ #opening
+. 24
+# ---------------------------------------------------------------- one by one
+= studio | night | sneaky .5 | MARIA -60 idle happy >, CHRIS 70 idle plain <, DEE 200 idle plain <, MARCUS -200 idle worried >, JO -330 20 write plain >, WALT 470 idle flat <
+! mon off
+! onair 1
+! clock 11:59
+> MARIA hold mic r
+@ wide
+. .3
+MARIA happy >cam: Good evening! This is Channel Thirteen, live! Tonight is night nine, and we are not, reading, anything!
+. .4
+* tvon
+! mon card
+! card 5
+~ off
+. .7
+@ all
+DEE scared -: Nobody look at it.
+CHRIS -: I'm looking at my shoes.
+@ MARCUS JO
+MARCUS scared -: I can see it in the window. It's backwards. What's, yB, dnatS...
+JO shock: Marcus, don't!
+@ MARCUS!
+MARCUS huh: Please stand by?
+* hold1
+> MARCUS +hold
+. 1.2
+@ all
+: MARIA,CHRIS,DEE,JO scream
+JO scared: Marcus? Marcus!
+MARIA scared: Nobody read it! Nobody say, please stand by!
+. .3
+* hold1
+> MARIA +hold
+. .9
+@ CHRIS DEE
+DEE shock: She said it. She said the thing.
+CHRIS scared: Dee, whatever you do, don't say...
+DEE mad: I know what not to say! I'm not going to say, please stand by!
+* hold1
+> DEE +hold
+. .8
+@ CHRIS!
+CHRIS flat: Unbelievable.
+@ JO WALT
+JO scared: I wrote it down. I wrote down everything they said.
+WALT flat: Don't read it.
+@ JO!
+JO scared read: I'm not reading it, I'm just checking if I... oh.
+* hold1
+> JO +hold
+. .9
+@ all
+CHRIS scared: Walt? What do we do?
+WALT soft: Get to the...
+@ #standby 1
+STANDBY: Say it with me, Walt.
+* hold1
+@ WALT!
+> WALT +hold
+. 1
+@ CHRIS!
+CHRIS scared: No. No, no. I'm not reading it. I won't.
+. .5
+@ #standby
+STANDBY: You don't have to read it. You hum it.
+* holdmusic
+. 1.6
+@ CHRIS!
+CHRIS worried -: Oh no. It's catchy.
+. .8
+* hold1
+> CHRIS +hold
+@ wide
+. 2.2
+@ #standby 1
+STANDBY: There. Isn't that, peaceful.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- his commercial
+= street | night | elevator .8 |
+@ #holdad 0
+STANDBY: Are you tired, of endings? Try, Hold.
+@ #holdad 1
+STANDBY: Hold! It's like now. But longer.
+@ #holdad 2
+STANDBY: Call five five five, oh one nine oh. Your call, will be answered. No, it won't.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- the town
+= street | night | elevator .3 |
+@ wide
+. 1
+@ 1.8s 420 -300 1.2
+. 2.2
+* phone
+. 1.2
+= home | night | elevator .3 | MOM -110 sit happy +hold >, DAD 110 sit happy +hold <
+! hometv card
+! card 5
+@ wide
+. 2.2
+! fadeout .4
+. .4
+# ---------------------------------------------------------------- Sam wakes up
+= control | night | off | SAM 40 floor asleep +blanket >, CAT 190 idle <
+! dot 9
+! lamps 8
+! clock 1:12
+! mon card
+! card 5
+@ SAM CAT
+. 2.2
+* mew
+. .8
+SAM sleepy: Five more minutes.
+* mew
+. .5
+SAM sleepy: It's too quiet.
+. .8
+SAM scared: Why is it quiet?
+= control | night | off | SAM -60 idle worried >, CAT 170 idle <
+! lamps 8
+@ SAM
+SAM scared: You guys? ...You guys?
+@ #dot
+DOT9: Thank you, for holding. You are number, one, in line.
+@ SAM
+SAM huh: Dot? Where is everybody?
+@ #dot
+DOT9: Everybody, is very important to us.
+. .4
+@ wide
+* mew
+SAM scared: Don't look at me. You go first.
+. .7
+SAM scared: ...Okay. We'll both go first.
+. .4
+> SAM hold phone
+: SAM phone worried
+SAM phone worried: Hello? Ms. Bell? Is anybody at the diner?
+. .4
+BELL /phone: Hi, honey. Please stand by.
+SAM phone scared: Mr. Pike?
+. .3
+PIKE /phone: Please stand by.
+SAM phone scared: Marcus's mom?
+. .3
+MOM /phone: Please, stand by.
+* hangup
+> SAM drop
+: SAM hug scared
+. .7
+SAM scared: I've never wanted a telemarketer so bad in my life.
+* whip
+! flip .5
+. .2
+= studio | hold | off | MARIA -60 50 idle grin +hold >, CHRIS 70 50 idle worried +hold <, DEE 200 50 fist mad +hold <, MARCUS -200 50 idle huh +hold >, JO -330 60 read shock +hold >, WALT 610 50 idle flat +hold <, SAM -620 hug scared >, CAT -760 idle >
+! mon card
+! card 4
+! onair 1
+! clock 1:20
+@ wide
+> SAM walk -430 60
+> CAT walk -560 60
+. 2.8
+SAM scared -: Jo? ...Jo, this isn't funny.
+. .8
+@ SAM JO
+SAM scared: Marcus? I'm awake. You can stop being loud.
+. 1.3
+@ SAM!
+SAM cry: You said you'd be loud.
+. 1.4
+@ SAM MARCUS
+SAM soft: Okay. Um. I'll be loud, then. For both of us.
+. .5
+SAM shy: Hey, Sam. Do you want half my sandwich? ...Sure, Marcus. Is it a sandwich? ...Everything is a sandwich, Sam.
+. .8
+SAM sad: That's what you'd say.
+. 1
+@ wide
+> SAM walk -110 70
+. 2.6
+SAM scared: I can't do this one. I'm the one who hides. That's my whole job.
+. .7
+* tvon
+@ #standby
+STANDBY: Hello, Sam. You're awake. What a shame.
+@ SAM!
+: SAM cheeks scream
+. .7
+@ wide
+* poofbig
+! white .5
+> SAM at -110
+% stand on 330
+. 1.4
+: SAM hug scared
+~ sneaky .5
+STANDBY: I don't usually, step out. But you missed your turn.
+@ SAM!
+SAM scared: You're... flat.
+@ stand
+STANDBY: I'm very well rested. I can't hold somebody who's asleep, you see. So. Look at the card, dear. And read it to me.
+. .5
+@ SAM
+SAM scared: What happens if I don't?
+@ stand
+STANDBY: Then it's you, and me. All night. In a very quiet room.
+. 1
+@ SAM!
+. .8
+SAM worried: ...I'm always up all night, in a quiet room.
+. .7
+SAM huh: That's just, Tuesday.
+. .5
+@ wide
+STANDBY: What?
+@ SAM
+SAM focus: I'm scared of everything. Every night. The stairs. The toaster. And every night I'm here anyway.
+. .5
+SAM focus: You're not even in my top ten.
+. .6
+@ stand
+STANDBY: How rude.
+@ SAM
+SAM focus: What do you want?
+@ stand
+STANDBY: What I have. A full house. Four hundred and twelve people, on hold. On one channel. Mine.
+. .4
+@ SAM!
+SAM focus: Then I'll battle you for it.
+. .5
+STANDBY: I beg your pardon?
+SAM focus: A live battle. Three minutes. Whoever has more, when the clock runs out, gets the channel.
+. .4
+@ wide
+STANDBY: And if I win?
+SAM scared: ...Then I'll read the card.
+. .8
+@ stand
+STANDBY: Oh, I do love, a countdown.
+# ---------------------------------------------------------------- the live battle
+@ #dot
+! dot 4
+DOT4 !: Ladies and gentlemen! It's a live battle! In the red corner, he's been on the air for twenty-six years! He's never said goodbye! Mister, Stand, By!
+DOT4 !: And in the blue corner! She was asleep, eleven minutes ago! Sam!
+@ wide
+~ race .8
+* gong
+% battle on
+! sa 0
+! sb 412
+! left 180
+. 1
+@ #dot
+DOT4: Four hundred and twelve, to nothing! That is not good, for Sam!
+@ SAM
+SAM scared >cam: Um. Hi. If anybody's up... tap the screen?
+. 1.4
+@ wide
+STANDBY: They're all mine, dear. Nobody's up. It's one thirty in the morning.
+. .7
+* text1
+! sa 1
+. .5
+@ SAM!
+SAM shock: One! Somebody's there!
+= milo | night | race .6 | MILO 0 sit happy +blanket >
+% battle on
+! left 150
+@ wide
+MILO happy -: Sam! It's me! I'm supposed to be asleep! I'm sending you a gift!
+* chime
+. .3
+= studio | hold | race .7 | MARIA -60 50 idle grin +hold >, CHRIS 70 50 idle worried +hold <, DEE 200 50 fist mad +hold <, MARCUS -200 50 idle huh +hold >, JO -330 60 read shock +hold >, WALT 610 50 idle flat +hold <, SAM -110 idle awe >, CAT -460 idle >, NINJA1 -560 off >, NINJA2 -660 off >, WOLF -760 90 off s:.62 >, DRAGON -700 off >
+% stand on 330
+% battle on
+! left 140
+@ wide
+% gift on rose 70
+* tada
+! sa 25
+. 1.3
+@ SAM
+SAM awe: A rose. It came out of the screen!
+@ stand
+STANDBY: Gifts? There are no gifts on hold.
+@ SAM
+SAM happy >cam: It's Milo! Thank you, Milo! Go to bed! No, wait! Don't go to bed!
+@ wide
+* splat
+! sa 60
+% gift on jar 180
+. .8
+DOT4 !: It's a jar of peanut butter! From, a hot dog? On the third floor?
+. .3
+* whoosh
+> NINJA1,NINJA2 on
+> NINJA1 slide -430
+> NINJA2 slide -540
+! sa 110
+. .8
+@ NINJA1 NINJA2
+NINJA1: We heard, there was a battle.
+NINJA2: We have three hours, of movie left. We brought the whole theater.
+@ wide
+! sa 150
+DOT4 !: One hundred fifty! But the big smile, still has four hundred and twelve! Two minutes!
+! left 118
+. .4
+@ stand
+STANDBY: You're only delaying it. That's my favorite part.
+. .3
+* growl
+@ wide
+STANDBY: Would anybody like, some hold music?
+* holdmusic
+! sb 430
+DOT4 !: Is that legal? The judges say, there are no judges!
+. .4
+@ SAM CAT
+* mew
+SAM focus: The cat voted! That counts!
+! sa 151
+. .5
+! sb 412
+DOT4 !: The hold music is out! People hate it! Four hundred and twelve again!
+. .3
+* growl
+@ wide
+% gift on cake 300
+! sa 210
+. .8
+DOT4 !: And that's a cake! From the dragon! Level thirty-five!
+. .3
+@ SAM
+SAM happy: She remembered us!
+. .4
+* knock3
+. 1
+SAM scared: What was that?
+@ #thing
+. 1.2
+THING: It's me. I'm under the desk.
+SAM laugh: Hi, you!
+THING: I can't sleep either. I counted all the shoes in town. Here.
+@ wide
+* paper
+! sa 255
+% gift on shoes 430
+. 1
+* whoosh
+> WOLF on
+> WOLF run -700 200
+! sa 290
+. 1
+@ -660 -230 1.5
+DOT4 !: The wolf! The wolf is in the building! Two hundred ninety! One minute!
+! left 62
+. .3
+@ SAM
+SAM worried: It's not enough. That's everybody. That's everybody who ever came out.
+@ stand
+STANDBY: It is. Isn't it? And the rest of the town is mine. They're so quiet. They never complain.
+. .8
+@ SAM!
+~ off
+. 1
+# ---------------------------------------------------------------- the quiet part
+SAM soft: ...They're quiet because nobody's talking to them.
+. .7
+@ 1.5s SAM 3.2
+SAM soft >cam: Hi. This is Sam. I'm the night engineer.
+. .5
+~ soft .7
+SAM soft >cam: If you're lying there, and you can't sleep, and it feels like you're the only one in the whole world who's still up...
+. .7
+SAM soft >cam: You're not. I'm up. I'm always up.
+. .8
+SAM soft >cam: You don't have to do anything. You don't have to be funny. I'll just leave the light on. Okay?
+. 1
+@ #windows
+. .6
+* text1
+. .5
+* text1
+. .35
+* text1
+. 1.4
+! sa 411
+@ SAM
+SAM cry >cam: Hi. ...Hi. Oh, there's a lot of you.
+@ stand
+STANDBY: What are you doing? They were on hold!
+@ wide
+DOT4 !: Four hundred and eleven! To four hundred and twelve! Ten seconds!
+~ race .8
+! left 10
+. .3
+: SAM cheeks scared
+@ #count
+. 7.2
+@ wide
+~ off
+! left 1
+. .6
+STANDBY: Four hundred and twelve. So close, dear. Now. Read the card.
+. .8
+@ tower2
+. .4
+* checker
+. 1.2
+@ SAM!
+SAM awe: The tower. That's Gus.
+. .5
+SAM awe: Gus is watching.
+* tada
+! sa 413
+@ wide
+. .4
+! left 0
+* gong
+DOT4 !: Four hundred and thirteen! Sam wins! Sam wins!
+~ win .9
+% battle off
+* unhold
+! white .5
+> MARIA,CHRIS,DEE,MARCUS,JO,WALT -hold
+: MARIA,CHRIS,DEE,MARCUS,JO,WALT idle huh
+. .8
+@ all
+MARCUS huh: ...stand by. Why is there a cake?
+DEE shock: Why are there ninjas?
+@ SAM
+SAM cry: You're loud!
+> SAM walk -170 90
+. .8
+@ MARCUS SAM
+: MARCUS soft
+MARCUS soft: We said we would be.
+. 1
+@ all
+CHRIS huh: Who did this?
+JO awe: It's in the log book. She did. All by herself.
+SAM shy: Not by myself. Four hundred and thirteen.
+. .6
+# ---------------------------------------------------------------- one night left
+@ stand
+~ sneaky .5
+STANDBY: Very well. The channel is yours.
+. .7
+STANDBY: For one more night.
+@ all
+: ALL worried
+MARIA huh: What do you mean?
+@ stand
+STANDBY: You've used up the whole story. Six pieces. There's nothing left to put on. And at two o'clock tomorrow, when the screen is empty...
+. .5
+STANDBY: I'll be there. I'm what's on, when nothing's on.
+* poof
+% stand off
+. 1.2
+@ all
+CHRIS worried: He's right. We don't have the end.
+. .6
+@ JO!
+JO focus: ...Yes, we do.
+. .7
+@ all
+MARIA huh: Jo?
+> JO hold logbook front
+JO soft: I've been writing it down for nine nights.
+. .8
+@ #lamps6 9
+* flame
+. 2
+! fadeout .7
+. .7
+= credits | work | theme .8 |
+@ #credits
+. 13

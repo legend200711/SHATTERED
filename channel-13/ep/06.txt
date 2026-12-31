@@ -1,6 +1,6 @@
 title Save My Number
 night 6
-gap .46
+gap .6
 ! jackets on
 # ---------------------------------------------------------------- the bus behind the station
 = ext | dusk | groove .7 | MARIA 60 hips grin >, CHRIS -90 cross flat >, MARCUS -230 idle happy >, DEE -360 idle happy >, SAM -490 hug sleepy >, JO -640 20 write plain >, WALT 860 idle flat <

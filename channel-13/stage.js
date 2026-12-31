@@ -53,13 +53,13 @@ function compile(txt){
   m=l.match(/^([A-Z][A-Z0-9_]*)([^:]*):\s*(.+)$/);if(!m)throw Error('What does this mean? line '+n+': '+l);
   // somebody speaks
   const who=m[1],a=sc.act[who];let lead=out.gap||.27,o={who,x:m[3],pace:1,vol:1,fx:''},P=0,F=0,tight=0,lk=null;const T0=()=>o.t;
-  const words=m[2].trim().split(/\s+/).filter(Boolean);for(const w of words){if(w==='^')lead=-.38;else if(w==='^^')lead=-.8;else if(w[0]==='~')o.pace=+w.slice(1);else if(w[0]==='/')o.fx+=(o.fx?'+':'')+w.slice(1);else if(w==='!')o.vol=1.25;else if(w==='-')o.vol=.7;else if(/^>\w/.test(w))lk=w.slice(1);else if(w==='!!')tight=1}
+  const words=m[2].trim().split(/\s+/).filter(Boolean);for(const w of words){if(w==='^')lead=-.38;else if(w==='&')lead=lines.at(-1).t+.02-t;else if(w==='^^')lead=-.8;else if(w[0]==='~')o.pace=+w.slice(1);else if(w[0]==='/')o.fx+=(o.fx?'+':'')+w.slice(1);else if(w==='!')o.vol=1.25;else if(w==='-')o.vol=.7;else if(/^>\w/.test(w))lk=w.slice(1);else if(w==='!!')tight=1}
   if(!lines.length||lines.at(-1).sc!==sc)lead=max(lead,.25);o.t=max(t+lead,sc.t0+.05);o.sc=sc;o.key=[who,o.x,o.pace,o.fx].join('|');const v=V[o.key];o.dur=v?v.dur:est(o.x)/o.pace;o.mouth=v?v.mouth:null;
-  if(a){for(const w of words)if(!/^[~\/]|^\^+$|^!+$|^-$|^>\w/.test(w)){const y=mod(a,w,o.t-.12);if(y==='pose')P=w;if(y==='face')F=w}
+  if(a){for(const w of words)if(!/^[~\/&]|^\^+$|^!+$|^-$|^>\w/.test(w)){const y=mod(a,w,o.t-.12);if(y==='pose')P=w;if(y==='face')F=w}
    if(!P&&!ACT.SITS(String(a.stay).replace(/\(.*/,''))&&a.stay==='idle'){const N=Math.floor(o.dur/1.5),G=['talkr','talkl','talkb','chest','open','talkr','talkl','finger'];for(let i=0;i<=N;i++)if(R(n*3.7+i)>.3)setPose(a,G[Math.floor(R(n*1.9+i*7.3)*G.length)],o.t+.05+i*1.45,.36);setPose(a,'idle',o.t+o.dur+.15,.45)}
    else if(P){if(a.stay==='idle'&&a.seat)a.stay='sit';setPose(a,a.stay,o.t+o.dur+.3,.45)}
    if(F)setFace(a,a.mood,o.t+o.dur+.7,.4)}
-  o.lk=lk;o.tight=tight;put(lines,o);t=o.t+o.dur+.1;last++}
+  o.lk=lk;o.tight=tight;put(lines,o);t=max(words.includes('&')?t:0,o.t+o.dur+.1);last++}
  if(sc)sc.t1=t;
  out.scenes=scenes;out.lines=lines;out.sfx=sfx;out.music=music;out.vars=vars;out.over=over;out.len=t;
  // the camera cuts by itself where the text does not say anything
@@ -154,7 +154,7 @@ function paint(T,opt={}){T=clamp(T,0,out.len-.001);const g=mg;K.use(g);g.setTran
   g.save();view(g);K.use(g);for(const o of ord)if(!o.noShadow&&!sc.set.noShadow&&!(PUP[o.who]||{}).noShadow){const r=(o.sit?120:92)*o.s*2.2;oval(o.x,o.y+2,r*.62,r*.14,al('#05060f',.42*(1-clamp((o.up||0)/160))))}g.restore();K.use(y);
   for(const o of ord){const p=PUP[o.who]||PUP[o.who.replace(/\d+$/,'')];env.o=o;const it=o.a.item.length?lastOf(o.a.item,T):null;if(it&&it.t<=T&&it.n&&FX[it.n]?.item){const I={draw:()=>FX[it.n].item(K.g,env,o),behind:FX[it.n].behind};if(it.side==='r')o.rItem=I;else if(it.side==='l')o.lItem=I;else o.front=()=>K.at(0,FX[it.n].y||212,()=>FX[it.n].item(K.g,env,o))}
    if(!o.front&&String(lastOf(o.a.pose,T).p)==='write')o.front=()=>K.at(0,236,()=>FX.logbook.item(K.g,env,o));if(K.X.dress?.[o.who])K.X.dress[o.who](o);if(o.fl('robe')){o.chest=()=>K.X.robe();o.hat=()=>K.X.wig()}if(o.fl('kid'))o.kid=1.22;if(o.fl('party'))o.hat=()=>K.X.party(o.who);if(o.fl('mask'))o.hat=()=>K.X.mask(o.who,o.turn);if(o.fl('blanket'))o.chest=()=>K.X.blanket();if(o.fl('hp')!==undefined)o.hp=o.fl('hp')?'on':undefined;if(o.fl('headset'))o.headset=1;if(o.fl('apron'))o.apron=o.fl('apron')===1?1:o.fl('apron');if(o.fl('sweat'))o.sweat=1;
-   if(sc.set.fixPose)sc.set.fixPose(o,env);if(p)p.draw(y,o,env);else Q.human(o)}
+   if(sc.set.fixPose)sc.set.fixPose(o,env);if(o.fl('hold')){o.breath=0;if(o.e&&!/asleep/.test(o.a.mood)){o.e.blink=0}K.X.holding(y,o,()=>Q.human(o))}else if(p)p.draw(y,o,env);else Q.human(o)}
   for(const f of sc.fx)if(T>=f.t0&&T<f.t1&&FX[f.n].mid){env.k=T-f.t0;env.d=f.t1-f.t0;env.a=f.a;y.save();FX[f.n].mid(y,env);y.restore()}
   y.restore();
   // reflection on a shiny floor

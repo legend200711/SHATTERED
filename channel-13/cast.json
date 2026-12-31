@@ -268,5 +268,14 @@
 },
 "pitch": 0.97,
 "pace": 1.05
+},
+"DOT9": {
+"mix": {
+"af_nicole": 0.5,
+"af_heart": 0.5
+},
+"pitch": 1.0,
+"pace": 0.84,
+"fx": "robot"
 }
 }

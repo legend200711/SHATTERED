@@ -129,13 +129,23 @@ def brakes(): t=T(1.3); return band(nz(t),1800,3400)*np.exp(-t/.5)*.5+np.sin(2*n
 @D
 def busdoor(): return seq((0,band(nz(T(.7)),1200,6000)*np.exp(-T(.7)/.25)*.5,1),(.55,thud(120,.25),.9))
 @D
-def phonefar(): x=flt(S['phone'](),900)*.5; return seq((0,x,1),(.23,x,.35),(.5,x,.15))
+def phonefar(): x=flt(S['phone'],900)*.5; return seq((0,x,1),(.23,x,.35),(.5,x,.15))
 @D
 def owl(): t=T(1.6); e=lambda a,b:np.clip((t-a)/.06,0,1)*np.clip((b-t)/.12,0,1); return np.sin(2*np.pi*np.cumsum(330+14*np.sin(2*np.pi*5*t)-30*t)/SR)*(e(0,.32)+e(.5,.65)+e(.78,1.35))*.4
 @D
 def doorslow(): return seq((0,creak(1.3,190),.7),(.35,creak(.8,260),.3))
 @D
-def glitchbig(): t=T(1.1); return (np.sign(np.sin(2*np.pi*np.cumsum(np.repeat(np.random.RandomState(4).uniform(80,1500,23),2106)[:len(t)])/SR))*.16+nz(t)*.2)*np.exp(-t/.7)
+def glitchbig(): t=T(1.1); return (np.sign(np.sin(2*np.pi*np.cumsum(np.repeat(np.random.RandomState(4).uniform(80,1500,23),2200)[:len(t)])/SR))*.16+nz(t)*.2)*np.exp(-t/.7)
+@D
+def hold1(): return seq((0,np.sin(2*np.pi*784*T(.9))*np.exp(-T(.9)/.3),.35),(.22,np.sin(2*np.pi*587*T(1.2))*np.exp(-T(1.2)/.4),.4),(0,wh(.5,2200,400),.4))
+@D
+def holdmusic(): return seq(*[(i*.2,np.sin(2*np.pi*f*T(.34))*np.exp(-T(.34)/.13),.3) for i,f in enumerate([523,659,784,659,880,784,659,523])])
+@D
+def unhold(): return seq((0,wh(.7,300,3000),.7),*[(.1+i*.07,np.sin(2*np.pi*f*T(.7))*np.exp(-T(.7)/.25),.2) for i,f in enumerate([523,659,784,1047,1319])])
+@D
+def notes5(): return seq(*[(t*.62,note('pno',m(k),d*.62,.75),.8) for t,k,d in((0,'A4',1),(1,'C5',1),(2,'F5',1),(3,'E5',1.6),(4.6,'A5',4),(4.6,'F4',4),(4.6,'C5',4))])
+@D
+def horn(): t=T(.9); return flt(sum(np.sign(np.sin(2*np.pi*f*t)) for f in(311,392))*.2,1500)*np.minimum(1,t/.03)*np.minimum(1,(.9-t)/.1)
 @D
 def text1(): return seq((0,np.sin(2*np.pi*1318*T(.2))*np.exp(-T(.2)/.06),.32),(.09,np.sin(2*np.pi*1760*T(.35))*np.exp(-T(.35)/.09),.32))
 @D
