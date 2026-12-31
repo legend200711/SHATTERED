@@ -56,6 +56,7 @@ export const PROGRAMS = [
   { id: "station-channel-13-stay", series: "Channel 13", season: 1, episode: 10, title: "Stay", genre: "Spooky comedy", origin: "AI-generated", durationSec: 589, createdAt: "2026-12-31T19:09:00Z", downloadURL: episode("channel-13-stay") },
   // Shadow Force 6 has its own channel, 15, and airs nowhere else. No second copy: Supabase is full
   { id: "station-shadow-force-6-do-not-open", series: "Shadow Force 6", season: 1, episode: 1, title: "Do Not Open", genre: "Superhero team", origin: "AI-generated", durationSec: 1619, createdAt: "2026-12-31T20:25:00Z", downloadURL: episode("shadow-force-6-do-not-open") },
+  { id: "station-shadow-force-6-the-night-before-halloween", series: "Shadow Force 6", season: 1, episode: 2, title: "The Night Before Halloween", genre: "Superhero team", origin: "AI-generated", durationSec: 1497, createdAt: "2026-12-31T22:08:00Z", downloadURL: episode("shadow-force-6-the-night-before-halloween") },
   // The movie: it continues after episode 12, and only the owner decides when it comes out
   { id: "station-lost-in-san-antonio", series: "Shadow & Chris", title: "Lost in San Antonio", genre: "Kids movie", kids: true, needsApproval: true, origin: "AI-generated", durationSec: 5536, createdAt: "2026-12-30T23:00:00Z", downloadURL: episode("lost-in-san-antonio") },
 ].map(p => ({ createdAt: p.releaseAt, ...p, artist: p.season ? `${p.series} · Season ${p.season}, Episode ${p.episode}` : `${p.series} · The Movie`, program: true, mediaType: "video", publicationStatus: "published" }));
