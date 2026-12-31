@@ -1,6 +1,6 @@
 title Thirty-Five Levels
 night 4
-gap .42
+gap .52
 ! jackets on
 # ---------------------------------------------------------------- Dee and Milo
 = ext | dusk | groove .6 | DEE -120 idle happy >, MILO 760 off < s:.31 +kid +party, WALT -520 lean flat >

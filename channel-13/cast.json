@@ -200,5 +200,14 @@
 "pitch": 0.86,
 "pace": 0.84,
 "fx": "card"
+},
+"DOT8": {
+"mix": {
+"bm_lewis": 0.6,
+"am_santa": 0.4
+},
+"pitch": 0.96,
+"pace": 0.92,
+"fx": "robot"
 }
 }

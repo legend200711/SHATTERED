@@ -129,6 +129,14 @@ def brakes(): t=T(1.3); return band(nz(t),1800,3400)*np.exp(-t/.5)*.5+np.sin(2*n
 @D
 def busdoor(): return seq((0,band(nz(T(.7)),1200,6000)*np.exp(-T(.7)/.25)*.5,1),(.55,thud(120,.25),.9))
 @D
+def phonefar(): x=flt(S['phone'](),900)*.5; return seq((0,x,1),(.23,x,.35),(.5,x,.15))
+@D
+def owl(): t=T(1.6); e=lambda a,b:np.clip((t-a)/.06,0,1)*np.clip((b-t)/.12,0,1); return np.sin(2*np.pi*np.cumsum(330+14*np.sin(2*np.pi*5*t)-30*t)/SR)*(e(0,.32)+e(.5,.65)+e(.78,1.35))*.4
+@D
+def doorslow(): return seq((0,creak(1.3,190),.7),(.35,creak(.8,260),.3))
+@D
+def glitchbig(): t=T(1.1); return (np.sign(np.sin(2*np.pi*np.cumsum(np.repeat(np.random.RandomState(4).uniform(80,1500,23),2106)[:len(t)])/SR))*.16+nz(t)*.2)*np.exp(-t/.7)
+@D
 def text1(): return seq((0,np.sin(2*np.pi*1318*T(.2))*np.exp(-T(.2)/.06),.32),(.09,np.sin(2*np.pi*1760*T(.35))*np.exp(-T(.35)/.09),.32))
 @D
 def munch(): return seq(*[(i*.13,band(nz(T(.07)),900,4500)*np.exp(-T(.07)/.02),.5) for i in range(7)])

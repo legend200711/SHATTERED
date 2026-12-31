@@ -1,6 +1,6 @@
 title Three Knocks
 night 5
-gap .42
+gap .55
 ! jackets on
 # ---------------------------------------------------------------- nobody has seen Sam sleep in a bed
 = control | dark | soft .5 | SAM -60 sit scared >, JO 330 off <

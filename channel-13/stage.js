@@ -14,7 +14,7 @@ function compile(txt){
  const scenes=[],lines=[],sfx=[],music=[],vars=[],over=[];let t=0,sc=null,jk=0,last=0,n=0;
  const A=k=>{const a=sc.act[k];if(!a)throw Error(`${k} is not in the scene "${sc.name}" (line ${n})`);return a};
  const put=(L,o)=>{L.push(o);return o};
- const mk=(k,x,z)=>sc.act[k]={k,s:PUP[k]?.s||PUP[k.replace(/\d+$/,'')]?.s||S0,jk:CREW.includes(k)&&jk,pos:[{t0:-1,t1:-1,x0:x,x1:x,z0:z,z1:z}],pose:[{t:-1,p:'idle',d:.01}],face:[{t:-1,f:'plain',d:.01}],look:[],dir:[{t:-1,d:0}],vis:[{t:-1,v:1}],item:[],flag:[],jump:[],mood:'plain',stay:'idle'};
+ const mk=(k,x,z)=>sc.act[k]={k,s:PUP[k]?.s||PUP[k.replace(/\d+$/,'')]?.s||(k==='GUS'?.485:S0),jk:CREW.includes(k)&&jk,pos:[{t0:-1,t1:-1,x0:x,x1:x,z0:z,z1:z}],pose:[{t:-1,p:'idle',d:.01}],face:[{t:-1,f:'plain',d:.01}],look:[],dir:[{t:-1,d:0}],vis:[{t:-1,v:1}],item:[],flag:[],jump:[],mood:'plain',stay:'idle'};
  const posAt=(a,T)=>{const p=[...a.pos].reverse().find(q=>q.t0<=T);return T>=p.t1?[p.x1,p.z1]:[lerp(p.x0,p.x1,seg(T,p.t0,p.t1)),lerp(p.z0,p.z1,seg(T,p.t0,p.t1))]};
  const setPose=(a,p,T,d=.32,arg)=>{const S=ACT.SITS(p);if(S)a.seat={sit:S,sitDir:ACT.POSE[p].sitDir||0};else if(p==='idle')a.seat=null;return put(a.pose,{t:T,p,d,arg,seat:a.seat})},setFace=(a,f,T,d=.2)=>put(a.face,{t:T,f,d});
  const mod=(a,w,T)=>{let m=w.match(/^(\w+)\((.*)\)$/),k=m?m[1]:w,arg=m?m[2]:undefined;                    // one word that changes a person
@@ -104,7 +104,7 @@ function stateOf(sc,a,T,spk){const f=PUP[a.k]?0:Q.fem(a.k),pi=(()=>{let r=0;a.po
  if(fl('onbed'))o.up=(o.up||0)+(PUP[a.k]?150:78);
  if(fl('float')){o.up=(o.up||0)+X_ramp({T,out})*.62+sin(T*1.8+o.x)*7;o.rot=(o.rot||0)+sin(T*1.3)*.06}
  o.a=a;return ACT.elbows(o)}
-const headOf=o=>{const p=PUP[o.who]||PUP[o.who.replace(/\d+$/,'')];return p?[o.x+(p.hx||0)*o.s*(o.dir0||1),o.y-(o.up||0)-(p.h||200)*o.s]:Q.headAt(o)};
+const headOf=o=>{const p=PUP[o.who]||PUP[o.who.replace(/\d+$/,'')];return p?[o.x+(p.hx||0)*o.s*(o.dir0||1),o.y-(o.up||0)-(p.h||200)*o.s]:((h=>o.who==='GUS'?[h[0],h[1]-26]:h)(Q.headAt(o)))};
 function look(sc,St,T,spk,idx){ // eyes and head follow whoever talks, or what the text says
  const lines=out.lines;for(const o of Object.values(St)){const a=o.a,c=a.look.length?lastOf(a.look,T):null,ex=c&&c.t<=T?c.to:null,[hx,hy]=headOf(o);let to=null,cam=0;
   if(ex){if(ex==='cam')cam=1;else if(/^-?[\d.]+,-?[\d.]+$/.test(ex))to=ex.split(',').map(Number);else if(ex==='up')to=[hx+(o.dir0||.3)*80,hy-300];else if(ex==='down')to=[hx+(o.dir0||.3)*60,hy+260];else if(ex==='l')to=[hx-400,hy];else if(ex==='r')to=[hx+400,hy];else if(St[ex])to=headOf(St[ex])}
@@ -118,7 +118,7 @@ function look(sc,St,T,spk,idx){ // eyes and head follow whoever talks, or what t
 const X_ramp=e=>K.X.ramp?K.X.ramp(e,'pb'):0;
 function camOf(sc,St,T,c){const b=sc.set.bounds||[-1200,-760,1200,130];let x,y,z;const w=sc.set.wide||[0,-262,1];
  if(!c||c.k==='wide'||c.k==='ins')[x,y,z]=w;else if(c.k==='pt'){[x,y,z=1]=c.p}
- else{const pick=(c.k==='face'?[c.n]:c.n==='ALL'?Object.keys(St).filter(k=>St[k].vis):c.n).map(k=>St[k]).filter(Boolean);if(!pick.length)[x,y,z]=w;else if(c.k==='face'){const o=pick[0],h=headOf(o),p=PUP[o.who]||PUP[o.who.replace(/\d+$/,'')];z=c.z*(p?.z||1);x=h[0]+(o.turn||0)*34*2.6/z;y=h[1]+(z>3.6?14:44)*2.6/z}
+ else{const pick=(c.k==='face'?[c.n]:c.n==='ALL'?Object.keys(St).filter(k=>St[k].vis):c.n).map(k=>St[k]).filter(Boolean);if(!pick.length)[x,y,z]=w;else if(c.k==='face'){const o=pick[0],h=headOf(o),p=PUP[o.who]||PUP[o.who.replace(/\d+$/,'')];z=c.z*(p?.z||(o.who==='GUS'?.86:1));x=h[0]+(o.turn||0)*34*2.6/z;y=h[1]+(z>3.6?14:44)*2.6/z}
   else{const h=pick.map(headOf),x0=min(...h.map(p=>p[0]))-c.pad,x1=max(...h.map(p=>p[0]))+c.pad,y0=min(...h.map(p=>p[1]))-86,y1=max(...h.map(p=>p[1]))+150;z=clamp(min(W/(x1-x0),H/(y1-y0)),.55,2.5);x=(x0+x1)/2;y=z>1.35?y0+H/z*.5:max(y0+H/z*.5,w[1]);if(z<1.35)y=min(y,b[3]-H/z/2)}}
  const e=c&&c.t!==undefined?min(T-c.t,9):0;if(c&&c.k!=='wide'&&c.k!=='ins'&&!(c.k==='pt'&&c.d))z*=1+e*.005;
  z=max(z,W/(b[2]-b[0]),H/(b[3]-b[1]));const hw=W/z/2,hh=H/z/2;return[clamp(x,b[0]+hw,b[2]-hw),clamp(y,b[1]+hh,b[3]-hh),z]}

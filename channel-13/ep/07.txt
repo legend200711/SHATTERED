@@ -1,0 +1,548 @@
+title Six Chairs
+night 7
+gap .5
+! jackets on
+# ---------------------------------------------------------------- the number
+= control | work | sneaky .4 | JO -180 idle worried >, SAM -330 sit scared >, CHRIS -30 40 idle plain <, MARIA 200 idle plain <, MARCUS 370 idle plain <, DEE 520 cross plain <
+! sign 1
+! clock 6:20
+! lamps 6
+! dot 1
+> JO hold phone
+@ wide
+. .4
+JO worried: I called it back.
+SAM scream: You what?
+JO shy: He had my number. So now I have his.
+@ JO CHRIS
+CHRIS huh: Did he pick up?
+JO worried: It just rang. But, listen.
+. .3
+: JO phone worried
+@ JO!
+. .6
+* phonefar
+. 1.6
+@ all
+DEE huh: I can hear it. I can hear it ringing.
+MARCUS worried: That's not in the building.
+. .3
+* phonefar
+. 1.6
+@ #mongus 0
+. 2.2
+@ all
+SAM scared: No. No, no, no. That's coming from the trees.
+. .5
+@ MARIA!
+MARIA grin: You know what we have to do.
+SAM scream !: Move away?
+! fadeout .4
+. .4
+= opening | work | theme 1 |
+@ #opening
+. 24
+# ---------------------------------------------------------------- the plan
+= ext | dusk | groove .5 | MARIA 60 hips grin >, CHRIS -90 idle plain >, MARCUS -230 idle plain >, DEE -360 idle plain >, SAM -490 hug scared >, JO -640 20 write plain >, WALT 620 lean flat <
+! blink .1
+@ wide
+MARIA grin >cam: Tonight! On Channel Thirteen! We go into the woods! Live! To find, the man!
+SAM scared: I found him already. He's in there. Let's leave him in there.
+@ WALT
+WALT flat: I'd leave those trees alone.
+@ MARIA CHRIS
+MARIA huh: Is he dangerous?
+@ WALT!
+. .9
+WALT soft: No.
+. .5
+@ CHRIS
+CHRIS huh: You know what's weird? He waved at Milo. He bowed to a ninja. He stopped a bus for us.
+@ all
+DEE huh: He knocked.
+CHRIS soft: Yeah. Who knocks?
+. .6
+JO soft write: Somebody who wants to be let in.
+. .8
+SAM scared: Can we let him in from far away?
+@ wide
+MARIA happy: Everybody get a flashlight! Marcus, bring food!
+MARCUS happy: I've been holding this sandwich since six o'clock!
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- Dot is a pirate
+= control | work | sneaky .3 | SAM -60 sit scared >, JO 330 20 write plain <
+! dot 8
+! lamps 6
+@ #dot
+DOT8: Arr! There be woods, off the starboard bow!
+@ all
+JO plain: Which button was that?
+SAM shy: I was looking for the one that says, cancel.
+@ #dot
+DOT8: Seven leagues o' trees! And not one, bathroom!
+@ SAM
+SAM scared: See? Even the pirate thinks it's a bad idea.
+@ #dot
+DOT8: I never said that. I love a bad idea.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- a commercial
+= woods day | day | jingle .7 | PIKE 0 idle flat >
+@ wide
+ANNOUNCER: Mill Creek County, presents! Outside!
+@ PIKE
+PIKE flat: This is a tree.
+@ wide
+ANNOUNCER: And there's more!
+PIKE point flat: That is also a tree.
+. .4
+ANNOUNCER: Is it safe?
+PIKE plain: It's outside.
+@ #outside
+ANNOUNCER: Outside! Open all day! Call five five five, oh one eight one! Nobody will answer. They're outside!
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- into the woods
+= woods | night | sneaky .6 | MARIA 300 idle happy >, CHRIS 160 idle plain >, DEE 20 idle plain >, MARCUS -120 idle worried >, JO -260 idle plain >, SAM -400 hug scared >, CAT 640 off <
+! onair 1
+! clock 12:50
+> MARIA hold torch
+> SAM hold torch
+@ wide
+. .4
+> MARIA walk 460 26
+> CHRIS walk 320 26
+> DEE walk 180 26
+> MARCUS walk 40 26
+> JO walk -100 26
+> SAM walk -240 26
+MARIA -: We're in the woods. It is, very woodsy.
+DEE flat -: Great reporting.
+* owl
+SAM scared: Who said that?
+CHRIS flat: An owl.
+SAM scared: What does it want?
+CHRIS: It wants to know, who.
+. .4
+@ MARCUS SAM
+MARCUS worried -: You know the story, right? The man in the woods?
+SAM scared: I don't want to know the story.
+MARCUS -: They say he stands behind you. And he counts. And if he counts one more than you came with...
+SAM scared: Then what?
+MARCUS shy: I don't know. My cousin always stopped there. It's a very bad story.
+@ JO!
+JO huh: Another one with no ending.
+@ MARIA CHRIS
+MARIA -: We have two hundred and ninety people watching, right now.
+CHRIS huh -: How do you know?
+MARIA grin -: Dot's texting me. She keeps calling me captain.
+@ SAM MARCUS
+SAM worried: I just walked into a spider web.
+MARCUS worried -: Is the spider okay?
+SAM mad: Ask if I'm okay!
+MARCUS soft -: Are you both okay?
+@ all
+DEE plain: That's dumb. There's six of us. One, two, three, four, five, six.
+. .5
+SAM scared -: Count again.
+DEE flat: One, two, three, four, five, six...
+@ wide
+. .7
+DEE scared -: Seven.
+. .5
+* sting2
+> CAT on
+: ALL scream cheeks
+. 1
+* mew
+. .7
+JO flat: It's the cat.
+MARCUS mad: I'm going to give that cat a bell!
+* whip
+! flip .5
+. .2
+# Chris remembers something
+= woods | night | soft .6 | CHRIS 60 idle soft >, DEE -90 idle plain >, MARIA 760 off <
+! onair 1
+@ CHRIS DEE 150
+> CHRIS walk 200 26
+> DEE walk 50 26
+. .7
+DEE huh: You're not scared.
+CHRIS soft: No. It's funny. I keep thinking I've been here.
+DEE huh: In the woods?
+CHRIS shy: I used to have this dream. I was little. It was all blue, and I was lost. And somebody really tall picked me up. And carried me.
+@ CHRIS!
+CHRIS soft: I never saw his face. He just kept saying, almost there.
+. 1
+@ CHRIS DEE 150
+DEE soft: That's a good dream.
+CHRIS soft: I always woke up before we got there.
+. .7
+* phonefar
+. 1.2
+MARIA /far !: You guys! I found something!
+. .4
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- the one viewer
+= home | night | soft .5 | MOM -110 sit worried >, DAD 110 sit plain <
+@ wide
+. .8
+MARIA /tv: Welcome back! We're still in the woods. It is still, very dark.
+@ MOM DAD
+MOM worried: Which woods is that?
+DAD flat: Trees. Behind the station.
+. .5
+MOM worried: How far behind the station?
+. .9
+@ DAD!
+DAD worried: ...That far.
+. .8
+@ MOM DAD
+MOM sad: They're going to find the chairs.
+. 1
+DAD soft: I should've gone back.
+MOM soft: For the chairs?
+. 1.2
+@ DAD!
+DAD cry: I counted six kids. I counted, twice.
+. .7
+DAD cry: I didn't count him.
+. 1.1
+@ wide
+MOM soft: Get your coat.
+. .8
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- the cabin
+= cabin | night | off | MARIA -300 idle awe >, CHRIS -430 idle awe >, DEE -560 off >, MARCUS -680 off >, JO -790 off >, SAM -880 off >, GUS 760 off <
+! onair 1
+! cabtv 0
+! clock 1:31
+> MARIA hold torch
+@ wide
+. .6
+* phone
+. 1
+MARIA awe -: There's a cabin. And there's a phone in it.
+CHRIS huh -: Pick it up.
+@ #phone2
+. .8
+* hangup
+. .5
+@ MARIA CHRIS
+MARIA huh: ...Nobody. It's just, breathing. No. It's us. I can hear us. On the phone.
+> DEE,MARCUS,JO,SAM on
+> SAM enter -1000 -640
+> MARCUS enter -1000 -520
+> JO enter -1100 -760
+> DEE enter -900 -400
+> CHRIS at -280
+> MARIA at -150
+. .6
+@ all
+DEE huh: What is this place?
+~ soft .5
+@ chairs
+. 1.4
+SAM huh -: Those are tiny.
+@ all
+MARCUS huh: Six little chairs.
+. .6
+JO worried: There's something carved in them.
+@ #carve 0
+. 1.6
+@ #carve 1
+. 1
+@ #carve 2
+. 1
+@ #carve 3
+. 1
+@ all
+: ALL shock
+. .8
+DEE shock -: That's my D.
+MARCUS scared: That's a sandwich. I always draw a sandwich.
+. .5
+@ JO!
+JO scared -: Look at the wall.
+@ #draw 0
+. 2
+CHRIS -: That's my wolf. I forgot his name was just, Wolf.
+@ #draw 1
+. 1.2
+MARCUS -: The peanut butter.
+@ #draw 2
+. 1.2
+MARIA -: The ninjas work for her. It says, it says that.
+@ #draw 3
+. 1.1
+DEE -: Thirty-five levels.
+@ #draw 4
+. 1.1
+SAM -: That's what was under the bed.
+@ #draw 5
+. 1.4
+JO -: And it goes anywhere.
+. .8
+@ all
+: ALL worried
+. .7
+MARIA scared: We made it up. All of it. We were here.
+CHRIS worried: I thought it was a dream.
+SAM cry -: Me too.
+DEE -: Me too.
+. .7
+@ clock2
+* flip
+~ off
+. 1.2
+# ---------------------------------------------------------------- the door
+@ wide
+! light two .8
+* twoam
+! shake 1 5
+. 1.6
+MARCUS scared -: What's on the air right now?
+@ MARIA!
+MARIA scared -: ...The man in the woods.
+. .9
+@ door
+. .8
+* knock3
+. 1.2
+@ all
+: ALL scared
+SAM scared -: Three.
+. .6
+@ CHRIS!
+. .5
+CHRIS soft: Who knocks?
+. .7
+@ all
+MARIA scared: Chris! Don't!
+> CHRIS walk 440
+. 1.6
+@ door
+* doorslow
+! cabdoor 1
+. 1.4
+% gusdark on 690
+* sting
+. 1.8
+@ 690 -330 2.6
+. 1.6
+@ wide
+: MARIA,DEE,MARCUS,JO,SAM scream cheeks
+. .7
+@ 580 -290 1.6
+. .8
+* poof
+! white .25
+% gusdark off
+> GUS on
+> GUS at 650
+: GUS idle happy
+@ GUS CHRIS 130
+. .9
+GUS /old happy open: Good evening, legends!
+. .8
+CHRIS shock: ...What?
+@ all
+MARCUS huh: Did he just say, good evening?
+@ GUS
+GUS /old worried: You're up too late.
+@ MARIA JO
+JO huh: That's what he said on the phone.
+@ GUS CHRIS 130
+CHRIS huh: Who are you?
+. .4
+GUS /old sad: We'll be right back.
+CHRIS huh: No, I mean...
+GUS /old mad point: Don't touch that dial!
+: GUS idle worried
+@ all
+DEE huh: What is wrong with him?
+@ JO!
+JO focus: It's a show. He's only saying things from a show. Like he's stuck, on a tape.
+. .6
+@ GUS
+: GUS cheer happy
+GUS /old happy: We have a winner!
+: GUS idle happy
+. .4
+@ all
+MARIA huh: He can only say what's on the tape!
+GUS /old happy: Give that lady a toaster!
+MARIA grin: I like him.
+@ GUS SAM
+> SAM walk -40
+SAM shy: Um. Mister? Were you trying to scare us?
+. .4
+GUS /old sad: And now, a sad song.
+SAM soft: So that's a no.
+@ DEE GUS
+DEE huh: Okay. Ask him something easy. What's your name?
+GUS /old happy: You've heard of me! You've seen me! You can't get rid of me!
+DEE flat: That's not a name.
+@ all
+MARIA huh: Were you in Florida?
+. .5
+GUS /old huh: Never heard of it!
+MARIA worried: But the postcards...
+GUS /old plain: Paid for, by the county.
+. .6
+@ JO!
+JO huh write: Then who wrote the postcards?
+. .8
+@ GUS SAM
+SAM shy: Do you, um. Do you play checkers?
+. .6
+GUS /old grin: Every night, at the same time! On the same channel!
+SAM awe: With Walt!
+GUS /old laugh: I'm winning!
+. .6
+@ all
+MARCUS soft: Are you hungry?
+GUS /old awe: Is it dinner time, already?
+> MARCUS hold plate
+> MARCUS walk -190
+. 1
+MARCUS cry: It's been twenty-six years. Give the man a sandwich.
+~ soft .7
+@ GUS MARCUS 130
+: GUS idle awe
+GUS /old awe: Would you look at that. Would you, look, at that.
+MARCUS soft: It's just ham.
+GUS /old cry: Ladies and gentlemen. It's beautiful.
+. .8
+@ GUS CHRIS 130
+. .4
+CHRIS soft: You kept getting closer. Every night.
+GUS /old soft: Folks, it's a long way home.
+. .8
+CHRIS soft: And nobody let you in.
+. .8
+@ all
+MARIA soft: There was a man in the woods.
+JO soft: And he wasn't hunting anybody.
+SAM soft: He was knocking.
+DEE soft: So somebody opened the door.
+. .5
+@ CHRIS!
+CHRIS soft: And he came in.
+. .6
+> GUS walk 420
+@ wide
+. 1.2
+CREWVOICE -: The end.
+. 1.6
+: ALL huh
+. .7
+@ all
+MARCUS huh: He's still here.
+DEE huh: They always go. When we say, the end, they always go.
+@ JO!
+. .7
+JO shock -: He's not from the story.
+. .5
+JO awe: He's real.
+. .8
+@ GUS!
+GUS /old cry: Thank you. Thank you. You've been a wonderful audience.
+. 1
+# ---------------------------------------------------------------- somebody else
+* tvon
+~ off
+! cabtv 1
+@ cabtv
+. 1.4
+@ all
+: GUS idle scared
+GUS /old scared: And now, a word from our sponsor!
+CHRIS huh: What? What's wrong?
+@ #standby
+. 1.2
+STANDBY: There you are, Gus.
+@ GUS CHRIS 130
+GUS /old scared: Don't go away! Don't go away! Don't...
+@ #standby 1
+STANDBY: Please. Stand by.
+* glitchbig
+! glitch 1.2
+@ all
+% hold 1.4 420
+> GUS off
+. 1.5
+: ALL scream cheeks
+CHRIS scream !: No!
+. .8
+@ #standby
+STANDBY: Hello, children. You've grown.
+. .7
+* tvoff
+! cabtv 0
+@ wide
+. 1.4
+SAM scared -: He was on the card. He was on the card the whole time.
+@ CHRIS!
+CHRIS mad: Walt knows. Walt knows everything.
+* whip
+! flip .6
+. .3
+# ---------------------------------------------------------------- the missing film
+= control | two | soft .5 | WALT -60 sit sad >, CHRIS 330 idle mad <, MARIA 460 idle worried <, JO 590 20 write worried <
+! dot 1
+! lamps 6
+! clock 2:38
+@ lamps
+. .5
+! lamps 7
+* flame
+. 1.4
+@ all
+WALT flat: Seven.
+CHRIS mad: Who is he?
+. .8
+@ WALT!
+WALT sad: He's my best friend.
+. 1
+@ all
+CHRIS worried: Walt. What did we do?
+WALT soft: You were six kids. You didn't do anything.
+. .5
+> WALT hold filmcan front
+@ #can 9
+. 2.4
+@ WALT
+WALT sad: You'd better sit down.
+. .9
+! fadeout .7
+. .7
+= studio | dark | sneaky .4 |
+! clock 3:13
+! mon off
+! fadein .6
+@ wide
+. .9
+! mon card
+! card 5
+* tvon
+@ 1.4s monitor
+. .8
+@ #card
+. 1.4
+STANDBY: Don't go away. I never do.
+. 1.2
+! fadeout .3
+. .3
+= credits | work | theme .8 |
+@ #credits
+. 13
