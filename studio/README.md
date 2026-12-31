@@ -116,3 +116,15 @@ is a private archive. The website never plays from Drive.
 run `start` once to turn it on. Every hour it reads `programs.js` and `/api/station` from the live site and copies what is new
 into the folder "SHATTERED storage", also the movie, which Supabase can't hold. It never deletes. So nothing extra is needed for a
 new episode: it is copied after step 4 above is merged. After a change to `Code.gs` the owner has to paste it in again.
+
+## Fourth copy in Dropbox
+
+The owner also wants Dropbox used. The folder "SHATTERED storage" in their Dropbox has a copy of every show, commercial and the movie; the website
+never plays from it. The Dropbox connector can't send videos from a cloud session, so they go in through the owner's own Dropbox
+"file request" called "SHATTERED storage" (the connector's `list_file_requests` gives its link: don't write it here, this repository is public).
+`dropbox.js` fills in that page:
+
+    REQUEST=the-link node dropbox.js the-name.mp4      # several files at once is fine
+
+Then list the folder with the connector: name and size must match. Dropbox adds "SHATTERED station - " in front of the name.
+A free Dropbox holds 2 GB, so look at the space used each time. Never delete copies or pay for more without the owner's yes.
