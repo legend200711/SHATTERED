@@ -123,6 +123,7 @@ function person(who,x,y,s,o={}){g.save();g.translate(x,y);g.scale((o.flip?-1:1)*
  g.save();g.translate(0,58);g.rotate((o.tilt||0)*.8);g.translate(0,-58+(o.nod||0)*8);if(m)draw(HAIR[who].back,who==='MARIA'?'#382019':c.hair,2.4,'#1d1214');else draw(HAIR[who].back,'#1f1416',0);g.restore();
  g.save();g.translate(0,m?-16:-20);(m?bodyMaria:bodyChris)({...o,who,hp:o.hp==='on'?0:o.hp});g.restore();
  g.save();g.translate(0,58);g.rotate(o.tilt||0);g.translate(0,-58+(o.nod||0)*8);face(who,o.e);hairFront(who);
+ if(o.wild){const c=LOOK[who];for(const[x,y,r,l,w]of[[-50,-84,-.95,20,34],[-14,-106,-.5,24,30],[34,-100,.75,26,34],[-82,-20,-1.75,16,40],[84,-30,1.6,18,38],[92,84,1.9,18,34]]){g.save();g.translate(x,y);g.rotate(r);draw(`M${-w/2} 14Q${-w*.45} ${-l*.9} ${w*.3} ${-l}Q${w*.22} ${-l*.3} ${w/2} 14`,c.hair,2.4,'#1d1214');line(`M${-w*.1} 8Q${-w*.12} ${-l*.4} ${w*.12} ${-l*.75}`,3,c.hair2+'aa');g.restore()}line('M-20-92Q10-60 30-28M-14-96Q-30-60-44-40',4.5,c.hair)}
  if(o.wet){g.globalAlpha=o.wet;for(let i=0;i<9;i++){const a=sin(i*37)*70,q=((i*.37+(o.t||0)*.12)%1);line(`M${a} ${-70+q*150}l0 9`,3.4,'#dcebf6cc')}line('M-34-66C-40-30-44-10-40 12M20-84C44-50 50-30 52-4',5,c.hair);g.globalAlpha=1}
  if(o.hp==='on'){line('M-80 0C-96-150 96-150 80 0',11,'#2a2830');both(()=>{draw('M-92-24C-108-20-108 36-92 40L-70 36C-64 20-64-4-70-20Z','#34313c',2.6);line('M-90-8L-90 24',5,'#c79a5b')})}
  g.restore();if(o.over)o.over();g.restore()}
