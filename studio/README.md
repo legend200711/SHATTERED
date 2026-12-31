@@ -70,7 +70,7 @@ It is too big for one upload. Cut it into equal pieces and upload each like an e
     curl -X PUT -H "X-Ticket: $(cat ticket.txt)" https://shattered-pwa.nthntjrn.workers.dev/api/program/lost-in-san-antonio
 
 `needsApproval: true` in `programs.js` keeps it hidden, also when the station list can't be loaded, until the owner
-presses Release in Station control. It has no second copy in Supabase: it is over the limit per file there.
+presses Release in Station control. It is over the limit per file in Supabase; its second copy is in Neon, see below.
 
 ## Putting an episode on the air
 
@@ -131,3 +131,15 @@ Keep `fl_original`: without it Cloudinary shrinks the video, and the first viewe
 one for each GB stored or watched; look with `get-usage-details`. Never move to a paid plan without the owner's yes.
 
 `supabase/copy-episode.ts` can copy to Backblaze B2 or Tigris, but the owner passed on those: it has no keys and does nothing.
+
+## Second copy of the movie in Neon
+
+The owner's free Neon account has the project "SHATTERED storage" (`cool-violet-81126299`, branch `br-jolly-king-bn5aarap`) with the
+bucket `shattered`: the movie and one commercial. Keep it private, because the movie is hidden until the owner releases it. The TV
+doesn't play from it. The plan has 5 GB, and one file can be up to 5 GiB. Never move to a paid plan without the owner's yes.
+
+To add a file, get a link with the Neon connector (`presign_storage_object`, `operation` upload, `content_type` video/mp4) and send it:
+
+    curl -X PUT -H "Content-Type: video/mp4" -T movie.mp4 "THE_LINK"
+
+No keys are needed. Then get a download link, download it again and compare the sha256. The movie's starts with `412cdbb9`.
