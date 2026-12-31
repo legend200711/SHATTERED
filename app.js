@@ -715,7 +715,12 @@ async function runAdmin(act,id,name){
   if(act==="recheck"){ await loadAdmin(true); if(admin?.verifyEmail)toast("Not verified yet. Open the link in the email first."); return; }
   if(act==="refresh"){ await Promise.all([loadStation(),loadAdmin()]); toast("Up to date."); return; }
   const track=[...allTracks,...PROGRAMS,...ADS].find(t=>t.id===id);
-  if(act==="play"){ if(track){ const video=isVideo(track); (video?tv:boom).insert(track.storagePath?{...track,blob:null,downloadURL:mediaUrl(track.storagePath)}:track);   // play the real stored file
+  if(act==="play"){ if(track){ const video=isVideo(track); let tapeIn=track;
+     // A show that isn't released yet is locked; the administrator gets a pass to watch it first
+     if(track.needsApproval&&!station.released.includes(track.id)){
+       try{ tapeIn={...track,downloadURL:`${track.downloadURL}?pass=${(await adminAction("preview",id)).pass}`}; }catch(err){ toast(err.message); return; }
+     }
+     (video?tv:boom).insert(track.storagePath?{...track,blob:null,downloadURL:mediaUrl(track.storagePath)}:tapeIn);   // play the real stored file
      toast(`Playing "${track.title}" ${video?"in the VCR":"on the boombox"}.`); } return; }
   const go=async()=>{
     const {station:s}=await adminAction(act==="decline"?"hide":act,id,name);
