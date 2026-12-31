@@ -115,3 +115,14 @@ is a private archive. The website never plays from Drive.
 run `start` once to turn it on. Every hour it reads `programs.js` and `/api/station` from the live site and copies what is new
 into the folder "SHATTERED storage", also the movie, which Supabase can't hold. It never deletes. So nothing extra is needed for a
 new episode: it is copied after step 4 above is merged. After a change to `Code.gs` the owner has to paste it in again.
+
+## Free copies in Backblaze B2 and Tigris
+
+Asked for by the owner; both wait for the owner's accounts and keys. Use only the free plans (B2 10 GB, Tigris 5 GB), and never move
+to a paid one without their yes. The B2 bucket stays private, because Backblaze wants a payment before a bucket can be public: it is
+a safe copy only. The Tigris bucket is public, so the TV can play from it once `backupURL` in `programs.js` points there.
+
+The Supabase function `copy-episode` (`supabase/copy-episode.ts`) copies one file, also the movie. Its secrets, which the owner types
+into Supabase and never into a chat: `B2_KEY_ID`, `B2_SECRET`, `B2_BUCKET`, `B2_ENDPOINT`, `TIGRIS_KEY_ID`, `TIGRIS_SECRET`,
+`TIGRIS_BUCKET`. Start it like `backup-episode` above, with the body `{"name":"the-name","to":"b2"}` (or `"tigris"`). An answer with
+`more` means it is not finished: send that object as the next body, until the answer says `stored`.
