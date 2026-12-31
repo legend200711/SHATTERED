@@ -541,7 +541,7 @@ function showUploadError(msg, onRetry) {
   }
 }
 
-const PUBLIC_PAGES=["home","boombox","music","chat"];   // everything else needs an account
+const PUBLIC_PAGES=["home","boombox","music","dvds","chat"];   // everything else needs an account
 function setPage(page){
   if(!currentUser&&!PUBLIC_PAGES.includes(page))page="home";
   // If an upload is in progress, block navigation to the upload page
