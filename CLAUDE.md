@@ -23,3 +23,9 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - From episode 2 on they transform by calling their spirit animals (Chris: a wolf, Maria: a black cat) and fight with samurai swords. The swords never hurt anyone: they only break dark magic (minions go "poof").
 - It airs only on its own channel, 8 (the owner's choice), not on KIDS TV. Episodes 1 and 2 are approved and come on by themselves on December 31, 2026 and January 1, 2027.
 - Season 1: 30 episodes of 10 minutes. The same rules apply: safe for kids, one episode at a time after the owner's yes, and on the air only after they say yes to that finished episode.
+
+## Legend & Fallen Angel
+
+- The owner's comedy anime, in `legend-and-fallen-angel/`. It is its own show: never share looks, voices, world or music with the others. Legend and Fallen Angel are guys.
+- The story is the owner's; add only about 10% to it. Safe for kids: Legend keeps his clothes on in the peanut butter.
+- It airs only on its own channel, 10 (the owner's choice), not on KIDS TV. The pilot, "Journey to Peanut Butter", is approved and on the air. A new episode is made and aired only after the owner's yes.

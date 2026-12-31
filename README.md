@@ -20,6 +20,7 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 | 7 | KIDS TV — only shows marked `kids: true` in `programs.js`; they air on no other channel |
 | 8 | BATTLING THROUGH THE ODDS — only that series; it airs on no other channel |
 | 9 | MUSIC VIDEOS — every video, at a different point in the loop |
+| 10 | LEGEND & FALLEN ANGEL — only that series; it airs on no other channel |
 | 13 | Test pattern |
 
 - After every show, on every channel, one 30-second commercial from `ADS` in `programs.js` plays, then an 8-second station break. A channel with nothing to show, and the test pattern, get one every two minutes. The TV guide has a line for the show.

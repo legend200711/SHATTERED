@@ -5,7 +5,7 @@ Legend and Fallen Angel are guys. Legend loves peanut butter; Fallen Angel begs 
 
 **It is its own show.** It shares no looks, voices, world or music with Shadow & Chris or Battling Through the Odds.
 It is safe for kids: Legend jumps in with his clothes on, and the end card reminds viewers about peanut allergies.
-It goes on the air only after the owner says yes to the finished film and picks its channel.
+It airs only on its own channel, 10 (the owner's choice). The pilot is approved and on the air. A new episode goes on the air only after the owner says yes to it.
 
 Everything is drawn and composed in code. Fonts: Titan One and Baloo 2 (Open Font License). Voices: Kokoro (Apache 2.0), blended for this show.
 
