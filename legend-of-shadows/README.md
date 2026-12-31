@@ -2,13 +2,13 @@
 
 The owner's own show for adults: Chris's daily life, played out in real scenes. **There is no narrator.** The story comes from the owner.
 
-**The owner stopped the show after episode 2: make and air nothing more of it, unless they bring it back.** Episodes 1 and 2 stay on the air (their choice).
-The people live on in their horror movie, `../the-man-in-the-woods/`.
+**The owner stopped the show after episode 2 and gave its channel, 11, to their horror movie, `../the-man-in-the-woods/`, where the people live on.**
+Nothing of the show is on the air. Make and air nothing more of it, unless they bring it back.
 
-**It is its own show.** No shared looks, voices, world or music with the others, even where names are the same. It airs only on channel 11, never on KIDS TV.
+**It is its own show.** No shared looks, voices, world or music with the others, even where names are the same. It had its own channel, 11, and never belongs on KIDS TV.
 
-- Episode 1, "I'm Okay" (9:09): approved by the owner and on the air on channel 11.
-- Episode 2, "3 AM" (8:28): approved by the owner and on the air on channel 11.
+- Episode 1, "I'm Okay" (9:09), and episode 2, "3 AM" (8:28): approved by the owner, on the air on December 31, 2026 until the movie took the channel.
+  The files are kept. To bring them back, uncomment them in `../programs.js` and give the show a channel in `../tv.js`.
 - Episode 3, "The Mirror" (6:37): finished before the show was stopped. Not on the air.
 - Episodes 4 to 6 were finished and 10 to 12 were written before the show was stopped. Not on the air.
 - An earlier film with the same people, "Still Here", was turned down for its story. Never air it. It is in the git history.
@@ -24,7 +24,7 @@ Everything is drawn and composed in code. Font: Lora (Open Font License). Voices
 - `story.js` what is said and when; `art.js` the people; `places.js` the places; `film.js` the scenes
 - `voice.py` voices, `music.py` music, sounds and the mix; `looks.js` the look sheets of Chris and Maria
 - `hear.py`, `hearmix.py` can a speech recogniser follow the lines, alone and in the mix?
-- `ep2/`, `ep3/` the files that are different for that episode: copy this folder, then copy for example `ep3/*` over it
+- `ep2/` the files that are different for that episode: copy this folder, then copy `ep2/*` over it (`ep3/` is not in `main`: it never aired)
 
 Work in a copy outside the repository. `../studio/README.md` explains how to get the voice model.
 
