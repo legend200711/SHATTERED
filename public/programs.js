@@ -7,7 +7,7 @@
  *
  * The VHS library groups them by series and season, so a new episode only needs its
  * own series, season and episode here. With a `releaseAt` time it stays hidden until then
- * and comes on by itself: at most two new episodes a day. `kids: true` marks a show made for children.
+ * and comes on by itself: at most two new episodes a day. `kids: true` marks a show made for children, `adult: true` one for adults.
  * `needsApproval: true` keeps a show hidden until the owner presses Release in Station control.
  */
 import { mediaUrl } from "./storage-service.js";
@@ -34,6 +34,8 @@ export const PROGRAMS = [
   { id: "station-the-spirit-animals", series: "Battling Through the Odds", season: 1, episode: 2, title: "The Spirit Animals", genre: "Action anime", kids: true, origin: "AI-generated", durationSec: 595, releaseAt: "2027-01-01T16:00:00Z", downloadURL: episode("the-spirit-animals"), backupURL: backup("the-spirit-animals") },
   // Legend & Fallen Angel has its own channel, 10
   { id: "station-journey-to-peanut-butter", series: "Legend & Fallen Angel", season: 1, episode: 1, title: "Journey to Peanut Butter", genre: "Comedy anime", kids: true, origin: "AI-generated", durationSec: 301, createdAt: "2026-12-31T02:40:00Z", downloadURL: episode("journey-to-peanut-butter"), backupURL: backup("journey-to-peanut-butter") },
+  // The Legend of Shadows is for adults: never `kids`. It has its own channel, 11
+  { id: "station-legend-of-shadows-im-okay", series: "The Legend of Shadows", season: 1, episode: 1, title: "I'm Okay", genre: "Drama for adults", adult: true, origin: "AI-generated", durationSec: 549, createdAt: "2026-12-31T04:05:00Z", downloadURL: episode("legend-of-shadows-im-okay"), backupURL: backup("legend-of-shadows-im-okay") },
   // The movie: it continues after episode 12, and only the owner decides when it comes out
   { id: "station-lost-in-san-antonio", series: "Shadow & Chris", title: "Lost in San Antonio", genre: "Kids movie", kids: true, needsApproval: true, origin: "AI-generated", durationSec: 5536, createdAt: "2026-12-30T23:00:00Z", downloadURL: episode("lost-in-san-antonio") },
 ].map(p => ({ createdAt: p.releaseAt, ...p, artist: p.season ? `${p.series} · Season ${p.season}, Episode ${p.episode}` : `${p.series} · The Movie`, program: true, mediaType: "video", publicationStatus: "published" }));

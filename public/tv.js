@@ -39,6 +39,7 @@ export const CHANNELS = [
   { n: 8,  name: "BATTLING THROUGH THE ODDS", kind: "music", pick: LINEUPS.all, series: "Battling Through the Odds", slogan: "Stay legendary!", empty: "The first episode is coming soon!" },
   { n: 9,  name: "MUSIC VIDEOS",    kind: "music", pick: LINEUPS.all, empty: "No videos yet. Submit the first one!" },
   { n: 10, name: "LEGEND & FALLEN ANGEL", kind: "music", pick: LINEUPS.all, series: "Legend & Fallen Angel", slogan: "Legend, no! Legend, YES!", empty: "The next adventure is coming soon!" },
+  { n: 11, name: "THE LEGEND OF SHADOWS", kind: "music", pick: LINEUPS.all, series: "The Legend of Shadows", slogan: "Nobody fights alone.", empty: "The first episode is coming soon." },
   { n: 13, name: "TEST PATTERN",    kind: "bars" },
 ];
 
@@ -569,13 +570,13 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   function renderShelf() {
     const list = getTracks().filter(isVideo);     // songs are on cassette, over at the boombox
     $("#tapeRow").innerHTML = list.length
-      ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play video tape: ${esc(t.title)} by ${esc(t.artist)}${t.kids ? ", kids show" : ""}"><span class="tape-label"><b>${esc(t.title)}</b><small>${t.season ? `Season ${t.season} · Episode ${t.episode}` : t.series ? "The Movie" : esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em${t.kids ? ` class="kids">KIDS SHOW` : ` aria-hidden="true">VHS`}</em></button>`).join("")
+      ? list.map(t => `<button type="button" class="tape c${hash(t.id) % 5}" data-tape="${esc(t.id)}" aria-label="Play video tape: ${esc(t.title)} by ${esc(t.artist)}${t.kids ? ", kids show" : t.adult ? ", for adults" : ""}"><span class="tape-label"><b>${esc(t.title)}</b><small>${t.season ? `Season ${t.season} · Episode ${t.episode}` : t.series ? "The Movie" : esc(t.artist)}</small></span><span class="tape-window" aria-hidden="true"><i></i><i></i></span><em${t.kids ? ` class="kids">KIDS SHOW` : t.adult ? ` class="kids adult">FOR ADULTS` : ` aria-hidden="true">VHS`}</em></button>`).join("")
       : `<div class="empty-state"><b>No videos on the shelf yet.</b>Approved videos show up here. The songs are on cassette. <button class="text-link" data-page="boombox">Open the boombox ↗</button></div>`;
     markShelf();
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────────
-  const GUIDE_TOP = 90, GUIDE_ROW = 29, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 4;
+  const GUIDE_TOP = 90, GUIDE_ROW = 27, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 4;
   const noise = document.createElement("canvas"); noise.width = 160; noise.height = 120;
   const ng = noise.getContext("2d"), nImg = ng.createImageData(160, 120), nPix = new Uint32Array(nImg.data.buffer);
   const low = document.createElement("canvas"); low.width = 64; low.height = 48;

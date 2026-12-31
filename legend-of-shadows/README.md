@@ -3,9 +3,9 @@
 The owner's own show for adults: Chris's daily life, played out in real scenes. **There is no narrator.** Season 1 is planned as 12 episodes
 of about 10 minutes, then a movie. The story comes from the owner; the script of an episode is approved before anything is drawn.
 
-**It is its own show.** No shared looks, voices, world or music with the others, even where names are the same. Never on KIDS TV: it needs its own channel.
+**It is its own show.** No shared looks, voices, world or music with the others, even where names are the same. It airs only on channel 11, never on KIDS TV.
 
-- Episode 1, "I'm Okay" (9:09): script approved, film finished, **waiting for the owner's yes**. It is not on the air.
+- Episode 1, "I'm Okay" (9:09): approved by the owner and on the air on channel 11.
 - An earlier film with the same people, "Still Here", was turned down for its story. Never air it. It is in the git history.
 
 Rules: never show or describe self-harm, or how a friend died. No instant cure. Every episode has light moments too, starts with a heads-up card and

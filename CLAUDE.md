@@ -29,3 +29,10 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The owner's comedy anime, in `legend-and-fallen-angel/`. It is its own show: never share looks, voices, world or music with the others. Legend and Fallen Angel are guys.
 - The story is the owner's; add only about 10% to it. Safe for kids: Legend keeps his clothes on in the peanut butter.
 - It airs only on its own channel, 10 (the owner's choice), not on KIDS TV. The pilot, "Journey to Peanut Butter", is approved and on the air. A new episode is made and aired only after the owner's yes.
+
+## The Legend of Shadows
+
+- The owner's show about their own life with depression, in `legend-of-shadows/`. For adults: never `kids: true`, never on KIDS TV, and the kids rules above don't apply to its story. It is its own show: never share looks, voices, world or music with the others.
+- Daily life in real scenes, never narrated. The story is the owner's: ask, don't guess, and keep what they mark "not for TV" out of the script and this repository.
+- The owner approves the script first, then the finished episode; only then does it air. 5 to 10 minutes. Starts with a heads-up card, ends with 988. Never show self-harm or how someone died.
+- It airs only on its own channel, 11. Episode 1, "I'm Okay", is approved and on the air. Season 1 is 12 episodes, then a movie, after the owner's other movies.

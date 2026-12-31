@@ -605,7 +605,7 @@ function setPage(page){
 
 // ── Station control ───────────────────────────────────────────────────────────
 // Only programs.js can make something a kids show or an episode, never an upload
-const asApproved=(t,a)=>({...t,program:false,kids:false,series:null,title:a.title,artist:a.artist,storagePath:a.path,downloadURL:mediaUrl(a.path),mediaType:a.path.startsWith("video/")?"video":"audio"});
+const asApproved=(t,a)=>({...t,program:false,kids:false,adult:false,series:null,title:a.title,artist:a.artist,storagePath:a.path,downloadURL:mediaUrl(a.path),mediaType:a.path.startsWith("video/")?"video":"audio"});
 const isPending=t=>!station.approved[t.id]&&!station.removed.includes(t.id)&&!station.blocked.includes(t.ownerUid);
 /** Recompute what viewers can see and refresh whatever is showing it. */
 function applyTracks(){
@@ -745,7 +745,7 @@ function shelves(videos){
   for(const t of videos)if(t.series){ const k=t.season?`${t.series}: Season ${t.season}`:`${t.series}: The Movie`; seasons.set(k,[...(seasons.get(k)||[]),t]); }
   if(!seasons.size)return tapeGrid(rest);
   const shows=[...seasons].sort(([a],[b])=>a.localeCompare(b,undefined,{numeric:true}));
-  return shows.map(([name,list])=>`<div class="section-head"><h2>${esc(name)}${list[0].kids?` <span class="kids">KIDS SHOW</span>`:""}</h2></div>${tapeGrid(list.sort((a,b)=>a.episode-b.episode))}`).join("")
+  return shows.map(([name,list])=>`<div class="section-head"><h2>${esc(name)}${list[0].kids?` <span class="kids">KIDS SHOW</span>`:list[0].adult?` <span class="kids adult">FOR ADULTS</span>`:""}</h2></div>${tapeGrid(list.sort((a,b)=>a.episode-b.episode))}`).join("")
     +(rest.length?`<div class="section-head"><h2>More videos</h2></div>${tapeGrid(rest)}`:"");
 }
 function musicView(){
