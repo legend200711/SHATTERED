@@ -12,6 +12,9 @@
     "run_worker_first": true
   },
 
+  // Every hour: erase chat messages older than 5 days
+  "triggers": { "crons": ["17 * * * *"] },
+
   // ── R2 bucket binding ────────────────────────────────────────────────────
   // Create the bucket first:  wrangler r2 bucket create shattered-audio
   // Then deploy:              wrangler deploy
