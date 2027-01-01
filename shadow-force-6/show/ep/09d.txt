@@ -656,10 +656,11 @@ LORDV ~.9: Look at this, children.
 * paperfold .7
 * scrape .4 +1.7
 . 4.4
-LORDV ~.9: They have the other side of you. I can't get into that little warm room.
 = attic | night | | SILAS -460 30 idle plain +suit, SLOANE -295 50 idle plain +suit, ASHER -110 30 idle plain +suit, KNOX 110 30 idle plain +suit, VERA 300 30 idle plain +suit, THORNE 460 30 idle plain +suit
 % lordsq on 0 -760 .95
-@ 0 -680 1
+@ 0 -560 .72
+@ 4s 0 -680 1
+LORDV ~.9: They have the other side of you. I can't get into that little warm room.
 LORDV ~.9: But somebody who's been INVITED can.
 @ ASHER
 > ASHER look up
