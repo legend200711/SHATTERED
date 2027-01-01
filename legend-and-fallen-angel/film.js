@@ -117,4 +117,8 @@ const paint=t=>{g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H)
  const wipe=['dream','title','map','tiktok','jump','quiet','day2'].includes(S.id)?0:1,nx=ST.SCENES[i+1];const sweep=v=>{const x=mix(-1300,1300,v),p=[[x-240,-10],[x+1000,-10]];for(let j=0;j<6;j++)p.push([x+1100+(j%2)*60+20*sin(t*9+j),-10+j*125+60,x+1000,-10+(j+1)*125]);p.push([x-240,740]);shp(p,PB.md,8,PB.ink);ln([[x-120,120],[x+300,90,x+800,130]],16,PB.hi)};
  if(wipe&&k.u<.3)sweep(.5+k.u/.6);else if(nx&&S.b-t<.3&&!['dream','title','map','tiktok','jump','quiet','day2'].includes(nx.id))sweep(.5-(S.b-t)/.6);
  if(k.say){g.fillStyle=lg(0,590,0,720,'#2a102800','#2a102899');g.fillRect(0,590,960,130);caption(k.say)};return A.CV};
-module.exports={paint,LEN:ST.LEN,SCENES:ST.SCENES};
+// the end card of a commercial, see ads.js
+const endCard=(u,big)=>{const t=u+6;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.clearRect(0,0,W,H);sky('dawn',520);gl(480,300,520,'#fff6c8',.8);clouds('dawn',t,18,{n:6,y:30,h:260});sea(520,t);island(480,560,.95,t);logo(480,196,.95,t,u+.3);
+ put(480,404,pop(seg(u,.5,.9)),()=>txt(big,0,0,big.length>30?37:50,'#ffe27a',{k:12}));put(480,540,pop(seg(u,1,1.4)),()=>txt('CHANNEL 10',0,0,112,'#fff',{k:24}));
+ txt('Some friends are allergic to peanuts. Always ask before you share!',480,692,24,'#fff',{f:'BB',k:8});fade(1-seg(u,0,.2),()=>full('#fff'));return A.CV};
+module.exports={endCard,paint,LEN:ST.LEN,SCENES:ST.SCENES};
