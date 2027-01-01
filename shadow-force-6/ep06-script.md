@@ -1,7 +1,7 @@
 # SHADOW FORCE 6
 ## Episode 6: "The Seat at the End"
 
-*Script, waiting for the owner's yes. About 22 minutes. Safe for kids: nobody gets hurt, and the heroes never fight real people.*
+*Script, approved by the owner. About 22 minutes. Safe for kids: nobody gets hurt, and the heroes never fight real people.*
 
 ### New in this episode
 
