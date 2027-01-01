@@ -12,6 +12,8 @@ CAST={'CHRIS':({'am_liam':.55,'am_eric':.45},1.13,.93,'en-us',''),'MARIA':({'af_
 'VENDOR':({'am_fenrir':.6,'am_santa':.4},1.05,1.05,'en-us',''),'TIGER':({'am_puck':.45,'am_onyx':.55},1.0,1.08,'en-us','rough'),'CUB':({'am_puck':.6,'af_kore':.4},1.24,.9,'en-us',''),'GIRL':({'af_river':.7,'af_alloy':.3},1.04,.98,'en-us',''),
 'DIEGO':({'am_puck':.55,'am_eric':.45},1.2,1.0,'en-us',''),'JADE':({'af_aoede':.6,'af_nova':.4},1.07,.92,'en-us',''),'MARCUS':({'am_adam':.6,'am_fenrir':.4},1.0,.88,'en-us',''),
 'STING':({'bm_lewis':.65,'am_fenrir':.35},.88,.9,'en-gb','rough'),'STINGY':({'bm_lewis':.65,'am_fenrir':.35},1.36,.92,'en-gb',''),
+'CROW':({'am_echo':.55,'bm_daniel':.45},1.14,.95,'en-gb','caw'),'CROWB':({'af_kore':.6,'bf_lily':.4},1.14,.98,'en-us','caw'),
+'DRAKE':({'bm_george':1},1,1,'en-us','v2'),'DRAKEA':({'bm_george':.5,'am_fenrir':.5},.9,.8,'en-us','cave'),'DRAKEB':({'bm_lewis':.65,'am_fenrir':.35},.98,.8,'en-gb',''),
 'NARRATOR':({'am_michael':.5,'bm_daniel':.5},.96,1.02,'en-us','')}
 def words(x):
     x=re.sub(r'\b([A-Z]{2,})\b',lambda m:m[1] if m[1]=='I' else m[1].lower(),x)
@@ -26,6 +28,7 @@ def one(w,x):
     a=resample_poly(a,SR,int(round(sr*p/10))*10); t=np.arange(len(a))/SR
     if fx=='beast': a=a*(1+.22*np.sin(2*np.pi*31*t)); a=np.tanh(a*2.5)/2
     if fx=='rough': a=a*(1+.25*np.sin(2*np.pi*47*t)); a=np.tanh(a*3)/2.4
+    if fx=='caw': a=a*(1+.16*np.sin(2*np.pi*62*t)); a=np.tanh(a*2)/1.9
     if fx in('beast','cave'):
         o=np.zeros(len(a)+int(.35*SR)); o[:len(a)]=a
         for d,g in((.047,.28),(.093,.2),(.151,.13),(.24,.07)): i=int(d*SR); o[i:i+len(a)]+=a*g*(.7 if fx=='beast' else .45)
@@ -34,8 +37,8 @@ def one(w,x):
     n=int(.008*SR); a[:n]*=np.linspace(0,1,n); a[-n*4:]*=np.linspace(1,0,n*4); return a.astype(np.float32)
 def line(q):
     w,x=q
-    if w not in('BOTH','FIVE'): return one(w,x)
-    W=['CHRIS','MARIA']+(['DIEGO','JADE','MARCUS'] if w=='FIVE' else []); P=[one(n,x) for n in W]; m=max(map(len,P)); P=[resample_poly(p,100,max(1,round(100*len(p)/m))) for p in P]; a=np.zeros(max(map(len,P))+500,np.float32)
+    if w not in('BOTH','FIVE','DRAKE'): return one(w,x)
+    W=['DRAKEA','DRAKEB'] if w=='DRAKE' else ['CHRIS','MARIA']+(['DIEGO','JADE','MARCUS'] if w=='FIVE' else []); P=[one(n,x) for n in W]; m=max(map(len,P)); P=[resample_poly(p,100,max(1,round(100*len(p)/m))) for p in P]; a=np.zeros(max(map(len,P))+500,np.float32)
     for i,p in enumerate(P): a[(i%3)*400:(i%3)*400+len(p)]+=p[:len(a)-(i%3)*400]*(.72 if len(P)<3 else .46)
     return a
 if __name__=='__main__':
