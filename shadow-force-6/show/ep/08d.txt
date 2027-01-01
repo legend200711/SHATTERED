@@ -235,24 +235,24 @@ IMANI bike laugh !: FIFTEEN!
 @ #townup on
 . .6
 * fogwind 1.2
-= square | night | dread .9 | E_NAOMI -430 20 idle plain off, E_ZOE -260 30 idle plain off, E_MATEO -90 20 idle plain off, E_MALIK 90 30 idle plain off, E_ELI 260 20 idle plain off, E_ROWAN 430 30 idle plain off
+= square | night | dread .9 | VERA -430 20 idle plain +suit off, SLOANE -260 30 idle plain +suit off, ASHER -90 20 idle stern +suit off, KNOX 90 30 idle stern +suit off, SILAS 260 20 idle smug +suit off, THORNE 430 30 idle grin +suit off
 ! statue off
 @ 0 -340 .82
-: E_MATEO on +dropin
+: ASHER on +dropin
 . .1
-: E_ZOE on +dropin
-: E_MALIK on +dropin
+: SLOANE on +dropin
+: KNOX on +dropin
 . .1
-: E_NAOMI on +dropin
-: E_ELI on +dropin
-: E_ROWAN on +dropin
+: VERA on +dropin
+: SILAS on +dropin
+: THORNE on +dropin
 * whoosh 1
 . .6
 * stompall 1
 ! shake .3 8
 . 1.5
-@ E_MATEO x1.9
-E_MATEO: You should be lying down.
+@ ASHER x1.9
+ASHER: You should be lying down.
 ~ promise .8
 = square | night | promise .8 | MATEO 0 50 idle plain +arm +embers +nohelm >, ZOE -190 20 idle stern +arm >, MALIK 190 20 idle stern +arm >, NAOMI -360 20 idle stern +arm >, ELI 360 20 idle stern +arm >, ROWAN 530 30 idle stern +arm >
 ! statue off
@@ -280,7 +280,7 @@ MATEO stern: I'm sorry, and I'm keeping it.
 MATEO up scream !: Everybody! SWITCH!
 ~ fight 1
 # ---- Zoe's twin gets Malik
-= square | night | fight 1 | E_ZOE 40 40 brace plain <, ZOE -820 30 idle grin +arm +fast >, MALIK 760 50 idle grin +arm <
+= square | night | fight 1 | SLOANE 40 40 brace plain +suit <, ZOE -820 30 idle grin +arm +fast >, MALIK 760 50 idle grin +arm <
 ! statue off
 @ 0 -320 .8
 > ZOE slide -260 900
@@ -292,36 +292,44 @@ MATEO up scream !: Everybody! SWITCH!
 > MALIK walk 300 420
 . .7
 : MALIK hips grin
-> E_ZOE slide 220 900
+> SLOANE slide 220 900
 . .2
 % bonk .8 250 -300 BONK! .9
 * clunk 1.2
 ! shake .3 8
-> E_ZOE slide -60 500
-: E_ZOE floor
+> SLOANE slide -60 500
+: SLOANE floor
 . 1.4
-# ---- Malik's twin gets a shield on the floor
-= square | night | | E_MALIK 420 40 hold plain <, NAOMI -420 40 idle grin +arm >
+# ---- Knox makes Naomi's shield heavy, and slips on it
+= square | night | | KNOX 420 40 idle stern +suit <, NAOMI -260 40 hold grin +arm >
 ! statue off
-> E_MALIK hold ehammer
+> NAOMI hold shield
 @ 0 -290 .9
-: E_MALIK up
+. .4
+: KNOX point
+% heavy9 1.6 NAOMI
+* lowhum .9
+. .6
+: NAOMI heavy grit
 . .5
-> E_MALIK run 90 560
-: NAOMI push grit
-% shslip 2.4 -330 60 -30
-* slide .9
+: NAOMI givel grin
+> NAOMI drop
+% shslip 3 -200 60 -30
+* clang .8
+. .3
+> KNOX run 90 560
+: NAOMI wave grin
 . .5
 * boing 1
-: E_MALIK cheer
-> E_MALIK slide -240 500
+: KNOX cheer wide
+> KNOX slide -240 500
+> NAOMI slide -480 500
 * slide .8
 . .6
-: E_MALIK floor
-> E_MALIK drop
-* clang 1
+: KNOX floor wide
+* clunk 1
 ! shake .3 9
-. 1.3
+. 1.4
 # ---- Eli's twin waits in the dark
 = square | night | | ROWAN -300 40 idle plain +arm >, ELI 330 40 pocket plain +arm <
 ! statue off
@@ -337,37 +345,37 @@ MATEO up scream !: Everybody! SWITCH!
 * flowerpop 1 +.7
 * warmchime .7
 . 1.2
-= square | night | | E_ELI 20 30 cover plain, ROWAN -300 40 halt grin +arm >, ELI 330 40 pocket plain +arm <
+= square | night | | SILAS 20 30 cover smug +suit, ROWAN -300 40 halt grin +arm >, ELI 330 40 pocket plain +arm <
 ! statue off
 % pool8 on 20 -20
 @ 0 -270 1.05
-> E_ELI jump 200 .6
+> SILAS jump 200 .6
 * boing .9
 . .7
-: E_ELI floor
+: SILAS floor
 : ELI wave grin
 . 1.2
 # ---- Naomi
 ~ comic .7
-= square | night | comic .7 | NAOMI -130 40 hips happy +arm +nohelm >, E_NAOMI 130 40 idle plain <
+= square | night | comic .7 | NAOMI -130 40 hips happy +arm +nohelm >, VERA 130 40 idle plain +suit <
 ! statue off
 @ 0 -310 1.15
 . .5
-@ E_NAOMI x1.9
-E_NAOMI: I know your plan.
+@ VERA x1.9
+VERA: I know your plan.
 @ NAOMI
 NAOMI laugh: That's great! What is it?
 ~ off
 @ 0 -310 1.15
 . .7
-: E_NAOMI think
+: VERA think
 * ticktock .7
 * ticktock .7 +.9
 * ticktock .7 +1.8
 . 1.2
-@ E_NAOMI x1.9
+@ VERA x1.9
 . 1.6
-= square | night | | NAOMI -130 40 idle grin +arm +nohelm >, E_NAOMI 130 40 think plain <, ZOE 420 50 sneak grin +arm <
+= square | night | | NAOMI -130 40 idle grin +arm +nohelm >, VERA 130 40 think plain +suit <, ZOE 420 50 sneak grin +arm <
 ! statue off
 @ 90 -310 1.1
 > ZOE sneak 220 130
@@ -376,8 +384,8 @@ NAOMI laugh: That's great! What is it?
 * giggle .8
 * tickle .8
 . .9
-: E_NAOMI floor
-> E_NAOMI slide 60 200
+: VERA floor
+> VERA slide 60 200
 * clunk 1.1
 ! shake .2 6
 . .7
@@ -386,25 +394,25 @@ NAOMI laugh: That's great! What is it?
 . .8
 # ---- the hand
 ~ lonely .6
-= square | night | lonely .6 | E_ZOE 0 40 floor plain <, E_MALIK 420 20 idle plain <, E_NAOMI 560 0 idle plain <, E_ROWAN 700 10 idle plain <
+= square | night | lonely .6 | SLOANE 0 40 floor plain +suit <, KNOX 420 20 idle stern +suit <, VERA 560 0 idle plain +suit <, THORNE 700 10 idle grin +suit <
 ! statue off
 @ 60 -260 .95
 . .8
-: E_ZOE reach
+: SLOANE reach
 . .9
-> E_MALIK walk -700 190
+> KNOX walk -700 190
 . 1
-> E_NAOMI walk -700 190
+> VERA walk -700 190
 . .9
-> E_ROWAN walk -700 190
+> THORNE walk -700 190
 . 1.4
 @ 1.5s 20 -130 1.7
 . 1.8
-= square | night | | ZOE -300 40 idle grin +arm +nohelm >, E_ZOE 120 40 floor plain <
+= square | night | | ZOE -300 40 idle grin +arm +nohelm >, SLOANE 120 40 floor plain +suit <
 ! statue off
-: E_ZOE reach
+: SLOANE reach
 @ ZOE x1.8
-> ZOE look E_ZOE
+> ZOE look SLOANE
 . .5
 : ZOE idle sad
 . 1.9
@@ -414,7 +422,7 @@ NAOMI laugh: That's great! What is it?
 % windpull 1.9 120 -60
 * fogwind 1.1
 . .4
-> E_ZOE slide 1100 800
+> SLOANE slide 1100 800
 . 1.3
 @ ZOE x1.9
 . .9
@@ -445,22 +453,22 @@ NAOMI laugh: That's great! What is it?
 . .8
 > ALL look up
 . 1
-= hallroof | night | | E_NAOMI -420 20 idle plain, E_ZOE -250 20 idle plain, E_MATEO -80 20 idle plain, E_MALIK 90 20 idle plain, E_ELI 260 20 idle plain, E_ROWAN 430 20 idle plain
+= hallroof | night | | VERA -420 20 idle plain +suit, SLOANE -250 20 idle plain +suit, ASHER -80 20 idle stern +suit, KNOX 90 20 idle stern +suit, SILAS 260 20 idle smug +suit, THORNE 430 20 idle grin +suit
 @ 0 -300 .85
 * fogwind .6
 . 1.6
-@ E_MATEO x1.9
-E_MATEO ~.9: That was new, too.
+@ ASHER x1.9
+ASHER ~.9: That was new, too.
 . .2
-E_MATEO tiltq: We learn fast. We learned from you.
+ASHER tiltq: We learn fast. We learned from you.
 @ 0 -300 .85
 . .3
-: E_NAOMI bow
-: E_ZOE bow
-: E_MATEO bow
-: E_MALIK bow
-: E_ELI bow
-: E_ROWAN bow
+: VERA bow
+: SLOANE bow
+: ASHER bow
+: KNOX bow
+: SILAS bow
+: THORNE bow
 . 1.3
 % bwind 1.6 0 10 460
 * whoosh 1
@@ -645,28 +653,28 @@ CUCKOO !: ...SIX! The RIGHT ones!
 . .8
 # ================================================================ THE LAST SHOT
 ~ dread .8
-= attic | night | dread .8 | E_NAOMI -430 40 idle plain, E_ZOE -260 50 idle plain, E_MATEO -90 40 idle plain, E_MALIK 90 50 idle plain, E_ELI 260 40 idle plain, E_ROWAN 430 50 idle plain
+= attic | night | dread .8 | VERA -430 40 idle plain +suit, SLOANE -260 50 idle plain +suit, ASHER -90 40 idle stern +suit, KNOX 90 50 idle stern +suit, SILAS 260 40 idle smug +suit, THORNE 430 50 idle grin +suit
 ! peekc 0
 ! fadein .9
 @ 0 -290 .85
 . 1.8
-> E_NAOMI look down
-> E_ZOE look down
-> E_MATEO look down
-> E_MALIK look down
-> E_ELI look down
-> E_ROWAN look down
-: E_NAOMI hold
-: E_ZOE hold
-: E_MATEO hold
-: E_MALIK hold
-: E_ELI hold
-: E_ROWAN hold
+> VERA look down
+> SLOANE look down
+> ASHER look down
+> KNOX look down
+> SILAS look down
+> THORNE look down
+: VERA hold
+: SLOANE hold
+: ASHER hold
+: KNOX hold
+: SILAS hold
+: THORNE hold
 . 1.2
-@ E_MATEO x1.9
-> E_MATEO look up
-E_MATEO hold: They have swords. We have nothing to reach into.
-= attic | night | | E_NAOMI -430 40 idle plain, E_ZOE -260 50 idle plain, E_MATEO -90 40 idle plain, E_MALIK 90 50 idle plain, E_ELI 260 40 idle plain, E_ROWAN 430 50 idle plain
+@ ASHER x1.9
+> ASHER look up
+ASHER hold: They have swords. We have nothing to reach into.
+= attic | night | | VERA -430 40 idle plain +suit, SLOANE -260 50 idle plain +suit, ASHER -90 40 idle stern +suit, KNOX 90 50 idle stern +suit, SILAS 260 40 idle smug +suit, THORNE 430 50 idle grin +suit
 % lordsq on 0 -760 .95
 @ 2s 0 -560 .72
 * lowhum 1
@@ -679,7 +687,7 @@ LORDV ~.87: So reach into mine.
 * paperfold .7
 * paper .6 +.9
 . 3
-= attic | night | | E_NAOMI -360 40 reach plain >, E_ZOE -230 50 reach plain >, E_MATEO -100 40 reach plain >, E_MALIK 110 50 reachl plain <, E_ELI 240 40 reachl plain <, E_ROWAN 370 50 reachl plain <
+= attic | night | | VERA -360 40 reach plain +suit >, SLOANE -230 50 reach plain +suit >, ASHER -100 40 reach stern +suit >, KNOX 110 50 reachl stern +suit <, SILAS 240 40 reachl smug +suit <, THORNE 370 50 reachl grin +suit <
 @ 0 -310 1
 * heart .7
 * heart .7 +.9
@@ -689,17 +697,17 @@ LORDV ~.87: So reach into mine.
 * swordpull 1 +.5
 * metalgroan .6 +.8
 . 2.6
-= attic | night | | E_NAOMI -430 40 toast plain +half, E_ZOE -260 50 toast plain +half, E_MATEO -90 40 toast plain +half, E_MALIK 90 50 toast plain +half, E_ELI 260 40 toast plain +half, E_ROWAN 430 50 toast plain +half
+= attic | night | | VERA -430 40 toast plain +suit +half, SLOANE -260 50 toast plain +suit +half, ASHER -90 40 toast stern +suit +half, KNOX 90 50 toast stern +suit +half, SILAS 260 40 toast smug +suit +half, THORNE 430 50 toast grin +suit +half
 @ 1.4s 0 -330 .9
 * hum2 1
 . 1.8
-@ E_MATEO x1.5
+@ ASHER x1.5
 . 1.1
 @ 0 -330 1
-> E_MATEO shiver .7
-> E_MALIK shiver .7
-> E_ZOE shiver .7
-> E_ELI shiver .7
+> ASHER shiver .7
+> KNOX shiver .7
+> SLOANE shiver .7
+> SILAS shiver .7
 * rattle .7
 . 1
 @ #clack

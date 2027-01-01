@@ -266,7 +266,7 @@ E_MATEO wave: Hello.
 * logohit .9
 . @31.4
 * cutblack .5
-= trans ALL | c | | E_MATEO 0 fistup plain, E_ZOE -190 fistup plain, E_MALIK 200 fistup plain, E_NAOMI -390 fistup plain, E_ELI 390 fistup plain, E_ROWAN 575 fistup plain
+= trans ALL | c | | ASHER 0 fistup stern +suit, SLOANE -190 fistup plain +suit, KNOX 200 fistup stern +suit, VERA -390 fistup plain +suit, SILAS 390 fistup smug +suit, THORNE 575 fistup grin +suit
 @ 90 -320 .74
 % darkbooth on .9
 % title on x Hello

@@ -1,0 +1,3 @@
+const S=require('./stage.js'),K=require('./kit.js'),fs=require('fs'),o=S.load(),T=[];
+for(const s of o.scenes)s.cam.forEach((c,i)=>{const t0=Math.max(s.t0,c.t??s.t0),t1=Math.min(s.t1,s.cam[i+1]?.t??s.t1);if(t1-t0>.25&&/"(E_|ASHER|SLOANE|KNOX|VERA|SILAS|THORNE)/.test(JSON.stringify(s)))T.push(t0+(t1-t0)*.72)});
+console.log(T.length);const c=K.createCanvas(7*270,Math.ceil(T.length/7)*202),x=c.getContext('2d');T.forEach((t,i)=>{x.drawImage(S.paint(t),i%7*270,(i/7|0)*202,270,202);x.fillStyle='#fff';x.font='14px RU';x.fillText(t.toFixed(0),i%7*270+4,(i/7|0)*202+13)});fs.writeFileSync('e8.png',c.toBuffer('image/png'));

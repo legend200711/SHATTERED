@@ -1985,23 +1985,23 @@ NAOMI happy: ...I'm keeping it.
 * pat 1 +2.6
 * pat 1 +3
 . 4
-= diner | dim | | E_MATEO 1060 30 idle plain <, E_ZOE 1200 30 idle plain <, E_MALIK 1340 30 idle plain <, E_NAOMI 1480 30 idle plain <, E_ELI 1620 30 idle plain <
+= diner | dim | | ASHER 1060 30 idle stern +suit <, SLOANE 1200 30 idle plain +suit <, KNOX 1340 30 idle stern +suit <, VERA 1480 30 idle plain +suit <, SILAS 1620 30 idle smug +suit <
 % darkbooth on .5
 @ 420 -340 .85
 * stompall .5
-> E_MATEO walk -160 190
-> E_ZOE walk -20 190
-> E_MALIK walk 120 190
-> E_NAOMI walk 260 190
-> E_ELI walk 400 190
+> ASHER walk -160 190
+> SLOANE walk -20 190
+> KNOX walk 120 190
+> VERA walk 260 190
+> SILAS walk 400 190
 . 3.6
-@ E_MATEO x1.9
+@ ASHER x1.9
 . 1.1
-@ E_ZOE x1.9
+@ SLOANE x1.9
 . 1
 @ 120 -330 .9
 . 1.2
-= diner | dim | | E_MATEO -420 sit plain, E_ZOE -260 sit plain, E_MALIK -95 sit plain, E_NAOMI 75 sit plain, E_ELI 235 sit plain
+= diner | dim | | ASHER -420 sit stern +suit, SLOANE -260 sit plain +suit, KNOX -95 sit stern +suit, VERA 75 sit plain +suit, SILAS 235 sit smug +suit
 ! table x
 % darkbooth on .5
 @ 3s -20 -350 .95
@@ -2010,20 +2010,20 @@ NAOMI happy: ...I'm keeping it.
 . 2.6
 @ 330 -330 1.3
 . 1.5
-= kitchen | dim | | E_ROWAN 0 -10 wash plain
+= kitchen | dim | | THORNE 0 -10 wash grin +suit
 ! kn 1
 % darkbooth on .5
 % kitnight on .5
 @ 30 -340 1.05
 * drips .5
 . 2
-@ E_ROWAN x1.8
+@ THORNE x1.8
 . 1
 ~ off
 @ #edrop
 * plink .3
 . 2
-= kitchen | dim | off | E_ROWAN 0 -10 idle plain
+= kitchen | dim | off | THORNE 0 -10 idle grin +suit
 ! kn 1
 % darkbooth on .5
 % kitnight on .5
@@ -2032,8 +2032,8 @@ NAOMI happy: ...I'm keeping it.
 * crash 1.2
 ! shake .3 10
 . 1.2
-@ E_ROWAN x1.6
-@ 1.6s E_ROWAN x3
+@ THORNE x1.6
+@ 1.6s THORNE x3
 . 2
 = diner | dim | | MAN 2000 0 off
 % darkbooth on .6
@@ -2046,7 +2046,7 @@ CUCKOO -: ...Cuckoo.
 * click1 .6
 . .7
 ~ dread 1
-= diner | dim | dread 1 | E_MATEO -420 sit plain, E_ZOE -260 sit plain, E_MALIK -95 sit plain, E_NAOMI 75 sit plain, E_ELI 235 sit plain, E_ROWAN 480 30 idle plain <
+= diner | dim | dread 1 | ASHER -420 sit stern +suit, SLOANE -260 sit plain +suit, KNOX -95 sit stern +suit, VERA 75 sit plain +suit, SILAS 235 sit smug +suit, THORNE 480 30 idle grin +suit <
 ! table x
 % lordsq on 0 -760 .95
 % darkbooth on .35
@@ -2057,18 +2057,20 @@ LORDV ~.95: One hour. And look how big you are.
 @ 1.4s 0 -690 1.1
 LORDV ~.9: Tomorrow you'll go out and say hello.
 . .2
-LORDV ~.88: Everybody in this town already loves your faces.
+LORDV ~.9: Everybody in this town already loves those six heroes.
+. .2
+LORDV ~.88: So borrow their colors.
 . .4
-= diner | dim | | E_NAOMI 250 40 idle plain >
+= diner | dim | | VERA 250 40 idle plain +suit >
 % planwall on 412 -330 .34
 % darkbooth on .4
 @ 330 -330 1.4
-> E_NAOMI look 412,-330
+> VERA look 412,-330
 . 1.5
-@ E_NAOMI x1.9
-> E_NAOMI look r
+@ VERA x1.9
+> VERA look r
 . 1.2
-= diner | dim | | E_NAOMI 250 40 reach plain >
+= diner | dim | | VERA 250 40 reach plain +suit >
 % planwall on 412 -330 .34 fix
 % darkbooth on .4
 @ 350 -330 1.7

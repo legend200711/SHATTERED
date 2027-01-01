@@ -41,4 +41,8 @@ FX.frost9={back(g,e){const[x,y,w=300]=num(e),u=clamp(e.k/1.4);K.g.save();K.g.glo
 FX.mirror9={mid(g,e){const[x,y,h=330]=num(e),u=clamp(e.k*2.6),f=+(e.a[3]||0);glow(x,y-h*.5,h*.7,'#6fa8ff',.3);for(let i=-1;i<2;i++){const w=74,hh=(h-abs2(i)*60)*u,X0=x+i*(w+4),D=`M${X0-w/2} ${y}L${X0-w/2} ${y-hh+26}L${X0} ${y-hh}L${X0+w/2} ${y-hh+26}L${X0+w/2} ${y}Z`;fill(D,al('#9cc4f4',.62),5,'#22305a');clip(D,()=>{const s=((T()*.25+i*.2)%1)*2-.5;fill(`M${X0-60+s*120} ${y}L${X0+s*120} ${y-hh}h34L${X0-26+s*120} ${y}Z`,'#ffffff90');pen(`M${X0-26} ${y-20}L${X0+20} ${y-hh+50}`,'#eaf4ff',4)})}if(f&&e.k<.5)glow(x,y-h*.55,260*(1-e.k*2),'#fff',.9)}};
 // Thorne's hedge, all thorns.  % thorn9 d x y w h
 FX.thorn9={mid(g,e){const[x,y,w=260,h=240]=num(e),u=K.ease?K.ease(e.k,0,.7):clamp(e.k*1.5);for(let j=0;j<7;j++){const X0=x+(j-3)*w/6,q=j%2?1:-1,hh=h*u*(.75+R(j+3)*.4),P=i=>[X0+q*sin(i*.9+j)*34,y-hh*i/8];let d='M'+P(0);for(let i=1;i<=8;i++)d+='L'+P(i);pen(d,INK,20);pen(d,j%2?'#1f5a3a':'#2b7048',12);for(let i=1;i<=8;i++){const[a,b]=P(i),s=i%2?1:-1;fill(`M${a} ${b-9}l${s*30}-9l${-s*30} 26Z`,'#c8d4c4',3,INK)}}}};
+
+for(const k in OF){const d1=D[k];D[k]=o=>{d1(o);if(o.fl&&o.fl('half'))o.rItem={draw:()=>X.upright(()=>at(0,0,()=>X.hsword(OF[k]),.9,.2)),behind:0}}}
+// three arrows of light fly in, stick in the thorns, and go out.  % darts9 d x y
+FX.darts9={front(g,e){const[x,y]=num(e);for(let i=0;i<3;i++){const t=e.k-i*.15;if(t<.05)continue;const u=clamp(t/.3),X0=lerp(x-620,x+i*34,u),Y=y+(i-1)*62,a=1-clamp((t-1.2)/.8);if(a<=0)continue;g.save();g.globalAlpha=a;glow(X0,Y,90,'#4dff8e',.5);pen(`M${X0-60} ${Y}H${X0+46}`,INK,15);pen(`M${X0-60} ${Y}H${X0+46}`,'#4dff8e',8);g.restore();if(t>.3&&t<.5)glow(X0+40,Y,130*(1-(t-.3)/.2),'#fff',.9)}}};
 };

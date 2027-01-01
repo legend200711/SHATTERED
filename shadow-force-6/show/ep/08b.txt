@@ -83,7 +83,7 @@ MATEO soft ~.92: I can't do that, Eli. I'd rather run.
 * run .7
 . 1.4
 ~ dread .6
-= square | day | dread .6 | MATEO -200 30 idle happy >, ELI -320 20 idle plain >, E_ELI -590 90 idle plain
+= square | day | dread .6 | MATEO -200 30 idle happy >, ELI -320 20 idle plain >, SILAS -590 90 idle smug +suit
 ! statue off
 % fountf on
 @ -330 -320 .8
@@ -94,7 +94,7 @@ MATEO soft ~.92: I can't do that, Eli. I'd rather run.
 @ 2.4s -590 -270 1.5
 * lowhum .7
 . 2.2
-> E_ELI look r
+> SILAS look r
 . 1
 ! fadeout .5
 . .5

@@ -21,35 +21,43 @@ BRIDE soft: And tomorrow morning we get them back?
 E_MATEO: We promise.
 . .6
 ~ dread .6
-= square | sun | dread .6 | E_MATEO -420 40 idle plain +bright >, E_ZOE -620 20 idle plain +bright >, E_MALIK 420 40 idle plain +bright <, E_ROWAN 620 20 idle plain +bright <, E_NAOMI -250 60 idle plain +bright >, E_ELI 250 60 idle plain +bright <
+= square | sun | dread .6 | ASHER -420 40 idle stern +bright +suit >, SLOANE -620 20 idle plain +bright +suit >, KNOX 420 40 idle stern +bright +suit <, THORNE 620 20 idle grin +bright +suit <, VERA -250 60 idle plain +bright +suit >, SILAS 250 60 idle smug +bright +suit <
 ! statue off
 % tower on 0 -60 .8
 ! light eve 3
 @ 0 -380 .72
 * lowhum .7
 . 2.4
-: E_MATEO +melt
-: E_ZOE +melt
-: E_MALIK +melt
-: E_ROWAN +melt
-: E_NAOMI +melt
-: E_ELI +melt
+: ASHER +melt
+: SLOANE +melt
+: KNOX +melt
+: THORNE +melt
+: VERA +melt
+: SILAS +melt
 * drips .9 +.2
 * splash .5 +.4
 . 1.2
-@ E_MATEO x1.5
-. 1.7
-= square | eve | | E_ZOE -40 40 idle plain, E_MATEO -230 20 idle plain, E_ELI 160 20 idle plain, E_MALIK 350 0 idle plain, E_NAOMI -410 0 idle plain
+. .6
+@ ASHER x1.5
+. 1.4
+@ SLOANE x1.5
+: SLOANE wide
+. 1.2
+@ KNOX x1.5
+. 1.1
+= square | eve | | SLOANE -40 40 idle plain +suit, ASHER -230 20 idle stern +suit, SILAS 160 20 idle smug +suit, KNOX 350 0 idle stern +suit, VERA -410 0 idle plain +suit
 ! statue off
 % tower on 0 60 .8
 @ 0 -320 .95
 . 1
-@ E_ZOE x1.9
-E_ZOE: Ha. Ha.
+. 1
+@ SLOANE x1.9
+: SLOANE smug
+SLOANE: Ha. Ha.
 . .5
-E_ZOE: Is that how you do it?
+SLOANE: Is that how you do it?
 ~ off
-= square | night | off | E_MATEO -420 40 idle plain >, E_ZOE -620 20 idle plain >, E_MALIK 420 40 idle plain <, E_ROWAN 620 20 idle plain <, E_NAOMI -250 60 idle plain >, E_ELI 250 60 idle plain <
+= square | night | off | ASHER -420 40 idle stern +suit >, SLOANE -620 20 idle plain +suit >, KNOX 420 40 idle stern +suit <, THORNE 620 20 idle grin +suit <, VERA -250 60 idle plain +suit >, SILAS 250 60 idle smug +suit <
 ! statue off
 % tower on 0 -60 .8
 @ 0 -400 .68
@@ -74,9 +82,9 @@ E_ZOE: Is that how you do it?
 * switchoff .7 +1.6
 . 2.9
 ~ lonely .5
-= square | night | lonely .5 | MAN -560 40 idle worried >, LADY -430 60 idle worried >, TUBA -300 40 idle worried >, BRIDE -140 70 idle worried >, KIN 10 50 idle worried >, BAKER 150 70 idle sad >, MAIL 300 50 idle worried >, E_MATEO 560 50 idle plain <
+= square | night | lonely .5 | MAN -560 40 idle worried >, LADY -430 60 idle worried >, TUBA -300 40 idle worried >, BRIDE -140 70 idle worried >, KIN 10 50 idle worried >, BAKER 150 70 idle sad >, MAIL 300 50 idle worried >, ASHER 560 50 idle stern +suit <
 % veil on BRIDE
-% dusk on 0.6
+% dusk on .32
 ! statue off
 ! tleft 1
 % tower on 900 -60 .8
@@ -85,8 +93,8 @@ E_ZOE: Is that how you do it?
 @ BAKER x1.9
 BAKER sad -: But... you promised.
 . .5
-@ E_MATEO x1.9
-E_MATEO: Yes.
+@ ASHER x1.9
+ASHER: Yes.
 . 1.6
 ~ dread .7
 @ BAKER x1.9
@@ -129,7 +137,7 @@ LORDV ~.86: You only have to break a promise.
 . .6
 ~ chase .6
 = square | night | chase .6 | MATEO -900 40 idle worried >, ZOE -1020 20 idle worried >, MALIK -1120 50 idle worried >, NAOMI -1220 20 idle worried >, ELI -1320 40 idle worried >, ROWAN -1420 20 idle worried +noap +dry >, MAIL 260 50 idle sad <
-% dusk on 0.6
+% dusk on .32
 ! statue off
 % tower on 640 -40 .7
 @ -330 -320 .75
@@ -166,30 +174,30 @@ MAIL sad /n ~.92: I thought... red was the good one.
 . 3
 # ================================================================ SCENE 4: HELLO
 ~ dread .8
-= square | night | dread .8 | E_MATEO 130 90 idle plain off <, E_ZOE 300 100 idle plain off <, E_MALIK 480 90 idle plain off <, E_NAOMI -40 100 idle plain off <, E_ELI 640 100 idle plain off <, E_ROWAN -200 90 idle plain off <
-% dusk on 0.6
+= square | night | dread .8 | ASHER 130 90 idle stern +suit off <, SLOANE 300 100 idle plain +suit off <, KNOX 480 90 idle stern +suit off <, VERA -40 100 idle plain +suit off <, SILAS 640 100 idle smug +suit off <, THORNE -200 90 idle grin +suit off <
+% dusk on .32
 ! statue off
 % tower on 200 120 .8
 @ 220 -330 .8
 * lowhum .8
 . .5
-: E_MATEO on
-> E_MATEO walk 130 60 z20
-: E_ROWAN on
-> E_ROWAN walk -220 60 z10
+: ASHER on
+> ASHER walk 130 60 z20
+: THORNE on
+> THORNE walk -220 60 z10
 . .7
-: E_ZOE on
-> E_ZOE walk 300 60 z20
-: E_NAOMI on
-> E_NAOMI walk -50 60 z10
+: SLOANE on
+> SLOANE walk 300 60 z20
+: VERA on
+> VERA walk -50 60 z10
 . .7
-: E_MALIK on
-> E_MALIK walk 480 60 z20
-: E_ELI on
-> E_ELI walk 660 60 z10
+: KNOX on
+> KNOX walk 480 60 z20
+: SILAS on
+> SILAS walk 660 60 z10
 . 2
 = square | night | | MATEO 0 40 idle sad +band, ZOE -170 20 idle mad +band, MALIK 180 20 idle mad +band, NAOMI -330 30 idle stern +band, ELI 340 30 idle plain +band, ROWAN 500 20 idle stern +noap +dry +band
-% dusk on 0.6
+% dusk on .32
 ! statue off
 @ 80 -310 .95
 . .9
@@ -256,7 +264,7 @@ SIXA fist scream !: RISE!
 : ROWAN brace +arm -band
 . 1
 = square | night | | NAOMI -430 20 fist mad +arm off, ZOE -260 30 fist mad +arm off, MATEO -90 20 fist mad +arm +embers off, MALIK 90 30 fist mad +arm off, ELI 260 20 fist mad +arm off, ROWAN 430 30 fist mad +arm off
-% dusk on 0.6
+% dusk on .32
 ! statue off
 @ 0 -340 .85
 : NAOMI on +dropin
@@ -271,50 +279,52 @@ SIXA fist scream !: RISE!
 ! shake .3 8
 . 1.6
 ~ dread .8
-= square | night | dread .8 | E_NAOMI -430 20 fist plain off, E_ZOE -260 30 fist plain off, E_MATEO -90 20 fist plain off, E_MALIK 90 30 fist plain off, E_ELI 260 20 fist plain off, E_ROWAN 430 30 fist plain off
-% dusk on 0.6
+= square | night | dread .8 | VERA -430 20 fist plain +suit off, SLOANE -260 30 fist plain +suit off, ASHER -90 20 fist stern +suit off, KNOX 90 30 fist stern +suit off, SILAS 260 20 fist smug +suit off, THORNE 430 30 fist grin +suit off
+% dusk on .32
 ! statue off
 % tower on 200 130 .8
 @ 0 -340 .85
-: E_NAOMI on +dropin
-: E_ZOE on +dropin
-: E_MATEO on +dropin
-: E_MALIK on +dropin
-: E_ELI on +dropin
-: E_ROWAN on +dropin
+: VERA on +dropin
+: SLOANE on +dropin
+: ASHER on +dropin
+: KNOX on +dropin
+: SILAS on +dropin
+: THORNE on +dropin
 * whoosh 1
 . .6
 * stompall 1
 ! shake .3 8
 . 1.8
-= square | night | | MATEO -150 50 fist mad +arm +embers >, E_MATEO 150 50 fist plain <, ZOE -310 20 fist mad +arm >, E_ZOE 310 20 fist plain <, MALIK -480 0 fist mad +arm >, E_MALIK 480 0 fist plain <
-% dusk on 0.6
+= square | night | | MATEO -150 50 fist mad +arm +embers >, ASHER 150 50 fist stern +suit <, ZOE -310 20 fist mad +arm >, SLOANE 310 20 fist plain +suit <, MALIK -480 0 fist mad +arm >, KNOX 480 0 fist stern +suit <
+% dusk on .32
 ! statue off
 @ 0 -300 .95
 . 1
-@ E_MATEO x1.9
-E_MATEO: Hello.
+@ ASHER x1.9
+ASHER smug: Hello.
+@ MATEO
+MATEO huh ~.84: They're our age.
 @ ZOE
 ZOE worried: Oh, I don't like that. I don't like that at ALL.
-= square | night | | NAOMI -140 40 idle plain +arm +nohelm >, ROWAN 60 30 idle plain +arm +nohelm >, E_ROWAN 420 40 idle plain <
-% dusk on 0.6
+= square | night | | NAOMI -140 40 idle plain +arm +nohelm >, ROWAN 60 30 idle plain +arm +nohelm >, THORNE 420 40 idle grin +suit <
+% dusk on .32
 ! statue off
-> NAOMI look E_ROWAN
+> NAOMI look THORNE
 @ NAOMI
-NAOMI awe: They're the pieces. From Halloween! The Mask Maker cut a piece out of each of us, and nobody ever asked where they went!
+NAOMI awe: The pieces! From Halloween! The Mask Maker cut a piece out of each of our shadows, and nobody ever asked what GREW out of them!
 @ ROWAN
 ROWAN worried: He never cut me.
 @ 260 -310 1.15
-> E_ROWAN walk 270 110
-: E_ROWAN +bow
+> THORNE walk 270 110
+: THORNE +bow
 . 1.5
-@ E_ROWAN x1.9
-E_ROWAN: He had a picture.
+@ THORNE x1.9
+THORNE grin: He had a picture.
 . .6
 # ---- the fight
 ~ fight 1
-= square | night | fight 1 | ZOE 700 30 idle mad +arm +fast <, E_ZOE -420 40 hips plain >
-% dusk on 0.6
+= square | night | fight 1 | ZOE 700 30 idle mad +arm +fast <, SLOANE -420 40 hips plain +suit >
+% dusk on .32
 ! statue off
 @ 0 -320 .8
 > ZOE slide -270 1100
@@ -325,60 +335,68 @@ E_ROWAN: He had a picture.
 . .4
 @ -350 -310 1.3
 . .6
-> E_ZOE slide -300 500
+> SLOANE slide -300 500
 % bonk .5 -290 -270 POW! .6
 * clunk .9
 > ZOE slide 60 800
 : ZOE floor
 . .8
-= square | night | | MALIK -330 40 hold mad +arm >, E_MALIK 330 40 hold plain <
-% dusk on 0.6
+= square | night | | MALIK -330 40 hold mad +arm >, KNOX 330 40 idle stern +suit <
+% dusk on .32
 ! statue off
 > MALIK hold hammer
-> E_MALIK hold ehammer
 @ 0 -330 .9
 : MALIK up
-: E_MALIK up
 . .5
-> MALIK run -110 620
-> E_MALIK run 110 620
-. .35
-: MALIK smash
-: E_MALIK smash
-. .2
-* bellbong 1.3
-% bonk 1 0 -290 DONG! 1.1
-% ringwave 1 0 -290
+> MALIK run -40 620
+. .45
+@ KNOX x1.6
+: KNOX point
+. .6
+@ 0 -300 1.05
+* lowhum 1.1
+* metalgroan .8 +.1
+% heavy9 on MALIK
+> MALIK drop
+: MALIK heavy grit
+* bellbong 1.1
+% ringwave 1 0 -60
 ! shake .5 14
-> MALIK slide -640 900
-> E_MALIK slide 640 900
-: MALIK floor
-: E_MALIK floor
-. 1.4
-= square | night | | NAOMI -190 40 hold mad +arm >, E_NAOMI 190 40 hold plain <
-% dusk on 0.6
+. 1.3
+@ KNOX x1.9
+. .7
+KNOX stern ~.85 !: Heavy?
+@ MALIK x1.5
+> MALIK shiver .6
+. 1
+= square | night | | NAOMI -330 40 hold mad +arm >, VERA 300 40 idle plain +suit <
+% dusk on .32
 ! statue off
 > NAOMI hold shield
-> E_NAOMI hold eshield
-@ 0 -310 1.15
-> NAOMI walk -70 240
-> E_NAOMI walk 70 240
+@ 0 -310 1.05
+> NAOMI walk -130 260
+. .4
+: VERA pointl
+% mirror9 3 60 0 340 1
+* singwave .9
 . .5
+: NAOMI push grit
 * clang 1
 ! shake .3 8
-: NAOMI push grit
-: E_NAOMI push
-. .3
-> NAOMI shiver .7
-> E_NAOMI shiver .7
-* scrape .7
-. 1.4
-> NAOMI slide -240 300
-> E_NAOMI slide 240 300
 . .7
+% mirror9 2 60 0 340 1
+* whoosh 1.1
+* clang .7 +.1
+> NAOMI slide -420 760
+: NAOMI floor shock
+. .6
+> NAOMI drop
+. .6
+@ VERA x1.7
+. .8
 ~ dread .9
 = square | night | dread .9 | ELI -260 -40 idle plain +arm >
-% dusk on 0.6
+% dusk on .32
 ! statue off
 % pool8 on 60 -10
 ! pfl 0
@@ -390,7 +408,7 @@ E_ROWAN: He had a picture.
 . 1.2
 @ 1.4s 60 -60 2.2
 . 1.2
-E_ELI ~.92: Nobody notices me, either.
+SILAS ~.96: Nobody notices me, either.
 ~ fight 1
 @ 0 -290 1
 * poofbig .9
@@ -400,23 +418,37 @@ E_ELI ~.92: Nobody notices me, either.
 > ELI slide -420 760
 * yelp .7
 . 1.1
-= square | night | | ROWAN -560 40 aim mad +arm +bow +drawn >, E_ROWAN 560 40 aim plain +bow +drawn <
-% dusk on 0.6
+= square | night | | SILAS 60 20 idle smug +suit +faint, ELI -420 40 floor shock +arm >
+% dusk on .32
 ! statue off
-@ 0 -310 .8
-. .7
-% arrows8 1.8 0 -250 430
+@ -60 -280 1.1
+. 1.5
+= square | night | | ROWAN -560 40 aim mad +arm +bow +drawn >, THORNE 460 40 hip grin +suit <
+% dusk on .32
+! statue off
+@ -30 -310 .85
+. .6
+: THORNE up
+. .2
+% thorn9 on 150 0 240 330
+* vines 1.2
+. .6
 * bowdraw .6
+: ROWAN -drawn
 * thwip 1 +.1
 * thwip 1 +.25
 * thwip 1 +.4
-* plink 1 +.38
-* plink 1 +.52
-* plink 1 +.66
-. 2
+% darts9 on 100 -210
+* plink 1 +.3
+* plink 1 +.45
+* plink 1 +.6
+. 1.3
+: THORNE hip laugh
+@ THORNE x1.6
+. 1
 @ MATEO
 = square | night | | MATEO -60 50 fist mad +arm +embers, ZOE -240 30 fist mad +arm, MALIK 130 30 fist mad +arm, NAOMI -410 20 fist mad +arm, ELI 300 20 fist mad +arm, ROWAN 470 30 fist mad +arm
-% dusk on 0.6
+% dusk on .32
 ! statue off
 @ 0 -330 .85
 MATEO up scream !: The swords!
@@ -433,65 +465,68 @@ MATEO up scream !: The swords!
 * swordhum 1 +.4
 . 2
 ~ mystery .8
-= square | night | mystery .8 | E_MATEO 0 40 idle plain <, E_ZOE -180 30 idle plain <, E_MALIK 190 30 idle plain <, E_NAOMI -350 20 idle plain <, E_ELI 360 20 idle plain <, E_ROWAN 520 30 idle plain <
-% dusk on 0.6
+= square | night | mystery .8 | ASHER 0 40 idle stern +suit <, SLOANE -180 30 idle plain +suit <, KNOX 190 30 idle stern +suit <, VERA -350 20 idle plain +suit <, SILAS 360 20 idle smug +suit <, THORNE 520 30 idle grin +suit <
+% dusk on .32
 ! statue off
 @ 60 -320 .88
-> E_MATEO slide 60 90
-> E_ZOE slide -120 90
-> E_MALIK slide 250 90
-> E_NAOMI slide -290 90
-> E_ELI slide 420 90
-> E_ROWAN slide 580 90
+> ASHER slide 60 90
+> SLOANE slide -120 90
+> KNOX slide 250 90
+> VERA slide -290 90
+> SILAS slide 420 90
+> THORNE slide 580 90
 * stompall .5
 . 1.1
-> E_MATEO look down
-> E_ZOE look down
-> E_MALIK look down
-> E_NAOMI look down
-> E_ELI look down
-> E_ROWAN look down
+> ASHER look down
+> SLOANE look down
+> KNOX look down
+> VERA look down
+> SILAS look down
+> THORNE look down
 . .6
 @ 1.4s 60 -90 1.3
 . 2
-> E_NAOMI look l
-@ E_NAOMI x1.9
-E_NAOMI tiltq: That is new.
+> VERA look l
+@ VERA x1.9
+VERA tiltq ~.82: That is new.
 . .3
-E_NAOMI: We don't have that.
-@ E_MATEO x1.9
-> E_MATEO look l
-E_MATEO: Then take HIM away. He's the one they follow.
+VERA: We don't have that.
+@ ASHER x1.9
+> ASHER look l
+ASHER: Then take HIM away. He's the one they follow.
 ~ dread .8
-= square | night | dread .8 | MATEO -170 50 hold mad +arm +embers +sword >, E_MATEO 560 50 idle plain <
-% dusk on 0.6
+= square | night | dread .8 | MATEO -170 50 hold mad +arm +embers +sword >, ASHER 560 50 idle stern +suit <
+% dusk on .32
 ! statue off
 @ 130 -310 1
-> E_MATEO walk 60 130
+> ASHER walk 60 130
 * ticktock .5 +.5
 * ticktock .5 +1.7
 * ticktock .5 +2.9
 . 4
-@ E_MATEO x1.9
-E_MATEO: I was there when they cut me off. I know what you think at night.
+@ ASHER x1.9
+ASHER: I was cut out of YOUR shadow. I know what you think at night.
 @ MATEO x1.8
 . .7
 @ -50 -300 1.5
-E_MATEO: You say yes to everybody. And every time, you think: today they'll find out.
-@ 2s E_MATEO x2.7
+ASHER: You say yes to everybody. And every time, you think: today they'll find out.
+@ 2s ASHER x2.7
 . .6
-E_MATEO -: Today I let them down.
+ASHER -: Today I let them down.
 . .3
 @ -50 -300 1.45
 : MATEO +swdim
 > MATEO look down
 * fogsizzle .8
 . 1.8
-@ E_MATEO x1.9
-E_MATEO: They were happy with me. I was early.
+@ ASHER x1.9
+ASHER: They were happy with me. I was early.
 @ -50 -290 1.5
 . .4
 : MATEO +swout
+: ASHER reachl
+% cfire 4 26 -262 .8
+% frost9 on -60 0 330
 * flick .9
 * freeze .5
 ~ off
@@ -499,7 +534,7 @@ E_MATEO: They were happy with me. I was early.
 @ #hilt
 . 2.2
 @ -50 -290 1.3
-: E_MATEO reachl
+: ASHER pointl
 . .7
 * pat .9
 : MATEO floor
@@ -507,7 +542,7 @@ E_MATEO: They were happy with me. I was early.
 . 1.5
 ~ chase .7
 = square | night | chase .7 | MATEO 0 50 floor sad +arm +embers, ZOE -700 30 idle worried +arm +fast >, MALIK 720 30 idle worried +arm <, NAOMI -820 50 idle worried +arm >, ELI 840 50 idle worried +arm <, ROWAN 620 60 idle worried +arm <
-% dusk on 0.6
+% dusk on .32
 ! statue off
 @ 0 -290 .85
 * run .8
@@ -535,13 +570,13 @@ E_MATEO: They were happy with me. I was early.
 . .3
 ~ off
 = square | night | off | MATEO 0 50 floor sad +arm +embers +nohelm, ZOE -210 70 floor sad +arm +nohelm, MALIK 220 40 floor sad +arm +nohelm, NAOMI -400 40 floor sad +arm +nohelm, ELI 420 70 floor sad +arm +nohelm, ROWAN 600 40 floor sad +arm +nohelm
-% dusk on 0.6
+% dusk on .32
 ! statue off
 % tower on 60 130 .8
 @ 2.5s 60 -250 .8
 * clunk .4 +.4
 . 2.6
-ESIX -: Goodbye.
+TSIX -: Goodbye.
 ~ lonely .6
 . .6
 @ 1.8s MATEO x1.9
@@ -562,7 +597,7 @@ ESIX -: Goodbye.
 . 1.5
 * purr .6
 @ ZOE
-ZOE sad: We lost to US. That's so embarrassing.
+ZOE sad: We lost to six kids nobody's ever SEEN before. That's so embarrassing.
 @ NAOMI
 NAOMI sad: They know everything we do. Before we do it.
 @ -80 -250 .95

@@ -1,6 +1,6 @@
 # The six new teenagers, from episode 7 on
 
-*Waiting for the owner's yes. The owner's correction: in episodes 7 and 8 the evil six still look like copies of the heroes. They have to be six new teenagers with their own faces, suits, voices and powers. Everything that isn't listed here stays as approved.*
+*The owner approved these pictures and lines on January 1, 2027. The owner's correction: in episodes 7 and 8 the evil six still look like copies of the heroes. They have to be six new teenagers with their own faces, suits, voices and powers. Everything that isn't listed here stays as approved.*
 
 ## Everywhere
 

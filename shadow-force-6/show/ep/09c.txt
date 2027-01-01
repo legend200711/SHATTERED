@@ -269,7 +269,7 @@ NAOMI sit awe: Maybe they aren't six swords.
 % gi on H x=160 y=900 s=2.5 p=idle
 % ground on
 @ 120 -1000 .85
-E_MALIK /huge ~.95: You again. Do you want to hold it again?
+KNOX /huge+as_KNOXG ~.95: You again. Do you want to hold it again?
 ~ off
 = field | eve | | MATEO -330 30 idle plain +arm +nohelm, ZOE -170 20 idle plain +arm +nohelm, MALIK 0 50 idle soft +arm +nohelm, NAOMI 170 20 idle plain +arm +nohelm, ELI 320 20 idle plain +arm +nohelm, ROWAN 470 30 idle plain +arm +nohelm
 % ground on

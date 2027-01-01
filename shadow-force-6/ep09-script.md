@@ -10,7 +10,7 @@
 - **MALIK'S EPISODE.** He carries everything for everybody. Nobody has ever asked him if it's heavy. He wouldn't tell them, either.
 - **THE HEAVY HOLLOWS.** Real people under the spell, as always. They're gray and bent over, and they can't put down what they're carrying. Only one thing sets them free: somebody has to take the other handle.
 - **THE ECLIPSE GIANT.** When the six swords come together, the six shadows stand up as ONE. It's made of shadow, with light around its edges, like the ring around the sun. It isn't a machine, and it isn't an animal. It's the six of them. It can only stand if they lean on each other.
-- **THE OTHER SIX TAKE OFF THEIR HELMETS.** Under them are six teenagers, with their own faces. They don't want to be copies anymore. They're still made of shadow, they still have no shadow of their own, and they still work for Lord Hollow. But now they have names:
+- **THE OTHER SIX WANT NAMES.** They don't want to be pieces anymore. They're still made of shadow, they still have no shadow of their own, and they still work for Lord Hollow. But now they have names:
 
 | Name | Color | What they look like | What they can do |
 |---|---|---|---|
@@ -205,15 +205,15 @@
 
 *It's the greatest thing we've ever seen him do. His arms are shaking.*
 
-**OTHER MALIK** *(from very high up)*: I was there when they cut me off. I know what you never say.
+**KNOX** *(from very high up)*: I was cut out of your shadow. I know what you never say.
 
 **MALIK**: Be quiet.
 
-**OTHER MALIK**: You're tired.
+**KNOX**: You're tired.
 
 *The foot sinks a little lower.*
 
-**OTHER MALIK**: You've been tired for years. And you think: if I'm not strong, what do they need me for?
+**KNOX**: You've been tired for years. And you think: if I'm not strong, what do they need me for?
 
 *The others are there now. Mateo, Zoe, Eli, Naomi, Rowan. They run to him, and they want to put their hands next to his.*
 
@@ -227,7 +227,7 @@
 
 *The giant lifts its foot. It isn't even in a hurry.*
 
-**OTHER MATEO**: We'll come back at sunset. Then we'll take one step into the town. *(a pause)* You don't have to do anything. Everybody in there is carrying something.
+**ASHER**: We'll come back at sunset. Then we'll take one step into the town. *(a pause)* You don't have to do anything. Everybody in there is carrying something.
 
 *It lies down behind the hills. It looks like a hill again.*
 
@@ -319,7 +319,7 @@
 
 *Six heroes stand in its way, in full color. They're very, very small.*
 
-**OTHER MALIK**: You again. Do you want to hold it again?
+**KNOX**: You again. Do you want to hold it again?
 
 **MALIK**: No.
 
@@ -393,7 +393,7 @@
 
 *The Half Giant comes down on it with everything it has. The sky gets dark. It's so heavy. The grass lies flat.*
 
-**OTHER MALIK**: You're tired!
+**KNOX**: You're tired!
 
 **MALIK**: YES! *(he's almost happy)* So is Mateo! So is everybody! We take TURNS!
 
@@ -403,11 +403,11 @@
 
 *Inside the black giant, for the first time, we see them. Six black figures, each one alone in a dark corner. They don't stand back to back. They don't even look at each other.*
 
-**OTHER ROWAN**: The left leg is slow.
+**THORNE**: The left leg is slow.
 
-**OTHER NAOMI**: That is not my leg.
+**VERA**: That is not my leg.
 
-**OTHER MATEO**: Then leave it.
+**ASHER**: Then leave it.
 
 *The Half Giant wobbles. It reaches out its hand for something to hold on to. On that side, there's nothing. There's only the torn edge.*
 
@@ -419,7 +419,7 @@
 
 *And six black figures are falling, very far down.*
 
-*Five of them turn into black smoke, one after another, and save themselves. None of them looks around. The last one has used up all her smoke. OTHER ZOE. She's falling, and she doesn't scream. She just puts up her hand. As if she already knew.*
+*Five of them turn into black smoke, one after another, and save themselves. None of them looks around. The last one has used up all her smoke. SLOANE. She's falling, and she doesn't scream. She just puts up her hand. As if she already knew.*
 
 *INSIDE THE GIANT: Zoe sees it.*
 
@@ -429,13 +429,11 @@
 
 *A hand as big as a barn comes down out of the evening sky, slowly and softly. It catches her like a snowflake.*
 
-*Her helmet has come off. It rolls over the giant palm, and it's gone, like smoke.*
+*INSIDE THE GIANT: Zoe is holding her breath. She's sure that she's going to see somebody cold.*
 
-*INSIDE THE GIANT: Zoe is holding her breath. She's sure that she's going to see herself.*
+*She doesn't. In the open hand sits Sloane, very small, with her eyes wide open.*
 
-*She doesn't. In the open hand sits a girl we've never seen before. Short white-blond hair. Gray eyes, wide open. Her own face.*
-
-**ZOE**: That's... not me.
+**ZOE**: She's... scared.
 
 *The girl touches her own cheek. She seems just as surprised. She looks up, at the two warm lights. She can't think of anything to say. Nobody taught her that one.*
 
@@ -495,11 +493,11 @@
 
 **ROWAN**: She looked around.
 
-**ZOE**: I know. *(a pause)* She has a FACE, Rowan. I thought there was nobody in there.
+**ZOE**: I know. *(a pause)* She was SCARED, Rowan. I thought there was nobody in there.
 
 *Mateo, Naomi, Malik and Eli have come up behind them. They all heard it.*
 
-**ELI**: Then there are six faces. And we don't know the other five.
+**ELI**: Then there's somebody in all six. And we don't even know their names.
 
 ---
 
@@ -507,15 +505,13 @@
 
 **INSIDE. THE ATTIC. NIGHT.**
 
-*The Other Six stand in a row. There's a gap in it. The pink one comes up the stairs last, without a helmet, and with grass on her boots. Everybody looks at her face.*
+*The Other Six stand in a row. There's a gap in it. The pink one comes up the stairs last, with grass on her boots. Everybody looks at the grass.*
 
-*She could hide it. She doesn't.*
+*She doesn't wipe it off.*
 
-*The red one lifts his hands. Click. He takes off his helmet. Then the next one. And the next. Six teenagers stand in the moonlight, and look at each other for the first time.*
+**LORD HOLLOW**: What are you all staring at? You're pieces.
 
-**LORD HOLLOW**: Put those back on. You're pieces.
-
-**THE RED ONE** *(and now it isn't Mateo's voice anymore. It's his own, calm and deep)*: Pieces fall apart. We saw that today.
+**THE RED ONE**: Pieces fall apart. We saw that today.
 
 **THE BLUE ONE**: We know all that they knew on Halloween. They keep learning new things. We don't.
 
@@ -535,7 +531,7 @@
 
 *For one moment they almost look like a bunch of friends. Then Lord Hollow's shadow falls over them.*
 
-**LORD HOLLOW** *(slowly. He's starting to like it)*: Names. Faces. Nobody in this town knows them. *(he spreads out his half of the page. He runs one finger along the torn edge)* Look at this, children.
+**LORD HOLLOW** *(slowly. He's starting to like it)*: Names. And nobody in this town remembers your faces. *(he spreads out his half of the page. He runs one finger along the torn edge)* Look at this, children.
 
 *We see it now. On the back, all the way across the paper, somebody once drew a GIANT. His half has one arm, and one leg. Then comes the tear.*
 
@@ -559,7 +555,9 @@
 
 *The door opens. They come in, one after another, in their own clothes. The long dark coat. The silver jacket. The gray hoodie. The closed buttons. The hair over one eye. The leaf behind the ear. The whole class whispers. They look so COOL.*
 
-*Zoe stops breathing. The second one has short white-blond hair.*
+*The heroes know at once who just walked in. And they can't say a word.*
+
+**ZOE** *(very small)*: Oh no.
 
 *Sloane sees her. For half a second she doesn't know where to look.*
 

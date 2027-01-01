@@ -489,5 +489,39 @@
    "BRIDE",
    "ZOE"
   ]
+ },
+ "SLOANE": {
+  "mix": {
+   "af_nova": 0.6,
+   "af_river": 0.4
+  },
+  "pitch": 1.04,
+  "pace": 0.9
+ },
+ "THORNE": {
+  "mix": {
+   "am_adam": 0.5,
+   "am_eric": 0.5
+  },
+  "pitch": 1.03,
+  "pace": 0.88
+ },
+ "TSIX": {
+  "all": [
+   "ASHER",
+   "SLOANE",
+   "KNOX",
+   "VERA",
+   "SILAS",
+   "THORNE"
+  ]
+ },
+ "KNOXG": {
+  "mix": {
+   "am_fenrir": 0.5,
+   "am_michael": 0.5
+  },
+  "pitch": 0.95,
+  "pace": 0.79
  }
 }

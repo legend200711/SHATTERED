@@ -5,8 +5,8 @@
 
 ### New in this episode
 
-- **THE EVIL SHADOW FORCE 6.** The heroes meet them for the first time. They were made from the pieces the Mask Maker cut out of the five shadows on Halloween, and from Rowan's negative. They have the same moves, the same voices and the same helmets. They call themselves **THE OTHER SIX**.
-  **The rule:** they know everything the heroes knew on the day they were cut. They know nothing the heroes have learned since. And like all copies, they have no shadow.
+- **THE EVIL SHADOW FORCE 6.** The heroes meet them for the first time. They were made from the pieces the Mask Maker cut out of the five shadows on Halloween, and from Rowan's negative. They call themselves **THE OTHER SIX**. They're six new teenagers, with their own faces, suits, voices and powers. Until sunset they wear the heroes' colors, helmets and voices as a disguise.
+  **The rule:** they know everything the heroes knew on the day they were cut. They know nothing the heroes have learned since. And they have no shadow.
 - **MATEO'S EPISODE.** He can't say no to anybody, because he's so afraid of letting people down.
 - **THE LET-DOWN HOLLOWS.** Real people under the spell, as always. Somebody broke a promise to them. Now they stand gray at their dark windows and wait. Fighting doesn't set them free. Only one thing does: somebody has to come back.
 - **THE HALF SWORDS.** We see them in the last shot. They're the first step toward the giants.
@@ -55,7 +55,7 @@
 
 ## THE INTRO (1:00)
 
-*As before, with all six. But at the very end, when they stand there with their fists up, the lights flicker. For half a second, six others stand in their places, in black.*
+*As before, with all six. But at the very end, when they stand there with their fists up, the lights flicker. For half a second, six strangers stand in their places, in black.*
 
 *Under the title: "Hello".*
 
@@ -199,9 +199,9 @@
 
 *The sun goes down.*
 
-*The bright colors run off their suits like paint in the rain. Underneath, they're BLACK, as black as the bottom of a well, with one thin line of color each.*
+*The bright colors run off their suits like paint in the rain. The helmets run off, too. Underneath are SIX TEENAGERS. Nobody has ever seen them before. They wear black, as black as the bottom of a well, torn on one side, with one line of color each. They have no names yet. We call them ASHER, SLOANE, KNOX, VERA, SILAS and THORNE.*
 
-**OTHER ZOE**: Ha. Ha. *(she says it like two words)* Is that how you do it?
+**SLOANE**: Ha. Ha. *(she says it like two words)* Is that how you do it?
 
 *They take a deep breath, all at once. And they BLOW.*
 
@@ -209,7 +209,7 @@
 
 **BAKER** *(very small)*: But... you promised.
 
-**OTHER MATEO**: Yes.
+**ASHER**: Yes.
 
 *That's all he says.*
 
@@ -237,47 +237,53 @@
 
 *The transformation. Six colors, six shadows, six suits. They land in a row.*
 
-*Across from them, six black suits land in a row. The same jump. The same pose. It's like looking into a pond at night.*
+*Across from them, six black suits land in a row. No helmets. Six faces.*
 
-**OTHER MATEO**: Hello.
+**ASHER**: Hello.
+
+**MATEO**: They're our age.
 
 **ZOE**: Oh, I don't like that. I don't like that at ALL.
 
-**NAOMI**: They're the pieces. From Halloween! The Mask Maker cut a piece out of each of us, and nobody ever asked where they went!
+**NAOMI**: The pieces! From Halloween! The Mask Maker cut a piece out of each of our shadows, and nobody ever asked what GREW out of them!
 
 **ROWAN**: He never cut me.
 
-*OTHER ROWAN steps forward. Everything about him is the wrong way around. His bow is in the other hand.*
+*THORNE steps forward. He's grinning.*
 
-**OTHER ROWAN**: He had a picture.
+**THORNE**: He had a picture.
 
 *THE FIGHT. And it goes wrong right from the start.*
 
-*Zoe runs left. Other Zoe is already there. Malik swings his hammer. A black hammer meets it. DONG! Both of them fly backward. Naomi puts up her shield. A black shield pushes it back, and it's just as strong. Eli steps into a shadow.*
+*Zoe runs left. Sloane is already there. Malik swings his hammer. Knox only points at it. It falls out of his hands, and the stones crack.*
+
+**KNOX**: Heavy?
+
+*Naomi puts up her shield. Vera puts up a wall of mirrors, and it throws Naomi back. Eli steps into a shadow.*
 
 *Somebody is already in there.*
 
-**OTHER ELI** *(from the dark, very quietly)*: Nobody notices me, either.
+**SILAS** *(from the dark, very quietly)*: Nobody notices me, either.
 
 *Eli comes flying out again.*
 
-*Rowan shoots three arrows. Other Rowan shoots three arrows. They meet in the middle, tip on tip, and fall down.*
+*Rowan shoots three arrows. A hedge of thorns shoots up in front of Thorne, and they get stuck in it.*
 
 **MATEO**: The swords!
 
 *Six swords of light! The Other Six take a step back. For the first time. They look at the swords. They look down at the stones under their own feet, where there's nothing. Not one of them has a shadow to reach into.*
 
-**OTHER NAOMI**: That is new. *(she tilts her head)* We don't have that.
+**VERA**: That is new. *(she tilts her head)* We don't have that.
 
-**OTHER MATEO**: Then take HIM away. He's the one they follow.
+**ASHER**: Then take HIM away. He's the one they follow.
 
 *He walks up to Mateo, very slowly. He doesn't even lift his hands.*
 
-**OTHER MATEO**: I was there when they cut me off. I know what you think at night. You say yes to everybody. And every time, you think: today they'll find out. *(close to his visor)* Today I let them down.
+**ASHER**: I was cut out of YOUR shadow. I know what you think at night. You say yes to everybody. And every time, you think: today they'll find out. *(close to his visor)* Today I let them down.
 
 *Mateo's sword gets darker. It flickers.*
 
-**OTHER MATEO**: They were happy with me. I was early.
+**ASHER**: They were happy with me. I was early.
 
 *The sword goes out. Mateo is standing there with an empty handle.*
 
@@ -295,7 +301,7 @@
 
 *Six kids without helmets. Nobody has touched the tea. ONYX walks from one to the next, and sits on each one's feet for a moment.*
 
-**ZOE**: We lost to US. That's so embarrassing.
+**ZOE**: We lost to six kids nobody's ever SEEN before. That's so embarrassing.
 
 **NAOMI**: They know everything we do. Before we do it.
 
@@ -401,7 +407,7 @@
 
 *In the middle of it, a cold wind. Six black figures drop down onto the square.*
 
-**OTHER MATEO**: You should be lying down.
+**ASHER**: You should be lying down.
 
 **MATEO**: Yeah. We did that. *(he holds up the empty handle)* You were right. I let people down. I'll do it again, too. I'm sorry, and I'm keeping it.
 
@@ -409,17 +415,17 @@
 
 **MATEO**: Everybody! SWITCH!
 
-*Nobody fights against themselves anymore. Other Zoe is ready for Zoe. She gets Malik. She runs into him as if he were a wall. Other Malik is ready for a hammer. He gets a shield, flat on the ground, and slips on it. Other Eli waits in his shadow. Rowan grows a bush of glowing flowers in it, and it isn't dark anymore.*
+*Nobody fights against themselves anymore. Sloane is ready for Zoe. She gets Malik. She runs into him as if he were a wall. Knox makes Naomi's shield heavy. She lets it fall, flat on the ground, and he slips on it. Silas waits in his shadow. Rowan grows a bush of glowing flowers in it, and it isn't dark anymore.*
 
-*Naomi stands in front of Other Naomi.*
+*Naomi stands in front of Vera.*
 
-**OTHER NAOMI**: I know your plan.
+**VERA**: I know your plan.
 
 **NAOMI**: That's great! What is it?
 
-*The Other Naomi doesn't move anymore. She's thinking. She's still thinking when Zoe tickles her from behind, and she falls over like a board.*
+*Vera doesn't move anymore. She's thinking. She's still thinking when Zoe tickles her from behind, and she falls over like a board.*
 
-*Other Zoe is on the ground. She holds up a hand, without thinking. Other Malik walks past her. So does Other Naomi. So does Other Rowan.*
+*Sloane is on the ground. She holds up a hand, without thinking. Knox walks past her. So does Vera. So does Thorne.*
 
 *Zoe sees it. She stops for a moment. She looks at that hand. We aren't used to seeing Zoe without a joke.*
 
@@ -427,7 +433,7 @@
 
 *Six swords cross in the light of two hundred lanterns. But the Other Six aren't there anymore. They're standing on the roof of the town hall, in a row.*
 
-**OTHER MATEO**: That was new, too. *(he tilts his head)* We learn fast. We learned from you.
+**ASHER**: That was new, too. *(he tilts his head)* We learn fast. We learned from you.
 
 *They bow, all at once. And they're gone.*
 
@@ -493,7 +499,7 @@
 
 *The Other Six stand in a row in front of Lord Hollow. They look at their hands. They're empty.*
 
-**OTHER MATEO**: They have swords. We have nothing to reach into.
+**ASHER**: They have swords. We have nothing to reach into.
 
 **LORD HOLLOW**: No. You don't. *(almost tenderly)* So reach into mine.
 

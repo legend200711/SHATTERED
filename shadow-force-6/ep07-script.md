@@ -570,7 +570,7 @@
 
 *They don't fold anymore. They don't fall down.*
 
-*They come out of the dark, one after another, in armor as black as the bottom of a well, each with one thin line of color. Red. Pink. Yellow. Blue. Silver. They have the same helmets. They have the same walk. Only their eyes are cold.*
+*They come out of the dark, one after another, in suits as black as the bottom of a well, torn on one side, each with one line of color. Red. Pink. Yellow. Blue. Silver. No helmets. They're teenagers, and nobody has ever seen them before. Only their eyes are cold.*
 
 *They sit down. In booth four. Each one in the right place.*
 
@@ -582,7 +582,7 @@
 
 **CUCKOO** *(very small, behind his little door)*: ...Cuckoo.
 
-**LORD HOLLOW** *(on the wall, as tall as the room)*: One hour. And look how big you are. *(he's so proud)* Tomorrow you'll go out and say hello. Everybody in this town already loves your faces.
+**LORD HOLLOW** *(on the wall, as tall as the room)*: One hour. And look how big you are. *(he's so proud)* Tomorrow you'll go out and say hello. Everybody in this town already loves those six heroes. So borrow their colors.
 
 *The one in blue finds the paper on the wall. PLAN B. She tilts her head.*
 
