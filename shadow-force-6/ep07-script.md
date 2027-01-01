@@ -1,7 +1,7 @@
 # SHADOW FORCE 6
 ## Episode 7: "Plan B"
 
-*Script, first draft, for the owner's approval. About 23 minutes. Safe for kids: nobody gets hurt, and the heroes never fight real people.*
+*Script, approved by the owner. About 23 minutes. Safe for kids: nobody gets hurt, and the heroes never fight real people.*
 
 ### New in this episode
 
