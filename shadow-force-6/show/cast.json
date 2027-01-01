@@ -266,5 +266,53 @@
   "pitch": 1,
   "pace": 0.86,
   "fx": "whisper"
+ },
+ "PIXT": {
+  "mix": {
+   "am_puck": 0.45,
+   "bm_fable": 0.55
+  },
+  "pitch": 1.1,
+  "pace": 0.95,
+  "fx": "horn"
+ },
+ "CHEERS": {
+  "all": [
+   "H3",
+   "C2",
+   "C3"
+  ]
+ },
+ "C2": {
+  "mix": {
+   "af_jessica": 1
+  },
+  "pitch": 1.02,
+  "pace": 0.62,
+  "fx": "cold"
+ },
+ "C3": {
+  "mix": {
+   "af_nova": 1
+  },
+  "pitch": 0.98,
+  "pace": 0.6,
+  "fx": "cold"
+ },
+ "FOUR": {
+  "all": [
+   "ZOE",
+   "MALIK",
+   "NAOMI",
+   "ELI"
+  ]
+ },
+ "MOM": {
+  "mix": {
+   "af_heart": 0.5,
+   "af_bella": 0.5
+  },
+  "pitch": 1.0,
+  "pace": 0.9
  }
 }

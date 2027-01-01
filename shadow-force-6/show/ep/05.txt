@@ -1,0 +1,2225 @@
+title Picture Day
+gap .42
+slow 1
+# ================================================================ COLD OPEN: THE ATTIC
+= attic | night | old .6 | BENNY -260 0 idle asleep +pj +noshade >, S_BENNY -400 60 idle plain >
+! out 0
+! statue on
+! fest 0
+! lights 0
+! tent 0
+! bopen 0
+! ctime 11:20
+! rope 1
+! open 0
+! print 0
+! hum 0
+! rain 0
+! rainw 0
+! door 0
+! sign 1
+! stars 1
+! booth 0
+! glook 1
+! gtalk 0
+! gflower 0
+! gprint 0
+! gtag 1
+! lordsh 0
+! lordsky 0
+! rflow 0
+! lamp 0
+! bow 1
+! sheet 1
+! camprint 0
+! camlook 0
+! plean 0
+! crowdfree 0
+! pflash 0
+! fadein 1.4
+% oldcam on 130 30 .42
+@ 5s 0 -400 .8
+* sleephum .9
+. 4
+@ 130 -290 1.3
+. .5
+@ 1.6s -40 -350 1
+: S_BENNY reach
+. 1.3
+! sheet 0
+* cloth 1
+* whoosh .5
+. 1.6
+@ 130 -400 1.9
+* warmchime .3
+. 1.8
+~ dread .6
+LORDV - : I asked him nicely, and he said no. So now I want to know who he is.
+. .3
+@ #lens GREEN
+* lowhum .7
+. 2.6
+@ -330 -330 1.5
+: S_BENNY idle
+LORDV - : He has to take that helmet off somewhere. He has a name. He has a door with a key.
+. .5
+@ S_BENNY x2.6
+LORDV - ~.95: Everybody in this town wears a face that isn't real. I only need one that is.
+. .4
+= attic | night | | BENNY -110 20 idle asleep +pj +noshade >, S_BENNY -250 60 reach plain >
+% oldcam on 130 30 .42
+@ 30 -330 1.25
+: BENNY reach
+. .7
+! camprint 1
+* pat 1
+! shake .2 6
+* rushin .9 +.3
+* rise .5 +.5
+. 1.8
+~ mystery .8
+= attic | night | | BENNY -520 20 idle asleep +pj +noshade >
+! camprint 1
+% pixup on 130 40 .42 .56
+@ 100 -400 .82
+* woodlegs 1
+* woodlegs 1 +.8
+* woodlegs 1.1 +1.6
+* rattle .5 +2.1
+. 3
+~ comic .7
+@ 130 -500 1.25
+PIXT !: Good evening! Chin up! Shoulders back! And... SMILE!
+! pflash 1
+% pop .7 -130 -720 1.2
+* bulbpop 1.2
+. .25
+% whiteout 1.1
+. 1
+! camprint 0
+! pflash 0
+! fadeout .2
+. .3
+# ================================================================ THE INTRO
+< intro05
+# ================================================================ SCENE 1: EVERYTHING'S GREAT
+= zkitch | day | lonely .5 | ZOE -160 -20 hold plain >
+% chair1 on 560 20
+! faces 17
+! fadein .8
+> ZOE hold spoonb
+@ 4s 60 -400 .84
+* birds .3
+. 1.2
+* munch .5
+. 1.2
+* munch .4
+. 1.4
+@ #milk
+* paper .4
+. .4
+ZOE plain - : "Back on Sunday, comet. Two more loads, then I'm all yours. Are you okay? Love, Mom."
+. .5
+# no truck
+@ 370 -650 1.35
+. .3
+@ 2.4s 370 -630 1.9
+. 2.4
+@ 480 -230 1.5
+. 1.8
+@ 2s ZOE x2.8
+> ZOE look 560,-200
+: ZOE sad
+* breath .6
+. 3
+~ promise .4
+@ #doodle
+* pencil .7
+* pencil .7 +.9
+* pencil .6 +2.3
+. 4.6
+= zkitch | day | promise .4 | ZOE -350 -20 reachl plain <
+! faces 17
+% chair1 on 560 20
+@ -500 -420 1.25
+. .3
+! faces 18
+* pat .5
+. .8
+@ 2.4s -560 -460 1.1
+: ZOE idle
+. 2.6
+@ ZOE
+. 1
+~ off
+@ #mirror 1.7
+. 1.75
+~ school .7
+* plink .6
+. 1.2
+ZOE ! - : Showtime.
+. .2
+= zkitch | day | | ZOE -100 -20 idle grin +fast >
+! faces 18
+% chair1 on 560 20
+@ 60 -380 .9
+> ZOE run 1400 900
+* zip .8
+. 1
+* doorslam .5
+. .8
+# ================================================================ SCENE 2: PICTURE DAY
+= hall | room | school .7 | NAOMI -330 idle plain >, MALIK -110 idle happy, MATEO 110 idle plain, ELI 330 pocket plain <, CHEER1 -640 60 hold happy >, TUBA 800 70 hold happy <
+% hallban on 0
+% ycase on 640
+! ycopen 0
+> CHEER1 hold comb
+> TUBA hold comb
+@ 3.4s 60 -430 .74
+* schoolbell .4
+* hallcrowd .4
+. 3
+@ NAOMI
+NAOMI: I've practiced. The best smile is fourteen degrees.
+. .1
+@ NAOMI!
+> NAOMI look cam
+% teeth on NAOMI
+: NAOMI wide
+
+* woodlegs .3
+. 1.9
+% teeth off
+: NAOMI proud
+@ -100 -380 1.15
+MALIK worried: Can you do thirteen?
+@ MATEO
+MATEO focus: I'm going to look heroic. Like this.
+: MATEO hips mad
+> MATEO look 500,-900
+. 1.3
+@ 220 -380 1.15
+ELI flat: You look like you smell something.
+. .3
+= hall | room | | ZOE -1300 skate grin +board +fast >, NAOMI -330 idle plain <, MALIK -110 idle happy <, MATEO 110 idle happy <, ELI 330 pocket plain <, CHEER1 560 60 hold happy <, TUBA 720 70 idle happy <
+% hallban on 0
+@ -60 -400 .8
+> ZOE run -560 1000
+* skateroll .8
+. .8
+* skatestop .8
+: ZOE cheer
+@ ZOE
+ZOE cheer laugh !: PICTURE DAY! My favorite day! I've got nine faces ready!
+: ZOE cheeks
+ZOE cheeks shock !: The Fish!
+. .35
+ZOE belly sleepy !: The Grandma!
+. .35
+ZOE halt scream !: The Surprised Potato!
+. .5
+@ -60 -390 .84
+: NAOMI,MALIK,MATEO,CHEER1,TUBA laugh
+* laughs5 .7
+. .5
+: ZOE bow
+. 1.8
+# the glass case
+~ lonely .5
+= hall | room | lonely .5 | ELI 380 idle plain >, MALIK 180 30 idle happy >, MATEO 0 50 idle plain >, NAOMI -160 60 idle plain >, ZOE -320 60 idle happy >
+% ycase on 640
+! ycopen 1
+@ 440 -370 1.1
+> ELI look 650,-330
+. 1.3
+MALIK happy: You want to see what we looked like?
+@ #yearbook
+* paper .6
+. 2.2
+@ ELI
+ELI soft: I've never been in one. We always moved before it came out.
+: ELI shrug
+. .7
+@ #yearbook back
+* paper .6
+ELI plain: There's a page in the back for that. In every school. "Not pictured." And then a list of names.
+. .8
+@ 180 -370 .92
+: MALIK,NAOMI,MATEO sad
+: ZOE plain
+. 1.6
+> MATEO walk 330 170
+> ELI slide 300 60
+. .9
+: MATEO reach
+! ycopen 0
+* clunk .8
+. .6
+@ MATEO
+MATEO focus: Not this year.
+. .8
+# ---------------------------------------- the gym
+~ town .6
+= gym | day | town .6 | BENNY -470 20 hold proud >, ROWAN -660 40 hold plain >, MATEO 380 30 idle happy <, ZOE 520 10 idle grin <, MALIK 660 30 idle happy <, NAOMI 800 10 idle happy <, ELI 940 30 idle plain <
+% camday on -250 90 .36
+% piano on -1090
+! plean 0
+> BENNY hold pizza3
+> ROWAN hold pizzas
+@ 4s 60 -470 .62
+* mumble .4
+. 3
+@ -360 -350 1.15
+BENNY proud !: The photographer got sick! So I said: my grandpa's camera! It was up in my attic! Isn't she a beauty?
+. .2
+@ -250 -380 1.9
+* camwhirr .25
+. 1.4
+@ ELI
+: ELI hold
+> ELI hold noteb
+. .9
+@ #notebk camera
+* pencil .7 +.3
+. 2
+@ -520 -350 1.15
+BENNY cheer !: Rowan! You go first! Every new kid needs a picture!
+. .2
+@ -660 -330 1.7
+> ROWAN slide -680 90
+. .25
+> ROWAN slide -640 110
+. .35
+> ROWAN slide -660 110
+* cloth .3
+. .4
+ROWAN - : I've got plates.
+@ ZOE
+ZOE huh: There aren't any plates here.
+@ -660 -330 1.7
+. 1.7
+ROWAN - : I'll go find some.
+. .2
+@ -820 -350 .95
+> ROWAN walk -1000 150
+. 2.2
+= gym | day | mystery .5 | ROWAN -1240 50 hold plain >
+% piano on -1010
+! plean 1
+> ROWAN hold pizza3
+@ -1080 -380 1.25
+* flutter .4
+. 1.7
+@ ROWAN
+: ROWAN worried
+> ROWAN look -1010,-420
+. 1.5
+@ -1080 -380 1.1
+> ROWAN look 0,-400
+. 1.2
+> ROWAN walk -1330 90
+. 1
+# the mail carrier
+~ comic .6
+= gym | day | comic .6 | MAIL 420 -10 idle plain <, PRYCE 640 20 cross flat <, ZOE 820 30 idle happy <, MALIK 960 10 idle happy <
+% camday on -250 90 .36
+@ 440 -360 1.05
+> MAIL walk 330 90
+. 1
+PRYCE flat: You aren't a student.
+@ MAIL
+MAIL /n plain: I need a passport photo. I'm moving. Very, very far.
+. .2
+= gym | day | | MAIL 300 20 idle plain <, BENNY -560 20 idle proud >
+% camday on -250 90 .36
+@ 0 -400 .86
+> MAIL walk 20 130
+. 2
+: MAIL sit >
+. 1
+> MAIL look -250,-360
+@ -250 -380 1.7
+. .5
+PIXT !: And SMILE!
+@ MAIL
+MAIL /n flat: I haven't done that in eleven years.
+: MAIL huh
+. .8
+: MAIL smug
+. .8
+: MAIL happy
+. .8
+: MAIL grin
+. .5
+% pop .6 -250 -340 1.3
+* bulbpop 1.2
+. .12
+% whiteout .9
+: MAIL +gray
+~ off
+. 1
+= gym | day | dread .5 | MAIL 20 20 sit grin +gray
+% camday on -250 90 .36
+% smiles on
+@ 1.6s MAIL x3
+* frostbreath .8
+. 1.7
+MAIL: Cheeeese.
+. .3
+@ 200 -380 .9
+: MAIL idle
+. .5
+> MAIL walk 900 130
+. 1.6
+= gym | day | comic .5 | ZOE 520 10 idle grin >, MALIK 680 30 idle happy >, MATEO 380 30 idle happy >
+@ 540 -360 1.15
+> ALL look 1200,-300
+. .3
+ZOE wide: Did he just SMILE?
+@ MALIK
+MALIK happy: Good for him!
+@ -250 -330 1.6
+% camday on -250 90 .36
+% picout 2.2 -250 -190 MAIL
+* camwhirr .8
+* paper .4 +.9
+. 2.3
+# very fast
+~ chase .7
+= gym | day | chase .7 | CHEER1 20 20 sit happy, CHEER2 -90 60 idle happy, CHEER3 140 60 idle happy
+% camday on -400 90 .36
+@ 0 -360 1.05
+. .5
+% pop .5 -400 -340
+* bulbpop 1
+. .1
+% whiteout .6
+: CHEER1,CHEER2,CHEER3 +gray grin
+% smiles on
+. 1.5
+= gym | day | | TUBA 20 20 sit proud
+% camday on -400 90 .36
+@ 0 -360 1.05
+. .5
+% pop .5 -400 -340
+* bulbpop 1
+. .1
+% whiteout .6
+: TUBA +gray grin
+% smiles on
+. 1.5
+= gym | day | | DRIVER 20 20 sit flat
+% camday on -400 90 .36
+@ 0 -360 1.05
+. .5
+% pop .5 -400 -340
+* bulbpop 1
+. .1
+% whiteout .6
+: DRIVER +gray grin
+% smiles on
+. 1.5
+= gym | day | | CHEER1 -700 20 idle grin +gray >, CHEER2 -850 40 idle grin +gray >, TUBA -1000 20 idle grin +gray >, CHEER3 -1150 40 idle grin +gray >, DRIVER -1300 20 idle grin +gray >
+! stool 0
+% smiles on
+@ 0 -370 .85
+> CHEER1 walk 500 300
+> CHEER2 walk 350 300
+> TUBA walk 200 300
+> CHEER3 walk 50 300
+> DRIVER walk -100 300
+. 2.8
+# Ms. Pryce
+~ off
+= gym | day | off | PRYCE 360 20 cross flat <
+! stool 1
+% camday on -250 90 .36
+@ 60 -390 .95
+PRYCE plain: Next.
+. 1
+PRYCE flat: Oh, for heaven's sake. I'll show you how it's done.
+> PRYCE walk 20 170
+. 2
+: PRYCE sit flat >
+. .8
+@ PRYCE
+> PRYCE look cam
+. 1.5
+@ -250 -380 1.8
+PIXT !: And SMILE!
+@ PRYCE
+PRYCE flat >cam: No, thank you.
+. .3
+% pop .6 -250 -340 1.3
+* bulbpop 1.2
+. .12
+% whiteout .9
+. 1
+@ 0 -380 1
+. 1.4
+~ comic .6
+@ -40 -350 1.15
+! shake 1 6
+* rattle 1
+. 1
+% picfly .9 -250 -260 260 20 PRYCE grow .34
+* boing .7
+* paper .7 +.8
+. 1
+= gym | day | comic .5 | NAOMI 260 10 idle huh, PRYCE 20 20 sit flat >
+@ 150 -330 1.15
+: NAOMI bow
+. 1
+: NAOMI hold
+> NAOMI hold pictrue
+. .7
+~ promise .6
+@ 2.4s #pic pryce
+* warmchime .5
+. 3.4
+@ NAOMI x2.6
+: NAOMI soft
+. 1.8
+= gym | day | promise .6 | NAOMI 230 20 hold soft <, PRYCE 20 20 idle flat >
+> NAOMI hold pictrue
+@ 120 -360 1.15
+PRYCE plain: I've had the same face in that yearbook for twenty-six years. I don't pose.
+> NAOMI drop
+: PRYCE reach
+* cloth .5
+. .6
+: PRYCE pocket
+. .4
+PRYCE shy: You didn't see that.
+. .9
+~ dread .6
+= gym | day | dread .6 | CHEER1 -900 20 idle grin +gray >, CHEER2 -1060 40 idle grin +gray >, CHEER3 -1220 20 idle grin +gray >, TUBA -1380 40 idle grin +gray >, KR1 -1540 20 idle grin +gray >, KR2 -1700 40 idle grin +gray >, KR3 -1860 20 idle grin +gray >
+! stool 0
+% smiles on
+@ -100 -350 1
+> CHEER1 walk 700 190
+> CHEER2 walk 700 190
+> CHEER3 walk 700 190
+> TUBA walk 700 190
+> KR1 walk 700 190
+> KR2 walk 700 190
+> KR3 walk 700 190
+* frostbreath .5
+. 3.4
+CHEERS: Cheeeese.
+. 1.2
+= gym | day | | MATEO 0 30 hold worried, ZOE -190 20 hold worried, MALIK 190 30 hold worried, NAOMI -380 20 hold worried, ELI 380 30 hold worried
+! stool 1
+> MATEO hold plamp
+> ZOE hold plamp
+> MALIK hold plamp
+> NAOMI hold plamp
+> ELI hold plamp
+@ 0 -360 .95
+* hum .6
+. .8
+SENSEI /lan: Lights are going out. Nineteen of them. In your gymnasium.
+@ ELI
+> ELI look -300,-300
+ELI focus: It's the camera.
+~ off
+. 1
+= gym | day | off | MATEO 300 30 idle scared <, ZOE 440 20 idle scared <, MALIK 580 30 idle scared <, NAOMI 720 20 idle scared <, ELI 860 30 idle scared <
+! stool 1
+! camlook 0
+% oldcam on -250 90 .36
+! sheet 0
+@ 2s -250 -380 1.7
+. 1.6
+! camlook .5
+* woodlegs .7
+. .4
+! camlook 1
+. 1.8
+# ================================================================ SCENE 3: NOBODY MOVE
+~ giant .9
+= gym | day | giant .9 | MATEO 400 30 idle scared <, ZOE 540 20 idle scared <, MALIK 680 30 idle scared <, NAOMI 820 20 idle scared <, ELI 960 30 idle scared <, PRYCE 250 40 idle wide <
+! stool 0
+! pflash 0
+% pixup on -250 90 .36 .72
+@ 2.6s 120 -560 .6
+* woodlegs 1.1
+* woodlegs 1.1 +.8
+* woodlegs 1.2 +1.6
+! shake 2.4 7
+* screams .5 +1.4
+> ALL look -250,-900
+. 3
+= gym | red | giant .9 | PIXT -250 90 s:1.3 idle >, CHEER1 260 30 cheeks scream <, BOY 420 20 idle scared <, KID 560 40 idle scared <, LADY2 700 20 cheeks scared <
+! stool 0
+@ -120 -640 .8
+PIXT !: Class photo! Tall ones in the back!
+= gym | red | | PRYCE 0 20 stop stern >, BOY 300 40 idle scared >, KID 450 20 idle scared >, MATEO 620 30 idle scared <
+! stool 0
+@ PRYCE
+PRYCE stern !: Everybody out! Walk, don't... you know what, you KNOW this by now! RUN!
+@ 200 -360 .85
+> BOY run 1200 560
+> KID run 1250 560
+* run .6
+. 1
+~ chase .9
+= gym | red | chase .9 | PIXT -420 90 s:1.3 idle >, BOY 100 20 idle scared +run >, KR1 380 40 idle scared >, KR2 520 20 idle scared >, KR3 660 40 idle scared >
+! stool 0
+% smiles on
+@ 0 -430 .7
+> BOY run 260 300
+> KR1 run 620 300
+> KR2 run 800 300
+> KR3 run 960 300
+. .5
+PIXT !: And SMILE!
+: BOY < grin
+: PIXT +flash
+% pop .5 -560 -900 1.2
+* bulbpop 1.1
+. .1
+% whiteout .6
+: BOY +gray
+. .7
+: KR1,KR2,KR3 < grin
+: PIXT -flash
+. .25
+: PIXT +flash
+* bulbpop 1.1
+. .1
+% whiteout .6
+: KR1,KR2,KR3 +gray
+. 1.1
+# Benny
+~ comic .6
+= gym | red | comic .6 | PIXT -330 90 s:1.3 idle >, BENNY 180 20 halt worried <
+! stool 0
+% smiles on
+@ -60 -480 .72
+BENNY halt worried !: Hey! Easy, girl! That's enough!
+@ 2s -330 -680 1.2
+* camwhirr .6
+. 1.4
+@ BENNY
+: BENNY idle shy
+. .9
+BENNY shy: ...Is this my good side? I can do a good one. Say cheese! Get it? I SELL it!
+: BENNY thumb laugh
+. .5
+~ off
+% whiteout 1
+* bulbpop 1.3
+: BENNY +gray grin idle
+. 1.4
+~ dread .6
+@ 2s BENNY x2.6
+* frostbreath .7
+. 2
+@ 80 -420 .8
+> BENNY walk 900 130
+. 1.9
+= gym | red | mystery .6 | ELI 300 20 idle wide >
+@ ELI
+> ELI look 900,-300
+. 1
+: ELI hold
+> ELI hold noteb
+> ELI look down
+. .7
+@ #notebk who
+* pencil .8 +1.1
+. 3.2
+= gym | red | | ELI 300 20 hold soft >
+% lordhush on 700 -760 .62
+> ELI hold noteb
+@ ELI
+ELI soft: It's not him. It GOT him.
+~ dread .8
+@ 2.4s 540 -560 .8
+* lowhum .7
+. 3
+# ---------------------------------------- the closet
+~ sneak .7
+= closet | room | sneak .7 | MATEO -240 30 idle worried >, NAOMI -110 10 idle worried >, ZOE 20 0 idle worried <, MALIK 150 30 idle worried <, ELI 280 10 idle worried <
+! fadein .3
+@ 20 -340 1.05
+* doorslam .6
+. .6
+@ NAOMI
+NAOMI worried open: It got everybody except Ms. Pryce. Why not Ms. Pryce?
+@ ZOE
+ZOE wide: It's scared of her. I'M scared of her.
+@ MATEO
+MATEO focus: We'll figure it out on the way. Ready?
+@ 20 -340 1.1
+: MATEO,ZOE,MALIK,NAOMI,ELI fist grit
+. .3
+FIVE ! grit: Shadows, rise!
+. .1
+~ force 1
+= trans ALL | c | force 1 | MATEO 0 brace grit +band +glow, ZOE -190 20 brace grit +band +glow, MALIK 200 20 brace grit +band +glow, NAOMI -390 40 brace grit +band +glow, ELI 390 40 brace grit +band +glow
+@ 0 -320 .8
+* riseall 1
+. .4
+@ 1.4s 0 -310 .92
+% change 1.7 MATEO
+% change 1.7 ZOE
+% change 1.7 MALIK
+% change 1.7 NAOMI
+% change 1.7 ELI
+* change 1
+: MATEO,ZOE,MALIK,NAOMI,ELI fistup
+. .95
+: MATEO,ZOE,MALIK,NAOMI,ELI +arm -band
+. 1.3
+@ 1s 0 -300 1.02
+. 1.3
+# ---------------------------------------- caught posing
+= gym | red | force .9 | PIXT 480 90 s:1.3 idle <, MATEO -1200 20 idle plain +arm +embers >, ZOE -1500 30 idle plain +arm +fast >, MALIK -1300 40 idle plain +arm >, NAOMI -1400 20 idle plain +arm >, ELI -1600 40 idle plain +arm >
+! stool 0
+! dgap 0
+! rib .2
+@ -60 -460 .62
+* doorslam 1
+> MATEO run -180 1000
+> MALIK run -340 1000
+> NAOMI run -500 1000
+> ELI run -660 1000
+> ZOE run -820 1000
+. 1.2
+: MATEO fist
+: MALIK strong
+: NAOMI halt
+: ELI hips
+: ZOE skate
+. .5
+= gym | red | | MATEO -180 20 idle plain +arm +embers >
+! stool 0
+@ -180 -310 1.15
+> MATEO hold staff
+MATEO fist !: Red Shadow! Shadow fire!
+~ off
+: MATEO fist
+* bulbpop 1.2
+% whiteout .7
+. .12
+: MATEO +gray -embers
+. 1.9
+= gym | red | force .7 | MALIK -340 20 idle plain +arm >
+! stool 0
+@ -340 -310 1.15
+: MALIK strong
+MALIK strong !!: Yellow Shadow! Big heart, bigger ha...
+~ off
+: MALIK strong
+* bulbpop 1.2
+% whiteout .7
+. .1
+: MALIK +gray
+. 1.6
+= gym | red | force .5 | NAOMI -500 20 halt plain +arm >
+! stool 0
+@ -500 -310 1.15
+NAOMI halt !!: Blue Shadow! Now I have a...
+~ off
+> NAOMI look -180,-400
+. .9
+> NAOMI look cam
+NAOMI halt !: Oh, NO. We're POS...
+: NAOMI halt
+* bulbpop 1.2
+% whiteout .7
+. .1
+: NAOMI +gray
+. 1.6
+= gym | red | | ELI -660 20 hips plain +arm >
+! stool 0
+@ -660 -310 1.15
+ELI hips: Black Shadow. You see...
+: ELI hips
+* bulbpop 1.2
+% whiteout .7
+. .1
+: ELI +gray
+. 1.8
+~ dread .7
+= gym | red | dread .7 | PIXT 480 90 s:1.3 idle <, MATEO -180 20 fist plain +arm +gray >, MALIK -340 40 strong plain +arm +gray >, NAOMI -500 20 halt plain +arm +gray >, ELI -660 40 hips plain +arm +gray >, ZOE -900 30 skate plain +arm +fast >
+! stool 0
+@ -60 -460 .64
+% picfly 1.1 -180 -360 480 -340 MATEO
+% picfly 1.3 -340 -360 480 -340 MALIK
+% picfly 1.5 -500 -360 480 -340 NAOMI
+% picfly 1.7 -660 -360 480 -340 ELI
+* whoosh .7
+* paper .6 +.5
+* paper .6 +1
+. 1.9
+> ZOE run -1300 1500
+: PIXT +flash
+* bulbpop 1.1
+* zip .8
+% whiteout .6
+. .9
+@ #pic blur
+* camwhirr .5
+. 1.8
+= gym | red | comic .5 | PIXT 200 90 s:1.3 idle <, ZOE -420 30 idle plain +arm >
+! stool 0
+@ 200 -700 1.05
+PIXT !: Blurry! Somebody MOVED! Let's do that one again!
+~ lonely .6
+= gym | red | lonely .6 | MATEO -180 20 fist plain +arm +gray >, MALIK 20 40 strong plain +arm +gray >, NAOMI 220 20 halt plain +arm +gray >, ELI 420 40 hips plain +arm +gray >, ZOE -460 30 idle plain +arm >
+! stool 0
+@ 2s 0 -360 .86
+> ZOE walk -300 110
+. 2
+@ -240 -340 1.25
+: ZOE reach
+* tocktock 1
+. 1
+ZOE talkb: Okay! Ha! Very funny, you guys!
+@ 1.5s 60 -340 1.05
+. 1.8
+@ ZOE x2
+ZOE -: You can stop now.
+> ZOE look down
+. 1.2
+~ dread .7
+= gym | red | dread .7 | PIXT 240 90 s:1.3 idle < +bowd, ZOE -300 30 idle plain +arm >
+! stool 0
+@ 20 -520 .84
+> ZOE look 240,-800
+* woodlegs .7
+. 1.3
+@ #lens ZOE worried idle 1
+. 1.5
+@ 240 -680 1.2
+PIXT: There she is! The funny one! Oh, I've been looking forward to you. Do the Fish!
+@ ZOE x2
+ZOE -: I... don't want to.
+@ 240 -680 1.3
+PIXT !: Do the Potato! Everybody loves the Potato! Come on! You're ALWAYS smiling!
+. .2
+@ 2s ZOE x2.3
+> ZOE look 240,-800
+: ZOE open
+* heart .8
+. .9
+: ZOE halt
+. .7
+: ZOE cheer
+. .8
+# the blue paper
+= gym | red | | PIXT 380 90 s:1.3 idle <, ZOE -330 30 halt plain +arm >
+! stool 0
+@ 0 -460 .72
+% paperfall 3 0 1
+* cloth 1.2
+* whoosh .8
+. .3
+! shake .3 10
+* thumpglass .6
+% greenon .6 -250 -900
+. .35
+: PIXT +flash
+* bulbpop 1.1
+. .5
+% sfly .1 0 0 0 0
+~ chase .9
+: ZOE idle
+> ZOE look -250,-900
+. .5
+> ZOE run -1400 950
+* zip 1
+. 1.1
+! fadeout .4
+. .4
+# ================================================================ SCENE 4: NOT FUNNY
+~ lonely .7
+= street | day | lonely .7 | LADY -500 20 idle grin +gray >, MAN -250 40 open grin +gray >, COOK 20 20 idle grin +gray >, JANITOR 300 40 open grin +gray <, TUBA 560 20 idle grin +gray <
+! fog 0
+! fadein .8
+* fogwind .5
+% smiles on
+@ 3s 20 -340 .95
+> LADY walk 100 70
+> COOK walk 260 70
+> TUBA walk 200 70
+* frostbreath .4
+. 2.8
+= roof | eve | lonely .7 | ZOE -110 40 sit sad +arm +nohelm >
+% ledge on -330 400 70
+% helmet on 40 -92
+@ 2.5s 0 -250 1.2
+* breath .6
+. 2.4
+> ZOE hold plamp
+: ZOE sit
+. .7
+@ ZOE
+ZOE flat: Sensei? It's got all four. I'm the only one left. So that's... great. We're down to the comedian.
+@ 0 -250 1.3
+SENSEI /lan: Zoe. Are you all right?
+@ ZOE
+ZOE grin: Me? I'm fine! I'm great! Did you hear the one about the camera that...
+: ZOE worried
+~ off
+. 1.4
+> ZOE look down
+: ZOE sad
+. 1.6
+ZOE sad -: I'll call you back.
+> ZOE drop
+* switchoff .5
+. 1.3
+# the green hero
+~ green .6
+= roof | eve | green .6 | ZOE -110 40 sit sad +arm +nohelm >
+% ledge on -330 400 70
+% helmet on 40 -92
+@ 60 -300 1
+% catleap .7 900 -700 430 40 120 GREEN up
+. .68
+= roof | eve | | ZOE -110 40 sit wide +arm +nohelm >, GREEN 430 40 idle plain +arm +bow <
+% ledge on -330 400 70
+% helmet on 40 -92
+@ 120 -300 1.02
+* softland .5
+. .6
+: GREEN halt
+. .35
+: GREEN > idle
+. .5
+% backv on GREEN
+: GREEN stop
+. .9
+@ ZOE
+. 1
+= roof | eve | | ZOE -110 40 sit plain +arm >, GREEN 430 40 stop plain +arm +bow >
+% ledge on -330 400 70
+% backv on GREEN
+@ 120 -300 1.02
+* plink .3
+. .9
+% backv off
+: GREEN idle <
+. .7
+@ ZOE x2
+ZOE -: Oh. Hi.
+: ZOE palm
+. 1
+: ZOE sit
+ZOE: You want to hear a joke?
+@ GREEN x2
+> GREEN look l
+. .35
+> GREEN look r
+. .35
+> GREEN look l
+. .35
+> GREEN look ZOE
+. .4
+@ ZOE x2
+ZOE -: Good. I don't have one.
+. .7
+~ lonely .5
+@ 200 -310 .98
+> GREEN look r
+: GREEN >
+. 1.8
+> GREEN look down
+. 1.1
+: GREEN <
+> GREEN look ZOE
+. .7
+> GREEN walk 200 90
+. 2.5
+: GREEN -bow
+* clunk .3
+. .5
+: GREEN sit
+* cloth .4
+. 1.2
+~ promise .6
+= roof | eve | promise .6 | ZOE -110 40 sit plain +arm >, GREEN 200 40 sit plain +arm <
+% ledge on -330 400 70
+@ 4s 50 -260 1.25
+> ZOE look 900,-500
+> GREEN look 900,-500
+* fogwind .3
+. 4.2
+@ ZOE x2
+ZOE: My mom drives a truck. A really big one. She's gone from Monday to Sunday. She's the best mom there is, and she's so tired, and every single week she asks me if I'm okay.
+* breath .6
+. .8
+ZOE -: If I say no, she'll quit. She loves that truck. So I draw her a funny face.
+. .3
+@ GREEN x2.1
+> GREEN look ZOE
+. 2
+@ 50 -260 1.3
+ZOE: And then it was just easier. If you're funny, everybody's glad when you come in. Nobody ever asks the funny one how she's doing.
+. .6
+@ 2s ZOE x2.4
+> ZOE look down
+ZOE -: I eat dinner at the pizza place because it's loud in there.
+. 1.3
+= roof | eve | promise .6 | ZOE -110 40 sit plain +arm >, GREEN 200 40 sit plain +arm <
+% ledge on -330 400 70
+@ 45 -170 1.7
+> ZOE look 45,-60
+> GREEN look 45,-60
+% flwr on 45 -96
+* flowers .8
+. 2.6
+@ ZOE x2
+ZOE: That's the first time I ever said that. And I said it to somebody who doesn't talk.
+. .6
+ZOE: Maybe that's why.
+. .5
+@ 2s GREEN x2
+> GREEN look down
+. 2.8
+@ 50 -260 1.3
+: GREEN chest
+. 1.5
+: GREEN pointl
+. 1.3
+@ ZOE x2
+ZOE -: You too?
+@ GREEN x2.2
+> GREEN look down
+. .5
+> GREEN look ZOE
+. 1
+@ ZOE x2
+: ZOE talkr
+. .7
+: ZOE sit
+. .7
+ZOE -: Okay.
+* breath .6
+. .6
+ZOE: Then we both know one now.
+. 1.2
+# click
+~ hope .8
+> ZOE look up
+* switchoff .5
+. .6
+ZOE finger: Wait. Ms. Pryce. It didn't get her, because she wasn't pretending! It can't take you if you're REAL!
+= roof | eve | hope .8 | ZOE -110 40 idle plain +arm >, GREEN 200 40 sit plain +arm <
+% ledge on -330 400 70
+% flwr on 45 -96
+@ 50 -320 1.05
+> ZOE jump 70 .4
+. .4
+ZOE cheer !: I've been doing the one thing it eats! My whole LIFE!
+: GREEN idle
+. .6
+@ ZOE
+ZOE point: I'm going in there. Under that cloth. That's where the pictures went. I need somebody to hold its legs.
+. .5
+ZOE talkb: You don't have to join anything. It's just for five minutes.
+. .2
+~ green .6
+@ 1.5s GREEN x2
+. 1.5
+@ 50 -320 1.2
+: GREEN stop <
+> GREEN slide 150 60
+. 1.6
+: ZOE up
+> ZOE slide 20 300
+. .32
+% five5 1.4 85 -350
+* clap 1
+. 1
+: ZOE idle
+> ZOE slide -80 200
+. .6
+> ZOE run -1300 700
+* zip .7
+. 1
+@ 2.5s GREEN x2.2
+: GREEN hold
+> GREEN look down
+* warmchime .5
+. 3.2
+! fadeout .5
+. .5
+# ================================================================ SCENE 5: THE TRUE PICTURE
+~ dread .8
+= square | eve | dread .8 | PIXT 0 90 s:1.35 idle >, MATEO -640 -20 fist plain +arm +gray, MALIK -420 -20 strong plain +arm +gray, NAOMI 420 -20 halt plain +arm +gray, ELI 640 -20 hips plain +arm +gray
+% sunset on
+! fog 0
+! fest 0
+! statue off
+! ctime 6:40
+! crowdfree 0
+! pflash 0
+! fadein .8
+% crowd on -1300 1300
+@ 5s 0 -470 .62
+* fogwind .5
+. 4
+@ 2.6s -460 -300 1.1
+. 2.4
+= square | eve | | PIXT 0 90 s:1.35 idle >
+% sunset on
+! statue off
+% crowd on -1300 1300
+% lordsq on -560 -900 1.1
+@ -400 -880 .8
+LORDV: Look how happy they are. They were never this happy when it was real.
+@ 0 -740 1
+PIXT !: One more, and then we've got the whole town! Who's missing?
+. .1
+~ hope .8
+= square | eve | hope .8 | PIXT 560 90 s:1.35 idle <
+% sunset on
+! statue on
+% crowd on -1300 1300
+% onhat on -6 -604 hips
+% pigeon on 66 -548 .9
+@ 50 -640 1.2
+. .3
+ZOE !: ME!
+. .5
+@ .8s 120 -560 .62
+. 1
+~ green 1
+= square | eve | green 1 | PIXT 300 90 s:1.35 idle <
+% sunset on
+! statue on
+% crowd on -1300 1300
+@ 200 -440 .66
+. .2
+% garrow .2 -900 -900 70 -40
+* thwip 1.2
+. .2
+% garrow .2 -900 -900 310 -40
+* thwip 1.2
+. .2
+% garrow .2 -900 -900 530 -40
+* thwip 1.2
+. .25
+= square | eve | | PIXT 300 90 s:1.35 idle <, GREEN -560 -10 brace plain +arm >
+% sunset on
+! statue on
+% crowd on -1300 1300
+% legvines on 300 -560 .675
+@ -60 -460 .62
+* vines 1.2
+! shake .6 10
+. 1.3
+> PIXT slide 340 120
+* metalgroan .6
+. .4
+> PIXT slide 300 120
+> GREEN slide -520 120
+. .6
+> GREEN slide -560 80
+@ GREEN x1.6
+. 1
+= square | eve | dread .8 | PIXT 300 90 s:1.35 idle <, GREEN -560 -10 brace plain +arm >
+% sunset on
+! statue off
+% crowd on -1300 1300
+% legvines on 300 -560 .675
+% lordsq on -300 -950 1.15
+@ -240 -900 .8
+LORDV: There you are, little leaf.
+. .3
+@ -300 -950 1.15
+LORDV -: That one. That's the face I want.
+@ 300 -760 1.1
+* camwhirr .7
+. 1.2
+@ GREEN x1.9
+> GREEN look 300,-900
+. .4
+> GREEN look down
+. .5
+> GREEN look 300,-900
+. .6
+@ 300 -760 1.1
+PIXT !: Now YOU'RE a shy one! Take off that helmet, dear! No? Then I'll take it off for you!
+~ off
+= square | eve | | PIXT 300 90 s:1.35 idle <, GREEN -560 -10 brace plain +arm >
+% sunset on
+! statue off
+% crowd on -1300 1300
+% legvines on 300 -560 .675
+@ -160 -460 .66
+. .2
+: PIXT +flash
+% pop .6 90 -960 1.6
+* bulbpop 1.4
+. .1
+% whiteout 1
+> GREEN look l
+: GREEN +halo
+. 1.3
+@ GREEN x1.9
+. .8
+> GREEN look r
+. .8
+~ wonder .7
+= square | eve | wonder .7 | PIXT 300 90 s:1.35 idle <, GREEN -560 -10 brace plain +arm >
+% sunset on
+! statue off
+% crowd on -1300 1300
+% legvines on 300 -560 .675
+@ 60 -520 .78
+* camwhirr .7
+% picsail 2.6 200 -780 -140 -240
+* paper .6 +.4
+. 2
+@ #pic fly
+* develop .9
+. 2.3
+~ chase .8
+= square | eve | chase .8 | PIXT 360 90 s:1.35 idle <, ZOE -900 20 idle plain +arm +fast >
+% sunset on
+! statue on
+% crowd on -1300 1300
+@ -60 -400 .85
+% picsail .9 60 -500 -40 -330
+> ZOE run -60 1100
+* zip .8
+. .75
+: ZOE up
+. .2
+> ZOE hold picback
+* clap .8
+: ZOE hold
+. .6
+> ZOE drop
+: ZOE hip
+* cloth .5
+. .5
+= square | eve | dread .8 | PIXT 300 90 s:1.35 idle <
+% sunset on
+! statue off
+% crowd on -1300 1300
+% lordsq on -300 -950 1.15
+@ -300 -950 1.1
+LORDV !: The picture! Bring me that PICTURE!
+@ 300 -760 1.1
+PIXT !: Last one! The funny one! Come on, sweetheart! SMILE!
+~ lonely .6
+= square | eve | lonely .6 | PIXT 300 90 s:1.35 idle < +bowd, ZOE -160 -20 idle plain +arm >
+% sunset on
+! statue off
+% crowd on -1300 1300
+@ 60 -470 .86
+> ZOE look 300,-900
+. .8
+> ZOE walk -60 60
+. 1.6
+@ ZOE x2
+> ZOE shiver .6
+. 1
+ZOE: No.
+@ 300 -760 1.15
+PIXT !: Everybody smiles for a picture!
+@ 3s ZOE x2.3
+ZOE talkb: I'm not happy right now. I'm scared, and I miss my mom, and I want my friends back.
+* breath .7
+. .8
+> ZOE shiver 0
+ZOE chest !: THAT'S my face. Take it.
+. .5
+~ off
+= square | eve | | PIXT 300 90 s:1.35 idle <, ZOE -60 -20 chest plain +arm >
+% sunset on
+! statue off
+% crowd on -1300 1300
+@ 60 -470 .8
+. .1
+: PIXT +flash
+% pop .6 90 -960 1.6
+* bulbpop 1.4
+. .1
+% whiteout 1.3
+. 1.5
+: ZOE +halo
+. .9
+~ hope .6
+! shake 1.6 9
+* rattle 1
+> PIXT slide 320 200
+. .2
+> PIXT slide 285 200
+* metalgroan .6
+. .3
+> PIXT slide 310 200
+. .7
+@ 300 -760 1.1
+PIXT: That's not... I can't use... nobody wants to SEE that!
+@ ZOE x2
+ZOE: Yeah. I thought so too.
+. .3
+~ rise .9
+= square | eve | rise .9 | PIXT 300 90 s:1.35 idle <
+% sunset on
+! statue off
+% crowd on -1300 1300
+@ 120 -440 .8
+% zdive .9 -60 -20 270 -360
+* whoosh 1
+* cloth 1 +.6
+. 1.3
+! fadeout .2
+. .2
+# ---------------------------------------- the darkroom
+~ mystery .7
+= darkroom | red | mystery .7 | ZOE 0 -20 idle plain +arm >
+! dwhite 0
+! dfront 1
+! dgap 2
+! rib .15
+! fadein .8
+@ 5s 0 -560 .6
+* drips .6
+. 2.2
+* tocktock .25
+. 1.2
+> ZOE look l
+. .6
+> ZOE look r
+. 1.2
+@ -400 -800 1.5
+* tocktock .5
+* tocktock .35 +.6
+. 2
+= darkroom | red | | ZOE 860 -20 idle plain +arm >
+! dfront 0
+! dgap 9
+@ 1040 -400 1.05
+. .5
+> ZOE look 1055,-460
+. 2
+> ZOE look down
+. .4
+> ZOE look 1055,-460
+. .9
+@ ZOE
+ZOE flat hips: Oh, you have GOT to stop putting that on things.
+. .2
+~ sneak .8
+= darkroom | red | sneak .8 | ZOE -900 -20 idle plain +arm >
+! dfront 0
+! dgap 9
+% hpics on -260 -420 1 MAIL TUBA BENNY
+@ -300 -400 .8
+> ZOE run -260 420
+* run .5
+. 1.6
+@ -60 -400 1.1
+> ZOE walk 60 180
+. 1.4
+@ 2s 300 -420 1.9
+. 1.6
+= darkroom | red | dread .7 | ZOE 60 -20 idle plain +arm >
+! dfront 0
+! dgap 9
+% bennypic on 360 -440 1.5
+@ 250 -420 1.05
+. .6
+* lowhum .7
+> ZOE look 360,-440
+. 1
+@ 2.4s 360 -470 1.9
+. 2.8
+@ 250 -420 1.05
+> ZOE walk 130 50
+. 1.3
+MALIK /far !: Zoe!
+> ZOE <
+. .2
+~ hope .6
+> ZOE run -900 600
+. .9
+= darkroom | red | hope .6 | ZOE -900 -30 idle plain +arm >
+! dfront 0
+! dgap 9
+% hpics on -380 -420 1 MATEO MALIK NAOMI ELI
+@ 0 -370 .74
+> ZOE run -560 600
+. .9
+* tocktock .6
+. .4
+@ -380 -430 1.6
+MATEO /far !: My nose itches! It's been itching for an HOUR!
+@ 180 -430 1.6
+NAOMI /far !: Zoe! Light! They're photographs! If light gets on them before they're finished, they turn white! Make it BRIGHT!
+= darkroom | red | | ZOE -560 -30 hold plain +arm >
+! dfront 0
+! dgap 9
+! rib .5
+% riblight on
+% hpics on -380 -420 1 MATEO MALIK NAOMI ELI
+> ZOE hold ribbon
+@ -430 -330 1.15
+* ribbonwhip .6
+. 1
+ZOE talkb !: Come on. Come ON!
+. .3
+ZOE cheer: Ta-da?
+! rib .1
+* switchoff .6
+~ off
+. 1.5
+@ ZOE x2
+> ZOE look down
+: ZOE hold
+* breath .8
+. 1.8
+@ 1.6s 460 -430 1.5
+~ promise .6
+ELI /far -: Zoe. Are you okay?
+. .9
+@ 3s ZOE x2.5
+. 2.2
+ZOE: No. I'm really not.
+* sniff .6
+. .5
+* giggle .25
+ZOE !: But I'm so glad you asked!
+! rib 1
+* rise .9
+. .9
+~ hope 1
+= darkroom | red | hope 1 | ZOE -560 -30 fistup plain +arm >
+! dfront 0
+! dgap 9
+! rib 2.2
+% riblight on
+% hpics on -380 -420 1 MATEO MALIK NAOMI ELI
+> ZOE hold ribbon
+@ -200 -400 .8
+* explode .8
+* comet 1
+! shake .8 10
+. 1.4
+= darkroom | red | hope 1 | ZOE -1300 -20 idle plain +arm >
+! rib .8
+% riblight on
+% ctrail on
+> ZOE hold ribbon
+@ -500 -430 .8
+@ 2s 700 -430 .8
+> ZOE run 1300 1250
+* whoosh 1
+* comet .8
+. 2
+= darkroom | red | | ZOE 1300 -20 idle plain +arm <
+! rib .8
+% riblight on
+% ctrail on
+> ZOE hold ribbon
+@ 600 -500 .7
+@ 1.8s -500 -500 .7
+> ZOE run -1300 1400
+* whoosh 1
+. 1.8
+= darkroom | red | | ZOE 200 -20 idle plain +arm >
+! rib .8
+% riblight on
+@ 900 -380 1
+> ZOE run 820 1100
+. .55
+> ZOE jump 110 .4
+: ZOE lean
+. .25
+! dwhite 1
+* doorslam 1.2
+* warmchime .8
+! light white .9
+. 1.6
+= darkroom | white | hope 1 | ZOE 0 -20 cheer plain +arm
+! dwhite 1
+! dfront 1
+@ 3s 0 -560 .62
+* voicesfly .8
+. 1
+% outbirds 4 0 -700 90 2400
+* wings .8
+. 2.6
+= darkroom | white | | 
+! dfront 0
+! dgap 9
+! bwhite 0
+% bennypic on 360 -440 1.5
+@ 360 -470 1.6
+. .7
+! bwhite 1
+* lowhum .6
+. 2.2
+# ---------------------------------------- outside again
+~ hope 1
+= square | eve | hope 1 | PIXT 0 90 s:1.35 idle <, MATEO -640 -20 fist plain +arm +gray, MALIK -420 -20 strong plain +arm +gray, NAOMI 420 -20 halt plain +arm +gray, ELI 640 -20 hips plain +arm +gray
+% sunset on
+! statue off
+! crowdfree 0
+% crowd on -1300 1300
+@ 0 -560 .58
+! shake 1.2 8
+% outbirds 4.5 0 -500 110 260
+* explode .7
+* voicesfly 1
+* wings .8 +.4
+. 2.6
+% home 3
+! crowdfree 1
+* birdshome .8
+. .9
+: MATEO,MALIK,NAOMI,ELI -gray
+. 1.3
+= square | eve | comic .6 | MAIL 0 20 idle grin +gray, LADY -240 50 idle grin +gray, COOK 240 50 idle grin +gray, TUBA 470 30 idle grin +gray, CHEER1 -470 30 idle grin +gray
+% sunset on
+! statue off
+% smiles on
+@ 0 -350 1.05
+. .5
+% smiles off
+: ALL -gray
+: MAIL,LADY,COOK,TUBA,CHEER1 cheeks huh
+. 1
+* groans .3
+@ MAIL
+MAIL /n mad cheeks: Ow. OW. That's why I don't do it.
+. .3
+= square | eve | | MATEO -300 20 fist plain +arm, MALIK -100 20 strong plain +arm, NAOMI 100 20 halt plain +arm, ELI 300 20 hips plain +arm
+% sunset on
+! statue off
+@ 0 -330 1
+. .7
+: MATEO floor
+* thumpglass .6
+. .12
+: MALIK floor
+* thumpglass .7
+. .12
+: NAOMI floor
+* thumpglass .5
+. .12
+: ELI floor
+* clunk .5
+! shake .2 7
+. 1.4
+~ giant .9
+= square | eve | giant .9 | PIXT 200 90 s:1.35 idle <
+% sunset on
+! statue on
+% legvines on 200 9999 .675
+@ 120 -480 .66
+. .5
+% ragvines .8 200
+* logbreak 1
+! shake .6 12
+. .6
+@ 200 -740 1
+PIXT !: RETAKES! Everybody back in line! And SMILE!
+= square | eve | | MATEO -200 20 floor plain +arm >, ZOE -780 30 idle plain +arm >, MALIK -20 30 idle plain +arm >, NAOMI -380 30 idle plain +arm >, ELI -560 20 idle plain +arm >
+% sunset on
+! statue on
+@ -280 -340 .98
+: MATEO idle
+. .5
+MATEO !: Shadow Force! Ready?
+: MATEO fistup
+> MATEO look 300,-900
+. .4
+: ZOE,NAOMI,ELI,MALIK halt
+FOUR !: NO POSING!
+: MATEO idle
+. .5
+# nobody looks good
+~ fight 1
+= square | eve | fight 1 | PIXT 360 90 s:1.35 idle <, MATEO -400 -10 idle plain +arm +embers >
+% sunset on
+! statue on
+@ 0 -440 .78
+> MATEO hold staff
+> MATEO run 120 620
+. .9
+: MATEO phone
+. .9
+@ MATEO x1.9
+* cloth .4
+. .8
+@ 0 -440 .78
+: MATEO smash
+* clang .9
+! shake .3 12
+> PIXT slide 440 300
+: PIXT +flash
+% whiteout .4
+* bulbpop .8
+. .9
+= square | eve | | PIXT 360 90 s:1.35 idle <, MALIK -200 -10 idle plain +arm >
+% sunset on
+! statue on
+@ 60 -440 .8
+> MALIK hold hammer
+> MALIK walk 20 130
+: MALIK palm
+* breath .9
+. 1.5
+: MALIK smash
+> MALIK jump 120 .5
+. .5
+* clang 1
+! shake .4 14
+> PIXT slide 470 400
+: PIXT +flash
+% whiteout .4
+* bulbpop .8
+. .8
+= square | eve | | PIXT 380 90 s:1.35 idle <, NAOMI -140 -10 halt plain +arm >, ELI -900 -30 idle plain +arm >
+% sunset on
+! statue on
+@ 60 -440 .8
+> NAOMI hold shield
+: NAOMI tiltq
+. .5
+: PIXT +flash
+% whiteout .4
+* bulbpop .8
+* hexon .9
+. .6
+% gateb 1.6 -40 -200 130
+* sink .6
+> ELI at 60 -40
+. .3
+: ELI lean
+> ELI slide 200 420
+. .35
+: ELI floor
+* boing .8
+> ELI slide 320 500
+. .3
+* clang .9
+! shake .4 12
+> PIXT slide 460 400
+. .9
+= square | eve | | PIXT 200 90 s:1.35 idle <
+% sunset on
+! statue on
+% picrain 4 0
+@ 0 -520 .6
+: PIXT +flash
+% whiteout .35
+* bulbpop .8
+. .5
+: PIXT -flash
+. .1
+: PIXT +flash
+% whiteout .35
+* bulbpop .8
+. .5
+: PIXT -flash
+. .1
+: PIXT +flash
+% whiteout .35
+* bulbpop .8
+* paper .7 +.3
+* paper .7 +.7
+. 1.8
+# the bow
+~ rise 1
+= square | eve | rise 1 | PIXT 160 90 s:1.35 idle <, ZOE -700 -30 idle plain +arm +fast >, GREEN 760 10 idle plain +arm <
+% sunset on
+! statue on
+@ 60 -430 .68
+> ZOE hold ribbon
+> ZOE run 620 1500
+* zip 1
+. .5
+% legbow on 160 .675
+* ribbonwhip 1
+. .4
+> ZOE run -300 1400
+* zip 1
+. .8
+* boing .6
+@ 160 -260 1.1
+. 1
+@ 60 -430 .68
+: GREEN brace
+% legvines on 160 9999 .675
+* vines 1
+. .6
+: GREEN pull
+. .5
+: PIXT +sat +print
+* logbreak 1
+* thumpglass 1.2
+! shake .7 14
+. 1
+@ 1s 230 -620 1.5
+* lowhum .7
+. 1.5
+= square | eve | rise 1 | NAOMI -560 20 point plain +arm >, MATEO -380 20 idle plain +arm +embers >, ZOE -700 40 idle plain +arm >, MALIK -840 20 idle plain +arm >, ELI -960 50 idle plain +arm >, GREEN 0 60 idle plain +arm +bow >, PIXT 620 90 s:1.35 idle < +sat +print
+% sunset on
+! statue on
+% legbow on 620 .675
+@ NAOMI
+NAOMI point !: There! Everybody!
+@ -380 -360 .8
+> MATEO hold staff
+: MATEO lift
+* riseall .8
+. 1.6
+@ -190 -340 1.05
+> GREEN walk -90 90
+. 1.6
+@ ZOE
+> ZOE look GREEN
+. 1.4
+@ -100 -420 .58
+> GREEN look PIXT
+: GREEN aim +drawn
+* bowdraw .9
+. 1
+: MATEO reach
+FIVE !: Five shadows, one light!
+~ off
+: GREEN -drawn
+: MATEO point
+% twolight 2.6 -300 -330 620 -430 -60 -300
+* beam 1
+* thwip 1
+* explode .8 +.3
+! shake 1.6 14
+. 1.5
+! white .5
+. .5
+~ wonder .8
+= square | eve | wonder .8 | 
+% sunset on
+! statue on
+! crowdfree 1
+% stardie2 3.5 300 -400
+% camstand on 300 20 .36
+@ 2.4s 200 -360 .95
+* warmchime .9
+* cometquiet .7
+. 2.8
+~ off
+@ 300 -300 1.7
+. .8
+* photo .8
+. 1.6
+# ================================================================ SCENE 6: THE PHOTOGRAPH
+~ lonely .6
+= roof | night | lonely .6 | GREEN 420 40 idle plain +arm +bow >
+% blue on
+! fadein .9
+@ 4s 180 -330 .95
+> GREEN look 900,-400
+* fogwind .4
+. 2.8
+= roof | night | | GREEN 420 40 idle plain +arm +bow >, ZOE -900 40 idle plain +arm >
+% blue on
+> ZOE walk -120 300
+@ 160 -330 .98
+. 2.6
+@ ZOE
+ZOE: Hey. You forgot something.
+> GREEN <
+. .5
+@ 160 -330 1.1
+: ZOE hold
+> ZOE hold picback
+* paper .5
+. 1.5
+@ 1.5s GREEN x2.2
+. 2
+@ #pic back
+ZOE: This is you. It took the helmet off. It's all in here.
+. .2
+@ #pic back bend
+* paper .4 +.4
+. 1.6
+= roof | night | | GREEN 420 40 idle plain +arm +bow <, ZOE -120 40 hold plain +arm >
+% blue on
+> ZOE hold picback
+@ ZOE
+ZOE hold: I made a list, you know. Forty-one names. I've wanted to know who you are so much that I followed a PIGEON.
+. .6
+@ 3s 150 -330 1.2
+. 3
+@ #pic back bend
+* heart .7
+. 2.2
+@ 2s ZOE x2.3
+> ZOE look down
+> ZOE shiver .5
+. 2.6
+~ promise .7
+> ZOE shiver 0
+> ZOE look GREEN
+@ 150 -330 1.2
+> ZOE walk 130 110
+. 2.3
+: ZOE reach
+. .8
+ZOE reach: I didn't look.
+. .3
+@ GREEN x2.2
+. 1.8
+@ ZOE
+ZOE reach: Somebody took a picture of you, and you didn't want it. That isn't how I want to find out. You tell me when you want to. Or you don't.
+ZOE shrug: I still think you're great.
+. .5
+= roof | night | promise .7 | GREEN 420 40 idle plain +arm <, ZOE 130 40 reach plain +arm >
+% blue on
+> ZOE hold picback
+@ 280 -330 1.4
+. .8
+: GREEN reachl
+. .9
+> ZOE drop
+: ZOE idle
+> GREEN hold picback
+: GREEN hold
+* paper .3
+. 1
+> GREEN look down
+@ 2.5s GREEN x2.2
+. 3.2
+> GREEN drop
+: GREEN chest
+* warmchime .5
+. 2.2
+@ 280 -330 1.4
+: GREEN hold
+> GREEN hold pictrue
+. .7
+: GREEN reachl
+. 1
+: ZOE reach
+. .7
+> GREEN drop
+> ZOE hold pictrue
+: GREEN idle
+: ZOE hold
+> ZOE look down
+. .9
+@ 3s #pic zoe
+* warmchime .5
+. 3.2
+@ 1.5s ZOE x2.3
+. 2
+ZOE -: Huh. She looks nice.
+. .3
+@ GREEN x2.2
+> GREEN look down
+. .35
+> GREEN look ZOE
+. .5
+> GREEN look down
+. .35
+> GREEN look ZOE
+. 1.1
+= roof | night | | GREEN 420 40 idle plain +arm <, ZOE 130 40 hold plain +arm >
+% blue on
+> ZOE hold pictrue
+@ 330 -440 .85
+% leafstep on 620
+* vines .5
+. .6
+> GREEN run 620 420
+. .5
+> GREEN off
+% catleap 1 620 -300 960 -1500 60 GREEN ride
+* whoosh .5
+. 1.2
+> ZOE look 900,-900
+. 1.8
+! fadeout .7
+. .7
+# ================================================================ SCENE 7: NOT PICTURED
+~ slice .7
+= diner | warm | slice .7 | MATEO -400 sit laugh, MALIK 0 sit laugh, NAOMI 205 sit flat, ELI 420 sit happy, LADY 820 60 idle happy <
+! table cups plate
+! booth 1
+! px 700
+! left 1
+! fadein .7
+@ 3s 20 -370 .84
+* diner .5
+. 2.4
+@ #pic table
+* paper .4
+* paper .4 +.2
+* paper .4 +.4
+. 2.6
+@ NAOMI
+NAOMI flat: These are awful.
+@ MALIK
+MALIK laugh: I love them.
+. .5
+= diner | warm | | ZOE 1000 20 idle plain <, MATEO -400 sit happy >, MALIK 0 sit happy >, NAOMI 205 sit happy >, ELI 420 sit happy >
+! table cups plate
+! booth 1
+@ 420 -360 .9
+* doorswing .4
+> ZOE walk 640 150
+. 2.4
+@ ZOE
+: ZOE cheeks wide
+. 1
+@ 100 -360 .95
+: MATEO,MALIK,NAOMI,ELI grin
+. 1
+@ 1.2s ZOE x2.6
+: ZOE idle soft
+~ promise .6
+. 1.5
+= diner | warm | promise .6 | MATEO -400 sit huh, ZOE -200 sit plain, MALIK 0 sit huh, NAOMI 205 sit huh, ELI 420 sit huh
+! table cups plate
+! booth 1
+@ 0 -360 .92
+* cloth .3
+. .8
+> ALL look ZOE
+@ ZOE
+ZOE plain: Can I say something that isn't funny?
+@ -40 -350 1
+> MATEO slide -350 60
+> MALIK slide -50 60
+> NAOMI slide 130 60
+> ELI slide 310 80
+. 1.4
+@ #pic zoe
+. 2
+= diner | warm | | MATEO -350 sit soft, ZOE -200 sit plain, MALIK -50 sit worried, NAOMI 130 sit worried, ELI 310 sit soft
+! table cups plate
+! booth 1
+> ALL look ZOE
+@ ZOE
+ZOE sad: My mom's gone all week. And it's really quiet at my house. I didn't tell you, because I thought you liked the funny one.
+. .6
+@ MATEO
+MATEO soft: We like ZOE.
+. .5
+@ MALIK
+MALIK happy: You're eating at my house tomorrow. And on Thursday. Imani will talk to you until you beg for quiet.
+@ ELI
+ELI soft: I'm free on Tuesdays. I'm good at quiet. But it's different when there are two.
+. .3
+@ 1.5s ZOE x2.7
+: ZOE cry
+* sniff .5
+. .9
+: ZOE cry
+* giggle .4
+. 1.6
+# Rowan
+~ slice .6
+= diner | warm | slice .6 | MATEO -350 sit happy, ZOE -200 sit soft, MALIK -50 sit happy, NAOMI 130 sit happy, ELI 310 sit happy, ROWAN 620 30 hold soft <
+! table cups plate
+! booth 1
+> ROWAN hold traysl
+@ ROWAN
+. 1.6
+@ 160 -350 .95
+> ROWAN walk 480 110
+. 1.5
+= diner | warm | | MATEO -350 sit happy, ZOE -200 sit huh, MALIK -50 sit happy, ROWAN -560 20 idle plain >
+! table cups plate
+! booth 1
+@ -330 -330 1.3
+: ROWAN reach
+. .6
+% slicep on -250 -208
+* plink .3
+. 1.1
+ZOE happy: Oh! Thanks. How did you know?
+@ ROWAN
+: ROWAN shrug
+. .5
+ROWAN soft: You come in when it's loud.
+. .6
+@ -330 -330 1.15
+: ROWAN idle
+> ROWAN walk -1100 150
+> ZOE look -900,-200
+. 2
+@ ZOE
+: ZOE think
+. 1.5
+@ -270 -330 1.5
+: MATEO reach grin
+. .5
+: ZOE shock
+* boing .5
+. .3
+: ZOE upone mad
+. .3
+: ZOE reachl laugh
+* clap .6
+: MATEO ears laugh
+* laughs .5
+. 1.4
+# the camera again
+~ town .6
+= diner | warm | town .6 | BENNY -1100 20 hold happy >, MATEO -350 sit happy <, ZOE -200 sit happy <, MALIK -50 sit happy <, NAOMI 130 sit happy <, ELI 310 sit happy <
+! table cups plate
+! booth 1
+> BENNY hold camarm
+@ -460 -350 .9
+> BENNY walk -660 170
+. 2.6
+@ BENNY
+BENNY laugh !: I don't remember one thing about today! But my face hurts! Isn't that funny?
+= diner | warm | | BENNY -820 20 idle proud >, ROWAN -980 40 idle plain >, MATEO -350 sit happy <, ZOE -200 sit happy <, MALIK -50 sit happy <
+! table cups plate
+! booth 1
+% camstand on -640 60 .32
+@ -620 -340 1
+* clunk .6
+. .6
+BENNY cheer !: Come on, booth four! One for the wall! Rowan, you push the button!
+. .2
+> BENNY walk -1050 200
+> ROWAN walk -770 90
+. 2
+@ ROWAN x2.4
+> ROWAN look -640,-280
+: ROWAN worried
+~ lonely .4
+. 2
+: ROWAN plain
+* breath .4
+. .8
+: ROWAN reach
+. .9
+= diner | warm | promise .7 | MATEO -400 sit happy, ZOE -240 sit happy, MALIK -70 sit happy, NAOMI 110 sit happy, ELI 280 sit happy
+! table cups plate
+! booth 1
+@ MATEO
+MATEO halt: Wait. Leave space.
+@ 2.4s 60 -360 .88
+> MATEO slide -460 60
+> ZOE slide -310 60
+> MALIK slide -150 60
+> NAOMI slide 20 60
+> ELI slide 180 60
+* cloth .4
+. 2.2
+@ 380 -340 1.1
+. 1.4
+BENNY: Who's that for?
+@ MATEO
+MATEO soft: Somebody who isn't here yet.
+. .3
+= diner | warm | promise .7 | ROWAN -770 40 reach plain >
+! table cups plate
+% camstand on -640 60 .32
+@ 2.5s ROWAN x2.6
+> ROWAN look -400,-240
+. 1.2
+: ROWAN soft
+> ROWAN shiver .3
+. 2
+> ROWAN shiver 0
+= diner | warm | | MATEO -460 sit happy, ZOE -310 sit happy, MALIK -150 sit happy, NAOMI 20 sit happy, ELI 180 sit happy
+! table cups plate
+! booth 1
+@ ZOE
+ZOE grin !: And nobody smile unless you mean it!
+@ 0 -360 .95
+> MATEO look ZOE
+> ZOE look MALIK
+> MALIK look NAOMI
+> NAOMI look ELI
+> ELI look MATEO
+. 1.1
+: MATEO,ZOE,MALIK,NAOMI,ELI laugh
+* laughs5 .6
+. 1
+> ALL look cam
+: MATEO,ZOE,MALIK,NAOMI happy
+: ELI soft
+. .8
+~ off
+* photo 1.2
+% whiteout 1
+. 1.2
+# pictured
+~ promise .7
+= diner | dim | promise .7 | ELI 0 20 idle plain
+@ #final
+* diner .1
+. 3
+= diner | dim | | ELI 60 20 idle soft <
+@ ELI x2.4
+> ELI look l
+. 1.3
+> ELI look r
+. .4
+> ELI look l
+. 1
+ELI soft -: Pictured.
+. 1.4
+@ #final in
+. 1.5
+~ green .6
+* warmchime .6
+. 4.2
+! fadeout .8
+. .8
+# ================================================================ THE LAST SHOT
+~ lonely .5
+= zkitch | night | lonely .5 | ZOE -350 -20 write plain <
+! faces 18
+! truck 0
+! ktab 330
+! fadein .8
+> ZOE hold pen1
+% chair1 on 560 20
+@ 2.5s -160 -390 .95
+* pencil .5
+. 2
+@ ZOE
+. .8
+: ZOE hold soft
+. 1.2
+@ #pic zoekit
+* pat .4
+* pencil .6 +.6
+* pencil .6 +1.7
+. 4.4
+= zkitch | night | hope .6 | ZOE -350 -20 hold plain <
+! faces 18
+! truepic 1
+> ZOE hold pen1
+% chair1 on 560 20
+@ 0 -420 .8
+* truck 1
+. .5
+% headlights 2.4
+. 1
+: ZOE > huh
+. .9
+! truck 1
+@ 370 -660 1.5
+* sixth .3
+. 1.6
+@ ZOE
+: ZOE shock idle
+> ZOE drop
+* plink .5
+. 1.1
+@ 100 -400 .8
+% pinkstreak .9 -350 1300
+> ZOE off
+* zip 1
+. .9
+* doorswing .6
+. .3
+* laughs .2
+. 1.4
+! fadeout .7
+. .7
+# the lantern room
+~ old .7
+= lroom | lamp | old .7 | NAOMI 60 150 hold focus, SENSEI 330 150 idle plain <
+! tfront 1
+! table 1
+! fadein .7
+@ 2.6s 160 -380 .95
+> NAOMI hold camarm
+* drips .4
+. 2.2
+@ NAOMI
+NAOMI hold focus: Light brings out what's hidden. So let's see.
+. .2
+~ off
+@ #swords
+* bulbpop 1
+% whiteout .5
+. .3
+~ wonder .8
+* warmchime .8
+* metalgroan .2 +.5
+. 3.8
+@ 1.4s NAOMI x2.5
+: NAOMI awe
+. 1
+NAOMI /whisper awe: Sensei? What are these?
+@ 1.6s SENSEI x2.5
+: SENSEI sad
+. 1.8
+~ dread .5
+SENSEI sad -: Something I hoped you would never need.
+. 1.3
+! fadeout .7
+. .7
+# the attic
+~ dread .7
+= attic | night | dread .7 | BENNY -330 20 idle asleep +pj +noshade >, S_BENNY -180 60 idle plain >
+! sheet 1
+! camprint 0
+% oldcam on 130 30 .42
+! fadein .7
+@ 2.4s -40 -370 .95
+* snore .6
+. 2
+: S_BENNY reach
+> S_BENNY walk -60 90
+* cloth .5
+. 1.6
+@ S_BENNY x2.4
+LORDV -: She gave him the picture. How noble.
+. .3
+@ #negative
+* warmchime .2
+LORDV: But there are always two, little comet. The picture. And the NEGATIVE.
+. 1.2
+= attic | night | dread .7 | BENNY -330 20 idle asleep +pj +noshade >, S_BENNY 60 60 up plain >
+! sheet 1
+% oldcam on -700 30 .42
+@ 3s 200 -480 1
+> S_BENNY look 430,-610
+. 3.4
+* lordscream .12
+. 1
+@ 2s S_BENNY x2.6
+: S_BENNY idle
+> S_BENNY look down
+. 2.4
+LORDV - ~.9: Well. Good evening... dishwasher.
+. .8
+~ off
+= kitchen | warm | off | ROWAN 0 -10 wash soft
+! plant 1
+! suds 1
+! kn 0
+* streamsnd .3
+@ 1.5s 20 -340 1.2
+. 1.6
+@ #wet
+* switchoff .5 +.8
+. 1.8
+= kitchen | warm | | ROWAN 0 -10 idle plain
+! plant 1
+@ 2.6s ROWAN x2.6
+> ROWAN look up
+: ROWAN worried
+* woodlegs .3 +1
+. 2.8
+% dark on .1 1
+* cutblack .6
+. .9
+% card 6 TO_BE_CONTINUED
+* logohit .9
+~ tag 1
+. 6.2

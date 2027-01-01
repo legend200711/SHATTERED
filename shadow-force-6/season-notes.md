@@ -29,3 +29,8 @@ gets their half in episode 24 or 25, and the whole page also tells how to beat h
 Episode 4, "The One Who Stands Alone": the script in `ep04-script.md` is approved, and so are the designs and the finished film (on the air since the evening of December 31, 2026). Also approved with it: the Echo (a monster
 made from an old record player that repeats voices), Rowan's dark house full of plants with a second coat and cup that are never explained, Onyx visiting him,
 his one word in the suit ("No."), and Lord Hollow giving the five scraps voices and planning to make a sixth himself.
+
+Episode 5, "Picture Day": the script in `ep05-script.md` and the designs are approved; the finished film waits for the owner's yes. What later episodes
+must remember: the Picture Taker (a monster made from an old camera); Zoe's mom drives a truck and comes home; the back of the heroes' half page
+shows swords, one of them cut off by the tear; Zoe gave Rowan his photograph back, but Lord Hollow has the negative, so he knows who the green hero is;
+the team still does not. Eli crossed Benny off his list, wrongly.

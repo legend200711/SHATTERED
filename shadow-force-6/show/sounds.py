@@ -405,3 +405,16 @@ def flowers(): return seq(*[(i*.3,bell(k,1.2,.4),.7) for i,k in enumerate(['B5',
 def tickle(): return seq(*[(i*.09,bell(k,.25,.4),.8) for i,k in enumerate(['E6','F6','E6','F6','G6','F6','G6','A6'])],(.1,S['giggle'],.5))
 @D
 def skatestop(): t=T(.8); return band(nz(t),1800,7500)*np.exp(-t/.28)*(.6+.4*np.sin(t*260))*.9
+@D
+def bulbpop(): t=T(.9); return seq((0,click(2600,.06),1.1),(.03,thud(70,.3),1.1),(.03,band(nz(t),700,6500)*np.exp(-t/.13),.8),(.1,sweep(.7,5200,7600)*np.exp(-T(.7)/.3),.05))
+@D
+def camwhirr(): return seq(*[(i*.045,click(1500+250*(i%3),.03),.55) for i in range(16)],(0,wh(.8,500,1100),.35))
+@D
+def woodlegs(): return seq((0,creak(.5,190),.8),(.45,thud(85,.35),1.2),(.5,click(500,.06),.7))
+@D
+def truck():
+    t=T(3.4); e=np.minimum(1,t/1.2)*np.clip((3.4-t)/.7,0,1); y=band(nz(t),45,230)*(.7+.3*np.sign(np.sin(2*np.pi*13*t)))*e*2.2+np.sin(2*np.pi*52*t)*e*.35; return seq((0,y,1),(3.0,band(nz(T(.8)),1500,7000)*np.exp(-T(.8)/.2),.6))
+@D
+def tocktock(): return seq((0,thud(240,.1),1),(0,click(1300,.03),.6),(.24,thud(240,.1),1),(.24,click(1300,.03),.6))
+@D
+def develop(): return seq((0,shimmer(1.6),.6),*[(i*.34,bell(k,.9,.3),.35) for i,k in enumerate(['B5','D6','F#6','A6'])])

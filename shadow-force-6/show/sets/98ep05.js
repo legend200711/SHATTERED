@@ -11,7 +11,7 @@ const bust=(who,p='idle',f='grin',fl={},k=.5,dy=250)=>g=>X.mini(who,0,dy,k,p,f,f
 // ── THE PICTURE TAKER. (x,y) = the floor under it, about 1300 high at s=1
 const glove=(x,y,a,q=1)=>at(x,y,()=>{box(-22,24,44,22,'#fff',6,4,INK);fill('M-28 30C-40 0-34-26-20-34L-26-78C-26-94-6-94-4-78L-2-42L4-88C6-102 26-100 24-84L20-40L34-72C42-84 58-74 52-60L36-14C34 10 30 24 26 32Z','#fffdf6',4,INK);fill('M-28 14C-50 4-62-16-52-26C-42-32-32-20-22-10Z','#fffdf6',4,INK);for(const k of[-8,6])pen(`M${k}-6v24`,'#c8c0d4',3)},q,a);
 const acc=(p,q,n=6,w=34)=>{const a=Math.atan2(q[1]-p[1],q[0]-p[0]),d=Math.hypot(q[0]-p[0],q[1]-p[1]);at(p[0],p[1],()=>{const A=[],B=[];for(let i=0;i<=n;i++){const u=i/n*d;A.push([u,i%2?w:-w]);B.push([u,i%2?-w:w])}for(const[c,k]of[[INK,20],[BR,12]])for(const P of[A,B])pen('M'+P.join('L'),c,k);for(let i=0;i<n;i++)oval((i+.5)/n*d,0,7,7,'#fff0b8',0,3,INK)},1,a)};
-X.pixt=(x,y,s=1,o={})=>at(x,y,()=>{const t=T(),g=K.g,b=sin(t*1.5)*8,lk=o.look||0,big=o.small?0:1;if(!K.tone&&big)glow(0,-800,820,'#5a3ae0',.24);
+X.pixt=(x,y,s=1,o={})=>at(x,y,()=>{if(o.sat)K.g.transform(1,0,0,1-.22*o.sat,0,0);const t=T(),g=K.g,b=sin(t*1.5)*8,lk=o.look||0,big=o.small?0:1;if(!K.tone&&big)glow(0,-800,820,'#5a3ae0',.24);
  const leg=(x0,x1,kx,c,w=58)=>{const P=[[x0,-560],[kx,-300],[x1,0]];for(let i=0;i<2;i++){const[a,z]=[P[i],P[i+1]],W0=w*(i?.78:1),d=Math.atan2(z[1]-a[1],z[0]-a[0]),l=Math.hypot(z[0]-a[0],z[1]-a[1]);at(a[0],a[1],()=>{box(-10,-W0/2,l+20,W0,c,10,5,INK);box(0,-W0/2+8,l,9,lit(c,.28),4);box(0,W0*.14,l,W0*.3,drk(c,.28),4);for(const q of[.18,.82])box(l*q-9,-W0/2-5,18,W0+10,BR,4,4,INK)},1,d)}oval(P[1][0],P[1][1],w*.62,w*.62,BR,0,5,INK);oval(P[1][0],P[1][1],w*.24,w*.24,BR2,0,3,INK);fill(`M${x1-20}-44H${x1+20}L${x1+34} 4Q${x1} 16 ${x1-34} 4Z`,BR,5,INK);pen(`M${x1-16}-30L${x1-24}-2`,'#fff0b8',5)};
  leg(0,10,20,drk(WD,.35),50);
  // the cloth, behind: a cape
@@ -44,12 +44,12 @@ X.pixt=(x,y,s=1,o={})=>at(x,y,()=>{const t=T(),g=K.g,b=sin(t*1.5)*8,lk=o.look||0
  // the cloth over the top of its head
  const hd=`M-236-1120C-240-1230-130-1262 0-1262C130-1262 240-1230 236-1120L206-1144C190-1190 110-1206 0-1206C-110-1206-190-1190-206-1144Z`;fill(hd,'#1e182c',6,INK);pen('M-190-1190C-120-1236 120-1236 190-1190','#3c325a',9);
  g.restore()},s);
-reg.PUP.PIXT={s:1,h:640,z:.5,draw(g,o,e){const r=(k,d)=>X.ramp1(o,k,d),f=o.fl('flash')?max(0,1-X.since(o,'flash')*1.6):0;X.pixt(o.x,o.y-(o.up||0),.5,{look:(o.turn||0)||((o.dir0||1)>0?.4:-.4),talk:o.e.talk>.1,flash:f,print:r('print',.4),iris:f?1:.3,lean:(o.dir0||1)*.12*r('bowd',.6)})}};
+reg.PUP.PIXT={s:1,h:640,z:.5,draw(g,o,e){const r=(k,d)=>X.ramp1(o,k,d),f=o.fl('flash')?max(0,1-X.since(o,'flash')*1.6):0;X.pixt(o.x,o.y-(o.up||0),.5*o.s,{sat:r("sat",.5),look:(o.turn||0)||((o.dir0||1)>0?.4:-.4),talk:o.e.talk>.1,flash:f,print:r('print',.4),iris:f?1:.3,lean:(o.dir0||1)*.12*r('bowd',.6)})}};
 // by day: a nice old thing on three legs.  % camday on x y [s]
 X.camday=(x,y,s,o={})=>X.pixt(x,y,s,{small:1,arms:0,pics:0,ext:.2,...o});
 FX.camday={mid(g,e){X.camday(+e.a[0],+e.a[1],+(e.a[2]||.3),{print:e.a[3]==='print'?1:0})},z:0};
 // ── the smile that doesn't move: on everybody gray with +smile
-FX.smiles={front(g,e){for(const o of Object.values(e.St)){if(!o.vis||!o.fl('gray')||!L[o.who])continue;const[hx,hy]=Q.headAt(o),s=o.s*2.38;X.bigsmile(hx+(o.turn||0)*9*s,hy+21*s,s)}}};
+FX.smiles={front(g,e){for(const o of Object.values(e.St)){if(!o.vis||o.fl("arm")||!o.fl("gray")||!L[o.who])continue;const[hx,hy]=Q.headAt(o),s=o.s*2.38;X.bigsmile(hx+(o.turn||0)*9*s,hy+21*s,s)}}};
 X.bigsmile=(x,y,s)=>at(x,y,()=>{const P='M-25-8Q0 5 25-8C24 12 12 20 0 20C-12 20-24 12-25-8Z';fill(P,'#f6f8ff',2.6,'#141828');clip(P,()=>{for(const q of[-15,-7.5,0,7.5,15])pen(`M${q}-10V22`,'#8a94b0',1.4);pen('M-26 6Q0 13 26 6','#8a94b0',1.4)});for(const q of[-1,1])pen(`M${q*25}-14q${q*6} 6 ${q*2} 12`,'#2a3048',2.4)},s);
 // ── THE GYM on picture day
 const G=(t,k,r,s)=>({tint:t,key:k,rim:r,shade:s});
