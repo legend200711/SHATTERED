@@ -554,7 +554,7 @@ ELI soft - /whisper: It happens.
 : MALIK reach worried
 . 1
 # the wizard on the bench
-= square | night | | SENSEI 480 62 sit flat, ONYX 496 -44 +onbed <, LADY 760 30 idle happy < +cwitch, MAN2 300 30 thumb laugh > +cpirate
+= square | night | | SENSEI 480 62 sit flat, ONYX 520 -30 s:.55 +onbed <, LADY 760 30 idle happy < +cwitch, MAN2 300 30 thumb laugh > +cpirate
 @ 540 -290 1.3
 . .8
 * giggle .3
@@ -573,7 +573,7 @@ MATEO happy hips: You know what? This is the best night of my life.
 ZOE scared stop !: Don't say that! You NEVER say that! That's how it starts!
 . .3
 # Ms. Pryce
-= square | night | town .35 | SENSEI 480 62 sit plain, ONYX 496 -44 +onbed <, PRYCE 1000 30 idle plain +ccleo <
+= square | night | town .35 | SENSEI 480 62 sit plain, ONYX 520 -30 s:.55 +onbed <, PRYCE 1000 30 idle plain +ccleo <
 @ 590 -300 1.2
 > PRYCE walk 690 160
 . 2
@@ -850,7 +850,7 @@ NAOMI shock point !: It's copying people! The gray ones are real. Don't touch th
 ZOE huh think: Copy... cats.
 . .3
 ZOE grin finger !: Copycats!
-= square | night | comic .5 | SENSEI 480 62 sit flat, ONYX 496 -44 +onbed +asleep <
+= square | night | comic .5 | SENSEI 480 62 sit flat, ONYX 520 -30 s:.55 +onbed +asleep <
 @ ONYX
 . .5
 : ONYX -asleep +flat
@@ -912,7 +912,7 @@ MALIK huh: Is that somebody's elbow?
 ELI flat: That's my face.
 @ NAOMI
 NAOMI worried !: Sensei! There's something in the tent. It makes ninjas out of people!
-= square | night | | SENSEI 480 62 sit flat, ONYX 496 -44 +onbed +flat <, ZPIR 800 -30 sneak plain <, ZBEAR 1000 20 sneak plain <
+= square | night | | SENSEI 480 62 sit flat, ONYX 520 -30 s:.55 +onbed +flat <, ZPIR 800 -30 sneak plain <, ZBEAR 1000 20 sneak plain <
 @ 585 -300 1.1
 > ZPIR sneak -300 260
 > ZBEAR sneak -300 260
@@ -1582,7 +1582,6 @@ ELI: It knows everything he knows.
 # tied
 ~ dread .8
 = square | night | dread .8 | MATEO -66 tied plain +arm, ZOE -150 -20 tied plain +arm, NAOMI 66 tied plain +arm, ELI 150 -20 tied plain +arm, ZPIR -520 sneak plain >, ZKING -680 30 brace plain >, ZWIT 540 sneak plain <, ZBEAR 700 30 brace plain <, ZMAIL -860 50 brace plain >, ZPIR2 880 50 brace plain <, ZWIT2 -400 90 hips plain >, ZKING2 420 90 hips plain <, MASKM 1090 40 idle <
-% deco on square
 @ 0 -380 .66
 % tape 2.4
 * tapezip 1
@@ -1858,7 +1857,7 @@ MATEO: Thank you. Stand with us!
 * vines .5
 > GREEN off
 % catleap 1 600 0 620 -600 0 GREEN ride
-@ .9s 560 -560 .8
+@ .9s 560 -660 .75
 . 1
 % catleap .7 620 -600 1100 -640 160 GREEN fist
 * whoosh .8
@@ -1962,7 +1961,10 @@ MALIK - /cold: ...Warm.
 : DMALIK smash
 * whoosh .8
 . .12
-: MALIK lift
+> DMALIK drop
+: DMALIK hold
+% heldhammer on
+: MALIK upone
 * clang 1.2
 ! shake .5 16
 ~ off
@@ -1974,7 +1976,9 @@ MALIK - /cold: ...Prom... ise.
 . .6
 ~ rise .9
 @ 440 -360 1
-: DMALIK pull
+: DMALIK hold
+% heldhammer off
+% heldhammer on pull
 * rip .8
 . .6
 * rip .9
@@ -1982,6 +1986,7 @@ MALIK - /cold: ...Prom... ise.
 * metalgroan .4
 . 1.7
 > DMALIK off
+% heldhammer off
 % rags 2 340 -360 malik 1.5
 * unsew .5
 * ragburst 1.4
@@ -2015,11 +2020,11 @@ MALIK point: And that is MINE.
 * bellbong 1.6
 % ringwave 2.4 560 60
 ! shake .8 12
-. 1.5
+. 2.1
 = square | night | | ZOE 0 cheer plain +arm
 @ ZOE
 > ZOE jump 110 .6
-ZOE cheer !: HE'S BACK!
+ZOE cheer ! !: HE'S BACK!
 . .2
 ~ promise .6
 = square | night | promise .6 | MALIK 540 kneel plain +arm +tcape >, IMANI 690 idle soft +kh +nocape <
@@ -2133,7 +2138,6 @@ MASKM !: Stop that! That's VINTAGE!
 . .9
 = square | night | | MALIK 250 swing plain +arm >, MASKM 560 10 idle <, NAOMI -120 20 brace plain +arm >
 % legstie on
-% deco on square
 > MALIK hold hammer
 > NAOMI hold shield
 @ 300 -430 .76
@@ -2200,7 +2204,7 @@ FIVE !: FIVE SHADOWS, ONE LIGHT!
 * rattle .7
 * woodfall .5 +.6
 . 2.2
-= square | night | home .7 | PIR -640 30 idle huh +cpirate, BEA -470 50 idle huh +cbear, KIN -290 20 idle huh +cking, WIT -120 50 idle huh +cwitch, MAIL 60 20 idle huh +chawaii, SKE 240 50 idle huh +cskel, VAM 420 20 idle huh +cvamp, AST 600 50 idle huh +castro, LADY3 770 20 idle huh +cwitch
+= square | night | hope .7 | PIR -640 30 idle huh +cpirate, BEA -470 50 idle huh +cbear, KIN -290 20 idle huh +cking, WIT -120 50 idle huh +cwitch, MAIL 60 20 idle huh +chawaii, SKE 240 50 idle huh +cskel, VAM 420 20 idle huh +cvamp, AST 600 50 idle huh +castro, LADY3 770 20 idle huh +cwitch
 % home 4
 * birdshome .7
 @ 0 -360 .74
@@ -2431,7 +2435,6 @@ PRYCE scream up !: No. Run!
 . 1
 = square | night | | NAOMI 0 idle plain +arm
 > NAOMI hold shield
-% deco on square
 @ NAOMI
 NAOMI point !: One more! There's one dark window left! It's...
 > NAOMI look 900,-500
@@ -2497,8 +2500,8 @@ LORDV !: NO! No! Who... WHO LIT THAT?
 % home 2.4
 * birdshome .8
 . 2.2
-~ home .8
-= pstreet | night | home .8 | MAN -900 20 idle soft, LADY -700 30 idle soft, PRYCE 420 20 idle soft +ccleo, KID -540 10 idle awe, MAIL 700 30 idle soft +chawaii, BOY 900 20 idle awe, LIBR 1080 30 idle soft
+~ hope .8
+= pstreet | night | hope .8 | MAN -900 20 idle soft, LADY -700 30 idle soft, PRYCE 420 20 idle soft +ccleo, KID -540 10 idle awe, MAIL 700 30 idle soft +chawaii, BOY 900 20 idle awe, LIBR 1080 30 idle soft
 ! out 0
 @ 4s 0 -400 .62
 . 1.8
@@ -2708,8 +2711,8 @@ OLIVER stern: You see me now?
 @ ELI
 ELI soft - : Yeah. I see you.
 . .9
-~ home .7
-= diner | warm | home .7 | MATEO -400 sit happy, ZOE -200 sit happy +disco, MALIK 0 sit happy +tcape, NAOMI 205 sit happy +light, ELI 420 sit happy, IMANI -760 20 idle happy +kh >, OLIVER 700 idle proud <, KR1 -880 40 idle happy, KP1 840 30 idle happy
+~ hope .7
+= diner | warm | hope .7 | MATEO -400 sit happy, ZOE -200 sit happy +disco, MALIK 0 sit happy +tcape, NAOMI 205 sit happy +light, ELI 420 sit happy, IMANI -760 20 idle happy +kh >, OLIVER 700 idle proud <, KR1 -880 40 idle happy, KP1 840 30 idle happy
 ! table plate lan
 ! booth 1
 % deco on diner

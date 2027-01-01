@@ -54,7 +54,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - Every episode has the intro and ends at Starlight Slice, the pizza place. The owner takes it one episode at a time; episodes are about 30 minutes. Season 1 ends with episode 26 (the owner's choice).
 - The people must look real, drawn like the characters of Channel 13 (the owner's choice; no flat shapes), but they are this show's own people.
 - When they transform they wear bright full-color hero suits in the style of animated ranger teams (the owner's wish): visor helmet, gloves, boots, belt. The designs are our own, with the eclipse as the team's sign.
-- It airs only on its own channel, 15 (the owner's choice; the test pattern stays on 14), not on KIDS TV. The pilot, "Do Not Open" (27 minutes), and episode 2, "The Night Before Halloween" (25 minutes), are approved and on the air. Episode 3 is a Halloween special (the owner's choice). Make and air each next episode only after the owner's yes.
+- It airs only on its own channel, 15 (the owner's choice; the test pattern stays on 14), not on KIDS TV. The pilot, "Do Not Open" (27 minutes), and episode 2, "The Night Before Halloween" (25 minutes), are approved and on the air. Episode 3, the Halloween special "The Mask Maker" (26 minutes), is built from the approved script and designs and waits for the owner's yes to go on the air. Make and air each next episode only after the owner's yes.
 
 ## The Man in the Woods
 
