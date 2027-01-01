@@ -22,3 +22,14 @@
 ## Seasons (the owner's choice, January 1, 2027)
 
 30 episodes in all, split into three seasons of 10. Season 1 ends with episode 10, the 15-minute finale where the friend is freed and joins the team. He fights with them in Season 2. Season 3 has no story yet.
+
+## Episode 9 (the owner asked to mix their ideas with the suggested one and make it "bad to the bone": tough, dark, epic, still safe for kids)
+
+Plan, waiting for the owner's yes. It is made after episodes 6 to 8, one at a time.
+
+- The five go into the crow leader's hideout, a black tower of feathers, to bring their friend home. Zombies, ninjas and crows guard every floor.
+- Chris shows him the old photo. He almost remembers them.
+- The crow leader pulls out one of its own feathers and makes a second, bigger sword. This is why breaking the sword is not enough: as long as the crow leader is there, it can always make another one.
+- Night Fang is stronger than ever, in new black and silver armor. He calls all five animals at once, joined together, and wears their power himself.
+- The five fight their hardest battle and lose one last time. The tower falls, and he holds the door up so they can get out: he is still in there.
+- End: they know who they really have to beat. "Tomorrow we go for the crow." "Stay legendary."
