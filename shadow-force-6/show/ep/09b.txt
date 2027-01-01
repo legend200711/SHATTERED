@@ -1,0 +1,409 @@
+# ================================================================ SCENE 2: THE OTHER HANDLE
+~ dread .6
+= street | day | dread .6 | PRYCE -560 30 hold stern >
+% fogv9 on
+> PRYCE hold papers9
+! fadein .5
+@ -420 -300 .9
+> PRYCE walk -260 110
+. 2
+* bigboom 1.1
+! shake .5 10
+: PRYCE heavy shock
+* thumpglass .7
+. .9
+@ PRYCE x1.5
+: PRYCE heavy grit +grayup
+* freeze .5
+. 2
+: PRYCE heavy blank +gray -grayup
+. .5
+= street | day | | TUBA -60 20 hold happy >
+% fogv9 on
+> TUBA hold tuba
+@ -20 -280 1.1
+> TUBA walk 80 90
+. .8
+* bigboom 1.1
+! shake .5 10
+* tubanote .7 +.1
+: TUBA heavy sad +grayup
+. 1.9
+= street | day | | BRIDE -60 20 hold happy <
+% fogv9 on
+> BRIDE hold case9
+@ -80 -280 1.1
+> BRIDE walk -160 90
+. .7
+* bigboom 1.1
+! shake .5 10
+: BRIDE heavy sad +grayup
+* clunk .8 +.1
+. 1.9
+= street | day | | PRYCE -560 30 heavy blank +gray >, TUBA -360 20 heavy blank +gray >, BRIDE -130 40 heavy blank +gray <, KIN 90 20 heavy blank +gray <, LADY 310 40 heavy blank +gray >, MAN 520 20 heavy blank +gray <
+% fogv9 on
+> PRYCE hold papers9
+> TUBA hold tuba
+> BRIDE hold case9
+> KIN hold bags9
+> LADY hold bags9
+> MAN hold case9
+% heavy9 on PRYCE TUBA BRIDE KIN LADY MAN
+@ -300 -290 .95
+@ 3s 160 -290 .85
+* moans .5
+. 3.2
+~ mystery .7
+= street | day | | MATEO -250 30 idle shock >, NAOMI -90 20 idle worried >, ZOE -400 30 idle wide >, MALIK -560 20 idle worried >
+% fogv9 on
+@ MATEO NAOMI 200
+MATEO shock !: Hollows! But nobody touched them!
+= street | day | | NAOMI -190 40 idle worried >, PRYCE 60 30 heavy blank +gray <, MALIK -460 30 idle worried >
+% fogv9 on
+> PRYCE hold papers9
+% heavy9 on PRYCE
+@ -60 -280 1.15
+. .3
+NAOMI open worried !: Put it down, Ms. Pryce! Just put it down!
+. .3
+@ PRYCE x1.5
+PRYCE heavy blank ~.82: I can manage.
+. .3
+= street | day | | MALIK -100 30 idle stern >, PRYCE 90 30 heavy blank +gray <, NAOMI -330 20 idle worried >
+% fogv9 on
+> PRYCE hold papers9
+@ -20 -270 1.2
+> MALIK walk -40 90
+. .7
+: MALIK heavy grit
+* metalgroan .6
+. 1.2
+@ #sunk
+* sinkup .7
+* woodlegs .6 +.3
+. 2
+@ MALIK x1.5
+MALIK heavy grit: I've got it. I've... got it...
+. .5
+~ off
+= street | day | | MALIK -40 30 heavy grit >, PRYCE 90 30 heavy blank +gray <, MAIL 620 30 idle happy <
+% fogv9 on
+> PRYCE hold papers9
+@ 230 -280 1
+> MAIL walk 330 170
+. 1.9
+: MAIL huh
+. 1.2
+@ MAIL
+. .9
+~ lonely .5
+= street | day | lonely .5 | PRYCE -110 30 heavy blank +gray >, MAIL 260 30 idle soft <
+% fogv9 on
+> PRYCE hold papers9
+@ 40 -270 1.3
+> MAIL walk 110 110
+. 1.3
+: MAIL reachl soft
+MAIL soft /n: You take the left side. I'll take the right.
+. .2
+> PRYCE drop
+% pile on 0 -62
+: MAIL reachl soft
+: PRYCE reach blank
+* pat .6
+. .4
+* paper .7
+% warm9 1.6 0 -110 #ffe0a0
+: PRYCE reach huh -gray
+* warmchime 1
+. 1.6
+@ PRYCE x1.8
+. .5
+PRYCE flat: I was managing.
+@ MAIL
+MAIL soft /n: I know.
+. .3
+MAIL happy /n: Me too.
+. .5
+~ hope .7
+= street | day | hope .7 | NAOMI -60 30 idle huh >, ZOE -220 20 idle huh >, MATEO 110 20 idle huh <, MALIK 290 30 idle worried <
+% fogv9 on
+@ NAOMI
+. 1
+* ding .7
+NAOMI think wide: It isn't the papers.
+. .2
+NAOMI finger awe !: It's the ALONE.
+@ ZOE
+ZOE cheer grin !: Everybody! Grab the other handle!
+~ party .7
+= street | day | party .7 | BRIDE -90 40 heavy blank +gray >, ZOE 700 30 skate grin +fast <
+% fogv9 on
+> BRIDE hold case9
+@ 20 -280 1.1
+> ZOE slide 90 1000
+* zip .8
+. .6
+: ZOE reachl laugh
+. .3
+: BRIDE hold happy -gray
+% warm9 1.4 0 -120 #ffb0d0
+* warmchime .8
+. 1.2
+= street | day | | TUBA -40 30 heavy blank +gray >, MATEO 500 40 idle grin <, ELI -500 40 idle plain >
+% fogv9 on
+> TUBA hold tuba
+@ 0 -280 1.1
+> MATEO run 110 480
+> ELI run -210 480
+* run .5
+. .8
+: MATEO reachl grin
+: ELI reach soft
+: TUBA hold laugh -gray
+% warm9 1.4 0 -120 #ffd76a
+* warmchime .8
+* tubanote .8 +.4
+. 1.4
+= street | day | | KIN -260 30 heavy blank +gray >, LADY 240 30 heavy blank +gray <, ROWAN -20 40 idle happy +noap +dry, NAOMI 420 30 reachl happy <
+% fogv9 on
+> KIN hold bags9
+> LADY hold bags9
+@ 0 -290 1
+: ROWAN reachl grin
+. .4
+: KIN hold happy -gray
+% warm9 1.4 -230 -120 #8affb0
+* warmchime .8
+. .5
+: ROWAN reach grin
+: LADY hold happy -gray
+% warm9 1.4 230 -120 #a0c8ff
+* warmchime .8
+: KIN hold laugh
+* laughs .6
+. 1.5
+# ---- the wind
+~ off
+= street | day | | MATEO -230 30 idle laugh, ZOE -70 40 idle laugh, MALIK 90 20 idle soft, NAOMI 250 30 idle laugh, ELI 400 20 idle soft, ROWAN 550 30 idle happy +noap +dry
+% fogv9 2
+@ 150 -310 .9
+. .8
+* fogwind 1.3
+: MATEO,ZOE,NAOMI,ELI,ROWAN,MALIK idle huh
+. 1
+> ALL look up
+. .8
+= roofs9 | fog | |
+! nh 3
+! fg 0
+* fogwind 1
+% gi on H x=350 y=330 s=1.05 p=idle
+@ 330 -300 1.1
+@ 3.4s 300 -470 .92
+. 2.9
+* metalgroan .8
+~ giant .8
+. 1.8
+# ================================================================ SCENE 3: THE HALF GIANT
+= roofs9 | day | giant .8 |
+% gi on H x=240 y=260 s=1.3 p=idle
+@ 330 -240 1.6
+. .6
+@ 5s 250 -700 .9
+* lowhum .8
+. 5
+= roofs9 | day | |
+% gi on H x=240 y=560 s=1.5 p=idle
+@ 260 -560 1.5
+. 2.4
+= street | day | | MATEO -230 30 idle shock, ZOE -70 40 idle shock, MALIK 90 20 idle worried, NAOMI 250 30 idle shock, ELI 400 20 idle wide, ROWAN 550 30 idle worried +noap +dry
+> ALL look up
+@ ZOE
+ZOE shock: Is that... them?
+= roofs9 | day | |
+% gi on H x=240 y=260 s=1.3 p=idle p2=wave at=.3 d=.8
+@ 240 -700 .85
+. .9
+! shake 1.4 10
+ESIX /huge ! ~.9: HELLO.
+. .5
+= roofs9 | day | |
+% gi on H x=240 y=900 s=2.4 p=idle
+@ 240 -720 1.2
+. .4
+@ 3s 240 -860 1.3
+LORDV ~.9: Look how well they fit together. They didn't even have to like each other.
+. .3
+~ force 1
+= square | day | force 1 | MATEO 0 50 idle mad +band, ZOE -190 20 idle mad +band, MALIK 190 20 idle mad +band, NAOMI -360 20 idle mad +band, ELI 360 20 idle mad +band, ROWAN 530 30 idle mad +band +noap +dry
+! statue off
+@ 60 -320 .9
+. .4
+@ MATEO
+MATEO fist mad !: Shadows, rise!
+@ 60 -320 .9
+SIXA fistup mad !: RISE!
+* riseall 1
+! white .5
+= trans ALL | c | | MATEO 0 fistup plain +arm, ZOE -190 fistup plain +arm, MALIK 200 fistup plain +arm, NAOMI -390 fistup plain +arm, ELI 390 fistup plain +arm, ROWAN 575 fistup plain +arm
+@ 90 -330 .68
+@ 1.6s 90 -320 .74
+. 1.9
+= square | day | | MATEO 0 50 fist mad +arm, ZOE -190 20 fist mad +arm, MALIK 190 20 fist mad +arm, NAOMI -360 20 fist mad +arm, ELI 360 20 fist mad +arm, ROWAN 530 30 fist mad +arm
+! statue off
+@ 60 -300 .9
+. .6
+> ALL look up
+: MATEO,ZOE,MALIK,NAOMI,ELI,ROWAN idle huh
+. 1
+= roofs9 | day | |
+% gi on H x=240 y=260 s=1.3 p=idle
+@ 240 -240 1.3
+@ 2.4s 240 -830 1.2
+. 2.6
+= square | day | | MATEO 0 50 idle huh +arm, ZOE -190 20 idle huh +arm, MALIK 190 20 idle stern +arm, NAOMI 370 20 idle worried +arm <, ELI -360 20 idle huh +arm, ROWAN 530 30 idle huh +arm <
+! statue off
+@ MALIK
+MALIK point stern !: Get the people to the other side of the river. I'll hold it.
+@ NAOMI
+NAOMI open shock !: Hold WHAT? Malik, that's the SKY!
+@ MALIK
+MALIK stern !: I've got it!
+@ 200 -310 .85
+> MALIK run 1100 520
+* run .8
+: NAOMI reach worried
+. 1.6
+# ---- the field
+~ giant .9
+= field | day | giant .9 |
+% gi on H x=300 y=640 s=1.9 p=idle at=.6 d=3 x2=180 walk=1
+% ground on
+% tiny on MALIK -420 90 .17 idle
+@ 20 -560 .5
+* lowhum 1
+* metalgroan .8 +.8
+. 3
+= field | day | | MALIK -260 60 idle stern +arm >
+% ground on
+% foot9 on 20 -1350 .9 -900 2
+> MALIK hold hammer
+@ -40 -330 .8
+> MALIK walk 0 170
+. 1.5
+* clunk 1.2
+> MALIK drop
+: MALIK holdup grit
+. .7
+= field | day | | MALIK 0 60 holdup grit +arm
+% ground on
+% foot9 on 20 -960 .9 -412 2.2
+@ 0 -330 .85
+* fogwind .8
+. 2.1
+* bigboom 1.3
+! shake .8 14
+: MALIK holdup scream
+. .8
+: MALIK holdup grit
+~ rise .8
+@ 2s 0 -290 1.2
+. 2.4
+@ MALIK x1.5
+> MALIK shiver .8
+. 1.8
+~ lonely .6
+= field | day | lonely .6 |
+% gi on H x=120 y=900 s=2.5 p=idle
+% ground on
+@ 60 -1000 .8
+. .5
+E_MALIK /huge ~.95: I was there when they cut me off. I know what you never say.
+= field | day | | MALIK 0 60 holdup grit +arm
+% ground on
+% foot9 on 20 -412 .9
+> MALIK shiver .7
+@ MALIK
+MALIK holdup mad: Be quiet.
+. .2
+E_MALIK /huge ~.95: You're tired.
+@ 0 -290 1.1
+% foot9 off
+% foot9 on 20 -412 .9 -392 .6
+* metalgroan .8
+: MALIK holdup grit
+. 1.2
+= field | day | |
+% gi on H x=120 y=900 s=2.5 p=idle
+% ground on
+@ 60 -1000 .8
+@ 4s 60 -1050 .95
+E_MALIK /huge ~.95: You've been tired for years. And you think: if I'm not strong, what do they need me for?
+. .2
+~ chase .8
+= field | day | chase .8 | MALIK 0 60 holdup grit +arm, MATEO -900 50 idle worried +arm >, ZOE -760 70 idle worried +arm >, NAOMI 800 60 idle worried +arm <, ELI 920 40 idle worried +arm <, ROWAN 1060 50 idle worried +arm <
+% ground on
+% foot9 on 20 -392 .9
+@ 0 -310 .8
+> MATEO run -330 560
+> ZOE run -200 560
+> NAOMI run 200 560
+> ELI run 330 560
+> ROWAN run 460 560
+* run .8
+. 1.2
+: MATEO reach worried
+: ZOE reach worried
+: NAOMI reachl worried
+@ MALIK
+MALIK holdup scream !: NO! Go away! If it falls, it falls on ME! I've GOT it!
+~ dread .7
+@ 2s 0 -250 1.2
+: MALIK holdup grit +grayup
+* freeze .8
+* lowhum .8
+. 2.3
+: MALIK holdup blank +gray -grayup +nohelm
+. .6
+@ MALIK x1.6
+. 1.8
+@ ELI
+ELI worried: It's getting heavier BECAUSE he's doing it alone.
+. .2
+~ giant .7
+= field | day | giant .7 | MALIK 0 60 holdup blank +gray +arm +nohelm
+% ground on
+% foot9 on 20 -392 .9 -1400 3.4
+@ 0 -310 .8
+* metalgroan .8
+* fogwind .9 +.6
+. 3.2
+= field | day | |
+% gi on H x=160 y=640 s=1.9 p=idle
+% ground on
+@ 120 -620 .6
+. .4
+E_MATEO /huge: We'll come back at sunset. Then we'll take one step into the town.
+. .6
+@ 120 -860 .9
+E_MATEO /huge: You don't have to do anything. Everybody in there is carrying something.
+= field | day | |
+% gi on H x=200 y=640 x2=420 y2=1750 s=1.9 s2=1.7 p=idle at=.3 d=3
+% hill9 on 420
+% ground on
+@ 200 -520 .52
+* metalgroan .8
+* lowhum 1
+. 3.6
+~ off
+= field | day | | MALIK 0 60 holdup blank +gray +arm +nohelm
+% hill9 on 420 still
+% ground on
+@ 0 -290 1.1
+. .8
+@ 3.4s 0 -360 .7
+* crickets .3
+. 3.4
+! fadeout .7
+. .7

@@ -36,6 +36,7 @@ def fx(a,k):
     if k=='tinyv': return level(a,.05)
     if k=='icy': b=world(a,lambda f,s,p:(f*.93,s,np.clip(p*1.3+.12,0,1))); return level(echo(bnd(b,200,7000),[(.05,.3),(.13,.22),(.3,.14)]),.085)
     if k=='glass': b=world(a,lambda f,s,p:(f*.95,s,np.clip(p*1.1+.04,0,1))); return level(echo(b+.3*bnd(b,1800,5200),[(.045,.16),(.11,.1)]),.1)   # cold and smooth, and still easy to understand
+    if k=='huge': b=world(a,lambda f,s,p:(f*.9,s,p)); return level(echo(b+.25*bnd(b,90,240)+.25*bnd(b,1600,4600),[(.07,.1),(.21,.08),(.42,.05)]),.13)   # as big as a mountain, and still easy to understand
     if k=='far': return level(echo(bnd(a,200,3600),[(.16,.35),(.33,.2)]),.08)
     return a
 class Voices:
@@ -53,10 +54,10 @@ def speak(V,l):
     who=l['who']; who=who+'_N' if 'n' in l['fx'].split('+') else who; who=next((q[3:] for q in l['fx'].split('+') if q.startswith('as_')),who); c=CAST[who]; x=SAY.get(l['x'],l['x']).lstrip('. ')
     if 'all' in c:
         L=[V.say(w,x,l['pace']) for w in c['all']]
-        if who in('FIVE','FOUR','SIXA','TWOZ','ESIX'):                                     # they shout together: everybody as long as the middle one
+        if who in('FIVE','FOUR','SIXA','TWOZ','ESIX','FIVEM','EVERY'):                                     # they shout together: everybody as long as the middle one
             m=int(np.median([len(b) for b in L])); L=[stretch(b,m) for b in L]
         n=max(map(len,L))+4000; a=np.zeros(n)
-        for i,b in enumerate(L): j=i*120 if who in('FIVE','FOUR','SIXA','TWOZ','ESIX') else i*5200%9000; b=b[:n-j]; a[j:j+len(b)]+=b*.55
+        for i,b in enumerate(L): j=i*120 if who in('FIVE','FOUR','SIXA','TWOZ','ESIX','FIVEM','EVERY') else i*5200%9000; b=b[:n-j]; a[j:j+len(b)]+=b*.55
         a=level(a,.13)
     else: a=V.say(who,x,l['pace'])
     for k in l['fx'].split('+'):

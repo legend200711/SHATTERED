@@ -438,5 +438,56 @@
   },
   "pitch": 1.1,
   "pace": 0.9
+ },
+ "ASHER": {
+  "mix": {
+   "bm_daniel": 0.55,
+   "am_onyx": 0.45
+  },
+  "pitch": 0.98,
+  "pace": 0.84
+ },
+ "KNOX": {
+  "mix": {
+   "am_onyx": 0.5,
+   "am_fenrir": 0.5
+  },
+  "pitch": 0.88,
+  "pace": 0.84,
+  "warm": 1
+ },
+ "VERA": {
+  "mix": {
+   "bf_emma": 0.8,
+   "af_kore": 0.2
+  },
+  "pitch": 1.04,
+  "pace": 0.86
+ },
+ "SILAS": {
+  "mix": {
+   "am_echo": 0.5,
+   "bm_fable": 0.5
+  },
+  "pitch": 1.12,
+  "pace": 0.82
+ },
+ "FIVEM": {
+  "all": [
+   "MATEO",
+   "ZOE",
+   "NAOMI",
+   "ELI",
+   "ROWAN"
+  ]
+ },
+ "EVERY": {
+  "all": [
+   "BAKER",
+   "TUBA",
+   "KID",
+   "BRIDE",
+   "ZOE"
+  ]
  }
 }

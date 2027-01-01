@@ -1,0 +1,310 @@
+title Too Heavy
+gap .42
+slow 1
+# ================================================================ COLD OPEN: FOUR HILLS
+~ mystery .5
+= roofs9 | fog | mystery .5 |
+! plant 0
+! nopot 1
+! lordsky 0
+! hum 0
+! kn 0
+! suds 0
+! nap 0
+! tower 0
+! tfall 0
+! sopen 0
+! sprint 0
+! dial 0
+! climb 0
+! gate 0
+! ropen 0
+! rlocks 0
+! lordsh 0
+! fest 0
+! fog 0
+! lights 0
+! tent 0
+! statue off
+! dollup 0
+! peekc 0
+! pf 0
+! gx 0
+! pfc 0
+! bottles 0
+! camprint 0
+! booth 1
+! stars 1
+! lad 0
+! clk 9
+! wr 0
+! wl 0
+! w8 0
+! pfl 0
+! tlit 1
+! tleft 1
+! nh 4
+! hb 0
+! fg 1
+! fadein 1.4
+@ -300 -330 .95
+* birds .4 +.8
+@ 4s 60 -360 .84
+. 3.6
+= street | fog | | BAKER -60 30 hold happy <, MAIL -760 20 idle happy >
+% signs9 on -140 -60
+@ -260 -310 .95
+> MAIL walk -330 150
+. 1.7
+: BAKER idle
+> BAKER look cam
+: BAKER huh
+. .5
+> MAIL look cam
+: MAIL huh
+. 1
+@ BAKER
+> BAKER look cam
+BAKER huh: How many hills have we got?
+@ MAIL
+MAIL plain /n: Three.
+. .2
+> MAIL look cam
+MAIL finger focus /n: One. Two. Three.
+@ -200 -320 1.1
+. 1.5
+@ MAIL x1.9
+MAIL fingerl huh /n: Four.
+= roofs9 | fog | |
+@ 200 -380 1
+@ 3.5s 330 -430 1.25
+* lowhum .5
+. 3.4
+= street | fog | | BAKER -60 30 idle huh <, MAIL -330 20 idle huh >
+% signs9 on -140 -60
+@ -200 -320 1.1
+. .6
+BAKER shrug soft: Maybe it's new.
+. .4
+: MAIL happy
+: BAKER happy
+. .9
+> MAIL walk 700 150
+: BAKER hold soft
+. 1.5
+~ off
+= roofs9 | fog | |
+@ 330 -420 1.2
+. .5
+! hb 1
+* breath 1.2
+* fogwind .6 +.4
+. 3.4
+~ dread .6
+= street | fog | | BAKER -60 30 hold happy <
+% signs9 1.1 -140 -60 
+@ -100 -280 1.2
+. 1
+* bigboom 1.3
+! shake .6 12
+% signs9 on -140 -60 down
+. .15
+: BAKER reach shock
+* thumpglass .8 +.5
+. 1.3
+: BAKER heavy grit
+* metalgroan .4
+. .9
+: BAKER heavy huh
+. .7
+@ BAKER
+BAKER idle huh: ...Huh.
+. .7
+< intro09
+# ================================================================ SCENE 1: I'VE GOT IT
+~ town .7
+= street | day | town .7 | MALIK -700 30 holdup happy >, IMANI -2000 0 bike laugh off
+! nh 3
+! fadein .6
+% loads on
+% bikeup on
+@ -520 -400 .85
+* bikering .8 +.6
+> MALIK walk -250 130
+. 2.6
+@ -250 -450 1.05
+IMANI ~1.02: Today I'm doing TWENTY! Mateo's coming! He wrote it DOWN!
+@ MALIK
+MALIK happy: Then you need breakfast.
+. .2
+= street | day | | MALIK -60 30 idle soft >, IMANI 130 60 idle happy <
+@ 30 -270 1.25
+. .5
+: MALIK hold soft
+> MALIK hold sandw
+* paper .5
+. .8
+> MALIK look down
+@ MALIK x1.8
+. 1.5
+@ 30 -270 1.25
+> MALIK look IMANI
+: MALIK givel soft
+. .7
+> MALIK drop
+> IMANI hold sandw
+: IMANI hold grin
+. .7
+@ IMANI x1.8
+IMANI hold huh ~1.02: Where's yours?
+@ MALIK
+MALIK behind happy: I already ate.
+. .4
+* lowhum .8
+* frog .9 +.1
+: MALIK behind wide
+. 1
+: MALIK palm shy
+* gulp .7
+. .6
+@ IMANI x1.9
+> IMANI look MALIK
+. 1.3
+# ---- everybody needs him
+~ comic .6
+= street | day | comic .6 | MALIK -40 20 lift grin >, KIN -620 30 idle happy >, LADY 560 30 idle happy <
+% sofa9 on
+@ 0 -310 .85
+> MALIK walk 200 120
+* woodlegs .6 +.6
+. 1.7
+@ KIN
+KIN cheer happy: Malik! Good thing YOU'RE here!
+@ MALIK
+MALIK lift grin !: I've got it!
+= street | day | | MALIK 190 20 holdup grin <, MAN -420 -10 sneak worried >
+% car9 on -60 20
+@ 0 -270 .95
+* metalgroan .5
+> MAN walk -180 90
+. 1
+: MAN reach grin
+* keys .7
+. .6
+: MAN cheer happy
+. .6
+@ MALIK
+MALIK holdup happy: I've got it!
+= woods | day | | MALIK 0 30 idle soft, LADY -300 50 cheer happy >
+> MALIK hold cat9
+: MALIK givel soft
+@ -130 -290 1.15
+* meow .9
+. 1.3
+@ MALIK
+MALIK soft -: I've got it.
+. .9
+@ MALIK x1.9
+. 1
+# ---- the square
+~ hope .6
+= square | day | hope .6 | MATEO -110 50 idle happy, ZOE 70 40 idle happy <, NAOMI 320 20 hold happy <, ELI 460 30 hold plain <, ROWAN 600 20 hold happy +noap +dry <
+! statue off
+> NAOMI hold box9
+> ELI hold box9
+> ROWAN hold box9
+% chairsup on -560 -720 -880
+@ 120 -320 .78
+* crowd .5
+. 1.6
+: MATEO hold happy
+> MATEO hold noteb
+@ MATEO
+MATEO read focus: "Saturday. Ten o'clock. Imani."
+MATEO cheer laugh !: I'm EARLY!
+@ ZOE
+ZOE laugh !: Somebody take a picture!
+= square | day | | NAOMI 20 20 hold happy <, ELI 180 30 hold plain <, ROWAN 340 20 hold happy +noap +dry <, MALIK 900 60 idle happy <
+! statue off
+> NAOMI hold box9
+> ELI hold box9
+> ROWAN hold box9
+@ 260 -310 .95
+> MALIK walk 430 210
+. 1.9
+* swoosh .6
+> ROWAN drop
+> ELI drop
+> NAOMI drop
+> MALIK hold boxes9
+: MALIK hold happy
+: ROWAN hold wide
+. .4
+> MALIK walk 540 120
+@ ROWAN
+ROWAN hold huh: I had that.
+@ MALIK
+MALIK hold happy: I've got it.
+. .2
+= square | day | | ELI 180 30 pocket plain >, ROWAN 340 20 hold huh +noap +dry <
+! statue off
+@ ROWAN x1.8
+> ROWAN look down
+. 1.6
+@ 260 -330 1.3
+> ROWAN look ELI
+ROWAN sad: "I've got plates."
+@ ELI
+ELI soft: I heard it, too.
+> ELI look r
+. .8
+# ---- twenty
+~ rise .7
+= square | day | rise .7 | IMANI -480 60 bike grin >, MATEO -250 10 cheer happy <, ZOE -90 20 cheer laugh <, NAOMI 60 10 cheer happy <, MALIK 420 20 cheer grin <, ELI 560 30 idle happy <, ROWAN 700 20 cheer happy +noap +dry <, MAIL 860 20 cheer happy <
+! statue off
+% bike on
+@ -60 -300 .8
+* applause .6
+. 1
+> IMANI slide 120 130
+* bikering .7
+EVERY !: One! Two! Three! Four!
+~ off
+* bigboom 1.3
+! shake .7 12
+> IMANI slide 190 26
+: IMANI bike shock
+: MATEO,ZOE,NAOMI,ELI,ROWAN,MALIK,MAIL idle wide
+* splash .8 +.1
+. 1.2
+~ dread .5
+= square | day | dread .5 | IMANI 20 60 bike worried >
+! statue off
+% bike on
+@ 20 -210 1.3
+> IMANI slide 60 20
+* woodlegs .7
+. 1.8
+@ IMANI x1.9
+IMANI bike huh ~1.02: It got HEAVY.
+= square | day | | IMANI 60 60 idle worried >, MALIK 300 30 idle happy <
+! statue off
+@ 140 -290 1.15
+> MALIK walk 200 130
+. .9
+: MALIK reachl happy
+. .5
+: MALIK reachl huh
+* metalgroan .5
+. .9
+@ MALIK x1.8
+: MALIK heavy grit
+. 1.3
+@ 140 -290 1.15
+: MALIK lift grin
+. .5
+@ IMANI x1.9
+> IMANI look MALIK
+. 1.9
+! fadeout .5
+. .5

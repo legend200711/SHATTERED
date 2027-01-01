@@ -1,7 +1,7 @@
 # SHADOW FORCE 6
 ## Episode 9: "Too Heavy"
 
-*Script, waiting for the owner's yes. About 22 minutes. Safe for kids: nobody gets hurt, no house gets broken, and the heroes never fight real people.*
+*Script, approved by the owner; the film is built. About 22 minutes. Safe for kids: nobody gets hurt, no house gets broken, and the heroes never fight real people.*
 
 ### New in this episode
 
