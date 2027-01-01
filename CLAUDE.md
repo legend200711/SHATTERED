@@ -5,6 +5,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 ## Release schedule (the owner's choice, December 31, 2026)
 
 - Everything that was out on December 31, 2026 stays on the air, with all its episodes. Don't take any of it back.
+- Late on December 31, 2026 the owner had everything finished released before midnight, "the last time": from then on the 6:00 AM schedule holds.
 - Every new episode from January 1, 2027 on goes on the schedule: after the owner's yes it comes on by itself at 6:00 AM Central (`releaseAt` in `programs.js`), on the next free day, at most two a day.
 - "Lost in San Antonio" stays locked until the owner presses Release. Never release it for them.
 
@@ -29,6 +30,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - Chris has flames and a blue belt, Maria has lightning and a yellow belt, both teleport; mentors Shadow and Salem; minions are zombies and evil ninjas; a new animal boss each episode. The opening plays before every episode, they transform into ninja uniforms every time, and battles end with "Stay legendary!"
 - From episode 2 on they transform by calling their spirit animals (Chris: a wolf, Maria: a black cat) and fight with samurai swords. The swords never hurt anyone: they only break dark magic (minions go "poof").
 - From episode 3 on they are a team of five: Diego (tiger, wind, green belt), Jade (snake, water, purple belt) and Marcus (lion, earth, red belt) teleport too. Jade invented the Legend Links, devices like cell phones; Shadow and Salem need none, they talk through the Links with their minds.
+- Episode 4, "Stronger Together": Lord Scorch (dragon) and King Sting (scorpion) come back with the Crow People (spooky but silly, they love shiny things) and join into Scorpodrake; the five join their spirit animals into the Legend Beast. Approved and on the air since the late evening of December 31, 2026 (see the release schedule).
 - It airs only on its own channel, 8 (the owner's choice), not on KIDS TV. Episodes 1 to 3 are approved: 1 is on the air, and 2 and 3 come on by themselves on December 31, 2026 at 12:30 PM Central, in the same marathon.
 - Season 1: 30 episodes of 10 minutes. The same rules apply: safe for kids, one episode at a time after the owner's yes, and on the air only after they say yes to that finished episode.
 
@@ -61,7 +63,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - Every episode has the intro and ends at Starlight Slice, the pizza place. The owner takes it one episode at a time; episodes are about 30 minutes. Season 1 ends with episode 26 (the owner's choice).
 - The people must look real, drawn like the characters of Channel 13 (the owner's choice; no flat shapes), but they are this show's own people.
 - When they transform they wear bright full-color hero suits in the style of animated ranger teams (the owner's wish): visor helmet, gloves, boots, belt. The designs are our own, with the eclipse as the team's sign.
-- It airs only on its own channel, 15 (the owner's choice; the test pattern stays on 14), not on KIDS TV. The pilot, "Do Not Open" (27 minutes), and episode 2, "The Night Before Halloween" (25 minutes), are approved and on the air. Episode 3, the Halloween special "The Mask Maker" (26 minutes), and episode 4, "The One Who Stands Alone" (24 minutes), are approved and on the air since the evening of December 31, 2026 (the owner wanted everything out before midnight, an exception to the 6:00 AM schedule). Episode 5, "Picture Day" (21 minutes), is approved and comes on by itself on January 1, 2027 at 6:00 AM Central. Make and air each next episode only after the owner's yes.
+- It airs only on its own channel, 15 (the owner's choice; the test pattern stays on 14), not on KIDS TV. The pilot, "Do Not Open" (27 minutes), and episode 2, "The Night Before Halloween" (25 minutes), are approved and on the air. Episode 3, the Halloween special "The Mask Maker" (26 minutes), and episode 4, "The One Who Stands Alone" (24 minutes), are approved and on the air since the evening of December 31, 2026 (the owner wanted everything out before midnight, an exception to the 6:00 AM schedule). Episode 5, "Picture Day" (21 minutes), is approved and on the air since the late evening of December 31, 2026. Make and air each next episode only after the owner's yes.
 
 ## The Man in the Woods
 
