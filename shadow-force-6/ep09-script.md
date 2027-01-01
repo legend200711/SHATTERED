@@ -1,7 +1,7 @@
 # SHADOW FORCE 6
 ## Episode 9: "Too Heavy"
 
-*Script, waiting for the owner's yes. About 20 minutes. Safe for kids: nobody gets hurt, no house gets broken, and the heroes never fight real people.*
+*Script, waiting for the owner's yes. About 22 minutes. Safe for kids: nobody gets hurt, no house gets broken, and the heroes never fight real people.*
 
 ### New in this episode
 
@@ -10,6 +10,16 @@
 - **MALIK'S EPISODE.** He carries everything for everybody. Nobody has ever asked him if it's heavy. He wouldn't tell them, either.
 - **THE HEAVY HOLLOWS.** Real people under the spell, as always. They're gray and bent over, and they can't put down what they're carrying. Only one thing sets them free: somebody has to take the other handle.
 - **THE ECLIPSE GIANT.** When the six swords come together, the six shadows stand up as ONE. It's made of shadow, with light around its edges, like the ring around the sun. It isn't a machine, and it isn't an animal. It's the six of them. It can only stand if they lean on each other.
+- **THE OTHER SIX TAKE OFF THEIR HELMETS.** Under them are six teenagers, with their own faces. They don't want to be copies anymore. They're still made of shadow, they still have no shadow of their own, and they still work for Lord Hollow. But now they have names:
+
+| Name | Color | What they look like | What they can do |
+|---|---|---|---|
+| **ASHER**, the leader, a boy | red | Tall and tidy. Black hair combed straight back with one dark red streak. Long dark coat. Always polite, never warm | **Cold fire**: it gives light, but it takes the warmth out of things |
+| **SLOANE**, a girl | pink | Short white-blond hair, a silver jacket, one pink glove. She watches people more than the others do | **Speed**: she's so fast that the sound comes after her |
+| **KNOX**, a boy | yellow | Very broad, shaved head, a gray hoodie with one yellow stripe. Says about four words a day | **Weight**: what he touches gets heavy |
+| **VERA**, a girl | blue | Long black braid, round dark glasses, a dark blue coat with every button closed. She writes everything down | **Mirrors**: her walls throw back whatever you throw at them |
+| **SILAS**, a boy | silver | Thin and pale, with gray eyes and hair that hangs over one of them. He smiles at the wrong moments | **Forgetting**: you look at him, and a second later you don't remember it |
+| **THORNE**, a boy | green | Red-brown curls, a dark green leather jacket, a dry leaf behind his ear. He's the funny one, and it isn't a nice kind of funny | **Thorns**: everything that grows for him grows sharp, and nothing ever blooms |
 
 ---
 
@@ -419,7 +429,15 @@
 
 *A hand as big as a barn comes down out of the evening sky, slowly and softly. It catches her like a snowflake.*
 
-*Other Zoe is sitting in the open hand. She looks at the giant fingers. She looks up, at the two warm lights. She can't think of anything to say. Nobody taught her that one.*
+*Her helmet has come off. It rolls over the giant palm, and it's gone, like smoke.*
+
+*INSIDE THE GIANT: Zoe is holding her breath. She's sure that she's going to see herself.*
+
+*She doesn't. In the open hand sits a girl we've never seen before. Short white-blond hair. Gray eyes, wide open. Her own face.*
+
+**ZOE**: That's... not me.
+
+*The girl touches her own cheek. She seems just as surprised. She looks up, at the two warm lights. She can't think of anything to say. Nobody taught her that one.*
 
 *The hand puts her down in the grass.*
 
@@ -477,34 +495,80 @@
 
 **ROWAN**: She looked around.
 
-**ZOE**: I know. *(a pause)* Don't tell the others yet.
+**ZOE**: I know. *(a pause)* She has a FACE, Rowan. I thought there was nobody in there.
 
-**ROWAN**: I've got... *(he stops)* Okay. Together.
+*Mateo, Naomi, Malik and Eli have come up behind them. They all heard it.*
+
+**ELI**: Then there are six faces. And we don't know the other five.
 
 ---
 
-## THE LAST SHOT (1:30)
+## SCENE 7: SIX NAMES (2:00)
 
 **INSIDE. THE ATTIC. NIGHT.**
 
-*The Other Six stand in a row. There's a small gap in the row. OTHER ZOE comes up the stairs last, with grass on her boots. Nobody asks her where she was.*
+*The Other Six stand in a row. There's a gap in it. The pink one comes up the stairs last, without a helmet, and with grass on her boots. Everybody looks at her face.*
 
-*She looks at the grass. She doesn't wipe it off. She says nothing about it.*
+*She could hide it. She doesn't.*
 
-**OTHER MATEO**: It fell apart. It had only one side.
+*The red one lifts his hands. Click. He takes off his helmet. Then the next one. And the next. Six teenagers stand in the moonlight, and look at each other for the first time.*
 
-**LORD HOLLOW**: Of course it did. *(he spreads out his half of the page. He runs one finger along the torn edge, slowly)* It was drawn on a whole sheet of paper.
+**LORD HOLLOW**: Put those back on. You're pieces.
+
+**THE RED ONE** *(and now it isn't Mateo's voice anymore. It's his own, calm and deep)*: Pieces fall apart. We saw that today.
+
+**THE BLUE ONE**: We know all that they knew on Halloween. They keep learning new things. We don't.
+
+**THE RED ONE**: So we want to learn, too. And for that we need names.
+
+*They look around the attic. Benny never throws anything away. The big one wipes the dust off an old safe. There's a name on the door.*
+
+**KNOX** *(he reads it)*: Knox. *(he thinks about it)* Good.
+
+*A shoebox with skates in it: SLOANE'S. A seed catalog: THORNE AND SONS. A cracked mirror with a little sign: VERA. The thin one holds up an old bus ticket. We have to look twice before we even see him.*
+
+**SILAS**: Silas. He never got on.
+
+*The red one opens a book. On the first page, somebody wrote a name in ink, a hundred years ago.*
+
+**ASHER**: Asher. *(he shuts the book)* Yes. That's me.
+
+*For one moment they almost look like a bunch of friends. Then Lord Hollow's shadow falls over them.*
+
+**LORD HOLLOW** *(slowly. He's starting to like it)*: Names. Faces. Nobody in this town knows them. *(he spreads out his half of the page. He runs one finger along the torn edge)* Look at this, children.
 
 *We see it now. On the back, all the way across the paper, somebody once drew a GIANT. His half has one arm, and one leg. Then comes the tear.*
 
-**LORD HOLLOW**: They have the other side of you, children. It's lying on a table, in a warm little room, under a cup of tea.
+**LORD HOLLOW**: They have the other side of you. I can't get into that little warm room. But somebody who's been INVITED can.
 
-*He folds up the page, very neatly.*
+**ASHER**: Where do they learn new things?
 
-**LORD HOLLOW**: We've said hello. We've been polite. *(he puts out the candle)* Now we go and visit.
+**LORD HOLLOW** *(you can hear him smile)*: At school.
 
-*In the dark, twelve cold eyes light up. Six pairs.*
+*Sloane looks at the grass on her boots. She doesn't wipe it off. She doesn't say anything about it.*
 
-*One pair looks at the floor.*
+---
+
+## THE LAST SHOT (1:00)
+
+**INSIDE. THE SCHOOL. MONDAY MORNING.**
+
+*Sunshine. Noise. MS. PRYCE knocks on her desk. MATEO, ZOE, MALIK, NAOMI, ELI and ROWAN sit in their places.*
+
+**MS. PRYCE**: Quiet, please. We have new students. *(she puts on her glasses)* Six of them. How nice.
+
+*The door opens. They come in, one after another, in their own clothes. The long dark coat. The silver jacket. The gray hoodie. The closed buttons. The hair over one eye. The leaf behind the ear. The whole class whispers. They look so COOL.*
+
+*Zoe stops breathing. The second one has short white-blond hair.*
+
+*Sloane sees her. For half a second she doesn't know where to look.*
+
+*Eli isn't looking at their faces. He's looking at the floor. The morning sun falls through the windows, and every chair has a shadow, and every desk.*
+
+*The six new ones have none.*
+
+**ASHER** *(he smiles very politely, straight at Mateo)*: Hello.
+
+*He sits down right behind him.*
 
 **TITLE: SHADOW FORCE 6. TO BE CONTINUED.**

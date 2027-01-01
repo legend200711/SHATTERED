@@ -19,7 +19,7 @@ The owner's ideas, in order. Each episode still needs their yes before it is wri
 
 In the approved episode 3 script: the green hero is Rowan, the new dishwasher at Starlight Slice; plants; the Evergreen Bow. One house stays dark at the end, which can be the person he lost. The Mask Maker cut a piece of each of the five shadows: that is where the evil six come from. There are marks on the back of the heroes' half page.
 
-Not decided yet: who the evil six are.
+Who the evil six are is decided with episode 9, see there.
 Also approved with that script: the Mask Maker (a monster sewn from old costumes), a copy of Malik, copies have no shadow, midnight as the
 deadline, the green hero never talks in episode 3.
 Suggested, not approved, below. The giant's name and look must be our own: never "Megazord", "Zord" or "Ranger", and no machine made of animals or vehicles. Suggested, not
@@ -55,4 +55,6 @@ Other Zoe; Lord Hollow's side of the page has six broken black swords, and when 
 
 Episode 9, "Too Heavy": the script in `ep09-script.md` waits for the owner's yes. Suggested in it, not approved yet: it's Malik's episode; the Half Giant (the Other Six
 with their half swords; its steps make everything heavier that somebody carries alone); the Eclipse Giant (the six shadows stand up as one, no machine and no animals); the
-giant's hand catches the Other Zoe when her own side leaves her; the giant is drawn across both halves of the page, so Lord Hollow now wants the heroes' half.
+giant's hand catches the Other Zoe when her own side leaves her; the giant is drawn across both halves of the page, so Lord Hollow now wants the heroes' half. In it the Other Six take off their helmets: **the owner's wish** is that the evil six are six NEW
+teenagers with their own faces and powers, not twins of the heroes. Suggested names and looks, not approved yet: Asher (red, cold fire), Sloane (pink, speed), Knox (yellow, weight), Vera (blue,
+mirrors), Silas (silver, forgetting), Thorne (green, thorns). They're made of shadow, not real children under a spell, and come to the heroes' school as new students to get invited to the Lantern Room.
