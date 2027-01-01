@@ -10,7 +10,14 @@ The owner's ideas, in order. Each episode still needs their yes before it is wri
   over to the dark side, but he never turns. He is never evil, not even for a moment: that is what makes him different from
   other shows' green heroes.
 - **From episode 8** the six face their toughest enemies: an evil Shadow Force 6. They give them trouble until at least episode 25.
+- **Giants.** During the season the six get mega swords that combine into one giant fighter. The monsters and the evil six have half swords
+  that turn into a giant too, so the heroes need theirs to beat them.
+- **Episode 26 is the last of season 1.** They finally fight Lord Hollow himself, beat him and send him back into the box. The power goes in
+  too: all six give up their powers until season 2, if there is one.
 
 Not decided yet: who the green hero is, his weapon and small power, who the evil six are.
 Suggested, not approved: the Mask Maker (a monster sewn from old costumes), a copy of Malik, copies have no shadow, midnight as the
 deadline, the green hero never talks in episode 3.
+The giant's name and look must be our own: never "Megazord", "Zord" or "Ranger", and no machine made of animals or vehicles. Suggested, not
+approved: the six swords join and their six shadows rise together as one giant made of shadow and light, the Eclipse Giant; the two halves
+of the page come together in episode 25; in episode 26 they learn about Benny and set him free.
