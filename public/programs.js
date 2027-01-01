@@ -14,6 +14,8 @@ import { mediaUrl } from "./storage-service.js";
 const episode = name => mediaUrl(`video/programs/${name}.mp4`);
 // Second copy in Supabase, played only when the first one can't be. Leave it out if there is none.
 const backup = name => `https://ttslrlrdsyxfjgqhruue.supabase.co/storage/v1/object/public/programs/${name}.mp4`;
+// Second copy in Cloudinary, since Supabase is full. `fl_original` keeps the video as it is
+const cloudinary = name => `https://res.cloudinary.com/mcecwwuz/video/upload/fl_original/shattered/${name}.mp4`;
 
 export const PROGRAMS = [
   { id: "station-road-to-new-york", series: "Shadow & Chris", season: 1, episode: 1, title: "Road to New York", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 300, createdAt: "2026-12-30T18:00:00Z", downloadURL: episode("road-to-new-york-voices"), backupURL: backup("road-to-new-york-voices") },
@@ -67,10 +69,13 @@ export const PROGRAMS = [
  * The administrator can take one off the air in Station control.
  */
 export const ADS = [
-  { id: "station-ad-road-trip-time", title: "Road Trip Time", downloadURL: episode("ad-road-trip-time"), backupURL: backup("ad-road-trip-time") },
-  { id: "station-ad-are-we-there-yet", title: "Are We There Yet?", downloadURL: episode("ad-are-we-there-yet"), backupURL: backup("ad-are-we-there-yet") },
-  { id: "station-ad-sandwich-pillow", title: "The Sandwich Pillow", downloadURL: episode("ad-sandwich-pillow"), backupURL: backup("ad-sandwich-pillow") },
-].map(a => ({ ...a, artist: "Shadow & Chris commercial", genre: "Commercial", kids: true, ad: true, program: true, durationSec: 30, mediaType: "video", publicationStatus: "published" }));
+  { id: "station-ad-road-trip-time", series: "Shadow & Chris", title: "Road Trip Time", downloadURL: episode("ad-road-trip-time"), backupURL: backup("ad-road-trip-time") },
+  { id: "station-ad-are-we-there-yet", series: "Shadow & Chris", title: "Are We There Yet?", downloadURL: episode("ad-are-we-there-yet"), backupURL: backup("ad-are-we-there-yet") },
+  { id: "station-ad-sandwich-pillow", series: "Shadow & Chris", title: "The Sandwich Pillow", downloadURL: episode("ad-sandwich-pillow"), backupURL: backup("ad-sandwich-pillow") },
+  { id: "station-ad-battling-team-of-five", series: "Battling Through the Odds", title: "Team of Five", downloadURL: episode("ad-battling-team-of-five"), backupURL: cloudinary("ad-battling-team-of-five") },
+  { id: "station-ad-battling-time-to-transform", series: "Battling Through the Odds", title: "Time to Transform", downloadURL: episode("ad-battling-time-to-transform"), backupURL: cloudinary("ad-battling-time-to-transform") },
+  { id: "station-ad-battling-the-big-bosses", series: "Battling Through the Odds", title: "The Big Bosses", downloadURL: episode("ad-battling-the-big-bosses"), backupURL: cloudinary("ad-battling-the-big-bosses") },
+].map(a => ({ ...a, artist: `${a.series} commercial`, genre: "Commercial", kids: true, ad: true, program: true, durationSec: 30, mediaType: "video", publicationStatus: "published" }));
 
 /** Has its release time come, and has the owner released it if it needs that? `released` is the station's list of released ids. */
 export const isReleased = (p, released = []) => (!p.needsApproval || released.includes(p.id)) && (!p.releaseAt || Date.parse(p.releaseAt) <= Date.now());

@@ -124,7 +124,7 @@ Copy a new one with the Cloudinary connector, `upload-asset`: `resource_type` vi
 (`/api/media/video%2Fprograms%2Fthe-name.mp4`), `public_id` `shattered/the-name`, `asset_folder` shattered, `overwrite` false.
 The `etag` in the answer is the file's md5 and must match the finished film.
 
-The TV does not use these copies yet. When Supabase is full, a new episode's `backupURL` can be
+The TV uses these copies only for files that have none in Supabase. Supabase is full (987 MB on December 31, 2026), so a new file's `backupURL` is made with `cloudinary()` in `programs.js`:
 
     https://res.cloudinary.com/mcecwwuz/video/upload/fl_original/shattered/the-name.mp4
 

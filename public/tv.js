@@ -107,6 +107,15 @@ export function scheduleAt(items, seconds, offset = 0, ads = []) {
   return null;
 }
 
+const stationDate = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" });
+/** Today's commercials: one for each show, and another one every day. The day starts at midnight in San Antonio. */
+export function adsToday(ads, now = Date.now()) {
+  const shows = new Map();
+  for (const a of ads) shows.set(a.series, [...(shows.get(a.series) || []), a]);
+  const day = Math.round(Date.parse(stationDate.format(now)) / 86400000);
+  return [...shows.values()].map(list => list[day % list.length]);
+}
+
 /** Read the length of a playable URL in whole seconds; null if unreadable. */
 export function probeDuration(src, video = false, timeout = 12000) {
   return new Promise(resolve => {
@@ -274,9 +283,14 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
       .sort((a, b) => (a.season || 99) - (b.season || 99) || (a.episode || 0) - (b.episode || 0) || (a.id < b.id ? -1 : 1))
       .map(track => ({ track, dur: durOf(track) }));
   }
+  /** Where children watch, only commercials for kids shows run. */
+  const adsFor = c => {
+    const ads = adsToday(getAds());
+    return c.kids || c.series && getTracks().some(t => t.series === c.series && t.kids) ? ads.filter(a => a.kids) : ads;
+  };
   const live = c => c?.kind === "music" || c?.kind === "bars";      // channels that follow the clock
   function onAir(c = channel()) {
-    const air = live(c) ? scheduleAt(lineup(c), dayClock(), c.n * 97, getAds()) : null;
+    const air = live(c) ? scheduleAt(lineup(c), dayClock(), c.n * 97, adsFor(c)) : null;
     // A commercial that won't play here leaves a longer station break, so the shows stay on time
     return air?.ad && bad.has(air.track.id) ? air.next ? { bumper: true, next: air.next } : null : air;
   }

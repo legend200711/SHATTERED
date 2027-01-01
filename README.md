@@ -27,7 +27,7 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 | 14 | Test pattern |
 | 15 | SHADOW FORCE 6 — only that series; it airs on no other channel |
 
-- After every show, on every channel, one 30-second commercial from `ADS` in `programs.js` plays, then an 8-second station break. A channel with nothing to show, and the test pattern, get one every two minutes. The TV guide has a line for the show.
+- After every show, on every channel, one 30-second commercial from `ADS` in `programs.js` plays (each show runs a different one every day, changing at midnight in San Antonio, and the shows take turns: `adsToday` in `tv.js`), then an 8-second station break. A channel with nothing to show, and the test pattern, get one every two minutes. The TV guide has a line for the show.
 - The TV airs only videos; songs air on the four radio stations of the boombox. Both follow the clock (UTC day), so viewers join at about the same point. New uploads store `durationSec`; older tracks are measured in the browser.
 - Videos are `tracks` documents with `mediaType: "video"`. They upload in 10 MB chunks through `/api/video/*` in `worker.js` (max 500 MB), so the Worker must be deployed for video uploads to work.
 - Visitors see the TV, the boombox, the VHS library, the DVD collection and the chat. Members can submit songs and videos, and nothing airs until the administrator approves it (enforced by the list in `admin/station.json` in R2).
