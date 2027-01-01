@@ -3,7 +3,7 @@ const K=require('./fang.js');const{fig,HEAD,L,CIV,limb,shape,clip,ell,line,at,gl
 const base={skin:'#dba27c',skin2:'#b97c58',hair:'#17131a',hair2:'#4a4250',iris:['#2a140c','#7a4526']};
 L.ANT={...base,top:'#33343f',top2:'#1f2029',trim:'#6a6d80',belt:null,plain:1,wrap:'#33343f',wrap2:'#1f2029',legs:['#4a5a82','#344064'],shoe:'#f4f4f4',slim:1.3};
 L.ANTF={...L.FANG,...base,slim:1.3,scarf:null,cape:1,scarf2:'#1b1428'};
-const face=(c,e,t)=>at(0,4,[1.1,1.04],()=>{const H=c.hair;
+const face=(c,e,t)=>at(2,14,[.91,.86],()=>{const H=c.hair;
  // ears, then a wide, round face
  ell(-70,10,13,21,c.skin,.1,3.4);line([[-74,4],[-66,10],[-72,19]],3,c.skin2);
  const F=[[-65,-40],[-60,-92,8,-96],[73,-92,79,-36],[81,-4],[86,30,76,58],[62,102,20,106],[-32,104,-56,62],[-71,28,-65,-40]];shape(F,c.skin,4);
