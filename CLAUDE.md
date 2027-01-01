@@ -45,7 +45,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The owner approves the script first, then the finished episode; only then does it air. 5 to 10 minutes. Starts with a heads-up card, ends with 988. Never show self-harm or how someone died.
 - Leave out losing a friend: no lost friend, voicemail from one, empty seat or grief in any episode (the owner's choice).
 - Keep every episode in the style of the first two, "I'm Okay" and "3 AM", and leave the owner's published songs out (their choice).
-- The owner stopped this show on December 31, 2026 and brought it back the same day: episodes 1 to 4 are approved and on the air, only on its own channel, 12 (11 belongs to The Man in the Woods). Episode 1 airs in its second version, without losing a friend; never air the first one. Episodes 5, "Read, Not Answered", and 6, "Green Heart", are approved and come on by themselves on January 2, 2027 at 6:00 AM Central. They are the last ones (the owner's choice): make no episode after 6, and no movie, without the owner asking.
+- The owner stopped this show on December 31, 2026 and brought it back the same day: episodes 1 to 4 are approved and on the air, only on its own channel, 12 (11 belongs to The Man in the Woods). Episode 1 airs in its second version, without losing a friend; never air the first one. Episodes 5, "Read, Not Answered", and 6, "Green Heart", are approved and on the air since the evening of December 31, 2026 (the owner asked for that night, an exception to the 6:00 AM schedule). They are the last ones (the owner's choice): make no episode after 6, and no movie, without the owner asking.
 
 ## The characters, kept for new shows
 
