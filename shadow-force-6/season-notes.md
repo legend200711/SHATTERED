@@ -30,7 +30,7 @@ Episode 4, "The One Who Stands Alone": the script in `ep04-script.md` is approve
 made from an old record player that repeats voices), Rowan's dark house full of plants with a second coat and cup that are never explained, Onyx visiting him,
 his one word in the suit ("No."), and Lord Hollow giving the five scraps voices and planning to make a sixth himself.
 
-Episode 5, "Picture Day": the script in `ep05-script.md` and the designs are approved; the finished film waits for the owner's yes. What later episodes
+Episode 5, "Picture Day": the script in `ep05-script.md` the designs and the finished film are approved (on the air from January 1, 2027, 6:00 AM Central). What later episodes
 must remember: the Picture Taker (a monster made from an old camera); Zoe's mom drives a truck and comes home; the back of the heroes' half page
 shows swords, one of them cut off by the tear; Zoe gave Rowan his photograph back, but Lord Hollow has the negative, so he knows who the green hero is;
 the team still does not. Eli crossed Benny off his list, wrongly.
