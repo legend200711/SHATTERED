@@ -6,7 +6,7 @@
 ### New in this episode
 
 - **THE EVIL SIX ARE A TEAM.** Until now each of them fought alone, and Sloane wasn't sure where she belongs. Tonight that ends. They learned it by watching the heroes.
-- **THE TORN.** The evil six's own army. Soldiers ripped out of black paper, flat and fast and silent, with torn white edges. There are hundreds. They're NOT people and not under a spell. They're only paper and shadow, so the heroes can fight them with everything they have. When one is beaten, it falls apart into scraps.
+- **THE TORN.** The evil six's own minions. Soldiers ripped out of black paper, flat and fast and silent, with torn white edges. They come in groups of 8 to 10, never more at one time, and they come back all through the episode (the owner's wish): on the bridge, at the train station, on Main Street, in the square, in the field and at the retreat. They're NOT people and not under a spell. They're only paper and shadow, so the heroes can fight them with everything they have. When one is beaten, it falls apart into scraps.
 - **THE MIDNIGHT SWORD.** The six broken swords aren't broken anymore. What was missing, the six fill in for each other. It's black from end to end, with six lines of color that run together.
 - **THE MIDNIGHT GIANT.** The Half Giant, but WHOLE. No torn side. Taller than the Eclipse Giant.
 - **THE HEROES LOSE.** For real. And nobody fixes it at the end.
@@ -19,13 +19,13 @@
 
 *Six heroes in full color run through the rain. Nobody talks. On the bridge in front of them, a scrap of black paper comes down out of the sky. It lands. It unfolds. Once, twice, three times. It stands up. It has arms.*
 
-*Then there are twenty.*
+*Then there are eight.*
 
 **NAOMI**: They're not people. There's nobody in there. It's only paper!
 
 **MATEO**: Then we don't have to be careful.
 
-*THE FIGHT. It's the best we've ever seen them. Mateo's sword draws a line of fire through the rain. Zoe runs along the railing, and five of them fall over before they've turned around. Malik brings his hammer down, and the whole bridge jumps. Eli steps into one shadow and out of another. Naomi's shield pushes, Rowan's arrows fly over it. They don't have to call to each other. They just know.*
+*THE FIGHT. It's the best we've ever seen them. Mateo's sword draws a line of fire through the rain. Zoe runs along the railing, and two of them fall over before they've turned around. Malik brings his hammer down, and the whole bridge jumps. Eli steps into one shadow and out of another. Naomi's shield pushes, Rowan's arrows fly over it. They don't have to call to each other. They just know.*
 
 *The last one bursts into scraps. The rain washes them away.*
 
@@ -99,7 +99,13 @@
 
 *The transformation. Fast. Six colors, six shadows, six suits.*
 
-*THE FIGHT. Six against six, and nobody holds back. Mateo and Asher meet in the middle, warm fire against cold fire, and the puddles freeze and boil at the same time. Knox makes the ground heavy, and Malik walks through it anyway, one step, and another. Naomi's shield and Vera's mirror push against each other until both of them slide backward. Eli and Silas aren't there at all. We only see the scraps of paper flying up where they've just been. Rowan's vines grab Thorne's thorns. Neither of them lets go.*
+*Asher snaps his fingers. Black paper blows over the tracks, and unfolds. TEN TORN. They stand between the two teams.*
+
+*THE FIRST ROUND. The Torn come along the tracks, low and fast. Malik stops an old railroad cart with one hand, and pushes it back, and three of them go flying. Zoe runs up the wall. Eli pulls one down into its own shadow. Rowan's arrow pins one to the station clock. The last one falls apart in front of Asher's boots. He hasn't moved.*
+
+**ASHER**: Good. Now you're warm.
+
+*THE SECOND ROUND. Six against six, and nobody holds back. Mateo and Asher meet in the middle, warm fire against cold fire, and the puddles freeze and boil at the same time. Knox makes the ground heavy, and Malik walks through it anyway, one step, and another. Naomi's shield and Vera's mirror push against each other until both of them slide backward. Eli and Silas aren't there at all. We only see the scraps of paper flying up where they've just been. Rowan's vines grab Thorne's thorns. Neither of them lets go.*
 
 *And two pink lines race around the station, so fast that the lamps come on.*
 
@@ -123,7 +129,13 @@
 
 **OUTSIDE. MAIN STREET. NIGHT.**
 
-*The six walk home. It should feel better.*
+*The six walk home. It should feel better. A scrap of paper blows across the street. Then another one. They don't even get to sit down.*
+
+*NINE TORN drop off the roofs. It's a short fight, and a hard one, in the dark between the lanterns, without suits. Naomi kicks a trash can lid up into her hand, and uses it as a shield. Malik holds two of them by their collars. Mateo and Rowan stand back to back. Scraps come down like snow.*
+
+**MALIK** *(out of breath)*: That's the third time this week.
+
+*Zoe isn't listening.*
 
 **ZOE**: She stopped. You all saw it. We have to talk to her. We could bring her to the Lantern Room.
 
@@ -197,7 +209,7 @@
 
 ---
 
-## SCENE 4: THREE HUNDRED (5:00)
+## SCENE 4: THE SQUARE (5:00)
 
 **OUTSIDE. THE SQUARE. THE NEXT EVENING.**
 
@@ -211,9 +223,9 @@
 
 *Six kids run into the middle of the square. Black paper is snowing from the sky.*
 
-*It lands. It unfolds. Twenty. Fifty. A hundred. They stand on the fountain, on the roofs, on the steps of the town hall. THREE HUNDRED TORN. Nobody moves.*
+*It lands. It unfolds. TEN TORN. They stand on the fountain, on the roofs, on the steps of the town hall. Nobody moves.*
 
-**MALIK**: That's a lot.
+**MALIK**: Those again.
 
 **MATEO**: They're only paper. Together! Shadows, rise!
 
@@ -221,17 +233,21 @@
 
 *The long transformation, with everything. Six colors light up the whole square. For a moment it's as bright as day.*
 
-*And three hundred start to run.*
+*And the ten start to run.*
 
-*THE BATTLE. They stand back to back in the middle, and the black wave breaks over them. Six swords of light. Mateo cuts a road through them. Zoe runs it, there and back, and scraps fly up behind her like snow. Malik picks up the whole bench, with four Torn on it, and turns in a circle. Eli pulls ten of them into the ground. Naomi makes a roof out of her shield, and they rain down on it. Rowan stands on the fountain, and shoots until his hand shakes.*
+*THE BATTLE. These are faster than the ones on the bridge. They've learned. Mateo cuts a road through them. Zoe runs it, there and back, and scraps fly up behind her. Malik picks up the whole bench, with two Torn on it, and turns in a circle. Ten are beaten.*
+
+*The paper snows again. TEN MORE. Eli pulls two of them into the ground. Naomi makes a roof out of her shield, and they bounce off it. Rowan stands on the fountain, and shoots until his hand shakes.*
+
+*And again. EIGHT. The biggest ones yet, folded twice as thick. It takes two heroes for each of them now.*
 
 **IMANI** *(at the window)*: GO! GO! GO!
 
-*A hundred are left. Then fifty. Then ten. Then the last one.*
+*Three are left. Then two. Then the last one.*
 
 *They did it. They stand there, and breathe. All over the square, people are knocking on their windows.*
 
-**NAOMI**: That was three hundred. *(she's getting slow)* They only wanted us to be tired.
+**NAOMI**: The bridge. The station. The street. *(she's getting slow)* They never wanted to beat us. They only wanted us to be tired.
 
 *Clap. Clap. Clap.*
 
@@ -263,7 +279,9 @@
 
 **OUTSIDE. THE FIELD BEHIND THE LAST HOUSES. ALMOST MIDNIGHT.**
 
-*They've pulled the fight away from the houses. Six heroes, out of breath, in the wet grass. Six swords in the middle, tip on tip.*
+*They've pulled the fight away from the houses. EIGHT TORN run through the high grass after them. We only see the grass move. One slash of light, and another one, and another one. Then it's still.*
+
+*Six heroes, out of breath, in the wet grass. Six swords in the middle, tip on tip.*
 
 **MATEO**: They can't lean on each other. They've never done it. We only have to do what we did last time!
 
@@ -360,6 +378,8 @@
 *It's the hardest word he has ever said.*
 
 **MATEO**: Retreat.
+
+*Out of the dark behind the evil six come TEN TORN. The heroes have no suits and no swords of light anymore. ONYX jumps first. Sensei's stick goes left, and right, and left, so fast that nobody sees it, and four of them are scraps. Malik throws one more, from his knees. Mateo holds the door.*
 
 *They go. One after another. Eli pulls Malik. Rowan pulls Naomi. Mateo is the last one. He turns around once more.*
 

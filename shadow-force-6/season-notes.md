@@ -69,5 +69,5 @@ sunset in episode 8. So no helmets come off in episode 9: there they only pick t
   stronger mega sword and a stronger giant, beat the heroes, and Shadow Force 6 has to retreat and doubts itself. The script is `ep10-script.md`, waiting for the owner's yes.
 - **Season 2 is the last one: 20 episodes.** It picks up right where episode 10 ends: can they bounce back as a team? The plans above for the two halves of the page,
   the last fight against Lord Hollow, the box and giving up the powers move to the end of season 2.
-- Suggested in the script, not approved yet: the Torn (an army of black paper, not people and not ninjas), the Midnight Sword and the Midnight Giant, the pink glove,
+- Suggested in the script, not approved yet: the Torn (minions of black paper, not people and not ninjas; **the owner's wish: only 8 to 10 at a time, all through the episode, never an army**), the Midnight Sword and the Midnight Giant, the pink glove,
   it stays midnight in Lantern Falls, and Asher starts to want the town for the six instead of for Lord Hollow.
