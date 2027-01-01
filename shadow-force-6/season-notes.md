@@ -58,3 +58,7 @@ with their half swords; its steps make everything heavier that somebody carries 
 giant's hand catches the Other Zoe when her own side leaves her; the giant is drawn across both halves of the page, so Lord Hollow now wants the heroes' half. In it the Other Six take off their helmets: **the owner's wish** is that the evil six are six NEW
 teenagers with their own faces and powers, not twins of the heroes. Their names and powers, approved with the script (the drawings are not yet): Asher (red, cold fire), Sloane (pink, speed), Knox (yellow, weight), Vera (blue,
 mirrors), Silas (silver, forgetting), Thorne (green, thorns). They're made of shadow, not real children under a spell, and come to the heroes' school as new students to get invited to the Lantern Room. The film is made from `show/ep/09a.txt` to `09d.txt` (`chk9.sh` joins them and checks every word against the script); it is approved and comes on by itself on January 3, 2027 at 6:00 AM Central.
+
+**Second versions of episodes 7, 8 and 9** (January 1, 2027, the owner's wish; see `changes-07-08-09.md`): the evil six are never clones. They have
+their own faces, black suits, voices and powers from the last scene of episode 7 on, and wear the heroes' colors and helmets only as a disguise until
+sunset in episode 8. So no helmets come off in episode 9: there they only pick their names. This replaces what the notes above say about the same helmets.
