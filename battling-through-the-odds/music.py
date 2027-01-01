@@ -210,10 +210,10 @@ for e in st['fx']:
     S[e['n']](max(0,e['t']))
 V=np.load(f'voice{EP:02d}.npz')
 for l in st['lines']:put(vox,V[l['who']+'|'+l['x']],l['t'],1.5 if l['who']=='FIVE' else 1.05)
-sg=np.load('song.npz');lead=np.zeros((2,N),np.float32)
-for who,p in(('CHRIS',-.22),('MARIA',.22)):put(lead,sg[who],0,1.0,p)
+sg={} if EP>40 else np.load('song.npz');lead=np.zeros((2,N),np.float32)    # 41 and up are commercials: nobody sings
+for who,p in(('CHRIS',-.22),('MARIA',.22))if sg else():put(lead,sg[who],0,1.0,p)
 ir=np.exp(-tt(1.3)*4.5)*rng.standard_normal(int(1.3*SR));ir=filt(ir,[300,5000],'band');ir/=np.sqrt((ir**2).sum())
-wet=np.stack([fftconvolve(lead[c][:66*SR],np.roll(ir,c*37))[:66*SR] for c in(0,1)]);lead[:,:66*SR]+=.22*wet
+if sg: wet=np.stack([fftconvolve(lead[c][:66*SR],np.roll(ir,c*37))[:66*SR] for c in(0,1)]);lead[:,:66*SR]+=.22*wet
 e=np.abs(vox[0])+0;k=int(.12*SR);e=fftconvolve(e,np.ones(k)/k,'same');duck=1-.62*np.clip(e/.05,0,1);k=int(.15*SR);duck=fftconvolve(duck,np.ones(k)/k,'same')
 rms=lambda x:np.sqrt((x**2).mean());print('rms mus %.3f fx %.3f vox %.3f lead %.3f'%tuple(map(rms,(mus,fx,vox,lead))))
 out=mus*.36*duck+fx*.5*(1-.45*(1-duck)/.62)+vox*1.15+lead*.95;out[:,64*SR:]*=1

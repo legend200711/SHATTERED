@@ -1,5 +1,5 @@
 // node render.js FROM TO out.mp4    node render.js sheet out.png t1 t2 …    node render.js scene ID out.png
-const{paint,LEN,SCENES}=require('./film.js'),a=process.argv.slice(2);
+const{paint,LEN,SCENES}=process.env.AD?require('./ads.js')(+process.env.AD):require('./film.js'),a=process.argv.slice(2);
 if(a[0]==='sheet'||a[0]==='scene'){const{createCanvas}=require('@napi-rs/canvas');let ts,o=a[1];if(a[0]==='scene'){o=a[2];ts=a[1].split(',').flatMap(id=>{const s=SCENES.find(s=>s.id===id);return s.cues.flatMap((c,i)=>{const e=(s.cues[i+1]||{t:s.b}).t;return e-c.t>2.4&&!c.line?[.15,.5,.85].map(q=>c.t+(e-c.t)*q):[c.t+(e-c.t)*.45]})})}else ts=a.slice(2).map(Number);
  const n=4,w=400,h=300,c=createCanvas(n*w,Math.ceil(ts.length/n)*h),x=c.getContext('2d');ts.forEach((t,i)=>{x.drawImage(paint(t),i%n*w,Math.floor(i/n)*h,w,h);x.fillStyle='#fff';x.fillRect(i%n*w,Math.floor(i/n)*h,48,14);x.fillStyle='#000';x.font='12px BB';x.fillText(t.toFixed(1),i%n*w+3,Math.floor(i/n)*h+11)});require('fs').writeFileSync(o,c.toBuffer('image/png'))}
 else{const N=24,ff=require('child_process').spawn('ffmpeg',['-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s','960x720','-r',N,'-i','-','-an','-c:v','libx264','-preset','medium','-threads','1','-crf','22','-pix_fmt','yuv420p','-g',48,a[2]],{stdio:['pipe','inherit','inherit']});
