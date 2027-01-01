@@ -48,3 +48,7 @@ together like magnets and "want to be something together" (the hint for the late
 with it the evil six grew up: near-black suits with one thin line of color, the same helmets, cold eyes; nobody has seen them yet but the Cuckoo; they sat in booth four and
 will "say hello" in town next; the one in blue straightened the PLAN B paper, which Naomi had left crooked; Benny's wall of broken plates has Rowan's half on it, Rowan has the
 other half; the mail carrier missed his bus and stays with Ms. Pryce.
+
+Episode 8, "Hello": the script in `ep08-script.md` is approved. Also approved with it: the evil six call themselves the Other Six; they have no shadow, and know only what the heroes
+knew on Halloween; frost shuts the Cuckoo's beak when he wants to say where they come from; the Let-Down Hollows are set free when somebody comes back; Zoe feels sorry for the
+Other Zoe; Lord Hollow's side of the page has six broken black swords, and when they join, something as big as a mountain gets up behind the hills (the first step to the giants).
