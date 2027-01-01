@@ -24,6 +24,12 @@ def fx(a,k):
     if k=='cold': b=world(a,lambda f,s,p:(f*(1-.12*np.linspace(0,1,len(f)))*(1+.03*np.sin(np.arange(len(f))*.12)),s,np.clip(p*1.4+.1,0,1))); return level(echo(b,[(.06,.3),(.17,.2)]),.085)
     if k=='lan': return level(echo(np.tanh(bnd(a,420,3400)*4)*.3,[(.012,.3)]),.1)   # out of a Pocket Lantern
     if k=='twin': o=np.zeros(len(a)+int(.2*SR)); o[:len(a)]+=a; o[int(.2*SR):]+=level(np.tanh(bnd(a,420,3400)*4)*.3,.09); return o   # the real one, and the lantern a little late
+    if k=='disc':                                            # out of the big horn: an old record of somebody's voice
+        n=len(a); t=np.arange(n)/SR; w=np.interp(np.clip(t+.004*np.sin(t*7.5),0,t[-1]),t,a); w=np.tanh(bnd(w,230,5600)*3)*.35; r=np.random.default_rng(n); d=np.zeros(n)
+        for i in r.integers(0,n-400,int(n/SR*18)): d[i:i+60]+=r.uniform(-.5,.5)*np.exp(-np.arange(60)/12)
+        return level(echo(w,[(.013,.24),(.17,.1)])+.026*np.pad(d+bnd(r.normal(size=n),1500,6000)*.12,(0,len(echo(w,[(.17,.1)]))-n)),.12)
+    if k=='tinyv': return level(a,.05)
+    if k=='icy': b=world(a,lambda f,s,p:(f*.93,s,np.clip(p*1.3+.12,0,1))); return level(echo(bnd(b,200,7000),[(.05,.3),(.13,.22),(.3,.14)]),.085)
     if k=='far': return level(echo(bnd(a,200,3600),[(.16,.35),(.33,.2)]),.08)
     return a
 class Voices:
@@ -37,7 +43,7 @@ def info(a):
     m=int(np.ceil(len(a)/SR*24)); r=np.array([np.sqrt((a[int(j*SR/24):int((j+1)*SR/24)+1]**2).mean()) for j in range(m)])
     return {'dur':round(len(a)/SR,2),'mouth':[int(v) for v in np.clip(r/.15,0,1)*9]}
 def speak(V,l):
-    who=l['who']; who=who+'_N' if 'n' in l['fx'].split('+') else who; c=CAST[who]; x=SAY.get(l['x'],l['x']).lstrip('. ')
+    who=l['who']; who=who+'_N' if 'n' in l['fx'].split('+') else who; who=next((q[3:] for q in l['fx'].split('+') if q.startswith('as_')),who); c=CAST[who]; x=SAY.get(l['x'],l['x']).lstrip('. ')
     if 'all' in c:
         L=[V.say(w,x,l['pace']) for w in c['all']]
         if who=='FIVE':                                     # they shout together: everybody as long as the middle one
