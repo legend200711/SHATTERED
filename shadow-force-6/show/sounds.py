@@ -317,7 +317,7 @@ def sleephum(): return seq(*[(t*1.1,voicey(.95,[f,f*1.01,f*.99],[(300,1),(650,.2
 def candleout(): return seq((0,band(nz(T(.4)),700,3500)*np.exp(-T(.4)/.09),.6),(.05,sweep(.3,700,260)*np.exp(-T(.3)/.1),.12))
 def room(k,n):                                              # what a place sounds like when nobody talks
     t=np.arange(n)/SR; w=np.random.default_rng(5).normal(size=(n,2)); f=lambda a,b:np.stack([band(w[:,i],a,b) for i in(0,1)],1)
-    if k in('square','street','alley','school','woods','front','stream','town','roof','pstreet','sky','hallroof','over','rstreet','clocktop'): return f(120,700)*.045*(1+.5*np.sin(t*.5))[:,None]
+    if k in('square','hrow','hwin','street','alley','school','woods','front','stream','town','roof','pstreet','sky','hallroof','over','rstreet','clocktop'): return f(120,700)*.045*(1+.5*np.sin(t*.5))[:,None]
     if k=='cabin': return f(60,320)*.03+f(900,5000)*.016*(np.random.default_rng(4).random(n)[:,None]>.9993)*6
     if k in('mill','milltop'): return f(200,3000)*.05+f(60,240)*.05
     if k=='trans': return f(60,200)*.0

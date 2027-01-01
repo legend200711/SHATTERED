@@ -1,0 +1,2 @@
+// what the picture looks like N times in every shot of these scenes: node atl.js out.png from to step
+const S=require('./stage.js'),K=require('./kit.js'),fs=require('fs');S.load();const[n,a,b,st]=process.argv.slice(2);const T=[];for(let t=+a;t<+b;t+=+st)T.push(t);const c=K.createCanvas(8*240,Math.ceil(T.length/8)*180),x=c.getContext('2d');T.forEach((t,i)=>{x.drawImage(S.paint(t),i%8*240,(i/8|0)*180,240,180);x.fillStyle='#fff';x.font='13px RU';x.fillText(t.toFixed(1),i%8*240+4,(i/8|0)*180+12)});fs.writeFileSync(n,c.toBuffer('image/png'));

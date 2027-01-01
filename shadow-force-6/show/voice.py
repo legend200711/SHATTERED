@@ -35,6 +35,8 @@ def fx(a,k):
     if k=='thru': return level(bnd(a,110,2300)+.2*bnd(a,2300,5000),.1)   # through a wooden door
     if k=='tinyv': return level(a,.05)
     if k=='icy': b=world(a,lambda f,s,p:(f*.93,s,np.clip(p*1.3+.12,0,1))); return level(echo(bnd(b,200,7000),[(.05,.3),(.13,.22),(.3,.14)]),.085)
+    if k=='glass': b=world(a,lambda f,s,p:(f*.95,s,np.clip(p*1.1+.04,0,1))); return level(echo(b+.3*bnd(b,1800,5200),[(.045,.16),(.11,.1)]),.1)   # cold and smooth, and still easy to understand
+    if k=='huge': b=world(a,lambda f,s,p:(f*.9,s,p)); return level(echo(b+.25*bnd(b,90,240)+.25*bnd(b,1600,4600),[(.07,.1),(.21,.08),(.42,.05)]),.13)   # as big as a mountain, and still easy to understand
     if k=='far': return level(echo(bnd(a,200,3600),[(.16,.35),(.33,.2)]),.08)
     return a
 class Voices:
@@ -43,6 +45,7 @@ class Voices:
         c=CAST[who]; p=c['pitch']; a,sr=s.tts.create(x,voice=sum(s.z[n]*g for n,g in c['mix'].items()),speed=max(.5,c['pace']*pace/p),lang='en-us'); a=np.asarray(a,float)
         e=np.convolve(np.abs(a),np.ones(480)/480,'same'); i=np.where(e>.03*e.max())[0]; a=a[max(0,i[0]-900):i[-1]+2200]; a=resample_poly(a,SR,int(round(sr*p/10))*10); a=sosfiltfilt(butter(2,70,'high',fs=SR,output='sos'),a)
         if c.get('warm'): a=a+.18*bnd(a,110,260)
+        if c.get('warp'): w=c['warp']; a=world(a,lambda f,s,q:(f,np.stack([np.interp(np.arange(s.shape[1])*w,np.arange(s.shape[1]),r) for r in s]),q))   # the mouth of a bigger person, just as high: easier to understand
         a=level(a); a=fx(a,c.get('fx','')); n=400; a[:n]*=np.linspace(0,1,n); a[-n*4:]*=np.linspace(1,0,n*4); return a
 def info(a):
     m=int(np.ceil(len(a)/SR*24)); r=np.array([np.sqrt((a[int(j*SR/24):int((j+1)*SR/24)+1]**2).mean()) for j in range(m)])
@@ -51,10 +54,10 @@ def speak(V,l):
     who=l['who']; who=who+'_N' if 'n' in l['fx'].split('+') else who; who=next((q[3:] for q in l['fx'].split('+') if q.startswith('as_')),who); c=CAST[who]; x=SAY.get(l['x'],l['x']).lstrip('. ')
     if 'all' in c:
         L=[V.say(w,x,l['pace']) for w in c['all']]
-        if who in('FIVE','FOUR','SIXA','TWOZ'):                                     # they shout together: everybody as long as the middle one
+        if who in('FIVE','FOUR','SIXA','TWOZ','ESIX','TSIX','FIVEM','EVERY'):                                     # they shout together: everybody as long as the middle one
             m=int(np.median([len(b) for b in L])); L=[stretch(b,m) for b in L]
         n=max(map(len,L))+4000; a=np.zeros(n)
-        for i,b in enumerate(L): j=i*120 if who in('FIVE','FOUR','SIXA','TWOZ') else i*5200%9000; b=b[:n-j]; a[j:j+len(b)]+=b*.55
+        for i,b in enumerate(L): j=i*120 if who in('FIVE','FOUR','SIXA','TWOZ','ESIX','TSIX','FIVEM','EVERY') else i*5200%9000; b=b[:n-j]; a[j:j+len(b)]+=b*.55
         a=level(a,.13)
     else: a=V.say(who,x,l['pace'])
     for k in l['fx'].split('+'):

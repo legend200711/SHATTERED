@@ -1,0 +1,404 @@
+# ================================================================ SCENE 2: THE FIRST PLATE
+~ slice .7
+= diner | warm | slice .7 | MATEO -420 sit happy >, ZOE -260 sit grin >, MALIK -95 sit happy >, NAOMI 75 sit focus >, ELI 235 sit plain >, ROWAN 900 20 hold happy +dry <
+! table x
+! booth 1
+! stars 1
+! tower 6
+% glassfl on 330 -182
+> ROWAN hold tray
+! fadein .7
+* diner .8
+* hallcrowd .4
+@ 40 -350 .9
+. 1.2
+> ROWAN walk 620 130
+. 1.9
+@ MATEO
+: MATEO wave grin
+> MATEO look ROWAN
+. .9
+@ ROWAN
+: ROWAN hold soft
+> ROWAN look MATEO
+. 1.3
+~ off
+= diner | warm | off | ROWAN 300 20 hold shock +dry, ELI -250 20 idle wide >
+@ 320 -240 1.2
+% platedrop .5 390 -200 20
+. .45
+% platebr on 400 20
+* crash 1
+* catch .9
+! shake .35 12
+: ROWAN hold shock
+. 2
+= diner | warm | | MATEO -420 sit wide >, ZOE -260 sit shock >, MALIK -95 sit wide >, NAOMI 75 sit shock >, ELI 235 sit worried >, ROWAN 560 20 idle shock +dry
+! table x
+% platebr on 660 30
+@ 90 -350 .88
+. 1.6
+@ 660 -40 1.9
+. 1.2
+@ ROWAN x1.9
+@ 1.6s ROWAN x2.6
+> ROWAN look down
+. 1
+~ lonely .6
+ROWAN worried: I'm sorry. I'll pay for it. I can...
+. .6
+ROWAN sad -: I never broke one.
+. .5
+= diner | warm | | BENNY 1000 40 idle plain <, ROWAN 430 20 idle sad +dry >
+% platebr on 540 30
+@ 620 -320 1.05
+> BENNY walk 690 210
+. 1.6
+@ BENNY
+> BENNY look 540,0
+. 1.1
+: BENNY cheeks shock
+. 1.1
+~ off
+@ ROWAN
+. .6
+@ BENNY
+~ slice .8
+BENNY up laugh !!: FINALLY!
+@ ROWAN
+: ROWAN idle huh
+. 1
+= diner | warm | slice .6 | BENNY 640 40 open happy <, ROWAN 420 20 idle huh +dry >
+@ BENNY
+BENNY open happy: I was worried about you! A month, and not one plate! Who's THAT careful?
+BENNY soft: Somebody who thinks he has to leave if he makes a mess!
+@ 530 -330 1.3
+: BENNY hold soft
+> BENNY hold halfh
+* cloth .4
+. .9
+: BENNY give
+: ROWAN hold awe
+> BENNY drop
+> ROWAN hold halfh
+. .6
+@ BENNY
+BENNY chest happy: In MY place, you aren't family until you break one.
+~ promise .7
+: BENNY point
+. .4
+@ #pwall pan
+. 4.6
+= diner | warm | | ROWAN 420 20 hold awe +dry >, BENNY 640 40 idle soft <
+> ROWAN hold halfh
+@ ROWAN x1.8
+@ 2s ROWAN x2.5
+> ROWAN look down
+. 2
+: ROWAN hold soft
+. 1.1
+@ #pocket7
+* cloth .5 +.5
+. 2.4
+# ---------------------------------------- page forty-two
+~ town .5
+= diner | warm | town .5 | MATEO -420 sit happy >, ZOE -260 sit happy >, MALIK -95 sit happy >, NAOMI 75 sitr focus <, ELI 235 sit plain <
+! table x
+% tpaper on 75 -178
+@ NAOMI x1.8
+> NAOMI look r
+. 1.3
+@ 1.2s NAOMI x2.5
+: NAOMI write huh
+> NAOMI look down
+* pencil .5
+. 1.2
+@ MATEO
+MATEO soft: Naomi. Eat something.
+@ NAOMI
+NAOMI worried: I can't. Somebody bumped his head today. Because of MY plan.
+@ ZOE
+ZOE grin !: It was MY head! I liked it!
+~ lonely .5
+@ NAOMI
+NAOMI worried: And if it's a real one next time?
+> NAOMI look r
+. .8
+NAOMI worried -: He's been here for ONE day. We got it wrong with him for a whole month.
+@ 1.5s NAOMI x3.1
+NAOMI sad -: If I get it wrong one more time, then maybe he'll...
+. 1.4
+@ #plan cross
+* pencil .9 +.5
+. 1.8
+~ mystery .7
+= diner | warm | | MATEO -420 sit huh, ZOE -260 sit huh, MALIK -95 sit huh, NAOMI 75 sit wide, ELI 235 sit huh, ROWAN 560 20 idle huh +dry <
+! table x
+@ 60 -340 .9
+* flick .5
+* flick .5 +.5
+. 1
+> ALL look down
+@ #six7
+* flick .5
+* flick .5 +.45
+* flick .5 +.9
+* flick .5 +1.35
+. 2
+SENSEI /lan: Children. Something odd. The lights aren't going out. They're... blinking.
+SENSEI /lan: On, off. On, off. Always the same.
+@ #six7
+. .5
+! fadeout .4
+. .4
+# ================================================================ SCENE 3: WOULD YOU LIKE TO TRY THAT AGAIN?
+~ town .6
+= street | day | town .6 | BAKER -620 20 cake happy >
+! fadein .5
+> BAKER hold cakeh
+@ -380 -330 .95
+> BAKER walk -330 130
+. 2
+@ BAKER
+. .1
+~ off
+= street | day | off | BAKER -330 20 cake shock >
+> BAKER hold cakeh
+@ -250 -260 1.15
+: BAKER shock
+. .3
+> BAKER drop
+% cakefall on -290 -110 -170 20
+: BAKER reach shock
+* whoosh .6
+. .42
+* splat7 1.2
+. 1.4
+: BAKER knees cry
+. 1.1
+# the shadow
+~ mystery .7
+= street | day | mystery .7 | BAKER -250 20 knees cry <, TIMEK 620 30 idle +print <
+% splat on -90 20
+! bottles 1
+@ -60 -330 .7
+* ticktock .7
+. .7
+> TIMEK walk 160 160
+* ticktock .8
+* ticktock .8 +1
+* ticktock .9 +2
+. 3
+@ TIMEK x2.6
+TIMEK soft: Oh, you poor man. And it was so pretty.
+: TIMEK +bend
+@ 1.2s -40 -350 .95
+* metalgroan .3
+. 1.2
+TIMEK soft: Would you like to try that again?
+@ BAKER
+> BAKER look TIMEK
+BAKER up wide !: YES!
+@ TIMEK x1.6
+* ticktock 1
+. .6
+= street | day | | BAKER -330 20 reach shock >, TIMEK 160 30 idle +print <
+% cakeup on -290 -110 -170 20
+@ -60 -330 .8
+% rewind 1.5
+* rewind7 1
+. .7
+> BAKER hold cakeh
+: BAKER cake happy
+% cakeup off
+. .6
+> BAKER walk -150 130
+. 1.3
+> BAKER drop
+% cakefall on -110 -110 10 30
+: BAKER reach shock
+. .42
+* splat7 1.2
+@ BAKER
+BAKER worried !: Again!
+# again and again
+= street | day | | BAKER -300 20 cake worried >
+> BAKER hold cakeh
+@ -160 -290 1.05
+% rewind .8
+* rewind7 .9
+. .5
+> BAKER walk -200 200
+. .5
+> BAKER drop
+% cakefall on -160 -110 -50 20
+. .4
+* splat7 1.1
+. .3
+= street | day | | BAKER -320 20 cake worried +gray >
+> BAKER hold cakeh
+@ -200 -290 1.1
+% rewind .7
+* rewind7 .9
+. .5
+> BAKER walk -240 200
+. .4
+> BAKER drop
+% cakefall on -200 -110 -100 20
+. .4
+* splat7 1.1
+. .3
+~ dread .6
+= street | day | | BAKER -260 20 cake blank +gray >, TIMEK 220 30 idle +print <
+> BAKER hold cakeh
+@ -40 -330 .78
+% domedown 1.2 BAKER
+* domeset 1
+. 1.1
+: BAKER +dome
+% domes on
+. 1.4
+@ BAKER x1.7
+. 1.7
+= street | day | | BAKER -330 20 cake blank +gray +dome >, TIMEK 130 30 idle +print +bend <
+> BAKER hold cakeh
+% domes on
+% sandrun on -240 -120 70 -110
+@ -60 -230 1.05
+* sandrun .8
+. 1.6
+@ #bottle
+* sandrun .8
+. 2.2
+= street | day | comic .6 | TIMEK 0 30 idle +print +peek +ctalk <
+@ 30 -560 1.6
+* boxopen .8
+CUCKOO !: CUCKOO! That was HIS minute! He needed that!
+@ TIMEK x2.7
+: TIMEK -peek -ctalk +ask
+* click1 .7
+TIMEK soft: He didn't like it, dear.
+. .4
+# ---------------------------------------- the bus stop
+~ town .5
+= street | day | town .5 | MAIL -60 20 idle plain <, PRYCE -330 30 behind plain >
+% coach on 640 1
+% stopsign on 120
+> MAIL hold suitc l
+! bottles 2
+@ -60 -350 .75
+. 2
+@ MAIL
+: MAIL shy
+MAIL_N shy: Well. Goodbye, then.
+@ PRYCE
+PRYCE plain: Goodbye.
+@ -150 -330 1.2
+> MAIL walk 60 90
+. .9
+@ MAIL x2.8
+: MAIL worried
+. .9
+: MAIL palm
+~ mystery .6
+* ticktock .8
+. .9
+= street | day | | MAIL 40 20 idle sad <, PRYCE -330 30 behind plain >, TIMEK 400 50 idle +print +bend <
+% coach on 760 1
+% stopsign on 120
+> MAIL hold suitc l
+@ 120 -350 .85
+* ticktock .8
+. .7
+TIMEK soft: Oh, no. Not like THAT. Would you like to try it again?
+@ MAIL
+> MAIL look TIMEK
+MAIL_N sad: ...Please.
+= street | day | | MAIL -60 20 idle shy <, PRYCE -330 30 behind plain >
+% coach on 640 1
+% stopsign on 120
+> MAIL hold suitc l
+@ -150 -330 1.2
+% rewind 1.3
+* rewind7 1
+. 1.3
+@ MAIL
+MAIL_N shy: Well. It was... The weather's nice.
+: MAIL shut
+. .7
+MAIL_N shut: Again.
+= street | day | | MAIL -60 20 idle shy +gray <, PRYCE -330 30 behind huh >
+% coach on 640 1
+% stopsign on 120
+> MAIL hold suitc l
+@ -150 -330 1.2
+% rewind 1
+* rewind7 1
+. 1
+@ MAIL
+MAIL_N worried: I have a suitcase.
+@ -100 -330 .95
+% domedown 1.2 MAIL
+* domeset 1
+. 1.1
+: MAIL +dome
+% domes on
+: PRYCE cover shock
+. 1.6
+# ---------------------------------------- Malik's street
+~ comic .7
+= street | day | comic .7 | IMANI -560 20 bike grin >
+% bike on
+! bottles 2
+@ -330 -260 .9
+* bikering .7
+> IMANI walk -60 190
+@ 2.2s 0 -250 .9
+. 1.4
+: IMANI bike wide
+. 1.1
+= street | day | | IMANI 180 20 floor shock >, TIMEK -560 50 idle +print >
+% leafheap on 190 20
+% bikedown on 0 30
+@ 140 -230 1.1
+* fallgrass 1.2
+! shake .3 8
+. 1.5
+* ticktock .7
+@ -60 -330 .75
+> TIMEK walk -230 190
+. 1.7
+: TIMEK +bend
+TIMEK soft: Oh, you poor little thing! Would you like to...
+@ IMANI
+IMANI plain ~.95: No, thank you.
+= street | day | | IMANI 150 20 idle happy <, TIMEK -230 50 idle +print +bend >
+% bikedown on 330 30
+% mud on
+@ 0 -330 .88
+* cloth .4
+: IMANI hips
+. .6
+TIMEK soft: But you fell down.
+@ IMANI
+IMANI hips happy ! ~.9: I KNOW. That was number eleven.
+IMANI chest proud: Yesterday I only got to four.
+= street | day | | IMANI 120 20 bike grin >, TIMEK -230 50 idle +print >
+% bike on
+@ -20 -330 .85
+> IMANI walk 760 190
+* bikering .7
+. 1.4
+@ TIMEK x2.3
+. .6
+* ticktock .6
+. 1.2
+* ticktock .4
+. 1.3
+: TIMEK +peek +ctalk
+* boxopen .8
+@ -200 -560 1.6
+CUCKOO !: HA! Cuckoo.
+. .1
+! fadeout .5
+. .5

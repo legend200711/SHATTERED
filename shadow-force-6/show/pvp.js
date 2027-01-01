@@ -1,0 +1,5 @@
+const fs=require('fs');const[,,p,out,a,b,n]=process.argv;process.env.EP='pq'+process.pid;const P='ep/'+process.env.EP+'.txt';fs.writeFileSync(P,(p==='a'?'':'title T\ngap .42\nslow 1\n')+fs.readFileSync('ep/10'+p+'.txt','utf8'));
+const S=require('./stage.js'),K=require('./kit.js');let o;try{o=S.load()}catch(e){console.log(e.message);process.exit(1)}finally{fs.unlinkSync(P)}
+console.log(p,o.len.toFixed(1),'shots',o.scenes.length);if(!out)process.exit();
+let T=[];for(const s of o.scenes){const c=s.cam.filter(c=>c.t<s.t1&&!(c.k==='wide'&&s.cam.some(d=>d!==c&&Math.abs(d.t-c.t)<.3)));c.forEach((q,i)=>{const t0=Math.max(s.t0,q.t),t1=Math.min(s.t1,c[i+1]?.t??s.t1);if(t1-t0<.15)return;T.push(t0+(t1-t0)*.62);if(t1-t0>1.5)T.push(t0+(t1-t0)*.3)})}T.sort((x,y)=>x-y);
+const m=Math.ceil(T.length/+b);T=T.slice(+a*m,(+a+1)*m);const w=320,h=240,N=7,c=K.createCanvas(N*w,Math.ceil(T.length/N)*h),x=c.getContext('2d');T.forEach((t,i)=>{x.drawImage(S.paint(t),i%N*w,(i/N|0)*h,w,h);x.fillStyle='#fff';x.font='15px RU';x.fillText(t.toFixed(1),i%N*w+4,(i/N|0)*h+15)});fs.writeFileSync(out,c.toBuffer('image/png'));

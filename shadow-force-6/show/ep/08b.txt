@@ -1,0 +1,340 @@
+# ================================================================ SCENE 1: YES, YES AND YES
+~ town .7
+= square | day | town .7 | MATEO -900 40 idle happy >, ELI -1020 20 pocket plain >, PRYCE -330 30 behind plain <
+! statue off
+! fadein .6
+% cap8 3 ONE_HOUR_EARLIER
+@ -560 -340 .8
+* birdshome .5
+> MATEO walk -470 190
+> ELI walk -600 190
+. 2.3
+@ -420 -310 1.1
+. .4
+@ PRYCE
+PRYCE plain: Mateo. The chairs for the concert have to be carried. This afternoon, at four?
+@ MATEO
+MATEO thumb grin !: Sure!
+: PRYCE happy
+@ -420 -310 1
+> PRYCE walk -800 190
+. .9
+= square | day | | MATEO -260 40 idle happy >, ELI -390 20 pocket plain >, MAIL 120 40 idle happy <
+! statue off
+@ -80 -310 1
+> MATEO walk -40 150
+> ELI walk -190 150
+. 1.3
+@ MAIL
+MAIL open happy /n: Son, could you help me with my sofa? Four o'clock?
+@ MATEO
+MATEO up happy !: No problem!
+> ELI look MATEO
+@ -80 -310 1.1
+: MAIL thumb
+. .8
+= square | day | | MATEO 330 40 idle happy >, ELI 200 20 pocket plain >, IMANI 980 50 bike grin <
+! statue off
+% bike on
+@ 480 -270 .95
+* bikering .8
+* bikering .7 +.7
+> IMANI slide 560 330
+. 1.4
+@ IMANI x1.9
+IMANI bike grin ~1.02: Will you come and watch me ride? I can do FOURTEEN now! At four!
+@ MATEO
+MATEO laugh !: I wouldn't miss it!
+@ 440 -270 1
+> IMANI slide 1100 420
+* bikering .6
+: MATEO wave happy
+. 1.5
+~ comic .5
+= square | day | comic .5 | MATEO -20 40 idle happy >, ELI -160 30 pocket plain >
+! statue off
+@ -80 -320 1.25
+: ELI fingerl think
+> ELI look down
+. 1.3
+@ ELI
+ELI fingerl plain: That's three times four o'clock.
+@ MATEO
+MATEO shrug grin: I'll run.
+@ ELI
+ELI plain: You could say no.
+~ off
+@ MATEO x1.9
+: MATEO idle huh
+> MATEO look ELI
+. 1.8
+~ lonely .5
+MATEO soft: And then they're sad.
+. .2
+MATEO sad: And it's because of me.
+: MATEO shrug soft
+. .7
+MATEO soft ~.92: I can't do that, Eli. I'd rather run.
+. .3
+@ -80 -320 1
+: MATEO grin
+> MATEO run 700 480
+> ELI run 560 480
+* run .7
+. 1.4
+~ dread .6
+= square | day | dread .6 | MATEO -200 30 idle happy >, ELI -320 20 idle plain >, SILAS -590 90 idle smug +suit
+! statue off
+% fountf on
+@ -330 -320 .8
+> MATEO run 700 480
+> ELI run 580 480
+* run .5
+. 1.3
+@ 2.4s -590 -270 1.5
+* lowhum .7
+. 2.2
+> SILAS look r
+. 1
+! fadeout .5
+. .5
+# ---- Starlight Slice, after school
+! clk 3.5
+~ slice .7
+= diner | room | slice .7 | MATEO -420 sit happy, ZOE -260 sit happy, MALIK -95 sit happy, NAOMI 75 sit focus, ELI 235 sit plain, ROWAN 410 sit huh +noap +dry
+! table x
+! peekc 0
+! fadein .5
+% planwall on 412 -400 .34 str
+% jukeclock on 930 20 .42
+* diner .6
+@ 0 -350 .85
+. 1.6
+> ROWAN look down
+@ ROWAN x1.6
+: ROWAN sit huh
+. 1.3
+@ 300 -380 1.3
+> NAOMI look 412,-400
+: NAOMI sit huh
+. .5
+NAOMI huh: Who did that?
+@ ZOE
+ZOE laugh !: You did! In your sleep!
+@ NAOMI
+NAOMI sad: I was going to keep it CROOKED. I was so proud.
+~ off
+! peekc 1
+* boxopen 1
+@ 930 -440 1.9
+CUCKOO ! ~.8: CUCKOO! SIX!
+@ MALIK
+MALIK huh: It's three thirty.
+~ mystery .7
+@ 930 -440 1.9
+CUCKOO ! ~.95: No! SIX! They sat THERE! And there! And there! They had your HATS on! And they came down from the...
+@ #cuckfrost
+* icecrack .9 +.5
+* click1 1 +1.2
+* freeze .5 +.5
+. 2.8
+= diner | room | | MATEO -420 sit shock, ZOE -260 sit shock, MALIK -95 sit shock, NAOMI 75 sit shock, ELI 235 sit wide, ROWAN 410 sit worried +noap +dry
+! table x
+% planwall on 412 -400 .34 str
+@ 0 -350 .95
+. 1
+= diner | room | | ROWAN 720 40 idle worried +noap +dry >
+% jukeclock on 930 20 .42 sc
+@ 800 -360 1.2
+> ROWAN look up
+. .5
+ROWAN worried: He's cold.
+: ROWAN reach sad
+* breath .7
+. 1.5
+~ slice .6
+= diner | room | slice .6 | ROWAN 720 40 idle worried +noap +dry <, BENNY 330 50 idle happy >
+% jukeclock on 930 20 .42 sc
+> BENNY hold pizza3
+@ 640 -350 .85
+* ding .7
+> BENNY walk 500 190
+. .9
+! peekc 0
+* doorslam .6
+* click1 .8
+> ROWAN look 930,-400
+. .8
+= diner | room | | MATEO -420 sit huh, ZOE -260 sit huh, MALIK -95 sit happy, NAOMI 75 sit huh, ELI 235 sit plain, ROWAN 410 sit worried +noap +dry, BENNY 660 50 hold laugh <
+! table x
+% slices on -330 -172 9
+% planwall on 412 -400 .34 str
+@ BENNY
+BENNY open laugh !: Free pizza! For everybody! Because of our heroes! Did you hear?
+@ 190 -350 .76
+BENNY open laugh: They were on Main Street all day! They carried the chairs for the concert! They even carried the mail carrier's SOFA!
+~ mystery .7
+@ 0 -350 .95
+: MATEO sit wide
+: ZOE sit wide
+: MALIK sit wide
+: NAOMI sit wide
+: ELI sit wide
+: ROWAN sit wide
+* gulp .7 +.6
+. 1.6
+@ BENNY
+BENNY chest happy: They came in here, too! Such good boys and girls! I shook everybody's hand!
+: BENNY rubh huh
+* cloth .5
+. .7
+@ BENNY x1.8
+BENNY huh: Ice cold! Just like mine! I said, you kids need gloves! And they HAD gloves!
+. .2
+@ 400 -350 .8
+> BENNY walk 1200 260
+* laughs .5
+. 1.8
+~ off
+@ 0 -350 .95
+. 2
+@ MALIK
+MALIK worried -: Did we... do that?
+@ NAOMI
+NAOMI wide: We were in MATH.
+. .7
+! fadeout .5
+. .5
+# ================================================================ SCENE 2: THE OTHER SIX
+~ mystery .8
+= street | day | mystery .8 | MATEO -560 20 sneak plain >, ZOE -660 40 sneak plain >, MALIK -760 10 sneak plain >, NAOMI -860 30 sneak plain >, ELI -950 10 idle plain >, ROWAN -1040 30 idle plain +noap +dry >
+! fadein .5
+@ -760 -320 .85
+. 1.2
+@ MATEO ZOE 200
+: ZOE wide
+. 1
+= street | day | | LADY -900 30 hold happy >, KIN -760 40 hold happy >, KID -630 60 hold happy >, TUBA -490 30 hold happy >, IMANI -330 50 hold plain >, BAKER -110 40 hold happy >, E_NAOMI 80 30 reachl plain +bright <, E_MATEO 230 50 idle plain +bright <, E_MALIK 380 20 idle plain +bright <, E_ZOE 790 0 idle plain +bright <, E_ELI 900 20 idle plain +bright <, E_ROWAN 1010 0 idle plain +bright <
+% lcart on 600 30 14
+> BAKER hold wlanh
+> TUBA hold wlanh
+> KIN hold wlanh
+> LADY hold wlanh
+> KID hold wlanh
+> IMANI hold wlanh
+@ -700 -300 .8
+@ 4.4s 520 -300 .8
+. 5
+@ 20 -290 1.15
+E_NAOMI reachl: Your lantern is old. It could go out. We'll look after it for you tonight.
+@ BAKER
+BAKER hold happy: You'd do that?
+@ E_MATEO
+E_MATEO: We promise.
+. .3
+= street | day | | BAKER -30 40 givel happy >, E_MATEO 130 50 reachl plain +bright <, E_MALIK 330 20 idle plain +bright <, E_NAOMI 210 0 idle plain +bright <, TUBA -230 30 hold happy >, KIN -370 40 hold happy >
+% lcart on 560 30 14
+> BAKER hold wlanh
+> TUBA hold wlanh
+> KIN hold wlanh
+@ 90 -270 1.05
+. .8
+> BAKER drop
+> E_MATEO hold wlanh
+* pat .5
+: BAKER chest laugh
+. 1
+> E_MATEO drop
+> E_MALIK hold wlanh
+. .8
+@ 1s 420 -270 1.05
+* clunk .5 +.9
+: E_MALIK reach
+. 1.2
+> E_MALIK drop
+. .7
+= street | day | | MATEO -560 20 idle plain >, ZOE -670 40 idle plain >, MALIK -780 10 idle plain >, NAOMI -880 30 idle plain >, ROWAN -450 40 idle worried +noap +dry >
+@ ROWAN
+ROWAN worried -: They don't steal them. People GIVE them.
+@ ZOE
+ZOE grit: Because they think it's US!
+# ---- Imani
+~ lonely .6
+= street | day | lonely .6 | IMANI -60 50 hold plain >, E_MALIK 150 20 idle plain +bright <, E_NAOMI 290 10 idle plain +bright <, TUBA -260 30 hold happy >, KIN -390 40 hold happy >
+% lcart on 560 30 15
+> IMANI hold wlanh
+> TUBA hold wlanh
+> KIN hold wlanh
+@ 60 -250 1.2
+> IMANI look E_MALIK
+. 1.3
+@ IMANI x1.8
+IMANI hold huh ~1.02: Why aren't you eating anything?
+@ E_MALIK x1.8
+E_MALIK: I am not hungry.
+~ off
+@ IMANI x1.8
+> IMANI look down
+: IMANI hold worried
+. 1.6
+@ 60 -130 1.5
+. 1.4
+@ IMANI x1.9
+> IMANI look E_MALIK
+IMANI hold worried ~1.02: Where's your shadow?
+~ dread .7
+@ 60 -250 1.2
+: E_MALIK reachl
+> E_MALIK walk 90 60
+* lowhum .6
+. 1.5
+@ IMANI x1.9
+IMANI hold stern ~1.02: No, thank you.
+. .2
+~ chase .6
+= street | day | chase .6 | IMANI 0 50 bike worried <
+% bike on
+@ -120 -250 .95
+> IMANI slide -1100 430
+* bikering .8
+* whoosh .5
+. 1.6
+= street | day | | MALIK -700 20 idle mad >, MATEO -560 30 idle plain >
+@ -560 -310 1.1
+> MALIK run -470 400
+. .35
+: MATEO halt worried
+. .5
+MATEO halt worried !: Wait! Not here. They've got people all around them.
+@ MALIK
+MALIK mad !: He talked to my SISTER!
+~ lonely .6
+@ MATEO
+MATEO soft: I know.
+> MATEO look r
+. 1.2
+@ MATEO x1.8
+MATEO sad: They kept my promises. The chairs. The sofa.
+. .5
+MATEO sad -: They were even early.
+~ dread .8
+= street | day | dread .8 | BAKER -250 30 cheer happy >, TUBA -380 40 hold happy >, E_MATEO 130 50 idle plain +bright >, E_MALIK 330 20 idle plain +bright <, E_NAOMI -60 20 idle plain +bright <
+% lcart on 560 30 15
+@ 60 -310 1
+. .8
+* lowhum .8
+> E_MATEO look l
+: E_MATEO <
+@ 1.6s E_MATEO x1.9
+. 1.9
+: E_MATEO shh
+. .5
+* breath .9
+. 1.5
+: E_MATEO wave
+. 1.7
+= street | day | | MATEO -560 20 idle shock >, ZOE -670 40 idle shock >, MALIK -450 10 idle shock >, NAOMI -780 30 idle shock >, ELI -880 10 idle wide >, ROWAN -980 30 idle shock +noap +dry >
+@ -680 -320 .95
+. 1.3
+! fadeout .6
+. .6

@@ -1,0 +1,4826 @@
+title Midnight
+gap .42
+slow 1
+# ================================================ COLD OPEN: PAPER
+~ chase .8
+= bridge | night | chase .8 | MATEO -900 40 idle stern +arm  +embers >, ZOE -1040 20 idle stern +arm   >, MALIK -1180 50 idle stern +arm   >, NAOMI -1320 20 idle stern +arm   >, ELI -1450 50 idle stern +arm   >, ROWAN -1580 20 idle stern +arm   >
+% rain10 on 1
+! plant 0
+! nopot 1
+! lordsky 0
+! hum 0
+! kn 0
+! suds 0
+! nap 0
+! tower 0
+! tfall 0
+! sopen 0
+! sprint 0
+! dial 0
+! climb 0
+! gate 0
+! ropen 0
+! rlocks 0
+! lordsh 0
+! fest 0
+! fog 0
+! lights 0
+! tent 0
+! statue off
+! dollup 0
+! peekc 0
+! pf 0
+! gx 0
+! pfc 0
+! bottles 0
+! camprint 0
+! booth 1
+! stars 1
+! lad 0
+! clk 9
+! wr 0
+! wl 0
+! w8 0
+! pfl 0
+! tlit 1
+! tleft 1
+! nh 4
+! hb 0
+! fg 1
+! rain 0
+! lit 1
+@ -500 -380 .68
+* rainbed .8
+* thunder .6
+! fadein 1
+> MATEO run 520 560
+> ZOE run 380 560
+> MALIK run 240 560
+> NAOMI run 100 560
+> ELI run -30 560
+> ROWAN run -160 560
+@ 2.4s 60 -360 .74
+* run .8
+* wetsteps .7 +.8
+. 2.3
+= bridge | night |  | MATEO -120 40 stop huh +arm  +embers >, ZOE -300 20 brace huh +arm   >, MALIK -470 50 brace huh +arm   >
+% rain10 on 1
+@ MATEO x1.5
+* lightning .5
+. .9
+> MATEO look up
+. .6
+~ dread .8
+= bridge | night | dread .8 | TORN0 200 30 idle plain off <
+% rain10 on 1
+@ 200 -420 .9
+% scrap10 2.4 200 10
+* fogwind .6
+* paper .5 +1.6
+. 1.9
+* paperfold .9
+: TORN0 on +unfold brace
+. .4
+* paperfold .9
+. .4
+* rip .8
+. .5
+@ 1.2s TORN0 x1.7
+* lowhum .8
+. 1.5
+= bridge | night |  | TORN0 180 40 brace plain +blade <, TORN1 -430 20 brace plain off +blade >, TORN2 -290 54 fist plain off  >, TORN3 -150 88 sneak plain off  >, TORN4 20 20 halt plain off +blade <, TORN5 330 54 fist plain off  <, TORN6 450 88 up plain off  <, TORN7 560 20 brace plain off +blade <
+% rain10 on 1
+@ 60 -340 .8
+% snow10 1.2 -430,-290,-150,20,330,450,560 0
+* paper .7
+* paperfold .8 +.4
+. 0.84
+: TORN1 on +unfold
+* paperfold .8
+. .1
+: TORN2 on +unfold
+: TORN3 on +unfold
+: TORN4 on +unfold
+* paperfold .8
+. .1
+: TORN5 on +unfold
+: TORN6 on +unfold
+: TORN7 on +unfold
+* paperfold .8
+. .1
+* rip .7
+. 1.1
+= bridge | night |  | NAOMI -60 40 halt focus +arm   >, MATEO -240 30 fist mad +arm  +embers >, ELI -400 50 brace stern +arm   >
+% rain10 on 1
+@ NAOMI
+NAOMI halt focus: They're not people. There's nobody in there. It's only paper!
+@ MATEO x1.8
+. .3
+MATEO fist stern ~.95: Then we don't have to be careful.
+: MATEO hold +sword
+* swordpull 1
+* flameup .9
+. .6
+~ fight 1
+= bridge | night | fight 1 | ROWAN -640 10 aim mad +arm  +bow >, ELI -520 50 brace mad +arm   >, NAOMI -400 20 brace mad +arm   >, ZOE -280 50 brace mad +arm  +fast >, MALIK -160 10 fist mad +arm   >, MATEO -60 50 hold mad +arm  +sword +embers >, TORN0 170 10 brace plain  <, TORN1 270 50 brace plain  <, TORN2 370 20 brace plain  <, TORN3 470 60 brace plain  <, TORN4 210 70 brace plain  <, TORN5 330 0 brace plain  <, TORN6 430 40 brace plain  <, TORN7 560 20 brace plain  <
+% rain10 on 1
+@ -20 -340 .74
+. .5
+> MATEO run 160 420
+> MALIK run 40 420
+> ZOE run -80 420
+> NAOMI run -200 420
+> TORN0 run 60 460
+> TORN1 run 110 460
+> TORN2 run 160 460
+> TORN3 run 210 460
+> TORN4 run 260 460
+> TORN5 run 310 460
+> TORN6 run 360 460
+> TORN7 run 410 460
+* run 1
+. .5
+! white .2
+* clang .8
+. .2
+= bridge | night |  | MATEO -110 40 brace mad +arm  +sword +embers >, TORN0 190 30 up plain +blade <
+% rain10 on 1
+@ 30 -300 1.25
+. .2
+: TORN0 swing
+> TORN0 walk 60 420
+* whoosh 1
+: MATEO duck grit
+. .5
+: MATEO slash mad
+> MATEO slide -40 300
+% arc10 .55 20 -240 1 .9 red
+* swoosh 1.1
+. .1
+: TORN0 +scraps
+% puff10 .9 60 -230 20
+* ragburst 1
+* rip .6
+. .8
+= bridge | night |  | MATEO -620 40 fist mad +arm  +sword +embers >, TORN1 -150 60 brace plain  <, TORN2 70 30 up plain +blade <, TORN3 290 60 sneak plain  <
+% rain10 on 1
+@ 0 -320 .85
+> MATEO run 600 900
+* run .6
+* flameup .6
+. .34
+% arc10 .6 -180 -230 1 .9 red
+* swoosh 1
+: TORN1 +scraps
+% puff10 .9 -150 -230 20
+* ragburst 1
+* rip .6
+. .18
+% arc10 .6 40 -230 1 .9 red
+* swoosh 1
+: TORN2 +scraps
+% puff10 .9 70 -230 20
+* ragburst 1
+* rip .6
+. .18
+% arc10 .6 260 -230 1 .9 red
+* swoosh 1
+: TORN3 +scraps
+% puff10 .9 290 -230 20
+* ragburst 1
+* rip .6
+. .18
+: MATEO slash mad
+. .75
+= bridge | night |  | ZOE -800 190 idle grin +arm  +fast >, TORN4 -120 40 brace plain  <, TORN5 160 50 fist plain  <
+% rain10 on 1
+@ -40 -360 .9
+> ZOE slide 700 1300
+% pinkstreak .6 -800 700
+* zip 1.2
+. .5
+: TORN4,TORN5 >
+> TORN4 look r
+> TORN5 look r
+. .3
+: TORN4,TORN5 floor
+* clunk .8
+. .4
+: TORN4 +scraps
+% puff10 .9 -120 -230 20
+* ragburst 1
+* rip .6
+. .1
+: TORN5 +scraps
+% puff10 .9 160 -230 20
+* ragburst 1
+* rip .6
+. .7
+= bridge | night |  | MALIK 420 30 hold grit +arm   <, TORN6 60 20 brace plain  >, TORN7 -140 50 sneak plain  >, TORN2 -330 20 brace plain  >
+% rain10 on 1
+> MALIK hold hammer
+@ 40 -340 .85
+. .25
+: MALIK up scream
+> MALIK slide 190 420
+> MALIK jump 300 .62
+* whoosh 1
+. .46
+: MALIK smash grit
+* bigboom 1.1
+% ringwave 1 60 -20
+! shake .5 14
+> TORN6 jump 312 .6
+> TORN7 jump 334 .6
+> TORN2 jump 224 .6
+. .3
+: TORN6 +scraps
+% puff10 .9 60 -380 20
+* ragburst 1
+* rip .6
+: TORN7 +scraps
+% puff10 .9 -140 -380 20
+* ragburst 1
+* rip .6
+: TORN2 +scraps
+% puff10 .9 -330 -380 20
+* ragburst 1
+* rip .6
+. .9
+= bridge | night |  | ELI -330 40 brace stern +arm   >, TORN3 170 40 up plain +blade <
+% rain10 on 1
+@ 0 -290 1
+. .2
+: ELI kneel
+. .2
+: ELI off
+* sink .9
+% pool8 on 290 10
+. .45
+> TORN3 look down
+. .25
+: ELI on reach stern
+> ELI at 300 40
+: ELI <
+* poofbig .8
+. .3
+% arc10 .5 190 -230 -1 .8 white
+: TORN3 +scraps
+% puff10 .9 170 -230 20
+* ragburst 1
+* rip .6
+. .8
+= bridge | night |  | NAOMI 430 40 hold grit +arm   <, TORN1 -40 50 push plain  >, TORN4 -200 30 brace plain  >
+% rain10 on 1
+> NAOMI hold shield
+@ 40 -310 .88
+> NAOMI run 50 700
+. .4
+* clang 1
+! shake .3 9
+> NAOMI run -130 500
+> TORN1 slide -290 620
+> TORN4 slide -450 620
+* whoosh .8
+. .35
+: TORN1 +scraps
+% puff10 .9 -270 -230 20
+* ragburst 1
+* rip .6
+. .1
+: TORN4 +scraps
+% puff10 .9 -430 -230 20
+* ragburst 1
+* rip .6
+. .1
+: NAOMI push
+. .7
+= bridge | night |  | NAOMI -180 20 duck grit +arm   >, ROWAN -340 60 aim mad +arm  +bow +drawn >, TORN5 300 40 sneak plain  <, TORN7 430 20 up plain +blade <
+% rain10 on 1
+> NAOMI hold shield
+@ 0 -320 .95
+* bowdraw .7
+. .35
+: ROWAN -drawn
+* thwip 1.1
+% arrow10 .6 -290 -270 300 -250
+. .2
+: TORN5 +scraps
+% puff10 .9 300 -230 20
+* ragburst 1
+* rip .6
+. .12
+* thwip 1.1
+% arrow10 .6 -290 -270 430 -260
+. .2
+: TORN7 +scraps
+% puff10 .9 430 -230 20
+* ragburst 1
+* rip .6
+. .8
+= bridge | night |  | ZOE -46 40 brace mad +arm   <, MATEO 46 40 brace mad +arm  +sword +embers >, TORN0 -430 20 sneak plain  >, TORN1 -270 40 brace plain  >, TORN2 280 20 brace plain  <, TORN6 440 40 sneak plain  <
+% rain10 on 1
+@ 0 -310 .92
+> TORN0 run -193 300
+> TORN1 run -121 300
+> TORN2 run 126 300
+> TORN6 run 198 300
+. .5
+: ZOE slash
+: MATEO slash
+% arc10 .6 -120 -230 -1 1 pink
+% arc10 .6 120 -230 1 1 red
+* swoosh 1.2
+* clang .6
+. .12
+: TORN0 +scraps
+% puff10 .9 -193 -230 20
+* ragburst 1
+* rip .6
+: TORN1 +scraps
+% puff10 .9 -121 -230 20
+* ragburst 1
+* rip .6
+: TORN2 +scraps
+% puff10 .9 126 -230 20
+* ragburst 1
+* rip .6
+: TORN6 +scraps
+% puff10 .9 198 -230 20
+* ragburst 1
+* rip .6
+! shake .25 7
+. .95
+= bridge | night |  | MATEO -330 40 hold mad +arm  +sword +embers >, ELI 330 40 brace mad +arm   <, ZOE -480 20 brace mad +arm   >, MALIK 480 20 fist mad +arm   <, TORN0 0 40 brace plain +blade >
+% rain10 on 1
+@ 0 -310 .92
+> TORN0 look l
+. .5
+> TORN0 look r
+. .5
+: TORN0 up
+> MATEO run -40 900
+. .25
+: MATEO slash
+% arc10 .7 0 -240 1 1.2 red
+* swoosh 1.3
+* flameup .8
+! white .25
+: TORN0 +scraps
+% puff10 .9 0 -230 40
+* ragburst 1
+* rip .6
+. 1.3
+~ mystery .7
+= bridge | night | mystery .7 | MATEO -60 40 idle plain +arm   >, ZOE 140 30 idle huh +arm   <, ROWAN 330 40 idle plain +arm   <, MALIK -240 20 idle plain +arm   >, NAOMI -420 40 idle plain +arm   >, ELI 480 20 idle plain +arm   <
+% rain10 on 1
+% pscraps on 16
+@ 30 -330 .88
+. 1.3
+@ ZOE
+ZOE open huh: Is that all?
+@ ROWAN
+: ROWAN kneel
+. .8
+: ROWAN palm focus
+> ROWAN look down
+* paperfold .6
+. .9
+ROWAN worried ~.92: They didn't even try to win.
+@ 30 -330 .85
+> ALL look ROWAN
+. .9
+= bridge | night |  | 
+% rain10 on 1
+% high10 on VERA 1180 -930 .4 write -1
+@ 1180 -1000 .9
+* lowhum .8
+. 1.6
+@ #book10
+* paper .8 +1
+* boxclose .9 +1.9
+. 2.2
+= bridge | night |  | VERA 0 40 idle plain +suit <
+% rain10 on 1
+@ VERA x1.8
+. .5
+VERA ~.75: Now we know.
+. .5
+* thunder .9
+! white .3
+. .5
+! fadeout .6
+. .6
+~ off
+# ================================================ THE INTRO
+< intro10
+# ================================================ SCENE 1: THE ROW BEHIND
+= class | room | mystery .5 | PRYCE 60 200 write plain, ROWAN -688 sit plain +noap +dry, NAOMI -428 sit plain, ZOE -167 sit plain, MALIK 93 sit plain, MATEO 353 sit mad, ELI 613 sit plain
+! fadein .7
+% sunb9 on
+* schoolbell .7
+@ 2.6s 30 -340 .74
+* pencil .6 +1
+. 3
+= class | room | | MATEO 353 sit mad, ELI 613 sit plain, MALIK 93 sit plain, NAOMI -428 sit plain, ZOE -167 sit plain
+@ MATEO x1.7
+. .5
+MATEO sit mad ~.95: Two weeks. Paper on the bridge. Paper on the roofs. And never THEM.
+@ NAOMI x1.7
+NAOMI sit worried ~.95: We don't know what they look like. They could be anybody.
+@ ELI x1.7
+. .5
+ELI sit plain ~.9: They could be sitting right behind us.
+. .7
+= class | room | | NAOMI -428 sit plain, ZOE -167 sit plain, MALIK 93 sit plain, MATEO 353 sit plain, ELI 613 sit plain, ROWAN -688 sit plain +noap +dry, KID -40 110 idle happy, TUBA 480 110 idle huh
+% sunb9 on
+@ 30 -340 .74
+. .5
+> ALL look cam
+. 1.3
+@ KID x1.5
+: KID wave happy
+* giggle .5
+. 1.5
+@ 30 -340 .74
+. .9
+! fadeout .4
+. .4
+~ dread .5
+= rschool | day | dread .5 | KID 2000 0 off
+! fadein .5
+* birds .4
+* crowd .3
+@ 2.6s 140 -480 .8
+. 2.8
+= rclass | room | | TEACHR 60 200 write plain, SILAS -688 sit smug, THORNE -428 sit grin, SLOANE -167 sit plain, KNOX 93 sit stern, ASHER 353 sit stern, VERA 613 sit plain
+* pencil .6
+@ 2s 30 -340 .78
+. 2.4
+@ KNOX x1.6
+. .8
+@ THORNE x1.6
+. .8
+= rclass | room | | ASHER 353 sit plain, RBOY 130 110 idle wide >
+@ RBOY x1.5
+> RBOY look ASHER
+RBOY wide ~.97: Hey! Did you hear the big bang last night? Over on the bridge?
+@ ASHER x1.7
+> ASHER look RBOY
+. .5
+ASHER sit happy ~.9: No. We were asleep.
+. 1
+= rclass | room | | SLOANE -167 sit plain
+@ SLOANE x1.6
+. .6
+> SLOANE look down
+. 1.3
+! fadeout .5
+. .5
+~ lonely .6
+= rschool | day | lonely .6 | SLOANE -90 -60 sit plain +glove1, RGIRL 760 20 idle happy <, TEACHR 940 40 idle happy <
+! fadein .6
+! rain 0
+@ 200 -420 .62
+* birds .5
+* crowd .3
+. 1.6
+@ 2s -60 -320 1.1
+. 2
+> SLOANE look down
+. 1
+: SLOANE palms10
+. 1.5
+= rschool | day | | SLOANE -90 -60 sit plain +glove1, ASHER 520 -50 idle plain <
+@ 60 -310 .95
+> SLOANE look ASHER
+> ASHER walk 170 180
+. 2.2
+> SLOANE look down
+@ 40 -290 1.35
+* fogwind .4
+. 1.4
+@ SLOANE x1.8
+SLOANE ~.9: Why did they catch me?
+@ ASHER x1.8
+> ASHER look SLOANE
+. .5
+ASHER plain ~.93: You were falling.
+@ SLOANE x1.8
+> SLOANE look ASHER
+. 1.3
+SLOANE sit sad ~.88: I know. You were there.
+@ ASHER x1.9
+. .8
+> ASHER look down
+. 1.3
+@ 40 -290 1.1
+. .6
+: ASHER >
+> ASHER walk 760 150
+. 2.4
+@ 1.8s -60 -260 1.9
+> SLOANE look down
+. 2.6
+! fadeout .6
+. .6
+# ================================================ SCENE 2: TWELVE
+= station | eve | dread .6 | 
+! fadein .8
+@ 0 -700 .62
+@ 3.4s 100 -480 .8
+* fogwind .7
+* metalgroan .3 +1
+. 3.4
+= station | eve | dread 1 | ASHER -245 50 idle stern  <, KNOX -145 10 idle stern  <, SLOANE -40 50 idle plain  <, VERA 60 10 idle plain  <, SILAS 155 50 idle smug  <, THORNE 255 10 idle grin  <
+@ 0 -330 .9
+. 1.4
+> SLOANE look down
+. .8
+@ ASHER x1.7
+. .5
+: ASHER upone
+. .6
+= etrans ASHER | c | | ASHER 0 0 fist stern >
+@ 1s 0 -310 1.08
+% echange10 1.25 ASHER
+* rushin .8
+* lowhum .7
+. .6
+* fogsizzle .6
+: ASHER hold +suit +face
+* change .7
+. .8
+% shut10 .6 ASHER
+* click1 .8
+. .3
+: ASHER -face
+. .6
+= etrans SLOANE | c | | SLOANE 0 0 skate plain >
+@ 1s 0 -310 1.08
+% echange10 1.25 SLOANE
+* rushin .8
+* lowhum .7
+. .6
+* fogsizzle .6
+: SLOANE brace +suit +face
+* change .7
+. .8
+% shut10 .6 SLOANE
+* click1 .8
+. .3
+: SLOANE -face
+. .6
+= etrans KNOX | c | | KNOX 0 0 brace stern >
+@ 1s 0 -310 1.08
+% echange10 1.25 KNOX
+* rushin .8
+* lowhum .7
+. .6
+* fogsizzle .6
+: KNOX strong +suit +face
+* change .7
+. .8
+% shut10 .6 KNOX
+* click1 .8
+. .3
+: KNOX -face
+. .6
+= etrans VERA | c | | VERA 0 0 brace plain >
+@ 1s 0 -310 1.08
+% echange10 1.25 VERA
+* rushin .8
+* lowhum .7
+. .6
+* fogsizzle .6
+: VERA halt +suit +face
+* change .7
+. .8
+% shut10 .6 VERA
+* click1 .8
+. .3
+: VERA -face
+. .6
+= etrans SILAS | c | | SILAS 0 0 brace smug >
+@ 1s 0 -310 1.08
+% echange10 1.25 SILAS
+* rushin .8
+* lowhum .7
+. .6
+* fogsizzle .6
+: SILAS cross +suit +face
+* change .7
+. .8
+% shut10 .6 SILAS
+* click1 .8
+. .3
+: SILAS -face
+. .6
+= etrans THORNE | c | | THORNE 0 0 fist grin >
+@ 1s 0 -310 1.08
+% echange10 1.25 THORNE
+* rushin .8
+* lowhum .7
+. .6
+* fogsizzle .6
+: THORNE up +suit +face
+* change .7
+. .8
+% shut10 .6 THORNE
+* click1 .8
+. .3
+: THORNE -face
+. .6
+= station | eve |  | ASHER -245 50 brace stern +suit  <, KNOX -145 10 brace stern +suit  <, SLOANE -40 50 brace plain +suit  <, VERA 60 10 brace plain +suit  <, SILAS 155 50 brace smug +suit  <, THORNE 255 10 brace grin +suit  <
+@ 0 -330 .85
+! white .3
+* stompall 1.2
+* bigboom .7
+! shake .4 10
+. 1.6
+= station | eve |  | ROWAN -1350 10 idle stern  +noap +dry  >, ELI -1250 50 idle stern    >, NAOMI -1145 10 idle stern    >, ZOE -1045 50 idle stern    >, MALIK -945 10 idle stern    >, MATEO -845 50 idle stern    >, ASHER 855 50 idle stern +suit  <, KNOX 955 10 idle stern +suit  <, SLOANE 1060 50 idle plain +suit  <, VERA 1160 10 idle plain +suit  <, SILAS 1255 50 idle smug +suit  <, THORNE 1355 10 idle grin +suit  <
+@ 0 -360 .72
+> ROWAN walk -630 330
+> ELI walk -530 330
+> NAOMI walk -425 330
+> ZOE walk -325 330
+> MALIK walk -225 330
+> MATEO walk -125 330
+> ASHER walk 135 330
+> KNOX walk 235 330
+> SLOANE walk 340 330
+> VERA walk 440 330
+> SILAS walk 535 330
+> THORNE walk 635 330
+* stompall .5
+* stompall .5 +.5
+* stompall .5 +1
+. 2.1
+= station | eve |  | ASHER 60 40 idle stern +suit  <, KNOX 240 20 idle stern +suit  <, MATEO -260 40 idle mad   +band >, ZOE -420 20 idle worried   +band >
+@ ASHER x1.8
+ASHER ~.93: No town. No people. Nobody to save. Just us.
+@ -60 -310 1.1
+. .6
+@ MATEO x1.6
+MATEO fist mad !: Shadows, rise!
+= station | eve |  | ROWAN -250 10 fist mad  +noap +dry +band , ELI -150 50 fist mad   +band , NAOMI -45 10 fist mad   +band , ZOE 55 50 fist mad   +band , MALIK 155 10 fist mad   +band , MATEO 255 50 fist mad   +band 
+@ 0 -330 .9
+SIXA fist scream !: RISE!
+~ force 1
+= trans MATEO | c | | MATEO 0 0 fist grit +band +glow
+@ 0.50s 0 -300 1.05
+% change 0.62 MATEO
+* change .8
+. 0.28
+: MATEO fistup +arm -band
+. 0.38
+= trans ZOE | c | | ZOE 0 0 skate grit +band +glow
+@ 0.50s 0 -300 1.05
+% change 0.62 ZOE
+* change .8
+. 0.28
+: ZOE cheer +arm -band
+. 0.38
+= trans MALIK | c | | MALIK 0 0 brace grit +band +glow
+@ 0.50s 0 -300 1.05
+% change 0.62 MALIK
+* change .8
+. 0.28
+: MALIK strong +arm -band
+. 0.38
+= trans NAOMI | c | | NAOMI 0 0 brace grit +band +glow
+@ 0.50s 0 -300 1.05
+% change 0.62 NAOMI
+* change .8
+. 0.28
+: NAOMI halt +arm -band
+. 0.38
+= trans ELI | c | | ELI 0 0 brace grit +band +glow
+@ 0.50s 0 -300 1.05
+% change 0.62 ELI
+* change .8
+. 0.28
+: ELI cross +arm -band
+. 0.38
+= trans GREEN | c | | ROWAN 0 0 brace grit +noap +dry +band +glow
+@ 0.50s 0 -310 1.05
+% change 0.62 ROWAN
+* change .8
+. 0.28
+: ROWAN brace +arm -band
+. 0.38
+= station | eve | force 1 | ROWAN -250 10 brace mad +arm  +dropin +bow >, ELI -150 50 brace mad +arm  +dropin >, NAOMI -45 10 brace mad +arm  +dropin >, ZOE 55 50 brace mad +arm  +dropin >, MALIK 155 10 brace mad +arm  +dropin >, MATEO 255 50 brace mad +arm  +dropin +sword +embers >
+@ 0 -330 .85
+* stompall 1
+! shake .3 8
+. 1.4
+~ dread .9
+= station | eve | dread .9 | ASHER 0 40 idle stern +suit  <
+@ ASHER x1.5
+. .6
+: ASHER upone
+. .4
+* snapfog .8
+* click1 .8
+. .5
+: ASHER idle
+. .3
+= station | eve |  | TORN0 -400 20 brace plain off +blade >, TORN1 -310 54 fist plain off  >, TORN2 -220 88 sneak plain off  >, TORN3 -130 20 halt plain off +blade >, TORN4 -40 54 fist plain off  >, TORN5 50 88 up plain off  <, TORN6 140 20 brace plain off +blade <, TORN7 230 54 fist plain off  <, TORN8 320 88 sneak plain off  <, TORN9 410 20 halt plain off +blade <
+@ 0 -340 .82
+% snow10 1.3 -400,-310,-220,-130,-40,50,140,230,320,410 0
+* paper .7
+* paperfold .8 +.4
+. 0.91
+: TORN0 on +unfold
+* paperfold .8
+. .1
+: TORN1 on +unfold
+: TORN2 on +unfold
+: TORN3 on +unfold
+* paperfold .8
+. .1
+: TORN4 on +unfold
+: TORN5 on +unfold
+: TORN6 on +unfold
+* paperfold .8
+. .1
+: TORN7 on +unfold
+: TORN8 on +unfold
+: TORN9 on +unfold
+* paperfold .8
+. .1
+* rip .7
+. 1.1
+~ fight 1
+= station | eve | fight 1 | MATEO -560 40 hold mad +arm  +sword +embers >, MALIK -660 10 fist mad +arm   >, TORN0 -120 10 sneak plain +blade <, TORN1 -28 50 sneak plain  <, TORN2 64 30 sneak plain  <, TORN3 156 70 sneak plain +blade <, TORN4 248 20 sneak plain  <, TORN5 340 60 sneak plain  <, TORN6 432 40 sneak plain +blade <, TORN7 524 0 sneak plain  <, TORN8 616 50 sneak plain  <, TORN9 708 20 sneak plain +blade <
+@ -40 -320 .74
+. .3
+> TORN0 run -420 520
+> TORN1 run -328 520
+> TORN2 run -236 520
+> TORN3 run -144 520
+> TORN4 run -52 520
+> TORN5 run 40 520
+> TORN6 run 132 520
+> TORN7 run 224 520
+> TORN8 run 316 520
+> TORN9 run 408 520
+* run 1
+. .45
+> MATEO run -400 600
+. .25
+= station | eve |  | MALIK -300 30 stop grit +arm   >, TORN1 330 50 brace plain  <, TORN4 450 20 sneak plain  <, TORN6 560 50 fist plain  <
+% cart10 .8 900 -150
+@ 60 -310 .8
+* skateroll .8
+. .42
+* clang 1.1
+! shake .4 10
+. .3
+= station | eve |  | MALIK -300 30 push grit +arm   >, TORN1 230 50 brace plain  <, TORN4 350 20 sneak plain  <, TORN6 470 50 fist plain  <
+% cart10 2 -150 900 .25
+@ 60 -310 .8
+. .3
+* whoosh 1.1
+* skateroll .9
+. .1
+> TORN1 jump 380 .8
+> TORN1 slide 420 500
+. .08
+> TORN4 jump 460 .8
+> TORN4 slide 520 500
+. .06
+> TORN6 jump 420 .8
+> TORN6 slide 650 500
+* clunk 1.2
+. .32
+: TORN1 +scraps
+% puff10 .9 370 -470 20
+* ragburst 1
+* rip .6
+: TORN4 +scraps
+% puff10 .9 500 -480 20
+* ragburst 1
+* rip .6
+: TORN6 +scraps
+% puff10 .9 620 -450 20
+* ragburst 1
+* rip .6
+. .8
+= station | eve |  | ZOE -900 120 idle grin +arm  +fast >, TORN2 -260 30 up plain +blade <, TORN3 0 40 up plain  <
+@ -180 -400 .8
+> ZOE run -420 1100
+* run .8
+. .3
+> ZOE slide 120 900
+> ZOE jump 420 .75
+* whoosh 1
+* zip 1
+% pinkstreak .5 -420 120
+> TORN2 look up
+> TORN3 look up
+. .5
+> TORN2 walk -140 500
+> TORN3 walk -120 500
+. .18
+* clunk 1.1
+% hit10 .35 -130 -330
+: TORN2 +scraps
+% puff10 .9 -150 -230 20
+* ragburst 1
+* rip .6
+: TORN3 +scraps
+% puff10 .9 -110 -230 20
+* ragburst 1
+* rip .6
+. .9
+= station | eve |  | ELI 330 40 brace stern +arm   <, TORN5 -170 40 up plain +blade >
+@ 0 -290 1
+. .2
+: ELI kneel
+. .2
+: ELI off
+* sink .9
+% pool8 on -290 10
+. .45
+> TORN5 look down
+. .25
+: ELI on reach stern
+> ELI at -300 40
+: ELI >
+* poofbig .8
+. .3
+% arc10 .5 -190 -230 1 .8 white
+: TORN5 +scraps
+% puff10 .9 -170 -230 20
+* ragburst 1
+* rip .6
+. .8
+= station | eve |  | TORN0 -560 20 brace plain off +blade >, TORN1 -420 54 fist plain off  >, TORN2 -290 88 sneak plain off  >, TORN3 -170 20 halt plain off +blade >, TORN4 190 54 fist plain off  <, TORN5 310 88 up plain off  <, TORN6 430 20 brace plain off +blade <, TORN7 560 54 fist plain off  <
+@ 0 -340 .82
+% snow10 0.9 -560,-420,-290,-170,190,310,430,560 0
+* paper .7
+* paperfold .8 +.4
+. 0.63
+: TORN0 on +unfold
+* paperfold .8
+. .1
+: TORN1 on +unfold
+: TORN2 on +unfold
+: TORN3 on +unfold
+* paperfold .8
+. .1
+: TORN4 on +unfold
+: TORN5 on +unfold
+: TORN6 on +unfold
+* paperfold .8
+. .1
+: TORN7 on +unfold
+* rip .7
+. 1.1
+= station | eve |  | ZOE -900 20 idle grit +arm  +fast >, TORN1 -240 60 fist plain  <, TORN2 0 60 brace plain  <, TORN3 230 60 sneak plain  <
+@ 0 -310 .82
+. .25
+> ZOE slide 640 1700
+% pinkstreak .7 -800 640
+* zip 1.1
+. .62
+* skatestop .9
+: ZOE hip
+> TORN1 look r
+> TORN2 look r
+> TORN3 look r
+. .3
+: TORN1 +scraps
+% puff10 .9 -240 -230 20
+* ragburst 1
+* rip .6
+. .12
+: TORN2 +scraps
+% puff10 .9 0 -230 20
+* ragburst 1
+* rip .6
+. .12
+: TORN3 +scraps
+% puff10 .9 230 -230 20
+* ragburst 1
+* rip .6
+. .12
+. .6
+= station | eve |  | NAOMI 430 40 hold grit +arm   <, TORN4 -40 50 push plain  >, TORN6 -200 30 brace plain  >
+> NAOMI hold shield
+@ 40 -310 .88
+> NAOMI run 50 700
+. .4
+* clang 1
+! shake .3 9
+> NAOMI run -130 500
+> TORN4 slide -290 620
+> TORN6 slide -450 620
+* whoosh .8
+. .35
+: TORN4 +scraps
+% puff10 .9 -270 -230 20
+* ragburst 1
+* rip .6
+. .1
+: TORN6 +scraps
+% puff10 .9 -430 -230 20
+* ragburst 1
+* rip .6
+. .1
+: NAOMI push
+. .7
+= station | eve |  | MALIK -40 40 brace grit +arm   >, TORN5 300 40 up plain +blade <, TORN0 430 20 fist plain  <
+@ 60 -320 .95
+> TORN5 run 80 600
+. .3
+: MALIK grabl grit
+* clunk 1
+. .25
+: MALIK swing scream
+> TORN5 slide 380 1100
+* whoosh 1.2
+. .22
+% hit10 .35 400 -250
+* clunk 1
+: TORN5 +scraps
+% puff10 .9 360 -230 20
+* ragburst 1
+* rip .6
+: TORN0 +scraps
+% puff10 .9 440 -230 20
+* ragburst 1
+* rip .6
+! shake .3 9
+. .9
+= station | eve |  | ROWAN -480 40 aim mad +arm  +bow +drawn >, TORN7 60 50 sneak plain  <
+@ 0 -320 .85
+* bowdraw .7
+. .4
+: ROWAN -drawn
+* thwip 1.1
+% arrow10 .6 -430 -250 60 -240
+. .17
+: TORN7 +scraps
+% puff10 .9 60 -230 20
+* ragburst 1
+* rip .6
+. .16
+. .6
+= station | eve |  | ROWAN 330 40 aim mad +arm  +bow +drawn >, TORN7 820 30 up plain  <
+@ 640 -380 .8
+> TORN7 jump 420 1.3
+* whoosh .8
+. .3
+: ROWAN -drawn
+* thwip 1.1
+% arrow10 .5 390 -260 860 -440
+. .17
+: TORN7 off
+% high10 on TORN7 990 -330 .34 up -1
+% pin10 on 990 -450
+* clang .9
+* clunk .8
+! shake .2 6
+. 1.3
+= station | eve |  | MATEO 620 40 fist mad +arm  +sword +embers <, TORN0 150 60 brace plain  >, TORN8 -70 30 up plain +blade >, TORN1 -290 60 sneak plain  >
+@ 0 -320 .85
+> MATEO run -600 900
+* run .6
+* flameup .6
+. .34
+% arc10 .6 180 -230 -1 .9 red
+* swoosh 1
+: TORN0 +scraps
+% puff10 .9 150 -230 20
+* ragburst 1
+* rip .6
+. .18
+% arc10 .6 -40 -230 -1 .9 red
+* swoosh 1
+: TORN8 +scraps
+% puff10 .9 -70 -230 20
+* ragburst 1
+* rip .6
+. .18
+% arc10 .6 -260 -230 -1 .9 red
+* swoosh 1
+: TORN1 +scraps
+% puff10 .9 -290 -230 20
+* ragburst 1
+* rip .6
+. .18
+: MATEO slash mad
+. .75
+= station | eve |  | ASHER 230 40 idle stern +suit  <, TORN9 -40 40 floor plain  >
+@ 130 -290 1.05
+. .3
+> TORN9 slide 120 300
+: TORN9 reach
+. .5
+: TORN9 +scraps
+% puff10 .9 130 -170 28
+* ragburst 1
+* rip .6
+. .9
+@ ASHER x1.9
+> ASHER look down
+. .6
+~ dread .9
+> ASHER look l
+ASHER ~.93: Good. Now you're warm.
+. .3
+~ giant 1
+= station | eve | giant 1 | ROWAN -590 10 fist mad +arm   +bow >, ELI -490 50 fist mad +arm   >, NAOMI -385 10 fist mad +arm   >, ZOE -285 50 fist mad +arm   >, MALIK -185 10 fist mad +arm   >, MATEO -85 50 fist mad +arm   +sword +embers >, ASHER 95 50 fist stern +suit  <, KNOX 195 10 fist stern +suit  <, SLOANE 300 50 fist plain +suit  <, VERA 400 10 fist plain +suit  <, SILAS 495 50 fist smug +suit  <, THORNE 595 10 fist grin +suit  <
+@ 0 -330 .74
+. .5
+! white .2
+> ROWAN run -324 620
+> ELI run -269 620
+> NAOMI run -211 620
+> ZOE run -156 620
+> MALIK run -101 620
+> MATEO run -46 620
+> ASHER run 52 620
+> KNOX run 107 620
+> SLOANE run 165 620
+> VERA run 220 620
+> SILAS run 272 620
+> THORNE run 327 620
+* run 1
+* stompall .8
+. .4
+* bigboom .8
+! shake .4 12
+. .3
+= station | eve |  | MATEO -500 40 hold scream +arm  +sword +embers >, ASHER 500 40 hold stern +suit  <
+@ 0 -290 .95
+> MATEO run -135 900
+> ASHER run 135 900
+. .28
+* clang 1.2
+* flameup 1
+* icecrack .8
+: MATEO push grit
+: ASHER push
+% meet10 2.6 0 -240
+! shake .5 12
+. 1
+@ 0 -250 1.5
+* fogsizzle .1
+* fogsizzle 1
+. 1.2
+= station | eve |  | MATEO -60 40 push grit +arm  +sword +embers >, ASHER 200 40 push stern +suit  <
+% frost9 on 60 20 420
+% meet10 on 70 -240
+@ 70 -60 1.7
+* freeze .7
+. .9
+@ ASHER x1.9
+. .7
+@ MATEO x1.9
+. .7
+= station | eve |  | MALIK -330 40 fist grit +arm   >, KNOX 300 40 point stern +suit  <
+@ 0 -310 .9
+% heavy9 on MALIK
+* lowhum 1.1
+* metalgroan .8
+: MALIK heavy grit
+! shake .5 9
+. .9
+> MALIK walk -230 120
+* stompall .9
+! shake .2 9
+. .7
+> MALIK walk -130 120
+* stompall 1
+! shake .2 10
+. .7
+@ MALIK x1.7
+: MALIK heavy scream
+. .7
+@ KNOX x1.7
+> KNOX look MALIK
+: KNOX huh
+. .8
+= station | eve |  | NAOMI -330 40 hold mad +arm   >, VERA 330 40 pointl plain +suit  <
+> NAOMI hold shield
+% mirror9 on 90 0 340
+@ 0 -300 1
+. .2
+> NAOMI run -60 700
+. .3
+* clang 1.1
+* singwave .8
+! white .15
+: NAOMI push grit
+: VERA push
+. .9
+> NAOMI slide -420 420
+> VERA slide 460 420
+* skatestop .8
+* whoosh .9
+! shake .3 8
+. 1
+= station | eve |  | 
+@ 0 -300 .85
+% puff10 .9 -300 -200 14
+* ragburst .8
+* poofbig .5
+. .32
+% puff10 .9 180 -260 14
+* ragburst .8
+. .32
+% puff10 .9 -60 -380 14
+* ragburst .8
+* poofbig .5
+. .32
+% puff10 .9 380 -160 14
+% arc10 .4 380 -200 1 .7 white
+* swoosh .9
+. .32
+% puff10 .9 -200 -140 14
+% arc10 .4 -200 -200 -1 .7 dark
+* swoosh .9
+. .6
+= station | eve |  | ELI -50 40 push grit +arm   >, SILAS 60 40 push smug +suit  <
+@ 0 -290 1.5
+* clang .9
+. .7
+: ELI off
+: SILAS off
+* sink .9
+% puff10 .8 0 -230 14
+. .5
+= station | eve |  | ROWAN -380 40 halt mad +arm   >, THORNE 380 40 halt grin +suit  <
+@ 0 -320 .88
+. .15
+% gvines on -330 -240 20 -240
+* vines 1.2
+. .5
+% thorn9 on 60 0 170 330
+* vines .9
+. .6
+: ROWAN pull grit
+: THORNE pull
+* woodlegs .7
+. .8
+@ THORNE x1.7
+. .6
+@ ROWAN x1.7
+. .6
+~ rise 1
+= station | eve | rise 1 | 
+% race10 on 200 900
+@ 200 -360 .62
+* zip 1
+* zip .8 +.5
+* zip .9 +1
+* spark1 .6 +.7
+% lamps11 on
+. 1.5
+* lightsup .9
+@ 1s 500 -420 .9
+. 1
+= station | eve |  | ZOE -700 40 idle grit +arm  +fast >, SLOANE -900 40 idle plain +suit +glove1 >
+@ 0 -300 .85
+> ZOE slide 60 1500
+* zip 1.1
+% pinkstreak .5 -700 60
+. .18
+> SLOANE slide -130 1400
+* zip 1
+. .3
+: ZOE kneel shock
+* skatestop 1
+. .5
+~ off
+: SLOANE up
+> SLOANE hold halfs10
+* swordpull .8
+. .9
+= station | eve |  | ZOE 40 40 kneel scared +arm   <, SLOANE -130 40 up plain +suit +glove1 >
+> SLOANE hold halfs10
+@ -50 -290 1.5
+* breath .6
+. 1.1
+@ ZOE x1.8
+. .9
+= station | eve |  | ASHER 0 40 reach mad +suit  <, KNOX 200 20 fist stern +suit  <
+@ ASHER x1.7
+ASHER scream !: Now! Finish it!
+= station | eve |  | ZOE 40 40 kneel scared +arm   <, SLOANE -130 40 up plain +suit +glove1 >
+> SLOANE hold halfs10
+@ SLOANE x1.9
+* heart .8
+. 1
+> SLOANE look down
+: SLOANE sad
+. .6
+~ lonely .5
+> SLOANE drop
+: SLOANE palms11 sad
+@ -130 -250 2.2
+* heart .8
+* heart .8 +1
+. 2.2
+@ -50 -290 1.3
+. .9
+~ fight 1
+= station | eve | fight 1 | MALIK -700 30 fist scream +arm   >, NAOMI 700 40 hold mad +arm   <, KNOX -120 20 fist stern +suit  <, THORNE 60 50 fist grin +suit  <, VERA 200 20 idle plain +suit  <
+> NAOMI hold shield
+@ 0 -310 .85
+> MALIK run -210 1000
+. .38
+* clunk 1.3
+* bigboom .8
+% hit10 .35 -170 -290
+! shake .4 12
+> KNOX slide 0 420
+: KNOX floor wide
+. .25
+> NAOMI run 290 900
+. .2
+* clang 1
+> VERA slide 90 400
+: VERA floor
+: THORNE floor shock
+> THORNE slide -50 300
+* clunk 1
+. 1.2
+= station | eve |  | KNOX -40 20 floor stern +suit  <, THORNE 130 50 floor mad +suit  <, VERA 330 30 floor plain +suit  <, SILAS 520 50 idle plain +suit  <
+@ 130 -260 1
+> SILAS look l
+. .7
+> SILAS look r
+. .6
+@ THORNE x1.8
+THORNE floor mad !: She had her! She HAD her!
+~ dread .8
+@ 130 -260 1
+= station | eve |  | ASHER 0 40 idle stern +suit  <, KNOX 190 20 idle stern +suit  <, THORNE 340 50 idle mad +suit  <, VERA -180 30 idle plain +suit  <, SILAS -340 50 idle plain +suit  <, SLOANE 540 20 idle sad +suit  >
+@ ASHER x1.7
+ASHER stern ~.9: Back.
+@ 40 -310 .95
+% blacksmoke10 2.4 60
+* fogwind 1.1
+* poofbig .8 +.4
+. .8
+: ASHER,KNOX,THORNE,VERA,SILAS,SLOANE off
+. 1.4
+~ lonely .6
+= station | eve | lonely .6 | ZOE 0 40 kneel sad +arm   >, MATEO -240 40 fist happy +arm  +embers >, MALIK -420 20 cheer happy +arm   >, NAOMI 260 40 idle happy +arm   <, ELI 430 20 idle plain +arm   <
+@ 0 -310 .9
+. 1.4
+: MATEO idle huh
+> MATEO look ZOE
+. .8
+@ 1.4s ZOE x1.8
+. 2
+! fadeout .6
+. .6
+= street | night | lonely .5 | MATEO -700 40 idle plain    >, ZOE -1180 30 idle sad    >, MALIK -840 20 idle plain    >, NAOMI -560 20 idle plain    >, ELI -980 40 idle plain    >, ROWAN -420 40 idle plain  +noap +dry  >
+! fadein .6
+@ -260 -370 .78
+> MATEO walk -200 150
+> ZOE walk -640 150
+> MALIK walk -340 150
+> NAOMI walk -60 150
+> ELI walk -480 150
+> ROWAN walk 80 150
+% pscraps 1.5 1
+* crickets .5
+. 1.9
+% scrap10 1.6 260 10
+* paper .6
+. 1.2
+> ROWAN look down
+. .5
+% scrap10 1.4 380 10
+* paper .6
+. 1
+: MATEO idle huh
+. .5
+~ chase .9
+= street | night | chase .9 | MATEO -60 40 brace huh    <, ZOE 60 20 brace huh    >, MALIK -170 20 brace huh    <, NAOMI 170 40 brace huh    >, TORN0 -620 20 fist plain off +blade >, TORN1 -510 50 fist plain off  >, TORN2 -400 10 fist plain off  >, TORN3 -300 60 fist plain off +blade >, TORN4 300 20 fist plain off  <, TORN5 400 50 fist plain off  <, TORN6 500 10 fist plain off +blade <, TORN7 600 40 fist plain off  <, TORN8 -710 40 fist plain off  >
+@ 0 -340 .74
+> ALL look up
+. .2
+: TORN0 on +dropin
+. .07
+: TORN1 on +dropin
+. .07
+: TORN2 on +dropin
+. .07
+: TORN3 on +dropin
+. .07
+: TORN4 on +dropin
+. .07
+: TORN5 on +dropin
+. .07
+: TORN6 on +dropin
+. .07
+: TORN7 on +dropin
+. .07
+: TORN8 on +dropin
+. .07
+* stompall 1
+* rip .8
+! shake .3 8
+. 1.2
+= street | night |  | NAOMI -140 40 brace mad    >, TORN0 330 40 up plain +blade <
+% can10 on -20 20
+@ 40 -300 1.1
+> TORN0 run 90 400
+. .15
+: NAOMI kick10 grit
+* clang .9
+% can10 off
+% can10 on -20 20 open
+. .12
+> NAOMI hold lid10
+: NAOMI hold grit
+. .2
+: TORN0 swing
+* clang 1.3
+! shake .25 9
+> TORN0 slide 250 500
+. .6
+: NAOMI push grit
+> NAOMI run 110 700
+. .2
+* dishcrash .1
+* clang 1
+: TORN0 +scraps
+% puff10 .9 250 -230 20
+* ragburst 1
+* rip .6
+. .8
+= street | night |  | ELI 110 40 brace mad    <, TORN1 -190 30 up plain +blade >
+@ -30 -300 1.25
+. .2
+: TORN1 swing
+> TORN1 walk -60 420
+* whoosh 1
+: ELI duck grit
+. .5
+: ELI slash mad
+> ELI slide 40 300
+% arc10 .55 -20 -240 -1 .9 white
+* swoosh 1.1
+. .1
+: TORN1 +scraps
+% puff10 .9 -60 -230 20
+* ragburst 1
+* rip .6
+. .8
+= street | night |  | MALIK -110 40 brace mad    >, TORN2 190 30 up plain +blade <
+@ 30 -300 1.25
+. .2
+: TORN2 swing
+> TORN2 walk 60 420
+* whoosh 1
+: MALIK duck grit
+. .5
+: MALIK slash mad
+> MALIK slide -40 300
+% arc10 .55 20 -240 1 .9 gold
+* swoosh 1.1
+. .1
+: TORN2 +scraps
+% puff10 .9 60 -230 20
+* ragburst 1
+* rip .6
+. .8
+= street | night |  | MATEO -46 40 brace mad    <, ROWAN 46 40 brace mad  +noap +dry  >, TORN3 -430 20 sneak plain  >, TORN4 -270 40 brace plain  >, TORN5 280 20 brace plain  <, TORN6 440 40 sneak plain  <
+@ 0 -310 .92
+> TORN3 run -193 300
+> TORN4 run -121 300
+> TORN5 run 126 300
+> TORN6 run 198 300
+. .5
+: MATEO slash
+: ROWAN slash
+% arc10 .6 -120 -230 -1 1 red
+% arc10 .6 120 -230 1 1 green
+* swoosh 1.2
+* clang .6
+. .12
+: TORN3 +scraps
+% puff10 .9 -193 -230 20
+* ragburst 1
+* rip .6
+: TORN4 +scraps
+% puff10 .9 -121 -230 20
+* ragburst 1
+* rip .6
+: TORN5 +scraps
+% puff10 .9 126 -230 20
+* ragburst 1
+* rip .6
+: TORN6 +scraps
+% puff10 .9 198 -230 20
+* ragburst 1
+* rip .6
+! shake .25 7
+. .95
+= street | night |  | ZOE -420 40 skate grit   +board >, TORN7 60 40 up plain +blade <, TORN8 240 30 fist plain  <
+@ 0 -310 .95
+> ZOE slide 20 1100
+> ZOE jump 260 .6
+* skateroll .9
+. .36
+* clunk 1.1
+: TORN7 +scraps
+% puff10 .9 60 -230 20
+* ragburst 1
+* rip .6
+> ZOE slide 320 900
+. .2
+: TORN8 +scraps
+% puff10 .9 240 -230 20
+* ragburst 1
+* rip .6
+* skatestop .9
+. .9
+= street | night |  | TORN0 -600 20 brace plain off +blade >, TORN1 -460 54 fist plain off  >, TORN2 -320 88 sneak plain off  >, TORN3 -190 20 halt plain off +blade >, TORN4 200 54 fist plain off  <, TORN5 330 88 up plain off  <, TORN6 470 20 brace plain off +blade <, TORN7 600 54 fist plain off  <
+@ 0 -340 .78
+% snow10 0.9 -600,-460,-320,-190,200,330,470,600 0
+* paper .7
+* paperfold .8 +.4
+. 0.63
+: TORN0 on +unfold
+* paperfold .8
+. .1
+: TORN1 on +unfold
+: TORN2 on +unfold
+: TORN3 on +unfold
+* paperfold .8
+. .1
+: TORN4 on +unfold
+: TORN5 on +unfold
+: TORN6 on +unfold
+* paperfold .8
+. .1
+: TORN7 on +unfold
+* rip .7
+. 1.1
+= street | night |  | MATEO -70 50 fist mad   +embers <, ZOE 60 50 brace mad    >, MALIK 0 20 brace mad    >, NAOMI -140 20 brace mad    <, ROWAN 140 20 aim mad  +noap +dry  >, TORN0 -620 20 sneak plain +blade >, TORN1 -520 43 sneak plain  >, TORN2 -420 66 sneak plain  >, TORN3 -330 29 sneak plain +blade >, TORN4 330 52 sneak plain  <, TORN5 420 75 sneak plain  <, TORN6 520 38 sneak plain +blade <, TORN7 620 61 sneak plain  <
+@ 0 -320 .78
+. .3
+> TORN0 run -310 420
+> TORN1 run -260 420
+> TORN2 run -210 420
+> TORN3 run -165 420
+> TORN4 run 165 420
+> TORN5 run 210 420
+> TORN6 run 260 420
+> TORN7 run 310 420
+* run 1
+. .55
+= street | night |  | MATEO 620 40 fist mad   +embers <, TORN0 150 60 brace plain  >, TORN1 -70 30 up plain +blade >, TORN2 -290 60 sneak plain  >
+@ 0 -320 .85
+> MATEO run -600 900
+* run .6
+* flameup .6
+. .34
+% arc10 .6 180 -230 -1 .9 red
+* swoosh 1
+: TORN0 +scraps
+% puff10 .9 150 -230 20
+* ragburst 1
+* rip .6
+. .18
+% arc10 .6 -40 -230 -1 .9 red
+* swoosh 1
+: TORN1 +scraps
+% puff10 .9 -70 -230 20
+* ragburst 1
+* rip .6
+. .18
+% arc10 .6 -260 -230 -1 .9 red
+* swoosh 1
+: TORN2 +scraps
+% puff10 .9 -290 -230 20
+* ragburst 1
+* rip .6
+. .18
+: MATEO slash mad
+. .75
+= street | night |  | MALIK 0 40 armsx grit    , TORN3 -150 30 brace plain  >, TORN4 150 30 brace plain  <
+@ 0 -310 1.1
+. .5
+* cloth 1
+. .3
+: MALIK clap10 grit
+> TORN3 slide -30 700
+> TORN4 slide 30 700
+. .2
+* clunk 1.2
+% hit10 .35 0 -330
+: TORN3 +scraps
+% puff10 .9 -40 -230 20
+* ragburst 1
+* rip .6
+: TORN4 +scraps
+% puff10 .9 40 -230 20
+* ragburst 1
+* rip .6
+. .8
+= street | night |  | NAOMI -430 40 hold grit    >, TORN5 40 50 push plain  <, TORN6 200 30 brace plain  <
+> NAOMI hold shield
+@ 40 -310 .88
+> NAOMI run -50 700
+. .4
+* clang 1
+! shake .3 9
+> NAOMI run 130 500
+> TORN5 slide 290 620
+> TORN6 slide 450 620
+* whoosh .8
+. .35
+: TORN5 +scraps
+% puff10 .9 270 -230 20
+* ragburst 1
+* rip .6
+. .1
+: TORN6 +scraps
+% puff10 .9 430 -230 20
+* ragburst 1
+* rip .6
+. .1
+: NAOMI push
+. .7
+= street | night |  | ROWAN 110 40 brace mad  +noap +dry  <, TORN7 -190 30 up plain +blade >
+@ -30 -300 1.25
+. .2
+: TORN7 swing
+> TORN7 walk -60 420
+* whoosh 1
+: ROWAN duck grit
+. .5
+: ROWAN slash mad
+> ROWAN slide 40 300
+% arc10 .55 -20 -240 -1 .9 green
+* swoosh 1.1
+. .1
+: TORN7 +scraps
+% puff10 .9 -60 -230 20
+* ragburst 1
+* rip .6
+. .8
+~ lonely .6
+= street | night | lonely .6 | MATEO -40 40 knees worried    >, ROWAN -200 60 idle worried  +noap +dry  >, MALIK 150 30 knees worried    <, NAOMI 330 40 idle worried    <, ELI -360 30 knees plain    >, ZOE 520 30 idle sad    >
+% pscraps on 34
+@ 30 -320 .85
+* breath .9
+. 1.8
+@ MALIK x1.7
+* breath .6
+MALIK knees worried ~.95: That's the third time this week.
+@ ZOE x1.7
+. .8
+ZOE worried: She stopped. You all saw it. We have to talk to her. We could bring her to the Lantern Room.
+@ NAOMI
+NAOMI open mad: That's exactly what they want! We don't even know who she IS!
+@ ZOE
+ZOE open mad !: She could have beaten me, and she didn't!
+@ ELI x1.8
+. .4
+ELI soft ~.95: I was alone once, too. Somebody asked me to sit down.
+@ 30 -320 .85
+: MATEO idle sad
+> ALL look MATEO
+> MATEO look down
+. 1.6
+@ 1.6s MATEO x1.9
+. 1.6
+= over | night | | 
+! lit 1
+! lordsky 0
+@ 0 -560 .8
+@ 3s 0 -480 1
+. 2.4
+= street | night |  | MATEO -40 40 idle sad    >, ZOE 180 30 idle worried    <
+@ MATEO x1.9
+MATEO sad ~.9: We can't.
+. 1.1
+MATEO stern ~.9: She's one of them, Zoe.
+@ ZOE x1.9
+. 1.5
+= alley | night | | SLOANE 60 40 idle sad +suit +glove1 <
+@ 60 -300 1.1
+* breath .5
+. 1.2
+@ 1.4s SLOANE x1.9
+> SLOANE look down
+. 2
+: SLOANE sad
+> SLOANE look l
+. 1
+= street | night |  | ZOE -420 40 idle sad    >
+@ -60 -310 .95
+> ZOE walk 40 170
+. 1.6
+% pinkstreak .5 200 1000
+* zip .7
+* fogwind .5
+. .3
+: ZOE huh
+> ZOE look r
+. 1.2
+@ ZOE x1.7
+. 1.4
+= street | night |  | ZOE 60 40 idle sad    <, MATEO -300 40 idle sad    >
+@ -110 -300 .95
+> ZOE look MATEO
+. 1
+@ MATEO x1.9
+. 1.3
+@ 1.8s -110 -300 .8
+> ZOE look down
+. 1.8
+! fadeout .8
+. .8
+# ================================================ SCENE 3: THE SAME PAGE
+~ dread .6
+= attic | night | dread .6 | VERA -430 40 idle plain +suit  <, ASHER -90 40 idle stern +suit  <, KNOX 90 60 idle stern +suit  >, SILAS 260 40 idle smug +suit  >, THORNE 430 60 idle grin +suit  >
+% halfpage10 on 60 60
+! fadein .7
+@ 0 -400 .72
+* crickets .3
+* woodlegs .4 +1.6
+* woodlegs .5 +2.2
+. 2.6
+= attic | night |  | VERA -430 40 idle plain +suit  <, ASHER -90 40 idle stern +suit  <, KNOX 90 60 idle stern +suit  <, SILAS 260 40 idle smug +suit  <, THORNE 430 60 idle grin +suit  <, SLOANE -900 30 idle sad +suit +glove1 >
+% halfpage10 on 60 60
+@ -260 -360 .85
+> SLOANE walk -600 130
+* woodlegs .6
+. 1.9
+> SLOANE look down
+LORDV - ~.84: There's the one who let them go. What do you do with a page that won't stay in the book, children?
+@ 0 -370 .82
+. 1.6
+@ SLOANE x1.8
+. 1
+= attic | night |  | SLOANE -330 40 idle sad +suit +glove1 >, ASHER 160 40 idle stern +suit  <
+% halfpage10 on 60 60
+@ -90 -320 1.1
+> ASHER walk -150 110
+* woodlegs .6
+. 1.2
+> SLOANE shiver .5
+. 1.6
+~ off
+@ ASHER x1.9
+. .7
+ASHER plain ~.9: You were falling, and I didn't look around.
+@ SLOANE x1.9
+. 1.8
+~ promise .6
+@ ASHER x1.8
+ASHER plain ~.93: I've watched them for two weeks. They fall down, and they say sorry, and they get stronger. I thought it was their weak spot.
+. .9
+> ASHER look down
+. .7
+> ASHER look SLOANE
+ASHER - sad ~.85: I'm sorry.
+@ SLOANE x2
+. .9
+@ -90 -320 1.25
+ASHER sad ~.93: I'm the one who left you. It won't happen again.
+. .5
+@ SLOANE x1.8
+SLOANE sad ~.9: They said I'm one of you.
+@ ASHER x1.9
+. .4
+ASHER soft ~.9: You are.
+. .8
+= attic | night |  | SLOANE -60 40 idle sad +suit +glove1 <, KNOX 150 60 idle stern +suit  <
+@ 30 -310 1.35
+. .4
+: KNOX reachl soft
+. .3
+* pat .9
+. .9
+@ KNOX x1.7
+KNOX soft ~.82: Stay.
+@ SLOANE x1.9
+> SLOANE look KNOX
+. .6
+: SLOANE soft
+. 1.2
+= attic | night |  | VERA -180 40 hold plain +suit  >, ASHER 20 60 idle stern +suit  <, THORNE 200 40 idle plain +suit  <, SILAS 370 60 idle plain +suit  <
+> VERA hold noteb
+@ VERA x1.5
+. .6
+: VERA pull plain
+* rip .9
+. .4
+* rip .9
+. .5
+> VERA hold leaves11
+: VERA present
+@ 40 -310 1.1
+. .5
+> ASHER hold leaves11
+: ASHER hold
+* paper .7
+. .4
+> THORNE hold leaves11
+: THORNE hold
+* paper .7
+. .4
+> SILAS hold leaves11
+: SILAS hold
+* paper .7
+. .6
+@ VERA x1.8
+VERA ~.93: I know everything about them. I never showed you. I was only writing it down for myself.
+. .4
+= attic | night |  | THORNE -80 40 hold plain +suit  >, SILAS 130 40 hold plain +suit  <
+> THORNE hold leaves11
+> SILAS hold leaves11
+> THORNE look down
+@ THORNE x1.8
+. .5
+THORNE plain: The left leg is slow.
+> THORNE look SILAS
+. .6
+THORNE soft: I'll lean on that side.
+@ SILAS x1.9
+. .7
+SILAS wide ~.9: You can see me?
+@ THORNE x1.8
+. .5
+THORNE soft ~.78: I can now.
+@ 20 -310 1.3
+. 1
+~ mystery .9
+= attic | night | mystery .9 | VERA -430 40 idle plain +suit +half >, THORNE -260 60 idle plain +suit +half >, ASHER -90 40 idle stern +suit +half >, SLOANE 90 60 idle plain +suit +half +glove1 <, KNOX 260 40 idle stern +suit +half <, SILAS 430 60 idle plain +suit +half <
+% halfpage10 on 0 50
+@ 0 -330 .9
+. 1
+@ 2s 0 -60 1.2
+. 1.5
+@ #boots10
+* lowhum .8
+* riseall .7 +1.2
+. 3.4
+@ 0 -330 .9
+* swordhum 1
+> ALL look down
+! shake .8 3
+. 1.4
+= attic | night | | VERA -430 40 toast plain +suit +half >, THORNE -260 60 toast plain +suit +half >, ASHER -90 40 toast stern +suit +half >, SLOANE 90 60 toast plain +suit +half +glove1 <, KNOX 260 40 toast stern +suit +half <, SILAS 430 60 toast plain +suit +half <
+@ 0 -340 .9
+* swordhum 1
+. 1
+@ #join10
+* clang .7 +.55
+* clang .7 +.85
+* clang .7 +1.15
+* clang .75 +1.45
+* clang .8 +1.75
+* clang .9 +2.05
+* riseall 1.1 +2.6
+* bigboom 1 +3.3
+. 5
+! white .3
+= attic | night | dread 1 | ASHER 0 40 up stern +suit, VERA -430 40 idle plain +suit, THORNE -260 60 idle grin +suit, SLOANE -130 70 idle plain +suit +glove1, KNOX 190 70 idle stern +suit, SILAS 400 60 idle smug +suit
+% mids10 on ASHER
+@ 0 -480 .72
+* swordhum 1.2
+@ 2.4s 0 -430 .85
+. 2.6
+@ #draw10
+* pencil .8
+* pencil .8 +1.2
+* pencil .8 +2.3
+* lowhum 1 +2.6
+. 4
+= attic | night | | VERA -430 40 idle plain +suit, THORNE -260 60 idle grin +suit, ASHER -90 40 idle stern +suit, SLOANE 90 60 idle plain +suit +glove1, KNOX 260 40 idle stern +suit, SILAS 430 60 idle smug +suit
+@ 0 -400 .72
+LORDV ~.84: I told you to get me their half.
+. .7
+@ ASHER x1.9
+> ASHER look cam
+ASHER stern ~.9: We don't need their half.
+~ off
+@ 0 -330 .95
+> ALL look cam
+. .4
+: VERA,THORNE,ASHER,SLOANE,KNOX,SILAS strong
+* breath 1.2
+. .9
+: VERA,THORNE,ASHER,SLOANE,KNOX,SILAS idle
+. .9
+! fadeout .7
+. .7
+# ================================================ SCENE 4: THE SQUARE
+~ dread .6
+= over | night | dread .6 |
+! fadein .8
+! lit 1
+! ctime 11:30
+@ 0 -560 .8
+@ 3s 0 -520 1.1
+. 2.6
+@ #clockt 11:30
+* ticktock .8
+. 2.2
+@ #lamps10
+* lowhum .8
+* switchoff .8 +.45
+* switchoff .8 +1.5
+* switchoff .85 +2.5
+* switchoff .9 +3.4
+* fogwind .7 +1
+. 3.6
+= street | night | | BAKER -60 40 idle worried <, MAIL 160 30 idle worried <, LADY 480 40 idle worried <
+@ 30 -310 1
+> BAKER look l
+. .9
+: BAKER reach scared
+> MAIL look BAKER
+* cloth .8
+@ BAKER
+BAKER scream !: Inside! Everybody inside!
+@ 30 -310 .9
+> LADY run 1100
+> MAIL run 1000
+> BAKER run 900
+* run .8
+* doorslam .8 +.7
+* doorslam .8 +1
+* lockc .8 +1.2
+. 1.4
+@ #windows10 dark
+* doorslam .7
+* lockc .7 +.4
+. 1.8
+= hwin | night | | IMANI 318 -60 idle worried +inwin +up110
+@ 318 -300 1.7
+* breath .5
+. 1.6
+= square | night | dread .9 | ROWAN -1490 10 idle stern  +noap +dry +band >, ELI -1390 50 idle stern   +band >, NAOMI -1285 10 idle stern   +band >, ZOE -1185 50 idle stern   +band >, MALIK -1085 10 idle stern   +band >, MATEO -985 50 idle stern   +band >
+% dusk on .32
+! statue off
+@ 0 -380 .74
+> ROWAN run -260 620
+> ELI run -160 620
+> NAOMI run -55 620
+> ZOE run 45 620
+> MALIK run 145 620
+> MATEO run 245 620
+* run 1
+. 1.25
+* skatestop .6
+: ROWAN,ELI,NAOMI,ZOE,MALIK,MATEO brace
+% pscraps on 30
+> ALL look up
+. 1.6
+= square | night |  | 
+% dusk on .32
+! statue off
+% pscraps on 24
+@ 0 -560 .6
+% high10 on TORN1 -742 -120 .36 brace 1
+. .2
+* paperfold .9
+% high10 on TORN4 742 -430 .34 sneak -1
+. .25
+* paperfold .9
+% high10 on TORN6 -742 -440 .34 brace 1
+. .25
+* rip .8
+% high10 on TORN7 560 -110 .36 fist -1
+* lowhum .9
+. 1.2
+= square | night |  | TORN0 -560 20 brace plain off +blade >, TORN1 -440 54 fist plain off  >, TORN2 -320 88 sneak plain off  >, TORN3 -190 20 halt plain off +blade >, TORN4 -60 54 fist plain off  >, TORN5 70 88 up plain off  <, TORN6 200 20 brace plain off +blade <, TORN7 330 54 fist plain off  <, TORN8 450 88 sneak plain off  <, TORN9 570 20 halt plain off +blade <
+% dusk on .32
+! statue off
+@ 0 -360 .72
+% snow10 1.3 -560,-440,-320,-190,-60,70,200,330,450,570 0
+* paper .7
+* paperfold .8 +.4
+. 0.91
+: TORN0 on +unfold
+* paperfold .8
+. .1
+: TORN1 on +unfold
+: TORN2 on +unfold
+: TORN3 on +unfold
+* paperfold .8
+. .1
+: TORN4 on +unfold
+: TORN5 on +unfold
+: TORN6 on +unfold
+* paperfold .8
+. .1
+: TORN7 on +unfold
+: TORN8 on +unfold
+: TORN9 on +unfold
+* paperfold .8
+. .1
+* rip .7
+. 1.1
+= square | night |  | MALIK 180 20 idle stern   +band <, MATEO 0 40 idle stern   +band , ZOE -170 20 idle mad   +band , NAOMI -330 30 idle stern   +band , ELI 340 30 idle plain   +band , ROWAN 500 20 idle stern  +noap +dry +band 
+% dusk on .32
+! statue off
+@ MALIK
+MALIK stern ~.95: Those again.
+@ MATEO x1.7
+. .2
+MATEO fist mad: They're only paper.
+MATEO fist mad !: Together! Shadows, rise!
+: ZOE,MALIK,NAOMI,ELI,ROWAN fist mad
+@ 80 -330 .95
+SIXA fist scream !: RISE!
+~ force 1
+= trans ALL | c | force 1 | NAOMI -480 30 brace grit +band +glow, ZOE -290 10 brace grit +band +glow, MATEO -100 0 brace grit +band +glow, MALIK 100 10 brace grit +band +glow, ELI 290 10 brace grit +band +glow, ROWAN 480 20 brace grit +noap +dry +band +glow
+@ 0 -360 .72
+* riseall 1
+. .6
+@ 1.2s 0 -350 .8
+. 1
+= trans MATEO | c | | MATEO 0 0 fist grit +band +glow
+@ 0.88s 0 -300 1.05
+% change 1.1 MATEO
+* change .8
+. 0.50
+: MATEO fistup +arm -band
+. 0.9
+= trans ZOE | c | | ZOE 0 0 skate grit +band +glow
+@ 0.88s 0 -300 1.05
+% change 1.1 ZOE
+* change .8
+. 0.50
+: ZOE cheer +arm -band
+. 0.9
+= trans MALIK | c | | MALIK 0 0 brace grit +band +glow
+@ 0.88s 0 -300 1.05
+% change 1.1 MALIK
+* change .8
+. 0.50
+: MALIK strong +arm -band
+. 0.9
+= trans NAOMI | c | | NAOMI 0 0 brace grit +band +glow
+@ 0.88s 0 -300 1.05
+% change 1.1 NAOMI
+* change .8
+. 0.50
+: NAOMI halt +arm -band
+. 0.9
+= trans ELI | c | | ELI 0 0 brace grit +band +glow
+@ 0.88s 0 -300 1.05
+% change 1.1 ELI
+* change .8
+. 0.50
+: ELI cross +arm -band
+. 0.9
+= trans GREEN | c | | ROWAN 0 0 brace grit +noap +dry +band +glow
+@ 0.88s 0 -310 1.05
+% change 1.1 ROWAN
+* change .8
+. 0.50
+: ROWAN brace +arm -band
+. 0.9
+= square | night | force 1 | ROWAN -290 10 fist mad +arm  +dropin +bow , ELI -190 50 fist mad +arm  +dropin , NAOMI -85 10 fist mad +arm  +dropin , ZOE 15 50 fist mad +arm  +dropin , MALIK 115 10 fist mad +arm  +dropin , MATEO 215 50 fist mad +arm  +dropin +sword +embers 
+% dusk on .32
+! statue off
+@ 0 -330 .8
+% glitter10 on 0 -200 1300
+! white .6
+* stompall 1.1
+* lightsup .9
+! shake .4 10
+. 1.6
+~ fight 1
+= square | night | fight 1 | MATEO -60 50 hold mad +arm  +sword +embers >, ZOE -190 20 brace mad +arm  +fast <, MALIK 60 10 fist mad +arm   >, ROWAN -40 80 aim mad +arm  +bow <, TORN0 -620 20 sneak plain +blade >, TORN1 -530 43 sneak plain  >, TORN2 -440 66 sneak plain  >, TORN3 -700 29 sneak plain +blade >, TORN4 -350 52 sneak plain  >, TORN5 350 75 sneak plain  <, TORN6 440 38 sneak plain +blade <, TORN7 530 61 sneak plain  <, TORN8 620 24 sneak plain  <, TORN9 700 47 sneak plain +blade <
+% dusk on .32
+! statue off
+@ 0 -320 .74
+. .3
+> TORN0 run -260 560
+> TORN1 run -222 560
+> TORN2 run -184 560
+> TORN3 run -294 560
+> TORN4 run -147 560
+> TORN5 run 147 560
+> TORN6 run 184 560
+> TORN7 run 222 560
+> TORN8 run 260 560
+> TORN9 run 294 560
+* run 1
+. .55
+! white .2
+* clang 1
+. .2
+= square | night |  | MATEO -620 40 fist mad +arm  +sword +embers >, TORN0 -150 60 brace plain  <, TORN1 70 30 up plain +blade <, TORN2 290 60 sneak plain  <
+% dusk on .32
+! statue off
+@ 20 -330 .9
+> MATEO run 600 900
+* run .6
+* flameup .6
+. .34
+% arc10 .6 -180 -230 1 .9 red
+* swoosh 1
+: TORN0 +scraps
+% puff10 .9 -150 -230 20
+* ragburst 1
+* rip .6
+. .18
+% arc10 .6 40 -230 1 .9 red
+* swoosh 1
+: TORN1 +scraps
+% puff10 .9 70 -230 20
+* ragburst 1
+* rip .6
+. .18
+% arc10 .6 260 -230 1 .9 red
+* swoosh 1
+: TORN2 +scraps
+% puff10 .9 290 -230 20
+* ragburst 1
+* rip .6
+. .18
+: MATEO slash mad
+. .75
+= square | night |  | ZOE -900 20 idle grin +arm  +fast >, TORN3 -60 60 up plain +blade <, TORN4 190 50 brace plain  <
+% dusk on .32
+! statue off
+@ 0 -310 .85
+> ZOE slide 760 1900
+% pinkstreak .6 -800 760
+% puff10 .9 -300 -80 14
+* zip 1.1
+. .5
+> TORN3 look r
+> TORN4 look r
+> ZOE slide -760 1900
+% pinkstreak .6 760 -800
+% puff10 .9 100 -80 14
+* zip 1.1
+. .3
+: TORN4 +scraps
+% puff10 .9 190 -230 20
+* ragburst 1
+* rip .6
+. .1
+: TORN3 +scraps
+% puff10 .9 -60 -230 20
+* ragburst 1
+* rip .6
+. .8
+= square | night |  | MALIK 0 40 lift grit +arm   , TORN5 -400 30 brace plain  >, TORN6 400 30 brace plain  <, TORN7 -540 50 fist plain  >
+% dusk on .32
+! statue off
+% bench10 on
+@ 0 -370 .85
+* metalgroan .7
+. .9
+= square | night |  | MALIK 0 40 lift scream +arm   , TORN5 -330 30 brace plain  >, TORN6 330 30 brace plain  <, TORN7 -470 50 fist plain  >
+% dusk on .32
+! statue off
+% bench10 on spin
+@ 0 -370 .85
+* whoosh 1.1
+* whoosh 1.1 +.35
+* whoosh 1.1 +.7
+. .2
+: TORN5 +scraps
+% puff10 .9 -330 -230 20
+* ragburst 1
+* rip .6
+* clunk 1
+. .2
+: TORN6 +scraps
+% puff10 .9 330 -230 20
+* ragburst 1
+* rip .6
+* clunk 1
+. .25
+: TORN7 +scraps
+% puff10 .9 -470 -230 20
+* ragburst 1
+* rip .6
+. .9
+% puff10 .8 -600 -560 16
+% puff10 .8 600 -560 16
+* ragburst 1
+. .6
+= square | night |  | ELI 110 40 brace mad +arm   <, TORN8 -190 30 up plain +blade >
+% dusk on .32
+! statue off
+@ -30 -300 1.25
+. .2
+: TORN8 swing
+> TORN8 walk -60 420
+* whoosh 1
+: ELI duck grit
+. .5
+: ELI slash mad
+> ELI slide 40 300
+% arc10 .55 -20 -240 -1 .9 white
+* swoosh 1.1
+. .1
+: TORN8 +scraps
+% puff10 .9 -60 -230 20
+* ragburst 1
+* rip .6
+. .8
+= square | night |  | NAOMI -110 40 brace mad +arm   >, TORN9 190 30 up plain +blade <
+% dusk on .32
+! statue off
+@ 30 -300 1.25
+. .2
+: TORN9 swing
+> TORN9 walk 60 420
+* whoosh 1
+: NAOMI duck grit
+. .5
+: NAOMI slash mad
+> NAOMI slide -40 300
+% arc10 .55 20 -240 1 .9 blue
+* swoosh 1.1
+. .1
+: TORN9 +scraps
+% puff10 .9 60 -230 20
+* ragburst 1
+* rip .6
+. .8
+= square | night |  | ROWAN -290 10 brace mad +arm  +bow , ELI -190 50 brace mad +arm   , NAOMI -85 10 brace mad +arm   , ZOE 15 50 brace mad +arm   , MALIK 115 10 brace mad +arm   , MATEO 215 50 brace mad +arm  +sword +embers 
+% dusk on .32
+! statue off
+% pscraps on 20
+@ 0 -330 .82
+* breath .8
+. 1.2
+> ALL look up
+* paper .8
+. .8
+= square | night | chase 1 | TORN0 -610 20 brace plain off +blade >, TORN1 -470 54 fist plain off  >, TORN2 -350 88 sneak plain off  >, TORN3 -240 20 halt plain off +blade >, TORN4 -120 54 fist plain off  >, TORN5 130 88 up plain off  <, TORN6 250 20 brace plain off +blade <, TORN7 360 54 fist plain off  <, TORN8 480 88 sneak plain off  <, TORN9 620 20 halt plain off +blade <
+% dusk on .32
+! statue off
+@ 0 -350 .72
+% snow10 1 -610,-470,-350,-240,-120,130,250,360,480,620 0
+* paper .7
+* paperfold .8 +.4
+. 0.70
+: TORN0 on +unfold
+* paperfold .8
+. .1
+: TORN1 on +unfold
+: TORN2 on +unfold
+: TORN3 on +unfold
+* paperfold .8
+. .1
+: TORN4 on +unfold
+: TORN5 on +unfold
+: TORN6 on +unfold
+* paperfold .8
+. .1
+: TORN7 on +unfold
+: TORN8 on +unfold
+: TORN9 on +unfold
+* paperfold .8
+. .1
+* rip .7
+. 1.1
+~ chase 1
+= square | night |  | ELI 0 40 kneel stern +arm   , TORN0 -150 40 up plain +blade >, TORN1 150 40 up plain  <
+% dusk on .32
+! statue off
+@ 0 -260 1
+% pool8 on -150 20
+. .25
+: ELI pound stern
+* sink 1
+> TORN0 look down
+. .25
+: TORN0,TORN1 +gosink
+* sink .9 +.2
+. 1
+% puff10 .8 -150 -40 12
+% puff10 .8 150 -40 12
+* ragburst .9
+. .7
+= square | night |  | NAOMI 0 40 up grit +arm   , ELI -170 70 duck grit +arm   , MALIK 180 70 duck grit +arm   
+% dusk on .32
+! statue off
+% roof10 on 0 -350 400
+% drop10 2.2 0 -420
+@ 0 -400 .8
+* clang 1 +.3
+* clang 1 +.52
+* clang 1 +.74
+* clang 1 +.96
+. 1.1
+% puff10 .8 -420 -330 20
+% puff10 .8 420 -330 20
+* ragburst 1
+. .7
+= square | night |  | TORN8 -180 30 sneak plain  <, TORN9 -60 50 up plain  <, TORN2 80 30 fist plain  <, TORN3 210 50 brace plain  <
+% dusk on .32
+! statue off
+% high10 on ROWAN -742 -120 .42 aim 1
+@ -330 -400 .85
+. .15
+: TORN9 up
+* thwip 1.1
+% arrow10 .55 -690 -360 -180 -240
+. .17
+: TORN8 +scraps
+% puff10 .9 -180 -230 20
+* ragburst 1
+* rip .6
+. .14
+* thwip 1.1
+% arrow10 .55 -690 -360 -60 -240
+. .17
+: TORN9 +scraps
+% puff10 .9 -60 -230 20
+* ragburst 1
+* rip .6
+. .14
+* thwip 1.1
+% arrow10 .55 -690 -360 80 -240
+. .17
+: TORN2 +scraps
+% puff10 .9 80 -230 20
+* ragburst 1
+* rip .6
+. .14
+* thwip 1.1
+% arrow10 .55 -690 -360 210 -240
+. .17
+: TORN3 +scraps
+% puff10 .9 210 -230 20
+* ragburst 1
+* rip .6
+. .14
+. .5
+
+= square | night |  | ROWAN 0 40 aim grit +arm  +bow +drawn >
+% dusk on .32
+! statue off
+@ ROWAN x1.6
+* bowdraw .8
+. .5
+: ROWAN -drawn
+* thwip 1.1
+. .3
+: ROWAN +drawn
+* bowdraw .8
+> ROWAN shiver .7
+. .8
+: ROWAN -drawn
+* thwip 1.1
+. .5
+= square | night |  | TORN0 -640 20 brace plain off +blade >, TORN1 -500 54 fist plain off  >, TORN2 -390 88 sneak plain off  >, TORN3 -280 20 halt plain off +blade >, TORN4 -160 54 fist plain off  >, TORN5 160 88 up plain off  <, TORN6 280 20 brace plain off +blade <, TORN7 390 54 fist plain off  <, TORN8 500 88 sneak plain off  <, TORN9 640 20 halt plain off +blade <
+% dusk on .32
+! statue off
+@ 0 -360 .7
+% snow10 0.9 -640,-500,-390,-280,-160,160,280,390,500,640 0
+* paper .7
+* paperfold .8 +.4
+. 0.63
+: TORN0 on +unfold
+* paperfold .8
+. .1
+: TORN1 on +unfold
+: TORN2 on +unfold
+: TORN3 on +unfold
+* paperfold .8
+. .1
+: TORN4 on +unfold
+: TORN5 on +unfold
+: TORN6 on +unfold
+* paperfold .8
+. .1
+: TORN7 on +unfold
+: TORN8 on +unfold
+: TORN9 on +unfold
+* paperfold .8
+. .1
+* rip .7
+. 1.1
+= square | night |  | MATEO -50 60 hold mad +arm  +sword +embers <, ZOE 60 60 brace mad +arm  +fast >, NAOMI -130 30 brace mad +arm   <, ROWAN 130 30 aim mad +arm  +bow >, MALIK -20 10 fist mad +arm   <, ELI 30 90 brace stern +arm   >, TORN0 -640 20 sneak plain +blade >, TORN1 -560 43 sneak plain  >, TORN2 -480 66 sneak plain  >, TORN3 -400 29 sneak plain +blade >, TORN4 -330 52 sneak plain  >, TORN5 330 75 sneak plain  <, TORN6 400 38 sneak plain +blade <, TORN7 480 61 sneak plain  <, TORN8 560 24 sneak plain  <, TORN9 640 47 sneak plain +blade <
+% dusk on .32
+! statue off
+@ 0 -330 .74
+* lowhum .8
+. .7
+> TORN0 run -320 420
+> TORN1 run -280 420
+> TORN2 run -240 420
+> TORN3 run -200 420
+> TORN4 run -165 420
+> TORN5 run 165 420
+> TORN6 run 200 420
+> TORN7 run 240 420
+> TORN8 run 280 420
+> TORN9 run 320 420
+* run 1
+. .6
+= square | night |  | MATEO 620 40 fist mad +arm  +sword +embers <, TORN0 150 60 brace plain  >, TORN1 -70 30 up plain +blade >, TORN2 -290 60 sneak plain  >
+% dusk on .32
+! statue off
+@ -20 -330 .9
+> MATEO run -600 900
+* run .6
+* flameup .6
+. .34
+% arc10 .6 180 -230 -1 .9 red
+* swoosh 1
+: TORN0 +scraps
+% puff10 .9 150 -230 20
+* ragburst 1
+* rip .6
+. .18
+% arc10 .6 -40 -230 -1 .9 red
+* swoosh 1
+: TORN1 +scraps
+% puff10 .9 -70 -230 20
+* ragburst 1
+* rip .6
+. .18
+% arc10 .6 -260 -230 -1 .9 red
+* swoosh 1
+: TORN2 +scraps
+% puff10 .9 -290 -230 20
+* ragburst 1
+* rip .6
+. .18
+: MATEO slash mad
+. .75
+= square | night |  | NAOMI -430 40 hold grit +arm   >, TORN3 40 50 push plain  <, TORN4 200 30 brace plain  <
+% dusk on .32
+! statue off
+> NAOMI hold shield
+@ 40 -310 .88
+> NAOMI run -50 700
+. .4
+* clang 1
+! shake .3 9
+> NAOMI run 130 500
+> TORN3 slide 290 620
+> TORN4 slide 450 620
+* whoosh .8
+. .35
+: TORN3 +scraps
+% puff10 .9 270 -230 20
+* ragburst 1
+* rip .6
+. .1
+: TORN4 +scraps
+% puff10 .9 430 -230 20
+* ragburst 1
+* rip .6
+. .1
+: NAOMI push
+. .7
+= square | night |  | ELI -46 40 brace mad +arm   <, ZOE 46 40 brace mad +arm   >, TORN5 -430 20 sneak plain  >, TORN6 -270 40 brace plain  >, TORN7 280 20 brace plain  <, TORN8 440 40 sneak plain  <
+% dusk on .32
+! statue off
+@ 0 -310 .92
+> TORN5 run -193 300
+> TORN6 run -121 300
+> TORN7 run 126 300
+> TORN8 run 198 300
+. .5
+: ELI slash
+: ZOE slash
+% arc10 .6 -120 -230 -1 1 white
+% arc10 .6 120 -230 1 1 pink
+* swoosh 1.2
+* clang .6
+. .12
+: TORN5 +scraps
+% puff10 .9 -193 -230 20
+* ragburst 1
+* rip .6
+: TORN6 +scraps
+% puff10 .9 -121 -230 20
+* ragburst 1
+* rip .6
+: TORN7 +scraps
+% puff10 .9 126 -230 20
+* ragburst 1
+* rip .6
+: TORN8 +scraps
+% puff10 .9 198 -230 20
+* ragburst 1
+* rip .6
+! shake .25 7
+. .95
+= square | night |  | MALIK -120 40 grabl grit +arm   >, TORN9 0 40 silly plain  <, ZOE -420 20 brace grin +arm   >
+% dusk on .32
+! statue off
+@ 0 -340 .9
+. .3
+: MALIK swing scream
+> TORN9 jump 520 .9
+> TORN9 slide 300 900
+* whoosh 1.2
+. .45
+: TORN9 +scraps
+% puff10 .9 210 -640 20
+* ragburst 1
+* rip .6
+! shake .2 6
+. .8
+= square | night |  | ROWAN -290 10 brace grit +arm  +bow , ELI -190 50 brace grit +arm   , NAOMI -85 10 brace grit +arm   , ZOE 15 50 knees grit +arm   , MALIK 115 10 knees grit +arm   , MATEO 215 50 brace grit +arm  +sword +embers 
+% dusk on .32
+! statue off
+% pscraps on 30
+@ 0 -330 .85
+* breath 1
+* breath .9 +.8
+. 1.6
+~ dread 1
+= square | night | dread 1 | TORN0 -600 20 brace plain off s:.54 +blade >, TORN1 -430 54 fist plain off s:.54  >, TORN2 -260 88 halt plain off s:.54 +blade >, TORN3 -90 20 up plain off s:.54  >, TORN4 90 54 brace plain off s:.54 +blade <, TORN5 270 88 fist plain off s:.54  <, TORN6 440 20 halt plain off s:.54 +blade <, TORN7 610 54 up plain off s:.54  <
+% dusk on .32
+! statue off
+% snow10 1.3 -600,-430,-260,-90,90,270,440,610 0
+% snow10 1.5 -560,-390,-220,-50,130,310,480,650 0
+@ 0 -380 .68
+* paper .9
+* paperfold 1 +.4
+. 1
+: TORN0 on +unfold
+: TORN1 on +unfold
+: TORN2 on +unfold
+: TORN3 on +unfold
+: TORN4 on +unfold
+: TORN5 on +unfold
+: TORN6 on +unfold
+: TORN7 on +unfold
+* paperfold 1
+* paperfold 1 +.3
+* rip 1
+. .7
+! shake .4 12
+* stompall 1.1
+@ 1.2s 0 -430 .85
+. 1.5
+= square | night |  | MATEO -90 30 brace grit +arm  +sword +embers >, ZOE -230 50 brace grit +arm   >
+% dusk on .32
+! statue off
+@ -150 -310 1.3
+> ALL look 300,-500
+* breath 1
+. 1.2
+~ fight 1
+= square | night | fight 1 | MALIK -150 40 push grit +arm   >, TORN0 60 40 push plain s:.54 <
+% dusk on .32
+! statue off
+@ -20 -330 1.1
+* clunk 1.1
+! shake .5 9
+. .5
+> MALIK slide -260 220
+> TORN0 slide -50 220
+* slide .8
+. .7
+@ MALIK x1.6
+. .5
+= square | night |  | MALIK -260 40 push grit +arm   >, NAOMI -560 20 hold mad +arm   >, TORN0 -50 40 push plain s:.54 <
+% dusk on .32
+! statue off
+> NAOMI hold shield
+@ -120 -330 .95
+> NAOMI run -330 900
+. .25
+* clang 1.1
+% hit10 .35 -100 -260
+> TORN0 slide 160 700
+: MALIK swing scream
+. .25
+: TORN0 +scraps
+% puff10 .9 160 -280 34
+* ragburst 1
+* rip .6
+! shake .3 9
+. .8
+= square | night |  | MATEO -380 40 hold mad +arm  +sword +embers >, ROWAN -560 20 aim mad +arm  +bow +drawn >, TORN2 140 40 up plain s:.54 +blade <
+% dusk on .32
+! statue off
+@ -40 -340 .9
+. .2
+: ROWAN -drawn
+* thwip 1.1
+% arrow10 .5 -500 -260 130 -300
+. .18
+: TORN2 halt
+> MATEO run 70 900
+. .3
+: MATEO slash
+% arc10 .6 100 -280 1 1.2 red
+* swoosh 1.3
+: TORN2 +scraps
+% puff10 .9 140 -280 34
+* ragburst 1
+* rip .6
+. .9
+= square | night |  | ZOE -500 20 idle grit +arm  +fast >, ELI -250 50 brace mad +arm   >, TORN4 40 40 swing plain s:.54 +blade <
+% dusk on .32
+! statue off
+@ -40 -330 .9
+: ELI off
+* sink .9
+% pool8 on 190 20
+> ZOE slide -90 1300
+* zip 1
+. .3
+: ELI on grabl
+> ELI at 210 30
+: ELI <
+* poofbig .7
+. .35
+> ZOE jump 300 .6
+. .2
+% hit10 .4 40 -430
+* clunk 1.1
+: TORN4 +scraps
+% puff10 .9 40 -300 34
+* ragburst 1
+* rip .6
+. .9
+= square | night |  | MALIK -260 40 fist mad +arm   >, ZOE -420 20 brace mad +arm   >, NAOMI 300 40 brace mad +arm   <, ROWAN 470 20 brace mad +arm  +bow <, TORN1 -60 40 up plain s:.54 <, TORN6 110 40 up plain s:.54 +blade >
+% dusk on .32
+! statue off
+@ 20 -330 .88
+> MALIK run -130 700
+> NAOMI run 190 700
+. .2
+% hit10 .35 -60 -270
+% hit10 .35 110 -270
+* clunk 1.2
+* clang .9
+> TORN1 slide 10 500
+> TORN6 slide 40 500
+. .2
+% hit10 .4 25 -320 1.5
+! shake .4 12
+: TORN1 +scraps
+% puff10 .9 0 -280 32
+* ragburst 1
+* rip .6
+: TORN6 +scraps
+% puff10 .9 50 -280 32
+* ragburst 1
+* rip .6
+. .9
+= hwin | night | | IMANI 318 -60 up scream +inwin +up110
+@ 318 -300 1.7
+* thumpglass .7
+IMANI !: GO! GO! GO!
+= square | night |  | MATEO -420 40 hold mad +arm  +sword +embers >, ELI -560 10 brace mad +arm   >, TORN3 -60 30 brace plain s:.54 <, TORN5 150 50 fist plain s:.54 <, TORN7 360 30 up plain s:.54 +blade <
+% dusk on .32
+! statue off
+@ 0 -340 .85
+. .2
+> MATEO run -110 900
+. .28
+% arc10 .6 -80 -260 1 1.1 red
+* swoosh 1.2
+: TORN3 +scraps
+% puff10 .9 -60 -280 32
+* ragburst 1
+* rip .6
+. .7
+= square | night |  | ELI 330 40 brace stern +arm   <, TORN5 -170 40 up plain +blade >
+% dusk on .32
+! statue off
+@ 0 -330 .9
+. .2
+: ELI kneel
+. .2
+: ELI off
+* sink .9
+% pool8 on -290 10
+. .45
+> TORN5 look down
+. .25
+: ELI on reach stern
+> ELI at -300 40
+: ELI >
+* poofbig .8
+. .3
+% arc10 .5 -190 -230 1 .8 white
+: TORN5 +scraps
+% puff10 .9 -170 -230 20
+* ragburst 1
+* rip .6
+. .8
+= square | night |  | ROWAN -470 60 aim grit +arm  +bow +drawn >, NAOMI -350 20 duck grit +arm   >, ZOE -230 50 brace grit +arm   >, MALIK -590 20 fist grit +arm   >, TORN7 260 40 up plain s:.54 +blade <
+% dusk on .32
+! statue off
+@ -60 -340 .85
+* bowdraw .8
+> TORN7 run 40 300
+* stompall .8
+. .55
+@ ROWAN x1.7
+. .5
+: ROWAN -drawn
+* thwip 1.2
+@ -60 -340 .85
+% arrow10 .6 -410 -270 40 -290
+. .17
+! white .4
+: TORN7 +scraps
+% puff10 .9 40 -290 40
+* ragburst 1
+* rip .6
+. 1.2
+~ hope .7
+= square | night | hope .7 | ROWAN -290 10 knees worried +arm   , ELI -190 50 brace worried +arm   , NAOMI -85 10 brace worried +arm   , ZOE 15 50 brace worried +arm   , MALIK 115 10 knees worried +arm   , MATEO 215 50 brace worried +arm  +embers 
+% dusk on .32
+! statue off
+% pscraps on 30
+@ 0 -320 .85
+* breath 1
+* breath .9 +1
+. 2.2
+@ #windows10
+* thumpglass .8
+* crowd .8
+* cheer .8
+. 2.4
+= square | night |  | ROWAN -290 10 knees happy +arm   , ELI -190 50 idle happy +arm   , NAOMI -85 10 idle happy +arm   , ZOE 15 50 idle happy +arm   , MALIK 115 10 knees happy +arm   , MATEO 215 50 idle happy +arm   
+% dusk on .32
+! statue off
+@ 0 -320 .85
+. .9
+: NAOMI think focus
+> NAOMI look down
+. .9
+@ NAOMI
+NAOMI think focus ~.9: The bridge. The station. The street.
+. .7
+~ off
+: NAOMI idle worried
+NAOMI worried ~.9: They never wanted to beat us. They only wanted us to be tired.
+. .6
+~ dread .9
+= hallroof | night | dread .9 | SILAS -400 20 idle smug, VERA -240 20 idle plain, ASHER -80 20 idle stern, SLOANE 80 20 idle plain +glove1, KNOX 250 20 idle stern, THORNE 420 20 idle grin
+@ 0 -300 .85
+* fogwind .8
+. 1.2
+> ALL look down
+. .8
+@ ASHER x1.8
+. .7
+: ASHER happy
+. .9
+~ rise .9
+= etrans ALL | c | | VERA -430 20 fist plain, SLOANE -260 20 fist plain, ASHER -85 20 fist stern, KNOX 95 20 fist stern, SILAS 275 20 fist smug, THORNE 445 20 fist grin
+@ 2.2s 0 -330 .86
+% echange10 2 VERA
+% echange10 2 SLOANE
+% echange10 2 ASHER
+% echange10 2 KNOX
+% echange10 2 SILAS
+% echange10 2 THORNE
+* rushin 1
+* lowhum 1.1
+. .95
+* change .9
+: VERA,SLOANE,ASHER,KNOX,SILAS,THORNE brace +suit +face
+! shake .4 8
+. .9
+% shut10 .6 VERA
+% shut10 .6 SLOANE
+% shut10 .6 ASHER
+% shut10 .6 KNOX
+% shut10 .6 SILAS
+% shut10 .6 THORNE
+* click1 1
+. .3
+: VERA,SLOANE,ASHER,KNOX,SILAS,THORNE -face
+. 1
+= square | night | dread 1 | ROWAN -290 10 knees worried +arm   , ELI -190 50 idle worried +arm   , NAOMI -85 10 idle worried +arm   , ZOE 15 50 idle worried +arm   , MALIK 115 10 knees worried +arm   , MATEO 215 50 idle worried +arm   
+% dusk on .32
+! statue off
+@ 0 -320 .85
+* clap .9
+. .55
+> ALL look r
+* clap .9
+. .55
+* clap .9
+. .8
+~ dread 1
+= square | night | dread 1 | VERA -400 150 idle plain +suit  , SLOANE -240 150 idle plain +suit  , ASHER -80 150 idle stern +suit  , KNOX 90 150 idle stern +suit  , SILAS 260 150 idle smug +suit  , THORNE 420 150 idle grin +suit  
+% dusk on .32
+! statue off
+% hall10 on
+@ 0 -380 .72
+* stompall .8
+> VERA walk -400 60 z100
+> SLOANE walk -240 60 z100
+> ASHER walk -80 60 z100
+> KNOX walk 90 60 z100
+> SILAS walk 260 60 z100
+> THORNE walk 420 60 z100
+. .6
+* stompall .9
+. .5
+> VERA walk -400 60 z40
+> SLOANE walk -240 60 z40
+> ASHER walk -80 60 z40
+> KNOX walk 90 60 z40
+> SILAS walk 260 60 z40
+> THORNE walk 420 60 z40
+@ 1.6s 0 -330 .9
+* stompall .95
+. .6
+* stompall 1
+. .8
+@ ASHER x1.8
+. .5
+ASHER smug ~.9: Hello.
+. .5
+= square | night |  | ROWAN -290 10 brace mad +arm  +bow , ELI -190 50 brace mad +arm   , NAOMI -85 10 brace mad +arm   , ZOE 15 50 brace mad +arm   , MALIK 115 10 brace mad +arm   , MATEO 215 50 brace mad +arm  +sword +embers 
+% dusk on .32
+! statue off
+@ 0 -330 .9
+! white .3
+* swordpull .9
+> MALIK shiver .4
+> ROWAN shiver .4
+. 1.1
+~ giant 1
+= square | night | giant 1 | KNOX -300 40 lift stern +suit  >, NAOMI 420 40 hold grit +arm   <, ZOE 200 60 brace mad +arm   <
+% dusk on .32
+! statue off
+> NAOMI hold shield
+% held10 on KNOX
+@ 30 -360 .85
+. .5
+: KNOX push stern
+% held10 off
+% fly10 .7 -240 -460 620 -260
+* whoosh 1.2
+. .25
+> ZOE look r
+* zip 1
+. .5
+= square | night |  | NAOMI -60 40 hold grit +arm   <, SLOANE 640 40 idle plain +suit +fast +glove1 <, VERA -420 40 pointl plain +suit  >
+% dusk on .32
+! statue off
+> NAOMI hold shield
+@ 40 -310 .95
+% mirror9 on -230 0 330
+> SLOANE slide 70 1400
+% pinkstreak .5 700 70
+* zip 1.1
+. .22
+* clang 1.1
+% hit10 .35 -20 -250
+: NAOMI up shock
+> NAOMI slide -140 400
+. .35
+* singwave 1
+* clang .9
+> NAOMI drop
+> NAOMI slide 60 500
+: NAOMI floor shock
+! shake .3 9
+. .9
+= square | night |  | THORNE 380 50 up grin +suit  <, ELI -330 40 brace mad +arm   >
+% dusk on .32
+! statue off
+@ 0 -320 .9
+. .2
+% thorn9 on 60 0 420 320
+* vines 1.2
+. .7
+> ELI walk -190 150
+> ELI look r
+. .6
+> ELI look l
+. .4
+% eyes10 1 120 -190
+* lowhum .8
+. .5
+= square | night |  | SILAS -40 40 grabl smug +suit off <, ELI -170 40 brace mad +arm   >
+% dusk on .32
+! statue off
+% thorn9 on 60 0 420 320
+@ -60 -300 1.1
+> ELI look r
+. .3
+: SILAS on
+* poofbig .9
+. .2
+% hit10 .35 -150 -260
+* clunk 1
+> ELI slide -460 800
+: ELI floor shock
+: SILAS cross smug
+. 1
+= square | night |  | ROWAN -420 40 aim mad +arm  +bow +drawn >, VERA 260 40 pointl plain +suit  <
+% dusk on .32
+! statue off
+% mirror9 on 90 0 340
+@ -40 -320 .92
+* bowdraw .7
+. .4
+: ROWAN -drawn
+* thwip 1.2
+% arrow10 .24 -360 -260 60 -230
+. .17
+* singwave 1
+* clang .8
+: VERA halt
+% arrow10 .5 60 -230 -760 -330
+. .8
+= square | night |  | MATEO 60 40 hold mad +arm  +sword +embers >, ASHER 330 40 hold stern +suit  <
+% dusk on .32
+! statue off
+@ 120 -310 1.1
+> MATEO run 130 400
+. .25
+* thwip 1
+% arrow10 .5 900 -330 190 -300
+. .17
+% hit10 .35 190 -320
+* clang 1
+: MATEO +swout huh
+* fogsizzle 1
+* candleout .9
+. .9
+@ MATEO x1.7
+> MATEO look down
+. .7
+= square | night |  | MATEO -60 40 hold worried +arm  +sword +swout >, ASHER 150 40 reachl stern +suit  <, KNOX -420 40 fist stern +suit  >
+% dusk on .32
+! statue off
+@ 0 -310 1.05
+* icecrack .9
+% cfire 2 100 -260 .9
+. .5
+> MATEO slide -230 600
+* whoosh 1
+. .25
+: KNOX catchh
+* clunk 1.1
+. .3
+: KNOX push
+> MATEO slide 360 760
+: MATEO floor shock
+! shake .3 9
+* bigboom .6
+. .9
+= square | night |  | ASHER -330 40 brace stern +suit  >, SLOANE -180 20 brace plain +suit +glove1 >, THORNE -460 20 brace grin +suit  >, SILAS 330 40 brace smug +suit  <, KNOX 200 20 brace stern +suit  <, VERA 470 20 brace plain +suit  <, MALIK 0 40 brace grit +arm   
+% dusk on .32
+! statue off
+@ 0 -320 .9
+> SLOANE slide 150 1300
+* zip 1
+% hit10 .3 0 -260
+> MALIK look r
+. .28
+> KNOX run 90 800
+% hit10 .3 40 -300
+* clunk 1.2
+: MALIK kneel grit
+. .3
+% thorn9 on 0 0 260 200
+* vines 1
+> THORNE look MALIK
+. .5
+: ASHER,SLOANE,THORNE,SILAS,KNOX,VERA idle
+* stompall .8
+. .9
+= square | night |  | MALIK -330 40 up scream +arm   >, KNOX 60 40 armsx stern +suit  <
+% dusk on .32
+! statue off
+> MALIK hold hammer
+@ -60 -330 .95
+> MALIK slide -110 480
+> MALIK jump 260 .55
+* whoosh 1.1
+. .42
+: MALIK smash grit
+: KNOX lift stern
+* clang 1.3
+% hit10 .4 10 -420 1.3
+! shake .4 11
+. .7
+: KNOX push stern
+> MALIK slide -560 800
+* whoosh 1
+. .3
+: MALIK kneel grit
+* clunk 1
+. .7
+= square | night |  | ELI -60 40 brace mad +arm  off >, SILAS 260 40 brace smug +suit  <
+% dusk on .32
+! statue off
+% pool8 on -60 10
+@ 60 -310 .95
+. .2
+: ELI on
+* poofbig .7
+. .3
+: SILAS off
+* sink .9
+: ELI off
+* sink .8
+. .35
+: SILAS on <
+> SILAS at -200 40
+: ELI on >
+> ELI at 300 40
+* poofbig .8
+. .35
+: SILAS off
+* sink .8
+: ELI < huh
+. .35
+: SILAS on > push
+> SILAS at 170 30
+* poofbig .9
+% hit10 .35 250 -260
+* clunk 1
+> ELI slide 620 800
+. .8
+= square | night |  | ZOE -500 40 idle grit +arm  +fast >, SLOANE 500 50 idle plain +suit +fast +glove1 <
+% dusk on .32
+! statue off
+@ 0 -320 .85
+> ZOE slide 440 1700
+> SLOANE slide -440 1700
+% pinkstreak .5 -500 440
+% pinkstreak .5 500 -440
+* zip 1.1
+* zip 1
+. .25
+% hit10 .35 0 -270
+* clang .9
+. .4
+: ZOE <
+: SLOANE >
+> ZOE slide -440 1700
+> SLOANE slide 440 1700
+* zip 1.1
+. .25
+% hit10 .35 0 -270
+* clang 1
+. .3
+: ZOE > kneel grit
+: SLOANE < idle
+* skatestop .8
+. .8
+= square | night |  | MATEO -240 40 hslash mad +arm  +sword +embers >, NAOMI -420 60 brace grit +arm   >, ASHER 120 40 hold stern +suit  <, THORNE 330 60 brace grin +suit  <
+% dusk on .32
+! statue off
+@ -40 -320 .95
+> MATEO run -40 700
+% arc10 .5 20 -240 1 .9 red
+* swoosh 1.1
+. .2
+> ASHER slide 220 600
+. .25
+: MATEO slash
+% arc10 .5 90 -240 1 .9 red
+* swoosh 1.1
+> ASHER slide 300 500
+. .35
+: ASHER reachl stern
+* icecrack 1
+% arc10 .5 100 -240 -1 1.1 ice
+% hit10 .35 60 -250
+> MATEO slide -220 700
+: MATEO halt grit
+. .8
+= square | night |  | ROWAN -380 40 halt mad +arm   >, THORNE 60 40 halt grin +suit  <, ASHER 330 60 brace stern +suit  <
+% dusk on .32
+! statue off
+@ 0 -320 .9
+% gvines on -330 -240 -30 -240
+* vines 1.1
+. .6
+> ASHER run -60 800
+: ASHER reachl
+% frost9 on -190 -210 260
+* icecrack 1
+. .5
+% puff10 .01 0 0 1
+* glasscrack .9
+% hit10 .4 -190 -240
+> ROWAN slide -560 700
+: ROWAN floor shock
+* clunk .9
+. .9
+= square | night |  | ZOE -620 40 idle grit +arm  +fast >, SLOANE 200 40 idle plain +suit +fast +glove1 >, KNOX 330 70 point stern +suit  <
+% dusk on .32
+! statue off
+@ -40 -310 .85
+> ZOE slide 40 1300
+* zip 1
+. .2
+% heavy9 on ZOE
+* lowhum 1
+* metalgroan .8
+: ZOE heavy grit
+! shake .3 8
+. .6
+> SLOANE slide -900 1500
+% pinkstreak .6 200 -900
+* zip 1.1
+% hit10 .3 40 -260
+. .2
+: ZOE floor shock
+. .9
+= square | night |  | MATEO 0 40 brace grit +arm  +sword +swout , VERA -420 40 pointl plain +suit  >, ASHER 430 40 hold stern +suit  <
+% dusk on .32
+! statue off
+% mirror9 on -250 20 330
+% mirror9 on 0 90 300
+% mirror9 on 260 20 330
+@ 0 -320 .9
+. .3
+* rushin .9
+% arc10 .5 300 -240 -1 1 ice
+. .2
+% arc10 .5 -240 -240 1 1 ice
+* singwave .9
+. .2
+% arc10 .5 0 -240 -1 1.2 ice
+* singwave 1
+% hit10 .4 0 -260 1.3
+* icecrack 1
+: MATEO kneel grit
+! shake .4 10
+. 1
+= square | night |  | ROWAN -290 10 brace grit +arm   >, ELI -190 50 brace grit +arm   >, NAOMI -85 10 brace grit +arm   >, ZOE 15 50 brace grit +arm   >, MALIK 115 10 brace grit +arm   >, MATEO 215 50 brace grit +arm   >, ASHER 655 50 idle stern +suit  <, KNOX 755 10 idle stern +suit  <, SLOANE 860 50 idle plain +suit  <, VERA 960 10 idle plain +suit  <, SILAS 1055 50 idle smug +suit  <, THORNE 1155 10 idle grin +suit  <
+% dusk on .32
+! statue off
+@ 60 -330 .72
+> ASHER walk 425 150
+> KNOX walk 525 150
+> SLOANE walk 630 150
+> VERA walk 730 150
+> SILAS walk 825 150
+> THORNE walk 925 150
+> ROWAN walk -500 140
+> ROWAN >
+> ELI walk -400 140
+> ELI >
+> NAOMI walk -295 140
+> NAOMI >
+> ZOE walk -195 140
+> ZOE >
+> MALIK walk -95 140
+> MALIK >
+> MATEO walk 5 140
+> MATEO >
+* stompall .8
+* stompall .85 +.5
+* stompall .9 +1
+. 1.6
+= square | night |  | NAOMI -150 40 kneel shock +arm   >, ELI 80 30 kneel worried +arm   <, ROWAN 260 50 brace grit +arm  +bow <
+% dusk on .32
+! statue off
+@ NAOMI x1.7
+NAOMI shock !: They're doing what WE do!
+@ ELI x1.7
+. .2
+ELI worried ~.92: They're doing it better.
+. .3
+~ lonely .7
+= square | night | lonely .7 | ZOE -170 40 brace mad +arm   >, SLOANE 170 40 brace plain +suit +glove1 <
+% dusk on .32
+! statue off
+@ 0 -300 1.1
+. 1.2
+: ZOE idle sad
+. .6
+@ ZOE x1.8
+ZOE idle mad !: You stopped! At the station! I SAW it!
+@ SLOANE x2
+. .5
+: SLOANE idle sad
+* heart .8
+. 1.5
+@ ZOE x1.8
+ZOE sad ~.88: Why?
+@ SLOANE x1.9
+> SLOANE look down
+* heart .8
+. 1.4
+> SLOANE look l
+. .7
+= square | night |  | MATEO 0 40 kneel sad +arm  +embers >
+% dusk on .32
+! statue off
+@ MATEO x1.7
+. 1.1
+> MATEO look down
+. .7
+= square | night |  | ZOE -170 40 idle worried +arm   >, SLOANE 120 40 idle sad +suit +glove1 <, ASHER 330 70 idle stern +suit  <, KNOX 480 90 idle stern +suit  <, VERA 620 70 idle plain +suit  <
+% dusk on .32
+! statue off
+@ 120 -310 1
+. .9
+> SLOANE slide 250 90
+* softland .5
+. 1.6
+: ZOE reach worried
+. .6
+@ ZOE x1.8
+. 1.1
+~ dread .9
+= square | night | dread .9 | SLOANE 0 70 idle plain +suit +glove1 <, ASHER -330 40 idle stern +suit  <, KNOX 330 40 idle stern +suit  <, VERA -480 40 idle plain +suit  <, THORNE 480 40 idle grin +suit  <, SILAS 620 40 idle smug +suit  <
+% dusk on .32
+! statue off
+@ 0 -320 .95
+> ASHER walk -75 190
+> KNOX walk 85 190
+> VERA walk -230 190
+> THORNE walk 240 190
+> SILAS walk 380 190
+* stompall .7
+* stompall .8 +.6
+. 1.6
+@ #clockt 11:45 strike
+* bellbong 1.2
+. .95
+* bellbong 1.2
+. .95
+* bellbong 1.2
+. 1
+# ================================================ SCENE 5: TWO GIANTS
+~ chase .9
+= field | night | chase .9 | MATEO -900 50 idle stern +arm  +sword +embers >, MALIK -1030 10 idle stern +arm   >, ZOE -1160 50 idle stern +arm   >, NAOMI -1290 10 idle stern +arm   >, ELI -1420 50 idle stern +arm   >, ROWAN -1550 10 idle stern +arm  +bow >
+% ground on
+! fadein .5
+@ -300 -420 .66
+> MATEO run 560 560
+> MALIK run 430 560
+> ZOE run 300 560
+> NAOMI run 170 560
+> ELI run 40 560
+> ROWAN run -90 560
+@ 2.2s 60 -380 .74
+* run .9
+* fallgrass .7
+. 2.3
+= field | night |  | 
+% ground on
+% grass10 2.4 -1000 500 8
+@ 0 -260 .8
+* fallgrass .9
+* fallgrass .9 +.7
+* rip .5 +1
+. 1.9
+= field | night |  | TORN0 -700 20 sneak plain +blade >, TORN1 -595 60 sneak plain  >, TORN2 -490 0 sneak plain  >, TORN3 -385 40 sneak plain +blade >, TORN4 -280 70 sneak plain  >, TORN5 -175 10 sneak plain  >, TORN6 -70 50 sneak plain +blade >, TORN7 35 30 sneak plain  >
+% ground on
+% grass10 on -1000 900 6
+@ -60 -330 .8
+> TORN0 run -160 440
+> TORN1 run -55 440
+> TORN2 run 50 440
+> TORN3 run 155 440
+> TORN4 run 260 440
+> TORN5 run 365 440
+> TORN6 run 470 440
+> TORN7 run 575 440
+* run .8
+* fallgrass .8
+. 1.3
+= field | night |  | 
+% ground on
+% grass10 on 400 -300 6
+@ 0 -280 .85
+% arc10 .5 -240 -170 1 1.3 red
+* swoosh 1.2
+% puff10 .9 -200 -200 24
+* ragburst 1
+. .5
+% arc10 .5 260 -170 -1 1.3 blue
+* swoosh 1.2
+% puff10 .9 220 -200 24
+* ragburst 1
+. .45
+% arc10 .5 0 -190 1 1.5 green
+* swoosh 1.3
+% puff10 .9 20 -220 34
+* ragburst 1
+. .9
+~ off
+* crickets .5
+. 1.2
+= field | night |  | ROWAN -290 10 brace grit +arm   , ELI -190 50 brace grit +arm   , NAOMI -85 10 knees grit +arm   , ZOE 15 50 brace grit +arm   , MALIK 115 10 knees grit +arm   , MATEO 215 50 brace grit +arm   
+% ground on
+% pscraps on 10
+@ 0 -310 .88
+* breath 1
+* breath .9 +.9
+. 1.9
+: MALIK,NAOMI idle grit
+= field | night |  | TORN0 -560 20 brace plain off +blade >, TORN1 -430 54 fist plain off  >, TORN2 -300 88 sneak plain off  >, TORN3 -170 20 halt plain off +blade >, TORN4 210 54 fist plain off  <, TORN5 340 88 up plain off  <, TORN6 470 20 brace plain off +blade <, TORN7 600 54 fist plain off  <
+% ground on
+@ 20 -350 .76
+% snow10 1 -560,-430,-300,-170,210,340,470,600 0
+* paper .7
+* paperfold .8 +.4
+. 0.70
+: TORN0 on +unfold
+* paperfold .8
+. .1
+: TORN1 on +unfold
+: TORN2 on +unfold
+: TORN3 on +unfold
+* paperfold .8
+. .1
+: TORN4 on +unfold
+: TORN5 on +unfold
+: TORN6 on +unfold
+* paperfold .8
+. .1
+: TORN7 on +unfold
+* rip .7
+. 1.1
+= field | night |  | ZOE -900 20 idle grit +arm  +fast >, TORN0 -330 40 up plain +blade >, TORN1 -60 60 brace plain  <, TORN2 220 40 fist plain  <
+% ground on
+@ 0 -310 .82
+% splash9 on -330 120 .5
+* splash .7
+> ZOE slide 700 1600
+% pinkstreak .7 -800 700
+* zip 1.1
+. .55
+: TORN0 +scraps
+% puff10 .9 -330 -230 20
+* ragburst 1
+* rip .6
+. .12
+: TORN1 +scraps
+% puff10 .9 -60 -230 20
+* ragburst 1
+* rip .6
+. .12
+: TORN2 +scraps
+% puff10 .9 220 -230 20
+* ragburst 1
+* rip .6
+. .8
+= field | night |  | MALIK -420 30 hold grit +arm   >, TORN3 -60 20 brace plain  <, TORN4 140 50 sneak plain  <, TORN5 330 20 brace plain  <
+% ground on
+> MALIK hold hammer
+@ 40 -340 .85
+. .25
+: MALIK up scream
+> MALIK slide -190 420
+> MALIK jump 300 .62
+* whoosh 1
+. .46
+: MALIK smash grit
+* bigboom 1.1
+% ringwave 1 -60 -20
+! shake .5 14
+> TORN3 jump 246 .6
+> TORN4 jump 268 .6
+> TORN5 jump 290 .6
+. .3
+: TORN3 +scraps
+% puff10 .9 -60 -380 20
+* ragburst 1
+* rip .6
+: TORN4 +scraps
+% puff10 .9 140 -380 20
+* ragburst 1
+* rip .6
+: TORN5 +scraps
+% puff10 .9 330 -380 20
+* ragburst 1
+* rip .6
+. .9
+= field | night |  | NAOMI -200 40 hold grit +arm   >, ELI -330 30 brace mad +arm   >, TORN6 300 40 up plain +blade <
+% ground on
+> NAOMI hold shield
+@ 20 -320 .95
+> TORN6 run -60 700
+. .3
+* clang 1.1
+% hit10 .35 -110 -260
+! shake .3 9
+> TORN6 slide 120 500
+. .25
+: ELI off
+* sink .8
+% pool8 on 250 10
+. .3
+: ELI on reach stern
+> ELI at 260 40
+: ELI <
+* poofbig .7
+. .2
+% arc10 .5 150 -230 -1 .9 white
+: TORN6 +scraps
+% puff10 .9 120 -230 20
+* ragburst 1
+* rip .6
+. .8
+= field | night |  | ROWAN 110 40 brace mad +arm  +bow <, TORN7 -190 30 up plain +blade >
+% ground on
+@ -30 -300 1.25
+. .2
+: TORN7 swing
+> TORN7 walk -60 420
+* whoosh 1
+: ROWAN duck grit
+. .5
+: ROWAN slash mad
+> ROWAN slide 40 300
+% arc10 .55 -20 -240 -1 .9 green
+* swoosh 1.1
+. .1
+: TORN7 +scraps
+% puff10 .9 -60 -230 20
+* ragburst 1
+* rip .6
+. .8
+= field | night |  | ROWAN -290 10 brace grit +arm   , ELI -190 50 brace grit +arm   , NAOMI -85 10 brace grit +arm   , ZOE 15 50 knees grit +arm   , MALIK 115 10 knees grit +arm   , MATEO 215 50 brace grit +arm   
+% ground on
+% pscraps on 14
+@ 0 -310 .88
+* breath 1
+* breath .9 +.9
+. 1.5
+@ #clockt 11:55
+* ticktock .9
+. 1.4
+~ force .9
+= field | night | force .9 | MATEO -330 30 hold mad +arm +sword +embers, ZOE -170 20 hold mad +arm +sword , MALIK 0 50 hold mad +arm +sword , NAOMI 170 20 hold mad +arm +sword , ELI 320 20 hold mad +arm +sword , ROWAN 470 30 hold mad +arm +sword 
+% ground on
+@ 60 -330 .9
+! white .4
+* swordpull 1.1
+. .9
+@ #wheel
+* swordhum 1.2
+* whoosh .8
+* riseall .8 +.8
+. 2.2
+= field | night |  | MATEO -60 40 fist grit +arm  +embers >, ZOE -260 20 brace worried +arm   >, MALIK 150 30 brace grit +arm   <
+% ground on
+@ MATEO x1.6
+MATEO fist mad: They can't lean on each other. They've never done it.
+. .1
+MATEO fist scream !: We only have to do what we did last time!
+@ ZOE x1.8
+> ZOE look down
+. .9
+= field | night |  | MATEO -330 30 up mad +arm, ZOE -170 20 up mad +arm, MALIK 0 50 up mad +arm, NAOMI 170 20 up mad +arm, ELI 320 20 up mad +arm, ROWAN 470 30 up mad +arm
+% ground on
+@ 60 -310 .9
+SIXA up scream ! ~.9: SIX shadows, one light!
+~ rise 1
+= field | night | rise 1 | MATEO -330 60 idle grit +arm, ZOE -170 50 idle grit +arm, MALIK 0 70 idle grit +arm, NAOMI 170 50 idle grit +arm, ELI 320 50 idle grit +arm, ROWAN 470 60 idle grit +arm
+% ground on
+% shrun on
+@ 60 -120 .82
+* hum2 1
+* swordhum .8 +.8
+. 2.4
+= field | night |  |
+% ground on
+% gi on E x=0 y=1500 y2=700 s=2 p=kneel p2=kneel at=0 d=1.3
+@ 0 -560 .5
+* riseall 1.1
+! shake 1.2 6
+. 1.3
+= field | night |  |
+% ground on
+% gi on E x=0 y=700 y2=430 s=2 s2=1.6 p=kneel p2=idle at=.1 d=1.8
+@ 0 -600 .45
+* swordhum 1
+* lightsup .9 +1
+. 2.2
+= field | night |  |
+% ground on
+% gi on E x=0 y=900 s=2.5 p=idle p2=fist at=1.2 d=.4
+@ 0 -900 .8
+@ 2s 0 -1020 .95
+* warmchime .9
+. 2
+@ #windows10
+* crowd .8
+* cheer .9
+. 1.9
+~ dread .9
+= field | night | dread .9 | VERA -400 40 idle plain +suit  , SLOANE -240 60 idle plain +suit  , ASHER -80 40 idle stern +suit  , KNOX 90 60 idle stern +suit  , SILAS 260 40 idle smug +suit  , THORNE 420 60 idle grin +suit  
+% ground on
+@ 0 -330 .9
+* fogwind .8
+. 1.5
+@ 1.4s 0 -420 .85
+: VERA,SLOANE,ASHER,KNOX,SILAS,THORNE toast
+: VERA,SLOANE,ASHER,KNOX,SILAS,THORNE +half
+* swordhum .9
+. 1.3
+@ #join10
+* clang .7 +.55
+* clang .7 +.85
+* clang .7 +1.15
+* clang .75 +1.45
+* clang .8 +1.75
+* clang .9 +2.05
+. 3.1
+= field | night |  | VERA -400 40 up plain +suit  , SLOANE -240 60 up plain +suit  , ASHER -80 40 up stern +suit  , KNOX 90 60 up stern +suit  , SILAS 260 40 up smug +suit  , THORNE 420 60 up grin +suit  
+% ground on
+@ 0 -330 .9
+TSIX - ~.8: One night.
+. .4
+! shake .8 6
+* lowhum 1.2
+. .7
+~ giant 1
+= field | night | giant 1 |
+% ground on
+% gi2 on M x=560 y=1500 p=up y2=1120 s=2.2 at=.3 d=1.2
+@ 380 -420 .6
+% out10 2.6
+* metalgroan 1.1
+* bigboom 1 +.9
+! shake 1.6 8
+. 2
+= field | night |  |
+% ground on
+% gi2 on M x=300 y=1700 y2=900 s=1.9 p=push p2=brace at=0 d=2.4
+@ 200 -500 .5
+* metalgroan 1.1
+* bigboom 1.1 +1
+* bigboom 1.1 +1.9
+! shake 2.2 8
+. 2.5
+= field | night |  |
+% ground on
+% gi2 on M x=200 y=900 y2=430 s=1.9 p=brace p2=idle at=.1 d=2.6
+@ 120 -560 .44
+@ 2.8s 120 -700 .42
+* lowhum 1.3
+* riseall .9
+. 3
+= field | night |  |
+% ground on
+% gi2 on M x=0 y=1700 y2=1060 s=2.7 p=idle at=0 d=3
+@ 0 -1000 .9
+* lowhum 1
+* swordhum .8 +1
+. 3
+= field | night |  |
+% ground on
+% gi on E x=-430 y=460 s=1.5 p=idle
+% gi2 on M x=430 y=460 s=1.8 p=idle
+@ 0 -620 .42
+* fogwind .8
+. 2.2
+= ingiant | in |  | ROWAN 0 50 idle scared +arm >, MALIK 210 40 idle grit +arm >, ZOE -210 70 idle scared +arm >, MATEO -400 40 idle grit +arm >
+@ ROWAN x1.6
+> ALL look 900,-700
+. .6
+ROWAN scared ~.9: It isn't torn anymore.
+@ MALIK x1.6
+. .2
+MALIK brace grit !: I've got the middle. Lean on me!
+@ -60 -290 .9
+: ROWAN,ZOE,MATEO leanb grit
+* cloth .8
+. .7
+= field | night |  |
+% ground on
+% gi on E x=-900 x2=-260 y=460 s=1.5 p=fist at=0 d=1.5 walk=2
+% gi2 on M x=1000 x2=330 y=460 s=1.8 p=fist at=0 d=1.5 walk=2
+@ 20 -600 .42
+* bigboom .9 +.3
+* bigboom .9 +.7
+* bigboom 1 +1.1
+! shake 1.6 12
+. 1.25
+= field | night |  |
+% ground on
+@ 0 -120 .8
+% splash9 on -300 200 1.1
+% splash9 on 350 200 1.1
+* splash 1.2
+* bigboom .9
+! shake .7 16
+. 1.1
+= field | night |  |
+% ground on
+% gi on E x=-300 x2=-230 y=640 s=1.9 p=fistup p2=push at=.1 d=.3
+% gi2 on M x=420 x2=330 y=640 s=2.2 p=fist p2=push at=.1 d=.3
+@ 40 -760 .55
+* whoosh 1.2
+. .28
+% hit10 .5 40 -760 2.6
+! white .3
+* bigboom 1.4
+* clang 1.1
+! shake .7 18
+. 1.2
+= ingiant | in |  | MATEO 0 0 push grit +arm , ZOE -170 70 push grit +arm , MALIK 180 70 push grit +arm , NAOMI -330 90 push grit +arm , ELI 340 90 push grit +arm , ROWAN 70 180 push grit +arm 
+@ 0 -270 .95
+! shake .8 12
+* metalgroan .9
+. .9
+= field | night |  |
+% ground on
+% gi on E x=-240 x2=-420 y=520 s=1.5 p=push p2=lean at=.3 d=.6
+% gi2 on M x=330 x2=200 y=520 s=1.8 p=push at=.3 d=.6
+@ 20 -580 .44
+* stompall 1 +.3
+* metalgroan 1
+. 1.4
+= field | night |  |
+% ground on
+% gi on E x=-420 x2=-170 y=520 s=1.5 p=brace p2=slash at=.2 d=.35
+% gi2 on M x=250 x2=430 y=520 s=1.8 p=brace p2=lean at=.5 d=.5
+@ 20 -580 .44
+* whoosh 1.2
+. .4
+% hit10 .5 100 -560 2.2
+* bigboom 1.2
+! shake .5 14
+. 1
+= field | night |  |
+% ground on
+% gi on E x=-170 y=520 s=1.5 p=brace p2=duckg at=.35 d=.25
+% gi2 on M x=430 x2=260 y=520 s=1.8 p=brace p2=hslash at=.3 d=.4
+@ 20 -580 .44
+* whoosh 1.4 +.3
+. 1.2
+= ingiant | in |  | ZOE 0 90 duckg grit +arm >, MATEO -250 70 brace grit +arm >
+@ ZOE x1.3
+* charge .8
+. .5
+: ZOE cheer scream
+* boing .5
+* whoosh 1
+. .5
+= field | night |  |
+% ground on
+% gi on E x=-500 x2=-60 y=430 y2=-300 s=1.3 p=sneak p2=up at=.1 d=.9
+@ -60 -700 .42
+* whoosh 1.3
+* riseall .8
+. 1.1
+= field | night |  |
+% ground on
+% gi on E x=-260 y=760 y2=200 s=1.35 p=up p2=fistup at=0 d=.9
+% gi2 on M x=300 y=-60 s=1.7 p=fistup p2=hpress at=.9 d=.3
+@ 20 -860 .5
+* fogwind .8
+. .75
+* lowhum 1.2
+. .15
+% hit10 .5 -120 -620 2.4
+* bigboom 1.3
+! shake .5 16
+. .7
+= field | night |  |
+% ground on
+% gi on E x=-260 y=-300 y2=640 s=1.5 p=silly p2=sit at=0 d=.55
+@ -100 -500 .46
+* whoosh 1.2
+. .42
+% dust10 1.6 -260 200
+* bigboom 1.5
+! shake .9 20
+. 1.3
+= ingiant | in |  | MATEO 0 0 brace scream +arm , ZOE -170 70 brace scream +arm , MALIK 180 70 brace scream +arm , NAOMI -330 90 brace scream +arm , ELI 340 90 brace scream +arm , ROWAN 70 180 brace scream +arm 
+@ 0 -270 .95
+! shake .8 16
+* clunk 1.2
+: ALL floor shock
+. 1.1
+= field | night |  |
+% ground on
+% gi on E x=-320 y=640 y2=460 s=1.5 p=kneel p2=brace at=.2 d=1
+@ 20 -580 .44
+* riseall .9
+. 1.4
+= ingiant | in |  | ROWAN 0 60 grabl mad +arm >
+@ ROWAN x1.3
+* vines .9
+. .5
+. .2
+= field | night |  |
+% ground on
+% gi on E x=-420 y=640 s=1.9 p=idle p2=grabl at=.05 d=.35
+% gi2 on M x=480 y=640 s=2.2 p=idle p2=hgrab at=.1 d=.4
+@ 40 -760 .55
+* whoosh 1
+. .3
+% gvines on -120 -780 420 -980
+* vines 1.2
+. 1.3
+% tback10 on 420 -980 -120 -780
+* vines 1.1
+* woodlegs .9
+. 1.5
+= ingiant | in |  | ROWAN 0 60 grabl shock +arm >, NAOMI -260 80 brace worried +arm >
+@ 0 -290 1.2
+% thorn9 on 190 60 240 240
+* vines .9
+. .5
+> ROWAN slide -130 500
+: ROWAN halt shock
+. .8
+= inhalf | in |  | THORNE 0 60 pull grin +suit  <
+% mend10 on
+@ THORNE x1.4
+. 1
+= ingiant | in |  | ELI 0 80 idle grit +arm >
+@ ELI x1.6
+> ELI look l
+* lowhum .8
+. .6
+: ELI <
+: ELI pointl stern
+. .5
+= field | night |  |
+% ground on
+% gi on E x=-60 y=560 s=1.6 p=brace p2=halt at=.3 d=.4 dir=-1
+@ 20 -580 .44
+* whoosh .8
+. .6
+* fogwind .8
+. .7
+= field | night |  |
+% ground on
+% gi on E x=-120 x2=-620 y=560 s=1.6 p=halt p2=lean at=.55 d=.4 dir=-1
+% gi2 on M x=900 x2=330 y=560 s=1.9 p=fist p2=hslash at=.1 d=.5 walk=1
+@ 20 -580 .44
+* rushin 1
+. .4
+% hit10 .5 60 -560 2.4
+* bigboom 1.4
+! shake .6 16
+. 1.1
+= ingiant | in |  | ELI 0 80 floor shock +arm >, NAOMI 260 80 kneel worried +arm <
+@ ELI x1.6
+. .3
+ELI floor shock !: I didn't see it. I ALWAYS see it!
+= inhalf | in |  | ASHER 0 20 brace stern +suit  , SLOANE -180 70 brace plain +suit  , KNOX 190 70 brace stern +suit  , VERA -360 40 brace plain +suit  , SILAS 370 40 brace smug +suit  , THORNE 90 170 brace grin +suit  
+% mend10 on
+@ 0 -300 .85
+* lowhum .9
+> ALL look l
+. 1.2
+: ASHER,SLOANE,KNOX,VERA,SILAS,THORNE push
+* stompall 1
+. .8
+= field | night |  |
+% ground on
+% gi on E x=-420 x2=-560 y=540 s=1.55 p=halt p2=lean at=.3 d=.3
+% gi2 on M x=380 x2=200 y=540 s=1.85 p=fist p2=hslash at=.05 d=.35
+@ -120 -600 0.46
+* whoosh 1.2
+. .28
+% hit10 .4 -180 -700 2.2
+* bigboom 1.2
+* clang .8
+! shake .4 15
+. .5
+= field | night |  |
+% ground on
+% gi on E x=-560 x2=-660 y=540 s=1.55 p=halt p2=lean at=.3 d=.3
+% gi2 on M x=200 x2=60 y=540 s=1.85 p=fist p2=push at=.05 d=.35
+@ -180 -600 0.49
+* whoosh 1.2
+. .28
+% hit10 .4 -320 -560 2.2
+* bigboom 1.2
+* clang .8
+! shake .4 15
+. .5
+= field | night |  |
+% ground on
+% gi on E x=-660 x2=-780 y=540 s=1.55 p=halt p2=lean at=.3 d=.3
+% gi2 on M x=60 x2=-90 y=540 s=1.85 p=fist p2=hslash at=.05 d=.35
+@ -240 -600 0.52
+* whoosh 1.2
+. .28
+% hit10 .4 -480 -640 2.2
+* bigboom 1.2
+* clang .8
+! shake .4 15
+. .5
+= ingiant | in |  | MATEO 0 0 lean grit +arm , ZOE -170 70 lean grit +arm , MALIK 180 70 lean grit +arm , NAOMI -330 90 lean grit +arm , ELI 340 90 lean grit +arm , ROWAN 70 180 lean grit +arm 
+@ 0 -270 .95
+! shake .6 14
+* clunk 1.2
+* metalgroan .8
+. .8
+= ingiant | in |  | NAOMI 0 60 halt mad +arm >, MALIK -250 80 brace grit +arm >, ELI 270 90 brace grit +arm >
+@ NAOMI x1.3
+* singwave .9
+. .8
+= field | night |  |
+% ground on
+% gi on E x=-420 y=560 s=1.6 p=halt
+% gi2 on M x=760 x2=330 y=560 s=1.9 p=fist p2=push at=.35 d=.4 walk=1
+@ -20 -620 .46
+% gshield10 on -60 -640 .75
+* singwave 1.1
+. .7
+% hit10 .4 0 -660 2.4
+* bigboom 1.3
+* glasscrack 1.1
+! shake .4 14
+. .5
+* shatter 1.2
+* glassburst .9
+. 1
+= ingiant | in |  | NAOMI 0 60 up shock +arm >, MALIK -250 80 brace grit +arm >
+@ -60 -290 1.1
+> NAOMI slide -130 500
+* clunk .9
+! shake .4 12
+: MALIK grabl grit
+. .8
+= ingiant | in |  | MATEO 0 60 push mad +arm +embers >, ZOE -220 80 brace mad +arm >
+@ MATEO x1.4
+* flameup 1
+. .7
+= field | night |  |
+% ground on
+% gi on E x=-480 y=560 s=1.6 p=push
+% gi2 on M x=480 y=560 s=1.9 p=brace p2=halt at=.4 d=.3
+@ 0 -620 .45
+% gfire10 on -230 -640 330
+* flameup 1.2
+* rushin 1
+. .7
+* freeze 1
+* icecrack 1
+. 1.3
+= inhalf | in |  | ASHER 0 20 halt stern +suit  , SLOANE -180 70 halt plain +suit  , KNOX 190 70 halt stern +suit  , VERA -360 40 halt plain +suit  , SILAS 370 40 halt smug +suit  , THORNE 90 170 halt grin +suit  
+% mend10 on
+@ ASHER x1.3
+* icecrack .7
+. .9
+= field | night |  |
+% ground on
+% gi on E x=-260 y=640 s=1.8 p=brace p2=lean at=.3 d=.3
+% gi2 on M x=300 y=640 s=2.2 p=idle p2=hgrab at=.1 d=.35
+@ 0 -720 .55
+* clang 1.1 +.3
+* metalgroan 1.2
+. 1.3
+= field | night |  |
+% ground on
+% gi on E x=-200 x2=-1500 y=200 y2=-300 s=1.4 p=silly at=.25 d=1 hop=520 sway=1
+% gi2 on M x=320 y=540 s=1.9 p=hgrab p2=hslash at=0 d=.35
+@ -200 -760 .41
+* whoosh 1.5
+* riseall .7
+. 1.1
+= mill | night | |
+% shadowfly10 on
+@ 0 -700 .6
+* whoosh 1.3
+. 1.1
+= roofs9 | night | |
+! nh 3
+@ 0 -500 .8
+. .3
+% dust10 3 200 -200
+* bigboom 1.6
+! shake 1.3 20
+! white .2
+. 2.2
+= field | night |  | 
+% ground on
+% dust10 2.6 0 0
+% gi on E x=0 y=900 s=1.9 p=slump
+@ 0 -500 .55
+* fogwind 1
+. 1.9
+= ingiant | in |  | MATEO -60 20 floor grit +arm >, ZOE -280 70 floor sad +arm >, MALIK 190 60 floor grit +arm <, NAOMI -470 40 floor scared +arm >, ELI 400 60 floor worried +arm <, ROWAN 560 110 floor sad +arm <
+% crack10 on
+@ 40 -240 .85
+* glasscrack 1
+* glasscrack .7 +.7
+. 2.2
+@ MATEO x1.6
+MATEO floor mad !: Up! Again!
+: MATEO kneel grit
+MATEO kneel scream !: Get up!
+@ 40 -270 .85
+: MATEO brace grit
+> MATEO look MALIK
+: MALIK kneel grit
+. .5
+: ELI,ROWAN brace grit
+: MALIK brace grit
+. .5
+: ZOE,NAOMI brace grit
+* riseall .7
+. .9
+= ingiant | in |  | MATEO -60 20 brace mad +arm >, ZOE -200 60 brace mad +arm <, MALIK 90 50 brace mad +arm >, NAOMI -330 40 brace worried +arm <, ELI 230 70 brace stern +arm >, ROWAN 350 40 brace mad +arm >
+% crack10 on
+@ 0 -300 .85
+* paper .8
+* paperfold .8 +.3
+> ALL look up
+. 1
+= ingiant | in | chase 1 | TORN0 -640 20 brace plain off +blade >, TORN1 -500 54 fist plain off  >, TORN2 -360 88 sneak plain off  >, TORN3 -210 20 halt plain off +blade >, TORN4 210 54 fist plain off  <, TORN5 360 88 up plain off  <, TORN6 500 20 brace plain off +blade <, TORN7 640 54 fist plain off  <
+@ 0 -350 .74
+% snow10 1 -640,-500,-360,-210,210,360,500,640 0
+* paper .7
+* paperfold .8 +.4
+. 0.70
+: TORN0 on +unfold
+* paperfold .8
+. .1
+: TORN1 on +unfold
+: TORN2 on +unfold
+: TORN3 on +unfold
+* paperfold .8
+. .1
+: TORN4 on +unfold
+: TORN5 on +unfold
+: TORN6 on +unfold
+* paperfold .8
+. .1
+: TORN7 on +unfold
+* rip .7
+. 1.1
+= ingiant | in |  | MATEO -620 40 fist mad +arm  +sword +embers >, TORN0 -150 60 brace plain  <, TORN1 70 30 up plain +blade <, TORN2 290 60 sneak plain  <
+@ 20 -320 .95
+> MATEO run 600 900
+* run .6
+* flameup .6
+. .34
+% arc10 .6 -180 -230 1 .9 red
+* swoosh 1
+: TORN0 +scraps
+% puff10 .9 -150 -230 20
+* ragburst 1
+* rip .6
+. .18
+% arc10 .6 40 -230 1 .9 red
+* swoosh 1
+: TORN1 +scraps
+% puff10 .9 70 -230 20
+* ragburst 1
+* rip .6
+. .18
+% arc10 .6 260 -230 1 .9 red
+* swoosh 1
+: TORN2 +scraps
+% puff10 .9 290 -230 20
+* ragburst 1
+* rip .6
+. .18
+: MATEO slash mad
+. .75
+= ingiant | in |  | ELI -330 40 brace stern +arm   >, TORN3 170 40 up plain +blade <
+@ 0 -290 1
+. .2
+: ELI kneel
+. .2
+: ELI off
+* sink .9
+% pool8 on 290 10
+. .45
+> TORN3 look down
+. .25
+: ELI on reach stern
+> ELI at 300 40
+: ELI <
+* poofbig .8
+. .3
+% arc10 .5 190 -230 -1 .8 white
+: TORN3 +scraps
+% puff10 .9 170 -230 20
+* ragburst 1
+* rip .6
+. .8
+= ingiant | in |  | ZOE -110 40 brace mad +arm   >, TORN4 190 30 up plain +blade <
+@ 30 -300 1.25
+. .2
+: TORN4 swing
+> TORN4 walk 60 420
+* whoosh 1
+: ZOE duck grit
+. .5
+: ZOE slash mad
+> ZOE slide -40 300
+% arc10 .55 20 -240 1 .9 pink
+* swoosh 1.1
+. .1
+: TORN4 +scraps
+% puff10 .9 60 -230 20
+* ragburst 1
+* rip .6
+. .8
+= ingiant | in |  | MALIK -30 40 grabl grit +arm   >, TORN5 110 40 silly plain  <, NAOMI -260 60 push mad +arm   <, TORN6 -400 40 brace plain  >
+@ -40 -320 .95
+. .25
+% hit10 .35 -340 -260
+* clang 1
+> TORN6 slide -620 800
+: MALIK swing scream
+> TORN5 slide 520 1000
+> TORN5 jump 260 .6
+* whoosh 1.2
+. .35
+: TORN6 +scraps
+% puff10 .9 -560 -230 20
+* ragburst 1
+* rip .6
+. .15
+: TORN5 +scraps
+% puff10 .9 440 -330 20
+* ragburst 1
+* rip .6
+. .8
+= ingiant | in |  | ROWAN 480 40 aim mad +arm  +bow +drawn <, TORN7 -60 50 sneak plain  >
+@ 0 -320 .85
+* bowdraw .7
+. .4
+: ROWAN -drawn
+* thwip 1.1
+% arrow10 .6 430 -250 -60 -240
+. .17
+: TORN7 +scraps
+% puff10 .9 -60 -230 20
+* ragburst 1
+* rip .6
+. .16
+. .6
+= ingiant | in |  | MATEO 0 0 leanb grit +arm , ZOE -170 70 leanb grit +arm , MALIK 180 70 leanb grit +arm , NAOMI -330 90 leanb grit +arm , ELI 340 90 leanb grit +arm , ROWAN 70 180 leanb grit +arm 
+% crack10 on
+@ 0 -270 .95
+* cloth .8
+* metalgroan .6
+@ 1.4s 0 -300 1.1
+. 1.5
+~ force 1
+= field | night | force 1 |
+% ground on
+% gi on E x=-200 y=760 y2=450 s=1.6 p=kneel p2=brace at=.1 d=1.4
+@ 20 -580 .44
+* riseall 1.1
+* metalgroan .7
+. 1.9
+= ingiant | in |  | MATEO 0 0 fist mad +arm , ZOE -170 70 fist mad +arm , MALIK 180 70 fist mad +arm , NAOMI -330 90 fist mad +arm , ELI 340 90 fist mad +arm , ROWAN 70 180 fist mad +arm 
+% crack10 on
+@ MATEO x1.5
+MATEO fist scream !: The big one! Everything we've got!
+: ALL up scream
+@ 0 -300 .9
+! white .3
+. .5
+@ #wheel
+* swordhum 1.3
+* whoosh .9
+. 1.6
+= field | night |  |
+% ground on
+% gi on E x=-100 y=540 s=1.6 p=idle p2=fistup at=0 d=.5 sw=1 sa=.2
+@ 0 -700 .46
+@ 1.8s 40 -860 .5
+! white .5
+* flameup 1.1
+* swordhum 1.3
+% glitter10 on 0 -900 1400
+. 2.2
+@ #windows10
+* heart .9
+* heart .9 +.9
+. 1.9
+~ giant 1
+= field | night | giant 1 |
+% ground on
+% gi2 on M x=120 y=560 s=1.9 p=idle sw=1 sa=.9 sa2=-.15 at=.2 d=1.3
+@ 20 -700 .45
+* lowhum 1.3
+* swordhum 1 +.5
+. 2.2
+= field | night |  |
+% ground on
+% gi on E x=-1000 x2=-420 y=470 s=1.5 p=fistup at=0 d=1.5 walk=2 sw=1 sa=.3
+% gi2 on M x=1100 x2=470 y=470 s=1.8 p=idle at=0 d=1.5 walk=1 sw=1 sa=-.2
+@ 20 -620 .42
+* bigboom .9 +.3
+* bigboom 1 +.7
+* bigboom 1 +1.1
+! shake 1.6 12
+. 1.25
+= field | night |  |
+% ground on
+% gi on E x=-540 x2=-400 y=520 s=1.55 p=fistup p2=hslash at=.1 d=.35 sw=1 sa=-.2 sa2=.5
+% gi2 on M x=580 x2=420 y=520 s=1.85 p=idle p2=brace at=.1 d=.35 sw=1 sa=.3 sa2=-.45
+@ 40 -660 0.46
+* whoosh 1.3
+. .4
+% hit10 .45 60 -700 2.6
+* clang 1.3
+* bigboom 1.1
+! shake .45 15
+! white .15
+. .75
+= ingiant | in |  | MATEO 0 0 push grit +arm , ZOE -170 70 push grit +arm , MALIK 180 70 push grit +arm , NAOMI -330 90 push grit +arm , ELI 340 90 push grit +arm , ROWAN 70 180 push grit +arm 
+% crack10 on
+@ 0 -270 .95
+! shake .5 12
+* metalgroan .8
+. .8
+= field | night |  |
+% ground on
+% gi on E x=-570 x2=-430 y=520 s=1.55 p=fistup p2=brace at=.1 d=.35 sw=1 sa=-.2 sa2=.5
+% gi2 on M x=520 x2=360 y=520 s=1.85 p=idle p2=hslash at=.1 d=.35 sw=1 sa=.3 sa2=-.45
+@ -40 -660 0.5
+* whoosh 1.3
+. .4
+% hit10 .45 -60 -560 2.6
+* clang 1.3
+* bigboom 1.1
+! shake .45 15
+! white .15
+. .75
+= inhalf | in |  | ASHER 0 20 push stern +suit  , SLOANE -180 70 push plain +suit  , KNOX 190 70 push stern +suit  , VERA -360 40 push plain +suit  , SILAS 370 40 push smug +suit  , THORNE 90 170 push grin +suit  
+% mend10 on
+@ 0 -300 .85
+* lowhum .8
+* stompall .9
+. .8
+= field | night |  |
+% ground on
+% gi on E x=-500 x2=-360 y=520 s=1.55 p=fistup p2=fistup at=.1 d=.35 sw=1 sa=-.2 sa2=.5
+% gi2 on M x=560 x2=400 y=520 s=1.85 p=idle p2=brace at=.1 d=.35 sw=1 sa=.3 sa2=-.45
+@ 0 -660 0.54
+* whoosh 1.3
+. .4
+% hit10 .45 20 -840 2.6
+* clang 1.3
+* bigboom 1.1
+! shake .45 15
+! white .15
+. .75
+= field | night |  |
+% ground on
+% gi on E x=-300 x2=-470 y=520 s=1.55 p=brace p2=lean at=.15 d=.5 sw=1 sa=.4
+% gi2 on M x=520 x2=330 y=520 s=1.85 p=idle p2=brace at=.1 d=.5 sw=1 sa=-.3
+@ 20 -580 .44
+* stompall 1.1
+* metalgroan .9
+! shake .5 10
+. 1
+= field | night |  |
+% ground on
+% gi on E x=-900 x2=-380 y=480 s=1.5 p=fistup at=0 d=1 walk=2 sw=1 sa=.3
+% gi2 on M x=430 y=480 s=1.8 p=brace sw=1 sa=-.3
+@ 20 -580 .44
+* bigboom .9 +.25
+* bigboom 1 +.6
+* bigboom 1 +.9
+! shake 1 12
+. .85
+~ off
+= field | night | off |
+@ #clash10 meet
+* whoosh 1.3
+* clang 1.4 +.33
+* bigboom 1.3 +.33
+. 1.3
+@ #clash10 even
+* swordhum 1.1
+. 1.3
+~ rise .9
+@ #duo10 0
+* swordhum 0.30
+. .62
+@ #duo10 1
+* swordhum 0.35
+. .62
+@ #duo10 2
+* swordhum 0.40
+. .62
+@ #duo10 3
+* swordhum 0.45
+. .62
+@ #duo10 4
+* swordhum 0.50
+. .62
+@ #duo10 5
+* swordhum 0.55
+. .62
+@ #clash10 even
+* swordhum .6
+. 1.2
+@ #duo10 0
+. .5
+ASHER - ~.88: Do you know why you're going to lose?
+~ off
+. .9
+ASHER - ~.85: You taught us.
+. .5
+= ingiant | in |  | MATEO 120 40 push grit +arm >, ZOE -200 60 push grit +arm >
+% crack10 on
+@ MATEO x1.7
+! shake 1.4 4
+. .6
+> MATEO look ZOE
+: MATEO worried
+. .9
+= ingiant | in |  | ZOE 0 60 push sad +arm +sword >
+% crack10 on
+@ ZOE x1.5
+> ZOE look r
+* heart .7
+. 1.5
+= field | night | |
+@ #duo10 1
+* heart .8
+* heart .8 +.9
+. 1.7
+= field | night | |
+@ #clash10 crack
+* glasscrack 1.2 +.2
+* glasscrack .9 +.9
+* glasscrack 1 +1.5
+. 2
+@ #clash10 break
+* shatter 1.3
+* glassburst 1
+* bigboom 1.2
+! shake .7 16
+. 2
+@ #clockt 12:00 strike
+* towerbell 1.2
+. .9
+* towerbell 1.2
+. .9
+* towerbell 1.2
+. .9
+! ctime 12:00
+~ lonely .9
+= field | night | lonely .9 |
+% ground on
+% gi on E x=-120 y=450 y2=560 s=1.6 p=idle p2=kneel at=1 d=1.6
+% gi2 on M x=640 y=460 s=1.8 p=idle sw=1 sa=.5
+@ 60 -560 .43
+% out10 4.4
+* switchoff 1.1
+. .5
+* towerbell 1
+. .6
+* metalgroan 1.1
+* bigboom .9 +1
+! shake .4 6
+. 1.8
+= field | night | |
+% ground on
+% housebig10 on 260 90
+% dimhand10 on 20 110 1
+@ 120 -260 .75
+* metalgroan .7
+. .9
+* softland 1
+* windowbang .4 +.1
+. 1.6
+= field | night |  |
+% ground on
+% gi on E x=-120 y=560 s=1.6 p=kneel split=.5
+@ 20 -460 .5
+% out10 3.6
+% fogout 4 -120 300
+% glitter10 on -120 -400 900
+* fogwind 1.3
+* towerbell .9
+. 2.4
+@ #windows10 dark
+* towerbell .8
+. 2.2
+! fadeout .4
+. .4
+# ================================================ SCENE 6: RETREAT
+~ lonely .7
+= field | night | lonely .7 | MATEO -60 20 down10 sad +arm >, ZOE -260 70 down10 sad +arm >, MALIK 150 60 down10 sad +arm <, NAOMI -450 30 down10 sad +arm >, ELI 350 70 down10 sad +arm <, ROWAN 540 30 down10 sad +arm <
+% ground on
+! fadein .8
+@ 40 -240 .85
+* crickets .3
+. 1.6
+% gone10 1.2 -60 red 20
+: MATEO -arm
+* switchoff .7
+* fogsizzle .4
+. .5
+% gone10 1.2 -260 pink 70
+: ZOE -arm
+* switchoff .7
+* fogsizzle .4
+. .5
+% gone10 1.2 150 gold 60
+: MALIK -arm
+* switchoff .7
+* fogsizzle .4
+. .5
+% gone10 1.2 -450 blue 30
+: NAOMI -arm
+* switchoff .7
+* fogsizzle .4
+. .5
+% gone10 1.2 350 white 70
+: ELI -arm
+* switchoff .7
+* fogsizzle .4
+. .5
+% gone10 1.2 540 green 30
+: ROWAN -arm +noap +dry
+* switchoff .7
+* fogsizzle .4
+. .5
+. 1
+@ #grass6 still
+* fogwind .5
+. 2.2
+= field | night |  | VERA -260 240 idle plain +suit  , SLOANE -120 250 idle plain +suit  , ASHER 20 240 idle stern +suit  , KNOX 170 250 idle stern +suit  , SILAS 320 240 idle smug +suit  , THORNE 460 250 idle grin +suit  
+% ground on
+% gi on M x=-760 y=520 s=1.75 p=idle
+@ -260 -500 .58
+> VERA walk -260 60 z80
+> SLOANE walk -110 60 z80
+> ASHER walk 40 60 z80
+> KNOX walk 200 60 z80
+> SILAS walk 350 60 z80
+> THORNE walk 500 60 z80
+* stompall .6
+* stompall .65 +.7
+* stompall .7 +1.4
+. 2.4
+= field | night |  | MATEO -60 20 down11 sad    >, MALIK 200 60 down10 sad    <, ZOE -280 60 down10 sad    >
+% ground on
+@ -20 -260 1
+. .6
+: MATEO kneel grit
+* breath .9
+. 1
+: MATEO idle grit
+. .7
+@ MATEO x1.7
+MATEO fist grit ~.8: Shadows... rise.
+% sparkout10 .7 40 -230
+* spark1 .6
+* fogsizzle .5
+~ off
+. 1.8
+@ -20 -280 .95
+. 1.5
+: MATEO armsout10 grit
+. 1.1
+= field | night |  | MATEO -220 20 armsout10 grit    >, ASHER 230 40 idle stern +suit  <, KNOX 400 60 idle stern +suit  <, SLOANE 560 40 idle plain +suit  <
+% ground on
+@ ASHER x1.8
+. .4
+ASHER plain ~.9: Sit down, Mateo.
+@ MATEO x1.8
+. .9
+MATEO armsout10 grit ~.9: No.
+@ 40 -310 .95
+. 1
+~ lonely .8
+= field | night | lonely .8 | MALIK 0 50 down10 grit    >, MATEO -220 30 armsout10 grit    >
+% ground on
+@ MALIK x1.3
+: MALIK kneel grit
+* breath .8
+. .8
+: MALIK brace grit
+. .5
+: MALIK down11 sad
+* clunk .8
+. .8
+: MALIK kneel grit
+. .6
+: MALIK down10 cry
+* softland .8
+. 1.2
+= field | night |  | ROWAN 0 40 down10 worried  +noap +dry  >
+% ground on
+@ ROWAN x1.3
+. .5
+: ROWAN reachr10 worried
+. .9
+@ #leaf10
+* vines .3 +.6
+. 2.6
+~ wonder .8
+= field | night | wonder .8 | MATEO -300 20 armsout10 grit    >, ASHER 330 40 idle stern +suit  <, KNOX 490 60 idle stern +suit  <, SENSEI -20 40 stop stern > off, ONYX 110 30 > off
+% ground on
+> SENSEI hold staff
+@ 0 -310 .85
+. .4
+% fogwall10 on 220 260
+* fogwind 1.3
+. .9
+: SENSEI on
+: ONYX on
+. .5
+* meow .8
+. .8
+@ SENSEI x1.5
+. .8
+= field | night |  | MATEO -200 20 idle huh    <, ZOE -60 60 kneel huh    <, SENSEI 160 40 stop stern <
+% ground on
+> SENSEI hold staff
+% door10 on -520 open
+% fogwall10 on 420 200
+@ -180 -320 .8
+* doorslow .8
+* warmchime .8
+. 1.9
+@ SENSEI x1.6
+SENSEI stern: Everybody inside.
+@ MATEO x1.7
+MATEO reach scream !: We can't leave! The whole TOWN is there!
+@ SENSEI x1.7
+. .4
+SENSEI sad ~.9: If you stay, there's nobody left who can come back.
+~ lonely .7
+@ MATEO x1.7
+> MATEO look r
+. 1
+= over | night | |
+! lit .25
+! lordsky 0
+@ 0 -480 1
+. 1.6
+= field | night |  | NAOMI -330 40 down10 sad    >, ZOE -130 60 down10 sad    <, ELI 80 40 kneel worried    >, MALIK 230 50 down11 sad    <, ROWAN 430 40 kneel sad  +noap +dry  <
+% ground on
+@ NAOMI x1.6
+. .9
+@ ZOE x1.6
+> ZOE look down
+. .9
+@ 170 -240 1.3
+: ELI reach worried
+. 1.1
+= field | night |  | MATEO 0 40 idle sad    >
+% ground on
+% door10 on -420 open
+@ 1.5s MATEO x2
+. 1.3
+> MATEO look down
+. 1.2
+MATEO cry ~.75: Retreat.
+. .9
+~ chase 1
+= field | night | chase 1 | ASHER 130 90 idle stern +suit  <, KNOX 560 90 idle stern +suit  <, TORN0 410 10 sneak plain +blade <, TORN1 520 33 sneak plain  <, TORN2 630 56 sneak plain  <, TORN3 730 19 sneak plain +blade <, TORN4 830 42 sneak plain  <, TORN5 930 65 sneak plain  <, TORN6 1040 28 sneak plain +blade <, TORN7 1140 51 sneak plain  <, TORN8 1240 14 sneak plain  <, TORN9 1340 37 sneak plain +blade <
+% ground on
+@ 180 -320 .78
+> ASHER look l
+> TORN0 run -290 560
+> TORN1 run -180 560
+> TORN2 run -70 560
+> TORN3 run 30 560
+> TORN4 run 130 560
+> TORN5 run 230 560
+> TORN6 run 340 560
+> TORN7 run 440 560
+> TORN8 run 540 560
+> TORN9 run 640 560
+* run 1
+* rip .8
+. 1
+= field | night |  | ONYX -420 40 >, TORN0 90 40 brace plain  <, TORN1 240 60 fist plain  <
+% ground on
+@ -60 -300 .95
+> ONYX run 60 900
+> ONYX jump 300 .6
+* yelp .1
+* hiss 1
+. .42
+% hit10 .35 90 -330
+: TORN0 +scraps
+% puff10 .9 90 -230 20
+* ragburst 1
+* rip .6
+> ONYX run 230 800
+. .25
+: TORN1 +scraps
+% puff10 .9 240 -230 20
+* ragburst 1
+* rip .6
+. .9
+= field | night |  | SENSEI 0 40 brace stern >, TORN2 -200 40 up plain +blade >, TORN3 200 40 brace plain  <, TORN4 -330 20 fist plain  >, TORN5 340 60 sneak plain  <
+% ground on
+> SENSEI hold staff
+@ 0 -300 1
+> TORN2 run -110 400
+> TORN3 run 110 400
+. .25
+: SENSEI swing
+% arc10 .35 -90 -200 -1 .9 gold
+* swoosh 1.3
+: TORN2 +scraps
+% puff10 .9 -110 -230 20
+* ragburst 1
+* rip .6
+. .16
+: SENSEI slash
+% arc10 .35 90 -200 1 .9 gold
+* swoosh 1.3
+: TORN3 +scraps
+% puff10 .9 110 -230 20
+* ragburst 1
+* rip .6
+> TORN4 run -120 700
+> TORN5 run 120 700
+. .22
+: SENSEI swing
+% arc10 .35 -90 -200 -1 .9 gold
+* swoosh 1.3
+: TORN4 +scraps
+% puff10 .9 -130 -230 20
+* ragburst 1
+* rip .6
+. .16
+: SENSEI slash
+% arc10 .35 90 -200 1 .9 gold
+* swoosh 1.3
+: TORN5 +scraps
+% puff10 .9 130 -230 20
+* ragburst 1
+* rip .6
+. .5
+: SENSEI idle stern
+. .8
+= field | night |  | MALIK -160 40 kneel grit    >, TORN6 160 40 up plain +blade <, ELI -330 60 brace worried    >
+% ground on
+@ -20 -280 1.1
+> TORN6 run -60 500
+. .3
+: MALIK grabl grit
+* clang .7
+. .25
+: MALIK swing scream
+> TORN6 jump 420 .8
+> TORN6 slide 620 900
+* whoosh 1.3
+. .5
+: TORN6 +scraps
+% puff10 .9 600 -300 20
+* ragburst 1
+* rip .6
+: MALIK down10 grit
+. .6
+= field | night |  | MATEO -640 70 reach scream    >, ELI -80 40 pull grit    <, MALIK 70 50 heavy grit    <, ROWAN 240 30 pull grit  +noap +dry  <, NAOMI 370 50 idle scared    <, ZOE 520 40 idle sad    <
+% ground on
+% door10 on -520 open
+@ -120 -320 .78
+> ELI walk -520 260 z60
+> MALIK walk -440 270 z60
+> ROWAN walk -380 280
+> NAOMI walk -300 290
+> ZOE walk -260 330
+* run .6
+. 1.5
+: ELI off
+. .3
+: MALIK off
+> ROWAN walk -520 260
+> NAOMI walk -480 260
+. .4
+: ROWAN off
+. .25
+: NAOMI off
+> ZOE walk -520 260
+. .8
+: ZOE off
+. .4
+~ lonely .8
+= field | night | lonely .8 | MATEO -430 50 idle sad    >, ONYX -560 60 <, SLOANE 260 40 idle plain +suit  <, ASHER 470 80 idle stern +suit  <, KNOX 620 90 idle stern +suit  <
+% ground on
+% door10 on -520 open
+: ONYX off
+@ -90 -320 .8
+. 1.4
+@ MATEO x1.8
+> MATEO look SLOANE
+. 1.3
+@ SLOANE x1.9
+> SLOANE look MATEO
+. 2.1
+@ -90 -320 .8
+. .5
+: MATEO <
+> MATEO walk -520 160 z60
+. .7
+: MATEO off
+. .3
+= field | night |  | SLOANE 260 40 idle plain +suit  <, ASHER 470 80 idle stern +suit  <, KNOX 620 90 idle stern +suit  <
+% ground on
+% door10 on -520 shut
+* doorslam .9 +.3
+@ -90 -320 .8
+. 1.7
+* fogwind .5
+. .9
+= field | night |  | KNOX 120 40 idle stern +suit  <, SLOANE -130 40 idle sad +suit  <
+% ground on
+@ 0 -300 1.05
+> SLOANE look l
+. 1.1
+> KNOX look SLOANE
+. .5
+: KNOX reachl soft
+* pat .9
+. 1.2
+@ SLOANE x1.5
+> SLOANE look KNOX
+. 1.2
+: SLOANE >
+. .9
+@ 0 -300 1.05
+. .9
+! fadeout .8
+. .8
+# ================================================ SCENE 7: BOOTH FOUR
+~ lonely .7
+= diner | dim | lonely .7 | MAN 2000 0 off
+! peekc 0
+! fadein .9
+% darkbooth on .6
+% chairsup on -960 -680
+% jukeclock on 930 20 .42
+@ -600 -330 .85
+@ 3.4s 200 -340 .8
+* ticktock .6
+* ticktock .6 +1.3
+* ticktock .6 +2.6
+. 3.4
+= diner | dim |  | MATEO -420 sit sad , ZOE -260 sit sad , MALIK -95 sit sad , NAOMI 75 sit sad , ELI 235 sit sad , ROWAN 410 sit sad +noap +dry
+! table x
+% hairgrass10 on
+% handles11 on
+% lamp10 on
+> ALL look down
+@ 2s 0 -340 .95
+. 2.6
+= diner | dim | | MAN 2000 0 off
+% darkbooth on .4
+% jukeclock on 930 20 .42
+! peekc 1
+@ 930 -440 1.9
+* boxopen .6
+. 2
+! peekc 0
+* boxclose .4
+. 1.2
+= diner | dim |  | MATEO -420 sit sad , ZOE -260 sit sad , MALIK -95 sit sad , NAOMI 75 sit sad , ELI 235 sit sad , ROWAN 410 sit sad +noap +dry
+! table x
+% hairgrass10 on
+% handles11 on
+% lamp10 on
+> ALL look down
+@ NAOMI x1.6
+. .8
+NAOMI sit sad ~.9: I don't have a plan.
+. 1.5
+NAOMI sit cry ~.9: I don't have a Plan B, either.
+@ MALIK x1.6
+. .8
+MALIK sit sad ~.9: I had the middle. I should have held it.
+@ ROWAN x1.6
+. .6
+ROWAN sit sad ~.9: It wasn't the middle.
+@ ELI x1.6
+. .8
+ELI sit sad ~.9: They were better than us. At being us.
+. .5
+@ 0 -340 .95
+. 1.4
+@ ZOE x1.7
+. .6
+> ZOE look MATEO
+. .8
+ZOE sit sad ~.93: She stopped. She could have beaten me, and she stopped. And you said, "She's one of them."
+@ MATEO x1.7
+. .8
+MATEO sit sad ~.85: I know.
+@ ZOE x1.7
+. .2
+ZOE sit cry ! ~.95: We never even asked her NAME.
+. .4
+@ MATEO x1.8
+> MATEO look ZOE
+. 1.3
+> MATEO look down
+. 1.6
+= diner | dim | | BENNY 1000 40 idle sad +coat10 +pale10 <, ONYX 560 30 <
+% darkbooth on .3
+@ 720 -320 .95
+> BENNY walk 730 90
+* woodlegs .5
+* woodlegs .5 +1
+. 2.6
+@ BENNY x1.6
+BENNY soft ~.9: Still up?
+. 1.1
+BENNY sad ~.88: I don't feel so good today, kids. I think I'll go upstairs.
+@ 720 -320 .95
+> BENNY walk 900 90
+. 1.6
+: BENNY <
+. .3
+@ BENNY x1.6
+BENNY soft ~.88: You'll put out the light?
+. .3
+@ 720 -320 .95
+> BENNY walk 1200 110
+* woodlegs .5
+. 1.9
+= diner | dim |  | MATEO -420 sit sad , ZOE -260 sit sad , MALIK -95 sit sad , NAOMI 75 sit sad , ELI 235 sit sad , ROWAN 410 sit sad +noap +dry, ONYX 590 40 <
+! table x
+% hairgrass10 on
+% handles11 on
+% lamp10 on
+> ALL look down
+@ 0 -340 .95
+* woodlegs .45
+* woodlegs .4 +.7
+* woodlegs .35 +1.4
+* doorslow .5 +2.2
+. 2.4
+= diner | dim | | ONYX 560 30 <
+% darkbooth on .35
+@ ONYX x1.5
+> ONYX look up
+* lowhum .5
+. 1.9
+= diner | dim |  | MATEO -420 sit sad , ZOE -260 sit sad , MALIK -95 sit sad , NAOMI 75 sit sad , ELI 235 sit sad , ROWAN 410 sit sad +noap +dry
+! table x
+% hairgrass10 on
+% handles11 on
+% lamp10 on
+@ MATEO x1.6
+: MATEO sit sad
+> MATEO look down
+. .7
+: MATEO reachsit10 sad
+. .6
+% bandt10 on -425 -158
+* click1 .5
+. 1.2
+MATEO sit sad ~.88: Maybe we were never that good. Maybe it was just that they weren't.
+. .9
+@ 1.5s 0 -340 .95
+> MATEO look r
+. 1.8
+@ MATEO x1.7
+> MATEO look ROWAN
+. .5
+MATEO sit worried ~.85: Are we still a team?
+~ off
+@ 0 -340 .95
+. 1.6
+@ MALIK ELI 130
+> ALL look down
+. 1.6
+@ ZOE x1.7
+. 1.6
+~ lonely .7
+= diner | dim | lonely .7 | MATEO -420 sit sad , ZOE -260 sit sad , MALIK -95 sit sad , NAOMI 75 sit sad , ELI 235 sit sad 
+! table x
+% hairgrass10 on
+% handles11 on
+% lamp10 on
+% bandt10 on -425 -158
+> ALL look down
+@ 120 -340 .95
+* cloth .5
+* woodlegs .35 +.3
+. 1.3
+= diner | dim |  | MATEO -420 sit sad , ZOE -260 sit sad , MALIK -95 sit sad , NAOMI 75 sit sad 
+! table x
+% hairgrass10 on
+% handles11 on
+% lamp10 on
+% bandt10 on -425 -158
+> ALL look down
+@ 60 -340 .95
+* cloth .5
+* woodlegs .35 +.3
+. 1.1
+= diner | dim |  | MATEO -420 sit sad , ZOE -260 sit sad , MALIK -95 sit sad 
+! table x
+% hairgrass10 on
+% handles11 on
+% lamp10 on
+% bandt10 on -425 -158
+> ALL look down
+@ 0 -340 .95
+* cloth .5
+* woodlegs .35 +.3
+. 1.1
+= diner | dim |  | MATEO -420 sit sad , ZOE -260 sit sad 
+! table x
+% hairgrass10 on
+% handles11 on
+% lamp10 on
+% bandt10 on -425 -158
+> ALL look down
+@ -60 -340 .95
+* cloth .5
+* woodlegs .35 +.3
+. 1.1
+= diner | dim |  | MATEO -420 sit sad 
+! table x
+% hairgrass10 on
+% handles11 on
+% lamp10 on
+% bandt10 on -425 -158
+> ALL look down
+@ -120 -340 .95
+* cloth .5
+* woodlegs .35 +.3
+. 1.8
+= diner | dim | | MATEO -560 50 idle sad >
+! table x
+% handles11 on
+% bandt10 on -425 -158
+% lamp10 on 1.9
+@ -200 -340 .85
+> MATEO look r
+. 1.5
+* switchoff .9
+. 1.6
+! fadeout .7
+. .7
+! table 1
+# ================================================ THE LAST SHOT
+~ dread .8
+= over | night | dread .8 |
+! lit 0
+! fadein 1
+@ 0 -480 .9
+* fogwind .6
+. 2
+= hallroof | night | | SILAS -400 -60 sit smug +suit, VERA -240 -60 sit plain +suit, ASHER -80 -60 sit stern +suit, SLOANE 80 -60 sit plain +suit, KNOX 250 -60 sit stern +suit, THORNE 420 -60 sit grin +suit
+% gi on M x=20 y=560 s=1.5 p=idle
+@ 0 -700 .58
+@ 4.5s 0 -560 .66
+* lowhum .9
+. 4.6
+@ #clockt 12:00
+* ticktock .7
+. 1.3
+* clunk .5
+. 1.5
+= over | night | |
+! lit 0
+! lordsky 1
+@ 0 -640 .56
+LORDV /huge ~.82: It will never be morning again. And all of it is mine.
+. .7
+= hallroof | night | | SILAS -400 -60 sit smug +suit, VERA -240 -60 sit plain +suit, ASHER -80 -60 sit stern +suit, SLOANE 80 -60 sit plain +suit, KNOX 250 -60 sit stern +suit, THORNE 420 -60 sit grin +suit
+% gi on M x=20 y=560 s=1.5 p=idle
+@ ASHER x1.9
+~ off
+. 1.5
+ASHER - plain ~.8: Ours.
+. .8
+@ 0 -280 1
+. .7
+: SILAS,VERA,ASHER,SLOANE,KNOX,THORNE smug
+* lowhum .8
+. 2
+@ 1.6s SLOANE x1.6
+. 2
+! fadeout .7
+. .7
+! lordsky 0
+= diner | dim | off |
+! fadein 1
+@ #dark6
+* crickets .2
+* clunk .35 +2.5
+. 4.6
+% dark on .1 1
+* cutblack .6
+. .9
+% card 4 END_OF_SEASON_1
+* logohit .9
+~ tag 1
+. 3.4
+% card 4 THEY_WILL_BE_BACK
+. 4

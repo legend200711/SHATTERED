@@ -1,0 +1,618 @@
+# ================================================================ SCENE 4: ONE PERFECT MINUTE
+~ mystery .8
+= square | day | mystery .8 | MAN -820 90 idle blank +gray +dome, LADY -430 60 wave blank +gray +dome, KID -70 50 up blank +gray +dome, BRIDE 260 60 wave blank +gray +dome, TUBA 640 80 idle blank +gray +dome, KIN 960 60 wave blank +gray +dome
+! statue off
+! fest 0
+! bottles 3
+% veil on BRIDE
+% domes on
+% hoop on 90 0
+% ball on -40 -250 90 -470
+% car on 640 30
+! fadein .6
+@ -300 -380 .78
+@ 5s 300 -360 .78
+* ticktock .6
+* ticktock .6 +1.2
+* ticktock .6 +2.4
+* ticktock .6 +3.6
+. 4.8
+= square | day | | BRIDE -160 40 wave blank +gray +dome, KID 200 40 up blank +gray +dome, TIMEK 760 110 idle +print <
+! statue off
+% veil on BRIDE
+% domes on
+% hoop on 340 0
+% ball on 230 -250 340 -470
+@ 3s BRIDE KID 230
+* sandrun .5
+. 1.6
+: BRIDE idle
+. .5
+: BRIDE wave
+. 1.2
+@ 1.4s 560 -380 .9
+. 1.6
+~ force .9
+= square | day | force .9 | MATEO -1120 20 idle plain +arm +embers >, ZOE -1220 40 idle plain +arm >, MALIK -1320 20 idle plain +arm >, NAOMI -1010 40 idle plain +arm >, ELI -1420 30 idle plain +arm >, ROWAN -1520 40 idle plain +arm >, TIMEK 380 60 idle +print +ask <
+! statue off
+@ -520 -380 .76
+* run .9
+> MATEO run -330 430
+> NAOMI run -190 430
+> ZOE run -470 430
+> MALIK run -600 430
+> ELI run -740 430
+> ROWAN run -880 430
+. 1.9
+@ 1s -150 -380 .72
+. .8
+@ 380 -330 1.15
+* plink .4
+* plink .4 +.6
+. 1.3
+@ MATEO x1.5
+MATEO point !: Hey! Grandpa! What time is it?
+~ mystery .6
+@ TIMEK x2.6
+> TIMEK look MATEO
+TIMEK soft: Oh, children. It's always too late.
+~ force .8
+= square | day | force .8 | NAOMI -60 20 finger plain +arm <, MATEO -230 20 fist plain +arm +embers >, ZOE -380 40 skate plain +arm >, MALIK -530 20 hold plain +arm >, ELI -680 40 pocket plain +arm >, ROWAN 130 50 idle plain +arm <
+! statue off
+> MALIK hold hammer
+@ -270 -340 .85
+. .5
+@ NAOMI x1.6
+NAOMI point ! ~.93: Everybody listen! Page twelve! Zoe left, Malik throws, Eli the shadow, Mateo the light, I hold the shield! Rowan, you stand there!
+@ 60 -320 1.2
+> ROWAN look down
+> ROWAN walk 210 90
+. 1.1
+: ROWAN idle
+. .7
+@ NAOMI x1.8
+: NAOMI fingerl
+. .9
+NAOMI up !: And... NOW!
+# ---- take one
+= square | day | | ZOE -620 20 skate grin +arm +fast +board >, MALIK -250 40 hold focus +arm >, NAOMI -60 20 halt plain +arm >, TIMEK 480 60 idle +print +ask <
+! statue off
+> MALIK hold hammer
+@ -60 -360 .76
+> ZOE slide 260 1000
+* zip 1
+. .8
+: MALIK smash
+* whoosh .8
+. .5
+~ off
+@ MALIK x1.7
+: MALIK up
+. .5
+* sneeze 1.4 +.2
+. .5
+: MALIK smash
+. .25
+= square | day | | TIMEK 300 60 idle +print +ask <, MALIK -330 40 smash plain +arm >
+! statue off
+@ 300 -430 .76
+% hamfly 1.1 -290 -200 300 -720 960 -330
+* whoosh 1
+* whoosh .8 +.4
+. 1.1
+% awnhole on 960 -322
+* rip 1.3
+* clang .9 +.1
+! shake .3 10
+@ 800 -330 1
+. 1.5
+~ mystery .7
+= square | day | | NAOMI -40 30 idle plain +arm >, TIMEK 330 50 idle +print +bend <
+! statue off
+@ 60 -350 .95
+: NAOMI palm
+* ticktock .8
+* ticktock .6 +1.1
+. 1.7
+@ TIMEK x2.9
+TIMEK soft: It was such a beautiful plan. Would you like to try that again?
+@ NAOMI x1.8
+@ 2.4s NAOMI x2.7
+: NAOMI behind
+> NAOMI look TIMEK
+. 1.2
+> NAOMI look down
+. 1.4
+NAOMI think: ...Just once.
+# ---- take two
+= square | day | comic .8 | MATEO -230 20 fist plain +arm +embers >, NAOMI -60 20 idle plain +arm <, ZOE -380 40 skate plain +arm >, MALIK -530 20 hold plain +arm >, ELI -680 40 pocket plain +arm >, ROWAN 110 50 idle plain +arm <
+! statue off
+> MALIK hold hammer
+@ -270 -340 .85
+% rewind 1.5
+* rewind7 1.1
+. 1.5
+> NAOMI look l
+. .5
+@ MATEO x1.5
+MATEO point !: Hey! Grandpa! What time is it?
+@ NAOMI x1.6
+NAOMI finger ~1.15 !!: Malik, hold your nose!
+@ MALIK x1.6
+MALIK huh: What? Why?
+@ NAOMI x1.6
+NAOMI point !: NOW!
+= square | day | | ZOE -620 20 skate grin +arm +fast +board >, MALIK -250 40 palm plain +arm >, MATEO 20 30 idle plain +arm +embers >, TIMEK 520 60 idle +print +ask <
+! statue off
+@ -60 -360 .76
+> ZOE slide 260 1000
+* zip 1
+. .6
+% hamfly .8 -210 -200 440 -300
+* whoosh .9
+. .8
+* clang .8
+. .5
+@ 40 -330 1.3
+% pigin .8 MATEO
+* flap .8
+. .8
+% onhelm on MATEO
+* coo .9
+: MATEO reach
+. .9
+> MATEO walk 210 210
+. .7
+@ 210 -330 1.1
+% bonk .9 260 -330
+* clunk 1.2
+! shake .3 10
+: MATEO floor
+. 1.1
+@ NAOMI x1.6
+= square | day | | NAOMI -40 30 cover plain +arm >, TIMEK 330 50 idle +print +bend <
+! statue off
+@ NAOMI x1.7
+NAOMI up !: Again!
+# ---- take three
+= square | day | | MATEO -230 20 fist plain +arm +embers >, NAOMI -60 20 idle plain +arm +pale <, ZOE -380 40 skate plain +arm >, MALIK -530 20 hold plain +arm >, ELI -680 40 pocket plain +arm >, ROWAN 110 50 idle plain +arm <
+! statue off
+> MALIK hold hammer
+@ -200 -340 .9
+% rewind 1.2
+* rewind7 1.1
+. 1.2
+@ MATEO x1.5
+MATEO point !: Hey! Grandpa! What...
+@ NAOMI x1.5
+NAOMI finger !!: Malik, nose! Mateo, duck! There's a pigeon!
+= square | day | | ZOE -620 20 skate grin +arm +fast +board >, MALIK -250 40 palm plain +arm >, MATEO 20 30 duck plain +arm +embers >, TIMEK 520 60 idle +print +ask <, NAOMI -420 40 halt plain +arm +pale >
+! statue off
+@ -60 -360 .76
+> ZOE slide 260 1000
+* zip 1
+. .5
+% hamfly .8 -210 -200 440 -300
+* whoosh .9
+. .8
+* clang .8
+% pigeonoff 1.4
+* flap .8
+. 1
+@ -400 -330 1.15
+: NAOMI cheer
+
+> NAOMI jump 70 .5
+. 1.1
+> NAOMI walk -330 170
+. .3
+~ off
+@ #lace
+* boing .5 +.5
+. 1.4
+= square | day | off | NAOMI -140 30 knees shock +arm +pale >, ZOE 120 40 idle plain +arm <
+! statue off
+@ -40 -240 1.15
+* fallgrass 1
+* thumpglass .9
+! shake .25 9
+. 1
+> ZOE walk 0 120
+ZOE worried ~.9: Naomi? Are you okay?
+~ dread .6
+= square | day | dread .6 | NAOMI -140 30 knees scared +arm +pale +nohelm >
+! statue off
+@ NAOMI x1.8
+> NAOMI look down
+. 1.5
+NAOMI worried -: No. No, no. I can do it. I can get it RIGHT.
+@ .8s NAOMI x3
+. .5
+NAOMI scream !: AGAIN!
+= square | day | | NAOMI -40 30 knees blank +arm +pale +nohelm, ZOE 250 40 reachl plain +arm <, MATEO 400 30 idle plain +arm +embers <
+! statue off
+@ 90 -360 .8
+% rewind .6
+* rewind7 .8
+. .5
+% domedown 1.3 NAOMI
+* domeset 1.3
+. 1.2
+: NAOMI idle +dome
+% domes on
+! shake .3 8
+. 1.2
+~ lonely .8
+= square | day | lonely .8 | NAOMI 0 30 reach blank +arm +pale +nohelm +dome, MATEO -620 20 idle plain +arm +embers >, MALIK -740 40 idle plain +arm >, ELI 640 30 idle plain +arm <, ZOE 760 40 idle plain +arm <, ROWAN 900 20 idle plain +arm <
+! statue off
+% domes on
+@ 0 -340 .8
+* run .8
+> MATEO run -190 440
+> MALIK run -340 440
+> ELI run 330 400
+> ZOE run 200 500
+> ROWAN run 480 430
+. 1.5
+@ 1.2s 0 -330 1.05
+. 1.4
+# ---- under the glass
+= indome | in | lonely .8 | NAOMI 40 50 reach focus +arm +pale +nohelm
+% pfigs on
+@ 4s 60 -230 .9
+* hum .5
+. 1.2
+> NAOMI walk 260 180
+. 1.4
+: NAOMI reachl
+> NAOMI walk -160 190
+. 2
+: NAOMI reach
+@ NAOMI x2
+. 1.4
+= square | day | | NAOMI 0 30 reach focus +arm +pale +nohelm +dome, MATEO -190 20 pound plain +arm +embers >, ROWAN 330 40 idle plain +arm <
+! statue off
+% domes on
+% sandrun on 70 -60 480 20
+@ 20 -320 1.1
+MATEO pound !: NAOMI!
+* dingglass 1
+. .5
+* dingglass .9
+. 1.1
+@ #bottle
+* sandrun 1
+. 2
+# ---- Lord Hollow
+~ dread 1
+= square | sun | dread 1 | TIMEK 180 60 idle +print >, MALIK -560 30 idle plain +arm >, ELI -700 40 idle plain +arm >, ZOE -430 50 idle plain +arm >
+! statue off
+! bottles 5
+% lordsq on 620 -780 .9
+@ 100 -560 .62
+* lowhum 1
+* frostbreath .8
+> ALL look 620,-700
+. 2.4
+: TIMEK +offer
+* plink .5
+* plink .5 +.3
+. 1.4
+@ #bottle full
+LORDV: Almost an hour.
+. .2
+* sandrun .5 +.1
+. 1.3
+= square | sun | | TIMEK 180 60 idle +print >, MALIK -560 30 idle plain +arm >
+! statue off
+! bottles 0
+% lordsq on 620 -780 .9
+@ 560 -700 .9
+LORDV ~.86: You have no idea how much can GROW in an hour like that.
+. .3
+% lordsq off
+* sink .9
+* whoosh .6
+. .7
+~ lonely .7
+= square | sun | lonely .7 | MALIK -240 30 idle worried +arm +nohelm, MATEO -60 20 idle worried +arm +embers +nohelm, ZOE 120 30 idle worried +arm +nohelm, ELI 290 40 idle worried +arm +nohelm, ROWAN 460 30 idle worried +arm +nohelm
+! statue off
+@ MALIK
+MALIK worried: What does he need it for?
+@ 110 -330 .98
+. 1.6
+> ALL look r
+: MATEO sad
+. 1.6
+@ 110 -330 .98
+= square | sun | | NAOMI 0 30 reach focus +arm +pale +nohelm +dome, MALIK -560 50 idle worried +arm +nohelm >, MATEO -380 30 idle worried +arm +embers +nohelm >, ZOE 330 40 idle worried +arm +nohelm <, ELI 480 50 idle worried +arm +nohelm <
+! statue off
+% domes on
+@ 2.4s 0 -340 .95
+. 3
+! fadeout .5
+. .5
+# ================================================================ SCENE 5: THE HALF PLATE
+~ mystery .7
+= square | sun | mystery .7 | TIMEK 620 100 idle +print <, MATEO -250 30 idle worried +arm +embers +nohelm >, ZOE -100 40 idle worried +arm +nohelm >, MALIK -410 50 idle worried +arm +nohelm >, ELI -560 40 idle worried +arm +nohelm >, ROWAN -700 30 idle worried +arm +nohelm >
+! statue off
+! bottles 1
+! fadein .5
+@ 20 -380 .74
+> TIMEK walk 260 130
+* ticktock .8
+* ticktock .8 +1.2
+* ticktock .8 +2.2
+. 2.8
+@ TIMEK x2.5
+TIMEK soft: And you, dears? Isn't there anything that you'd like to do over?
+@ -400 -340 1
+> ALL look down
+. 1.3
+@ ZOE x1.9
+: ZOE sad
+. .9
+@ MALIK x1.9
+: MALIK sad
+. .9
+@ ROWAN x1.9
+: ROWAN sad
+. 1.1
+~ comic .7
+IMANI /far !: TWELVE!
+> ALL look r
+: ALL huh
+. .5
+= square | sun | | IMANI 1080 30 bike grin <, TIMEK 120 90 idle +print >
+! statue off
+% bike on
+% hedge on -560 20
+@ 420 -330 .8
+* bikering .9
+> IMANI walk 300 260
+@ 2.6s 100 -320 .8
+. 2.8
+@ -250 -300 .8
+> IMANI walk -430 300
+. 1.9
+* fallgrass 1.3
+
+! shake .25 8
+% leafheap 1.6 -540 -20
+. .2
+> IMANI at -540 30
+: IMANI +offbike floor shock
+* bikering .4
+. 1
+@ 1.2s -140 -380 .82
+: TIMEK +bend
+> TIMEK look l
+TIMEK soft: Oh! Would you like...
+@ -550 -200 1.6
+* fallgrass .5
+IMANI up happy ! ~.9: NO! I'm KEEPING it! That was my best one!
+@ 120 -380 .85
+: TIMEK -bend +cscared
+> TIMEK slide 210 200
+* metalgroan .5
+* ticktock 1.1
+* clunk .6 +.3
+. 1.5
+~ rise .5
+= square | sun | rise .5 | ELI -40 30 idle wide +arm +nohelm >, MATEO -220 40 idle huh +arm +embers +nohelm >, ROWAN -400 30 idle worried +arm +nohelm >, TIMEK 420 90 idle +print <
+! statue off
+@ ELI
+. .7
+ELI point focus: It can't take that. She doesn't give it away.
+@ MATEO
+MATEO point focus !: Hold him off! Rowan! You talk to her!
+@ ROWAN
+ROWAN chest shock: Me?
+@ MATEO
+MATEO soft: She isn't scared about ME leaving.
+~ force .7
+= square | sun | force .7 | TIMEK 480 90 idle +print +mad <, ZOE -700 20 idle plain +arm +fast >, MALIK -560 40 idle plain +arm >, MATEO -420 30 idle plain +arm +embers >, ELI -300 50 idle plain +arm >
+! statue off
+@ 20 -370 .72
+* run .9
+> ZOE run 330 700
+> MALIK run 230 560
+> MATEO run 130 560
+> ELI run 640 620
+. .9
+* clang .9
+! shake .3 8
+: MALIK brace
+: MATEO pound
+. .9
+~ lonely .5
+= square | sun | lonely .5 | NAOMI -40 30 reach focus +arm +pale +nohelm +dome, ROWAN 620 40 idle plain +arm <
+! statue off
+% domes on
+@ 200 -330 .95
+> ROWAN walk 190 190
+. 2.2
+: ROWAN kneel
+. .6
+@ 90 -280 1.35
+: ROWAN +nohelm worried
+* cloth .7
+. 1
+@ ROWAN
+> ROWAN look NAOMI
+ROWAN soft: Naomi.
+. .4
+# ---- she and he, and the glass between them
+= indome | in | | NAOMI 40 50 reach focus +arm +pale +nohelm, ROWAN -560 60 kneel worried +arm +nohelm >
+% pfigs on
+% glasswall on -360
+! gx 1
+@ -60 -230 .8
+* pat .5
+. 1.3
+! gx 2
+* pat .5
+. 1.3
+! gx 0
+* pat .5
+. 1
+@ NAOMI x2.1
+> NAOMI look down
+NAOMI focus: If you stand here, nothing falls on you. But then you're alone.
+@ 1.4s NAOMI x2.6
+NAOMI worried: If you stand there, you aren't alone. But then something could go wrong.
+@ 250 -190 1
+NAOMI sad: I've done it nine hundred times. There isn't any right place.
+= square | sun | | NAOMI -40 30 idle sad +arm +pale +nohelm +dome, ROWAN 190 40 kneel worried +arm +nohelm <
+! statue off
+% domes on
+@ ROWAN
+ROWAN soft ~.88: You put me where nothing happens.
+= indome | in | | NAOMI 40 50 idle sad +arm +pale +nohelm <, ROWAN -560 60 kneel worried +arm +nohelm >
+% pfigs on
+% glasswall on -360
+@ NAOMI x1.9
+> NAOMI look ROWAN
+NAOMI open cry !: We didn't even SEE you. For a whole month!
+@ NAOMI x2.5
+NAOMI cry: If I make one more mistake, you'll take off your apron, and write on a pizza box, and go!
+. .3
+@ 1.2s NAOMI x3.2
+NAOMI sad -: And then it's my fault, because I had the PLAN!
+. 1
+= square | sun | | NAOMI -40 30 idle sad +arm +pale +nohelm +dome >, ROWAN 190 40 kneel worried +arm +nohelm <
+! statue off
+% domes on
+@ ROWAN x1.9
+> ROWAN look down
+. 1.5
+: ROWAN belly soft
+* cloth .5
+. 1.2
+~ promise .7
+@ #halfp
+* dingglass .4
+. 2.2
+@ ROWAN
+ROWAN soft: I broke this today.
+= indome | in | | NAOMI 40 50 idle awe +arm +pale +nohelm <, ROWAN -560 60 kneel soft +arm +nohelm >
+> ROWAN hold halfh
+% pfigs on
+% glasswall on -360
+@ NAOMI x2.3
+. 2
+= square | sun | | NAOMI -40 30 idle awe +arm +pale +nohelm +dome >, ROWAN 190 40 kneel soft +arm +nohelm <
+! statue off
+% domes on
+> ROWAN hold halfh
+@ ROWAN
+ROWAN soft: I thought that's it. Now I have to go.
+. .6
+ROWAN happy ~.88: He hung the other half on the wall.
+@ #pwall new
+ROWAN soft: With my name on it.
+. 1
+* ticktock .7
+* ticktock .7 +.9
+. 1.4
+= square | sun | | NAOMI -40 30 idle awe +arm +pale +nohelm +dome >, ROWAN 190 40 kneel soft +arm +nohelm <
+! statue off
+% domes on
+@ 80 -290 1.3
+ROWAN shrug soft ~.9: I bumped into Zoe. I tripped Malik. I got Eli stuck in a tree.
+@ ROWAN
+ROWAN happy: It was the best morning I've had in two years.
+. 1
+> ROWAN look NAOMI
+@ 1.2s ROWAN x3.3
+ROWAN focus ~.88: I don't want a safe place. I want arrows.
+~ hope .6
+= indome | in | hope .6 | NAOMI 40 50 idle worried +arm +pale +nohelm >
+% pfigs on
+! gx 3
+@ NAOMI x1.9
+> NAOMI look down
+. 1.6
+@ 200 -200 1
+. 1.6
+: NAOMI reach focus
+> NAOMI walk 430 200
+. 2
+@ 2s 260 -190 1
+! gx 4
+! pf 1
+* pat .8
+* rattle .7 +.5
+* catch .6 +.8
+. 2.6
+@ NAOMI
+> NAOMI look down
+. 1.7
+: NAOMI idle soft
+. .7
+NAOMI soft: It was a bad plan.
+~ rise .6
+= square | sun | rise .6 | TIMEK 300 90 idle +print +mad <, MALIK 90 50 brace plain +arm >, MATEO 560 40 brace plain +arm +embers <
+! statue off
+@ TIMEK x2
+TIMEK worried ~1.2 !!: Would you like to...
+= indome | in | | NAOMI 200 50 knees focus +arm +pale +nohelm <
+% pfigs on
+@ NAOMI x1.7
+NAOMI focus !: No.
+: NAOMI idle focus
+* riseall .6
+. .9
+@ NAOMI
+NAOMI focus: I made that. It's wrong, and it's MINE.
+! light full .7
+: NAOMI fist -pale
+. .2
+NAOMI fist grit !: And I'm KEEPING it!
+~ off
+= square | sun | off | NAOMI -40 30 fist grit +arm +nohelm +dome, ROWAN 190 40 kneel awe +arm +nohelm <
+! statue off
+% domes on
+@ -20 -300 1.25
+% crack7 1.5 -20 0 440
+* glasscrack 1.3
+* glasscrack 1.3 +.5
+. 1.3
+~ force .9
+= square | sun | force .9 | NAOMI -40 30 up grit +arm +nohelm +static, ROWAN 190 40 kneel awe +arm +nohelm <
+! statue off
+@ -20 -330 1
+! white .5
+! shake .7 18
+% glassburst 2.2 -40 -230
+* glassburst 1.3
+* lightning 1
+. 2.4
+: NAOMI hips happy
+> ROWAN look NAOMI
+. .8
+@ -40 -60 1.9
+. 1
+= square | sun | | NAOMI -40 30 hips soft +arm +nohelm >, ROWAN 190 30 idle soft +arm +nohelm <
+! statue off
+@ ROWAN
+ROWAN happy: What's the plan?
+@ 60 -330 1.2
+: NAOMI hold grin
+> NAOMI hold planh
+* paper .7
+. 1.3
+> NAOMI drop
+: NAOMI up laugh
+% pages 5 -40 -300
+* paper 1
+* flutter .8 +.2
+
+@ .8s 60 -420 .85
+. 1.7
+@ NAOMI
+NAOMI up laugh !: I haven't got one!
+: NAOMI idle awe
+. .6
+@ NAOMI x3
+NAOMI grin !: Let's make a MESS!

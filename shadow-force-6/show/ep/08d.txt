@@ -1,0 +1,779 @@
+# ================================================================ SCENE 6: COMING BACK
+~ promise .6
+= square | night | promise .6 | MATEO -330 60 idle stern +arm +nohelm >
+% dusk on 0.6
+! statue off
+! tleft 1
+! fadein .6
+% tower on 180 20 .8
+@ 120 -500 .8
+@ 3s -80 -290 1.1
+> MATEO walk -130 110
+. 2.8
+: MATEO kneel soft
+* clunk .5 +.3
+. .8
+> MATEO hold wlanh
+: MATEO +blue +lout
+. .5
+: MATEO hold soft
+. 1.5
+> MATEO walk -900 190
+. 1.6
+# ---- the mail carrier's window
+~ lonely .5
+= hwin | night | lonely .5 | MAIL 318 -60 idle blank +gray +inwin +up110, MATEO -520 60 hold soft +arm +nohelm +blue +lout >
+! wl 0
+% sill on
+> MATEO hold wlanh
+@ 60 -350 .9
+> MATEO walk -40 170
+. 2.9
+: MATEO point
+* knock2 1
+. .9
+: MATEO hold
+@ 318 -470 1.7
+. 1.7
+@ MATEO
+MATEO soft: Hi. It wasn't me this morning. But he had my color on. So I'm the one who comes.
+@ 120 -330 1.05
+. .2
+: MATEO givel soft
+. .6
+: MATEO hold soft
+MATEO sad: I can't promise you that we always win. We lost today.
+@ MATEO
+MATEO shy: I can't promise you that I'm on time. I'm never on time.
+. .3
+@ 120 -330 1.1
+> MATEO drop
+: MATEO reach soft
+! wl 1
+* clunk .5
+. .8
+@ MATEO x1.9
+MATEO soft: I can only promise you one thing.
+. .5
+MATEO soft: When something goes wrong, I come back.
+~ off
+@ 120 -350 .95
+. 1.8
+> MATEO look r
+. .8
+: MATEO behind soft
+* crickets .4
+. 2.6
+@ 318 -470 1.7
+. 1.5
+: MAIL reachl
+. .9
+* scrape .5
+* flick .8 +.3
+% match 1.3 235 -330
+. 1.1
+~ hope .8
+@ 2s 200 -370 1.2
+! wl 2
+* flameup .6
+* warmchime .9
+. 1.2
+: MAIL -gray soft
+. 2
+@ 318 -480 1.9
+. 1
+MAIL soft /n: ...You're late.
+@ MATEO
+MATEO soft: I know.
+@ 120 -350 .95
+> MAIL look l
+. 1.1
+@ 318 -480 1.9
+MAIL happy /n: You'll never manage that alone. Give me two.
+: MATEO grin
+. .2
+# ---- everybody
+~ rise 1
+= street | night | rise 1 | ZOE -1000 30 reach grin +arm +nohelm +fast >
+% dusk on 0.45
+@ -200 -300 .85
+> ZOE hold wlanh
+> ZOE slide 1000 800
+* zip 1
+* skateroll .8
+% lan8 on -430 -160 .6 1 1
+. 1.2
+% lan8 on -50 -160 .6 1 2
+* warmchime .5
+. .9
+= rstreet | night | | MALIK -520 20 lift grin +arm +nohelm >, KID 420 60 idle blank +gray <
+% dusk on 0.45
+% lantpile on MALIK
+@ -60 -380 .8
+> MALIK walk 120 210
+* rattle .5
+. 2.4
+: KID -gray wide
+> KID look up
+* warmchime .5
+. 1.2
+: KID up laugh
+. .7
+= hrow | night | | TUBA -790 130 idle blank +gray +inrow, KIN -370 130 idle blank +gray +inrow, LADY 55 130 idle blank +gray +inrow, MAN 475 130 idle blank +gray +inrow, GRANDM 890 130 idle blank +gray +inrow, ROWAN -260 -60 cheer happy +arm +nohelm
+! wr 0
+% rowsill on
+@ -420 -260 .85
+% vinelan on -980 980 6 -250
+* vines 1
+. 1.4
+! wr 1
+: TUBA -gray happy
+* warmchime .5
+. .5
+! wr 2
+: KIN -gray happy
+* warmchime .5
+@ 2.6s 420 -270 .85
+. .6
+! wr 3
+: LADY -gray happy
+* warmchime .5
+. .6
+! wr 4
+: MAN -gray happy
+* warmchime .5
+. .6
+! wr 5
+: GRANDM -gray happy
+: TUBA wave
+: LADY wave
+: MAN wave
+. 1.3
+= rstreet | night | | ELI 90 30 idle plain +arm +nohelm >
+% dusk on 0.45
+@ 110 -270 1.15
+> ELI hold wlanh l
+. .5
+: ELI point
+* knock2 1
+. .9
+: ELI hold
+% housedoor on 189
+* doorslow .6
+= rstreet | night | | ELI 60 30 hold soft +arm +nohelm >, GRANDA 200 0 idle blank +gray <
+% dusk on 0.45
+% housedoor on 189
+@ 130 -270 1.5
+> ELI hold wlanh l
+. .7
+: GRANDA -gray soft
+* warmchime .5
+. 1.5
+: GRANDA chest happy
+. .7
+= street | night | | NAOMI -620 30 idle happy +arm +nohelm >, BAKER 300 30 idle happy <
+% dusk on 0.45
+@ -40 -300 .9
+> NAOMI hold wlanh
+> BAKER hold wlanh
+> NAOMI walk -170 240
+. 1.6
+> NAOMI look down
+: NAOMI hold huh
+. .6
+> NAOMI look cam
+: NAOMI hold laugh
+. .9
+> NAOMI run 900 520
+> BAKER walk -700 220
+* run .6
+. 1.3
+= street | night | | BAKER 560 20 hold happy <, BRIDE 400 50 hold happy <, MAIL 250 30 hold happy <, PRYCE -640 40 hold stern +robe >
+% veil on BRIDE
+% dusk on 0.45
+@ -20 -300 .85
+> BAKER hold wlanh
+> BRIDE hold wlanh
+> MAIL hold wlanh
+> MAIL hold wlanh l
+> PRYCE hold wlanh
+> BAKER walk -500 200
+> BRIDE walk -640 200
+> MAIL walk -780 200
+> PRYCE walk 200 170
+. 2
+@ PRYCE x1.5
+. 1.7
+= street | night | | IMANI -900 40 bike grin >
+% dusk on 0.45
+% bike on
+% barlan on
+@ 0 -250 .95
+* bikering .9
+* bikering .9 +.8
+> IMANI slide 60 420
+. 1.8
+@ IMANI x1.9
+IMANI bike laugh !: FIFTEEN!
+@ 200 -250 .95
+> IMANI slide 1000 480
+. .7
+@ #townup
+* lightsup .6
+* warmchime .7 +.6
+* warmchime .7 +1.5
+. 4.2
+= square | night | | LADY -640 30 cheer happy >, MAN -490 50 up happy >, BRIDE -340 30 wave happy, KID -210 60 up laugh, BAKER -60 40 idle happy, MAIL 100 30 wave happy, PRYCE 260 40 hips happy +robe, KIN 420 30 cheer happy, TUBA 580 50 wave laugh <
+% veil on BRIDE
+! statue off
+@ 0 -130 1.1
+@ 2s 0 -310 .78
+* crowd .7
+. 3.4
+# ---- again
+~ dread .9
+@ #townup on
+. .6
+* fogwind 1.2
+= square | night | dread .9 | VERA -430 20 idle plain +suit off, SLOANE -260 30 idle plain +suit off, ASHER -90 20 idle stern +suit off, KNOX 90 30 idle stern +suit off, SILAS 260 20 idle smug +suit off, THORNE 430 30 idle grin +suit off
+! statue off
+@ 0 -340 .82
+: ASHER on +dropin
+. .1
+: SLOANE on +dropin
+: KNOX on +dropin
+. .1
+: VERA on +dropin
+: SILAS on +dropin
+: THORNE on +dropin
+* whoosh 1
+. .6
+* stompall 1
+! shake .3 8
+. 1.5
+@ ASHER x1.9
+ASHER: You should be lying down.
+~ promise .8
+= square | night | promise .8 | MATEO 0 50 idle plain +arm +embers >, ZOE -190 20 idle stern +arm >, MALIK 190 20 idle stern +arm >, NAOMI -360 20 idle stern +arm >, ELI 360 20 idle stern +arm >, ROWAN 530 30 idle stern +arm >
+! statue off
+@ 60 -320 .9
+. .7
+@ MATEO
+MATEO shrug grin: Yeah. We did that.
+: MATEO hold soft +sword +swout
+. .7
+@ MATEO x1.8
+MATEO soft: You were right. I let people down. I'll do it again, too.
+. .4
+MATEO stern: I'm sorry, and I'm keeping it.
+@ #hilt lit
+* charge .7
+* flameup 1.3 +.9
+* swordhum 1 +1.1
+. 2.9
+~ force 1
+= square | night | force 1 | MATEO 0 50 hold mad +arm +embers +sword +swup >, ZOE -190 20 fist mad +arm >, MALIK 190 20 fist mad +arm >, NAOMI -360 20 fist mad +arm >, ELI 360 20 fist mad +arm >, ROWAN 530 30 fist mad +arm >
+! statue off
+@ 30 -330 .95
+. .9
+@ MATEO
+MATEO up scream !: Everybody! SWITCH!
+~ fight 1
+# ---- Zoe's twin gets Malik
+= square | night | fight 1 | SLOANE 40 40 brace plain +suit <, ZOE -820 30 idle grin +arm +fast >, MALIK 760 50 idle grin +arm <
+! statue off
+@ 0 -320 .8
+> ZOE slide -260 900
+* zip 1
+. .5
+* skatestop .8
+> ZOE slide -700 900
+: ZOE wave grin
+> MALIK walk 300 420
+. .7
+: MALIK hips grin
+> SLOANE slide 220 900
+. .2
+% bonk .8 250 -300 BONK! .9
+* clunk 1.2
+! shake .3 8
+> SLOANE slide -60 500
+: SLOANE floor
+. 1.4
+# ---- Knox makes Naomi's shield heavy, and slips on it
+= square | night | | KNOX 420 40 idle stern +suit <, NAOMI -260 40 hold grin +arm >
+! statue off
+> NAOMI hold shield
+@ 0 -290 .9
+. .4
+: KNOX point
+% heavy9 1.6 NAOMI
+* lowhum .9
+. .6
+: NAOMI heavy grit
+. .5
+: NAOMI givel grin
+> NAOMI drop
+% shslip 3 -200 60 -30
+* clang .8
+. .3
+> KNOX run 90 560
+: NAOMI wave grin
+. .5
+* boing 1
+: KNOX cheer wide
+> KNOX slide -240 500
+> NAOMI slide -480 500
+* slide .8
+. .6
+: KNOX floor wide
+* clunk 1
+! shake .3 9
+. 1.4
+# ---- Eli's twin waits in the dark
+= square | night | | ROWAN -300 40 idle plain +arm >, ELI 330 40 pocket plain +arm <
+! statue off
+! pfl 0
+% pool8 on 20 -20
+@ 0 -270 1.05
+> ROWAN look 20,0
+. 1.1
+: ROWAN halt grin
+* vines .8
+! pfl 1
+* flowerpop 1 +.3
+* flowerpop 1 +.7
+* warmchime .7
+. 1.2
+= square | night | | SILAS 20 30 cover smug +suit, ROWAN -300 40 halt grin +arm >, ELI 330 40 pocket plain +arm <
+! statue off
+% pool8 on 20 -20
+@ 0 -270 1.05
+> SILAS jump 200 .6
+* boing .9
+. .7
+: SILAS floor
+: ELI wave grin
+. 1.2
+# ---- Naomi
+~ comic .7
+= square | night | comic .7 | NAOMI -130 40 hips happy +arm >, VERA 130 40 idle plain +suit <
+! statue off
+@ 0 -310 1.15
+. .5
+@ VERA x1.9
+VERA: I know your plan.
+@ NAOMI
+NAOMI laugh: That's great! What is it?
+~ off
+@ 0 -310 1.15
+. .7
+: VERA think
+* ticktock .7
+* ticktock .7 +.9
+* ticktock .7 +1.8
+. 1.2
+@ VERA x1.9
+. 1.6
+= square | night | | NAOMI -130 40 idle grin +arm >, VERA 130 40 think plain +suit <, ZOE 420 50 sneak grin +arm <
+! statue off
+@ 90 -310 1.1
+> ZOE sneak 220 130
+. 1.4
+: ZOE reach grin
+* giggle .8
+* tickle .8
+. .9
+: VERA floor
+> VERA slide 60 200
+* clunk 1.1
+! shake .2 6
+. .7
+: ZOE laugh
+: NAOMI laugh
+. .8
+# ---- the hand
+~ lonely .6
+= square | night | lonely .6 | SLOANE 0 40 floor plain +suit <, KNOX 420 20 idle stern +suit <, VERA 560 0 idle plain +suit <, THORNE 700 10 idle grin +suit <
+! statue off
+@ 60 -260 .95
+. .8
+: SLOANE reach
+. .9
+> KNOX walk -700 190
+. 1
+> VERA walk -700 190
+. .9
+> THORNE walk -700 190
+. 1.4
+@ 1.5s 20 -130 1.7
+. 1.8
+= square | night | | ZOE -300 40 idle grin +arm >, SLOANE 120 40 floor plain +suit <
+! statue off
+: SLOANE reach
+@ ZOE x1.8
+> ZOE look SLOANE
+. .5
+: ZOE idle sad
+. 1.9
+@ -60 -230 1.15
+: ZOE reach worried
+. .9
+% windpull 1.9 120 -60
+* fogwind 1.1
+. .4
+> SLOANE slide 1100 800
+. 1.3
+@ ZOE x1.9
+. .9
+~ force 1
+= square | night | force 1 | NAOMI -430 20 hold mad +arm, ZOE -260 30 hold mad +arm, MATEO -90 20 hold mad +arm +embers, MALIK 90 30 hold mad +arm, ELI 260 20 hold mad +arm, ROWAN 430 30 hold mad +arm
+! statue off
+: NAOMI +sword
+: ZOE +sword
+: MATEO +sword
+: MALIK +sword
+: ELI +sword
+: ROWAN +sword
+@ 0 -330 .85
+* swordpull 1
+. .7
+% swordstar 2.2 0 -330
+* whoosh 1
+* whoosh 1 +.2
+* swordhum 1.1 +.3
+! white .4
+. 2.3
+~ mystery .7
+= square | night | mystery .7 | NAOMI -430 20 hold huh +arm +nohelm >, ZOE -260 30 hold huh +arm +nohelm >, MATEO -90 20 hold huh +arm +embers +nohelm >, MALIK 90 30 hold huh +arm +nohelm >, ELI 260 20 hold huh +arm +nohelm >, ROWAN 430 30 hold huh +arm +nohelm >
+! statue off
+@ 0 -330 .85
+> NAOMI look l
+> MATEO look r
+. .8
+> ALL look up
+. 1
+= hallroof | night | | VERA -420 20 idle plain +suit, SLOANE -250 20 idle plain +suit, ASHER -80 20 idle stern +suit, KNOX 90 20 idle stern +suit, SILAS 260 20 idle smug +suit, THORNE 430 20 idle grin +suit
+@ 0 -300 .85
+* fogwind .6
+. 1.6
+@ ASHER x1.9
+ASHER ~.9: That was new, too.
+. .2
+ASHER tiltq: We learn fast. We learned from you.
+@ 0 -300 .85
+. .3
+: VERA bow
+: SLOANE bow
+: ASHER bow
+: KNOX bow
+: SILAS bow
+: THORNE bow
+. 1.3
+% bwind 1.6 0 10 460
+* whoosh 1
+. .8
+: ALL off
+. 1.3
+~ hope .8
+= square | night | hope .8 | MALIK 130 40 idle huh +arm +nohelm >, MATEO -60 50 idle soft +arm +nohelm >, ZOE -240 30 idle plain +arm +nohelm >, ELI 300 30 idle plain +arm +nohelm <
+! statue off
+@ 30 -310 .95
+. .5
+@ MALIK
+MALIK huh ~.9: Did we win?
+> MATEO look l
+. .2
+= hrow | night | | BAKER -790 130 wave happy +inrow, LADY -370 130 wave happy +inrow, MAIL 55 130 wave happy +inrow, KIN 475 130 wave happy +inrow, TUBA 890 130 wave laugh +inrow
+! wr 6
+% rowsill on
+@ -450 -290 .95
+@ 3.4s 420 -290 .95
+. 3.6
+= square | night | | MATEO -60 50 idle soft +arm +nohelm >, MALIK 130 40 idle happy +arm +nohelm <
+! statue off
+@ MATEO x1.8
+. .5
+MATEO soft: Enough for today.
+. .9
+! fadeout .7
+. .7
+! clk 9.6
+# ================================================================ SCENE 7: BACK AT STARLIGHT SLICE
+~ slice .7
+= diner | warm | slice .7 | MATEO -420 sit soft, ZOE -260 sit plain, MALIK -95 sit happy, NAOMI 75 sit happy, ELI 235 sit soft, ROWAN 410 sit happy +noap +dry, BENNY 660 50 idle soft <
+! table x
+! peekc 0
+! fadein .7
+% slices on -330 -172 9
+% planwall on 412 -400 .34 str
+% jukeclock on 930 20 .42
+> BENNY hold wlanh
+* diner .6
+@ 190 -350 .76
+. 1.8
+@ BENNY
+BENNY hold sad: I gave them my lantern, and then I stood at the window, and I was SO sad!
+. .2
+BENNY hold happy: And then somebody knocked!
+@ BENNY x1.8
+> BENNY look down
+: BENNY hold cry
+* sniff .7
+. 1
+BENNY soft: I don't remember who. I only remember that he waited.
+@ -180 -350 1.1
+> MATEO look down
+: MATEO sit shy
+. 1.5
+> ROWAN look MATEO
+* pat .4
+: ROWAN reachl happy
+. 1.4
+~ comic .5
+* doorslam .9
+= diner | warm | comic .5 | IMANI 1100 50 idle mad <, BENNY 760 30 idle huh >, ROWAN 410 sit shock +noap +dry >
+! table x
+% jukeclock on 930 20 .42
+@ 800 -290 .95
+> IMANI run 560 430
+* run .5
+. 1.4
+@ IMANI
+IMANI hips mad ! ~.86: Mateo! You didn't come! At FOUR! You said you would!
+~ off
+= diner | warm | | MATEO -420 sit worried >, ZOE -260 sit wide >, MALIK -95 sit wide >, NAOMI 75 sit wide >, ELI 235 sit wide >, ROWAN 410 sit wide +noap +dry >
+! table x
+% slices on -330 -172 9
+@ 0 -350 .95
+* gulp .6
+. 1.5
+@ MATEO
+. .9
+~ promise .5
+= diner | warm | promise .5 | MATEO 470 50 idle sad >, IMANI 640 60 hips mad <
+@ 560 -250 1.35
+. .5
+: MATEO kneel sad
+. 1.2
+@ MATEO
+MATEO sad: You're right. I said yes to three things at once, and I knew I couldn't do it. I'm sorry.
+@ IMANI x1.9
+: IMANI cross stern
+. 2.6
+IMANI cross stern: I did sixteen. It was dark. You wouldn't have seen anything.
+: IMANI think huh
+. 1
+IMANI think happy: Tomorrow?
+@ MATEO x1.8
+: MATEO kneel grin
+. .6
+: MATEO kneel huh
+* gulp .6
+. 1.1
+= diner | warm | | MATEO 470 50 kneel huh >, IMANI 640 60 idle huh <, NAOMI 300 40 givel soft >
+@ 480 -260 1.2
+* paper .5
+. 1
+@ #ours
+* paper .5
+* warmchime .5 +1.2
+. 2.8
+@ MATEO
+MATEO soft ~.88: Tomorrow I can't. Saturday?
+@ IMANI x1.9
+: IMANI idle wide
+. .7
+IMANI cheer laugh !: Saturday's BETTER! I'll have twenty by then!
+~ slice .6
+= diner | warm | slice .6 | MATEO -420 sit laugh >, IMANI -330 sit grin, ZOE 620 30 idle plain <, MALIK -95 sit happy <, NAOMI 75 sit happy <, ELI 235 sit plain >, ROWAN 410 sit happy +noap +dry <
+! table x
+% slices on -330 -172 7
+% planwall on 412 -400 .34 str
+@ -260 -320 1.3
+* munch .9
+. 1.7
+@ 2s 420 -380 1.2
+~ lonely .5
+> ZOE look 412,-400
+. 1.9
+@ ELI
+> ELI look ZOE
+ELI soft: What is it?
+@ ZOE
+: ZOE idle sad
+ZOE soft: Nothing.
+> ZOE look 412,-400
+. 1.3
+@ ZOE x1.9
+ZOE sad: She put up her hand. And nobody took it.
+. .5
+= diner | warm | | ZOE 600 40 reachl soft <
+% planwall on 412 -330 .34
+@ 480 -350 1.6
+* paper .6
+. 1.8
+~ town .6
+! peekc 1
+* boxopen 1
+= diner | warm | town .6 | BENNY 690 40 idle happy >
+% jukeclock on 930 20 .42
+@ 930 -440 1.9
+CUCKOO !: CUCKOO!
+= diner | warm | | MATEO -420 sit happy >, IMANI -330 sit grin, ZOE -210 sit happy >, MALIK -80 sit happy >, NAOMI 75 sit happy >, ELI 235 sit plain >, ROWAN 410 sit happy +noap +dry >
+! table x
+% slices on -330 -172 5
+% planwall on 412 -400 .34
+@ MALIK
+MALIK happy: What time is it?
+~ off
+= diner | warm | | BENNY 690 40 idle huh >
+% jukeclock on 930 20 .42
+@ 820 -420 1.35
+* tocktock .6
+* tocktock .6 +.6
+* tocktock .6 +1.2
+. 2
+CUCKOO !: ...SIX! The RIGHT ones!
+~ party .6
+= diner | warm | party .6 | MATEO -420 sit laugh, IMANI -330 sit laugh, ZOE -210 sit laugh, MALIK -80 sit laugh, NAOMI 75 sit laugh, ELI 235 sit laugh, ROWAN 410 sit laugh +noap +dry, BENNY 690 50 belly laugh <
+! table x
+% slices on -330 -172 5
+% planwall on 412 -400 .34
+* laughs .8
+@ 0 -350 .9
+. 1.4
+@ 1.2s 200 -350 .76
+. 1.5
+@ BENNY
+: BENNY belly laugh
+* laughs .6
+. 1.3
+! fadeout .8
+. .8
+# ================================================================ THE LAST SHOT
+~ dread .8
+= attic | night | dread .8 | VERA -430 40 idle plain +suit +helm, SLOANE -260 50 idle plain +suit +helm, ASHER -90 40 idle stern +suit +helm, KNOX 90 50 idle stern +suit +helm, SILAS 260 40 idle smug +suit +helm, THORNE 430 50 idle grin +suit +helm
+! peekc 0
+! fadein .9
+@ 0 -290 .85
+. 1.4
+* fogsizzle .6
+% shut10 .7 VERA
+% shut10 .7 SLOANE
+% shut10 .7 ASHER
+% shut10 .7 KNOX
+% shut10 .7 SILAS
+% shut10 .7 THORNE
+. .35
+: VERA,SLOANE,ASHER,KNOX,SILAS,THORNE -helm
+* click1 .8
+. 1.2
+@ ASHER x1.8
+. .8
+@ SLOANE x1.8
+. .8
+@ KNOX x1.8
+. .7
+@ VERA x1.8
+. .7
+@ SILAS x1.8
+. .7
+@ THORNE x1.8
+. .7
+@ 0 -290 .85
+. .4
+> VERA look down
+> SLOANE look down
+> ASHER look down
+> KNOX look down
+> SILAS look down
+> THORNE look down
+: VERA hold
+: SLOANE hold
+: ASHER hold
+: KNOX hold
+: SILAS hold
+: THORNE hold
+. 1.2
+@ ASHER x1.9
+> ASHER look up
+ASHER hold: They have swords. We have nothing to reach into.
+= attic | night | | VERA -430 40 idle plain +suit, SLOANE -260 50 idle plain +suit, ASHER -90 40 idle stern +suit, KNOX 90 50 idle stern +suit, SILAS 260 40 idle smug +suit, THORNE 430 50 idle grin +suit
+% lordsq on 0 -760 .95
+@ 2s 0 -560 .72
+* lowhum 1
+. 1.2
+LORDV ~.9: No. You don't.
+. .6
+@ 1.4s 0 -690 1.1
+LORDV ~.87: So reach into mine.
+@ #hpage
+* paperfold .7
+* paper .6 +.9
+. 3
+= attic | night | | VERA -360 40 reach plain +suit >, SLOANE -230 50 reach plain +suit >, ASHER -100 40 reach stern +suit >, KNOX 110 50 reachl stern +suit <, SILAS 240 40 reachl smug +suit <, THORNE 370 50 reachl grin +suit <
+@ 0 -310 1
+* heart .7
+* heart .7 +.9
+. 1.4
+@ #hpage pull
+* rip .6 +.2
+* swordpull 1 +.5
+* metalgroan .6 +.8
+. 2.6
+= attic | night | | VERA -430 40 toast plain +suit +half, SLOANE -260 50 toast plain +suit +half, ASHER -90 40 toast stern +suit +half, KNOX 90 50 toast stern +suit +half, SILAS 260 40 toast smug +suit +half, THORNE 430 50 toast grin +suit +half
+@ 1.4s 0 -330 .9
+* hum2 1
+. 1.8
+@ ASHER x1.5
+. 1.1
+@ 0 -330 1
+> ASHER shiver .7
+> KNOX shiver .7
+> SLOANE shiver .7
+> SILAS shiver .7
+* rattle .7
+. 1
+@ #clack
+* magclick 1.2 +.45
+* magclick 1.2 +.65
+* magclick 1.2 +.85
+* magclick 1.2 +1.05
+* magclick 1.2 +1.25
+* magclick 1.3 +1.45
+* hum2 1 +1.5
+. 2.6
+! shake 1.8 9
+* bigboom .8
+= attic | night | | BENNY 620 60 sitr asleep +pj +noshade <
+% armchair on 610 -20
+@ 560 -240 1.3
+* rattle .8
+* snore .7 +.6
+. 2
+~ giant .9
+@ #mount
+* lowhum 1
+* metalgroan .7 +1.4
+* woodfall .6 +2.6
+! shake 4 4
+. 6
+= attic | night | | S_BENNY -240 70 idle plain >
+% lordsq on 0 -760 .95
+~ off
+@ 0 -660 1
+. .5
+LORDV ~.9: Oh.
+. 1.5
+~ dread 1
+@ 1.4s 0 -710 1.3
+LORDV ~.88: So THAT'S what they're for.
+. .6
+% dark on .1 1
+* cutblack .6
+. .9
+% card 6 TO_BE_CONTINUED
+* logohit .9
+~ tag 1
+. 6.2
