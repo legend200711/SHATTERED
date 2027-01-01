@@ -435,3 +435,44 @@ def dialt(): return seq(*[(i*.07,click(2600 if i%5 else 1700,.025),.8) for i in 
 def unlockall(): return seq(*[(.1+rng.uniform(0,2.1),S['lockc'],rng.uniform(.25,.7)) for i in range(30)],(.2,shimmer(2.4),.7))
 @D
 def muffdong(): return band(S['towerbell'],80,700)
+# ── episode 7: a clock, sand, glass, swords of light
+@D
+def ticktock(): return seq((0,click(1900,.05),1),(0,thud(240,.08),.5),(.55,click(1300,.06),.9),(.55,thud(180,.09),.55))
+@D
+def rewind7():
+    t=T(1.5); y=sweep(1.5,900,140,.7)*.25*(1+.6*np.sin(2*np.pi*t*17))+wh(1.5,4200,500)*.9; c=seq(*[(i*.085,click(2600-i*90,.03),.5) for i in range(15)]); n=min(len(y),len(c)); y[:n]+=c[:n]; return y*np.minimum(1,t/.05)*np.minimum(1,(1.5-t)/.15)
+@D
+def domeset():
+    t=T(1.6); y=wh(.7,2400,500)*.5; r=sum(np.sin(2*np.pi*f*t)*np.exp(-t/d)*a for f,d,a in((660,.5,.3),(1584,.35,.2),(2770,.2,.12))); return seq((0,y,1),(.62,r,.8),(.62,thud(110,.25),.5))
+@D
+def sandrun(): t=T(2.6); return band(nz(t),3200,9500)*.35*(1+.4*np.sin(t*23))*np.sin(np.pi*t/2.6)**.5
+@D
+def dingglass(): t=T(1.8); return sum(np.sin(2*np.pi*f*t)*np.exp(-t/d)*a for f,d,a in((1046,.7,.5),(2637,.45,.22),(4186,.25,.12)))
+@D
+def splat7(): t=T(.5); return thud(95,.2)*.8+band(nz(t),300,2600)[:len(t)]*np.exp(-t/.07)*.9 if False else seq((0,thud(95,.2),.8),(.01,band(nz(t),300,2600)*np.exp(-t/.07),.9),(.12,band(nz(t),500,1800)*np.exp(-t/.05),.4))
+@D
+def glasscrack(): return seq(*[(.02+R7,band(nz(T(.12)),1800,9000)*np.exp(-T(.12)/.02),.5+.5*(i%3==0)) for i,R7 in enumerate(np.cumsum(rng.uniform(.03,.11,11)))])
+@D
+def glassburst():
+    a=[(0,band(nz(T(.5)),900,9000)*np.exp(-T(.5)/.12),1),(0,thud(80,.4),.8)]
+    for i in range(34): f=rng.uniform(1800,6500); d=T(.6); a.append((rng.uniform(.03,1.3),np.sin(2*np.pi*f*d)*np.exp(-d/rng.uniform(.06,.22)),.16))
+    return seq(*a)
+@D
+def swordpull():
+    t=T(1.9); y=sum(np.sin(2*np.pi*f*t*(1+.02*np.exp(-t*3)))*a for f,a in((392,.3),(587,.24),(784,.2),(1175,.1)))*np.minimum(1,t/.5)*np.exp(-np.maximum(0,t-.7)/.5); return y+sweep(1.9,300,2600,1.6)*.12*np.sin(np.pi*t/1.9)+wh(1.9,500,5200)*.5
+@D
+def swordhum(): t=T(3.2); return sum(np.sin(2*np.pi*f*t+.6*np.sin(t*p))*a for f,p,a in((196,3,.35),(294,2.3,.25),(392,3.7,.22),(588,2.9,.1)))*np.sin(np.pi*t/3.2)
+@D
+def dongwarm(): t=T(4); return sum(np.sin(2*np.pi*f*t)*np.exp(-t/d)*a for f,d,a in((98,1.6,.5),(196,1.5,.4),(247,1.2,.25),(392,.9,.22),(523,.6,.12)))
+@D
+def popbub(): return seq(*[(i*.09+rng.uniform(0,.05),sweep(.09,500+i*40,1700+i*60)*np.exp(-T(.09)/.03),.5) for i in range(16)])
+@D
+def paperfold(): t=T(.35); return band(nz(t),1200,7500)*np.exp(-((t-.1)/.06)**2)*.9+band(nz(t),800,5000)*np.exp(-((t-.25)/.04)**2)*.5
+@D
+def busgo(): t=T(3.4); return (flt(np.sign(np.sin(2*np.pi*np.cumsum(38+26*t/3.4)/SR)),[40,420],'band')*.5+band(nz(t),120,900)*.25)*np.minimum(1,t/.3)*(1-t/3.4)**.6
+@D
+def bikering(): return seq(*[(i*.07,np.sin(2*np.pi*2350*T(.35))*np.exp(-T(.35)/.1),.4) for i in range(6)])
+@D
+def magclick(): return seq((0,click(3100,.04),1),(.01,thud(300,.06),.6),(.02,np.sin(2*np.pi*1568*T(.3))*np.exp(-T(.3)/.08),.2))
+@D
+def icebreath(): return wh(2.2,1400,300)*.8

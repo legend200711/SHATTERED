@@ -51,10 +51,10 @@ def speak(V,l):
     who=l['who']; who=who+'_N' if 'n' in l['fx'].split('+') else who; who=next((q[3:] for q in l['fx'].split('+') if q.startswith('as_')),who); c=CAST[who]; x=SAY.get(l['x'],l['x']).lstrip('. ')
     if 'all' in c:
         L=[V.say(w,x,l['pace']) for w in c['all']]
-        if who in('FIVE','FOUR','SIXA'):                                     # they shout together: everybody as long as the middle one
+        if who in('FIVE','FOUR','SIXA','TWOZ'):                                     # they shout together: everybody as long as the middle one
             m=int(np.median([len(b) for b in L])); L=[stretch(b,m) for b in L]
         n=max(map(len,L))+4000; a=np.zeros(n)
-        for i,b in enumerate(L): j=i*120 if who in('FIVE','FOUR','SIXA') else i*5200%9000; b=b[:n-j]; a[j:j+len(b)]+=b*.55
+        for i,b in enumerate(L): j=i*120 if who in('FIVE','FOUR','SIXA','TWOZ') else i*5200%9000; b=b[:n-j]; a[j:j+len(b)]+=b*.55
         a=level(a,.13)
     else: a=V.say(who,x,l['pace'])
     for k in l['fx'].split('+'):

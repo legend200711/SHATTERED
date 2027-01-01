@@ -1,0 +1,2086 @@
+title Plan B
+gap .42
+slow 1
+# ================================================================ COLD OPEN: NOT READY
+= attic | night | dread .7 | BENNY 620 60 sitr asleep +pj +noshade <, S_BENNY 330 60 idle plain <
+! plant 0
+! nopot 1
+! lordsky 0
+! hum 0
+! kn 0
+! suds 0
+! nap 0
+! tower 0
+! tfall 0
+! sopen 0
+! sprint 0
+! dial 0
+! climb 0
+! gate 0
+! ropen 0
+! rlocks 0
+! lordsh 0
+! fest 0
+! fog 0
+! lights 0
+! tent 0
+! statue on
+! dollup 0
+! peekc 0
+! pf 0
+! gx 0
+! pfc 0
+! bottles 0
+! camprint 0
+! fadein 1.4
+% armchair on 610 -20
+% dolls on -200 40
+@ 5s -160 -230 1.25
+* lowhum .5
+* paperfold .3 +1.4
+* paperfold .3 +2.3
+. 4.2
+@ -60 -240 1.7
+* paper .3
+. 2
+@ -520 -100 1.5
+! dollup 1
+* paper .6
+. .9
+* paperfold .5
+. .9
+* paperfold 1
+* paper .6 +.1
+. 1.5
+= attic | night | | S_BENNY 330 60 idle plain <, BENNY 620 60 sitr asleep +pj +noshade <
+% armchair on 610 -20
+% dolls on -200 40
+@ S_BENNY x1.9
+LORDV: Not yet.
+. .2
+> S_BENNY hold dollh
+: S_BENNY hold
+* paper .5
+@ 1.8s 200 -300 1.3
+. 1
+LORDV ~.84: You need weeks.
+. .4
+LORDV ~.84: You need TIME.
+~ off
+. .8
+= attic | night | off | BENNY 300 30 sitr asleep +pj +noshade <, S_BENNY -240 70 idle plain >
+% armchair on 290 -8
+% sheetclock on 20 20
+@ 90 -330 .86
+* snore .6
+. 1.8
+* ticktock .5
+. 1.5
+@ S_BENNY x1.9
+> S_BENNY look r
+* ticktock .6
+. 1.1
+LORDV -: ...Time.
+. .3
+= attic | night | dread .7 | BENNY 300 30 sitr asleep +pj +noshade <, S_BENNY -240 70 idle plain >
+% armchair on 290 -8
+% sheetclock on 20 20 pull
+@ 60 -400 .78
+* cloth 1 +.3
+* sink .4
+. 2.4
+@ #pend
+* snore .4
+. 1
+* frostbreath .8
+* heart .7 +.5
+. 1.2
+* ticktock .9
+. .9
+* ticktock 1
+. 1
+~ wonder .7
+= attic | night | | TIMEK 20 20 idle +print <, BENNY 340 30 sitr asleep +pj +noshade <, S_BENNY -300 70 idle plain >
+% armchair on 330 -8
+@ 20 -520 1
+* icebreath .8
+* metalgroan .4
+. 1.1
+: TIMEK +offer
+@ 1.5s 20 -400 .76
+* riseall .5
+. 1.8
+: TIMEK -offer
+@ TIMEK x2.9
+TIMEK soft: Oh dear. Is it that late? I'm so sorry for everybody.
+. .2
+: TIMEK +peek +ctalk
+* boxopen .9
+* boing .6
+@ 50 -560 1.7
+CUCKOO !: CUCKOO! He's going to rob you!
+@ TIMEK x2.9
+TIMEK soft: We don't say that, dear.
+: TIMEK -peek -ctalk +ask
+* clunk .6
+* click1 .7
+. .9
+= attic | night | dread .8 | TIMEK 220 20 idle +print <, S_BENNY -220 70 idle plain >
+@ -10 -380 .85
+LORDV ~.84: Bring me an hour.
+@ 1.3s S_BENNY x2.1
+LORDV -: I don't care whose.
+* ticktock .8
+. .9
+! fadeout .6
+. .6
+~ off
+# ================================================================ THE INTRO
+< intro07
+# ================================================================ SCENE 1: FORTY-ONE PAGES
+~ training .6
+= woods cabin | day | training .6 | SENSEI 300 40 sitl soft +tea, ONYX 460 30 <
+! rope 1
+! open 0
+! print 0
+! hum 0
+! rain 0
+! fadein .8
+@ 3s 330 -300 .95
+* birds .6
+. 2.6
+> ONYX look l
+. 1
+= woods back | day | | ELI -430 20 idle asleep, MALIK -250 30 idle sleepy, ZOE -80 20 idle asleep, MATEO 90 30 idle sleepy, ROWAN 260 20 idle sleepy +noap +dry, NAOMI 860 20 hold happy <
+> NAOMI hold planh
+@ -40 -330 .84
+. 1.1
+: MALIK up sleepy
+. 1.1
+: MALIK idle
+> NAOMI walk 420 300
+@ 1.6s 260 -320 .9
+. 1.6
+= woods back | day | | MALIK -250 30 idle sleepy, ZOE -80 20 idle asleep, MATEO 90 30 idle sleepy, ROWAN 260 20 idle sleepy +noap +dry, NAOMI 420 30 present happy >
+% pstack on 530 -128
+@ 380 -300 1.15
+* boxclose .9
+! shake .25 6
+: ZOE shock
+: MATEO shock
+: ROWAN wide
+: MALIK shock
+. .9
+@ NAOMI
+> NAOMI look cam
+NAOMI happy !: Good morning! Yesterday we were five. Today we're six. So all our plans are wrong. I made new ones!
+@ MALIK
+MALIK worried: How many pages?
+@ NAOMI
+NAOMI finger happy: Only forty-one.
+@ ZOE
+ZOE open wide !: When did you SLEEP?
+@ NAOMI
+NAOMI chest proud: That's on page nine.
+= woods back | day | | NAOMI -360 30 present happy >, MATEO 120 30 idle awe <, ZOE 250 20 idle huh <, MALIK 390 30 idle huh <, ELI 530 20 pocket sleepy <, ROWAN 680 20 idle plain +noap +dry <
+% bigtree on -130
+% plansheet on -130 -330 .8
+* paper .9
+@ 110 -380 .78
+. 1.7
+@ NAOMI
+NAOMI present happy ~.9: Zoe goes left. Malik throws. Mateo lights it up.
+@ -130 -340 1.7
+NAOMI finger happy ~.9: Eli comes out of the shadow. I hold the shield.
+= woods back | day | | NAOMI -360 30 cheer happy >, MATEO 120 30 idle awe <, ZOE 250 20 idle huh <, MALIK 390 30 idle huh <, ELI 530 20 pocket plain <, ROWAN 680 20 idle plain +noap +dry <
+% bigtree on -130
+% plansheet on -130 -330 .8
+@ 110 -380 .78
+NAOMI happy: Everybody knows exactly where to be, all the time.
+@ 1.4s NAOMI x2.3
+NAOMI cheer grin !: So nothing can go wrong!
+. .4
+@ ROWAN x1.9
+> ROWAN look NAOMI
+@ 1.4s ROWAN x2.5
+. 1.6
+~ lonely .5
+@ #plan edge
+. 3.2
+= woods back | day | | NAOMI 20 30 hold happy >, ROWAN 190 20 idle plain +noap +dry <, ELI 380 50 pocket plain <
+> NAOMI hold planh
+@ ROWAN
+ROWAN talkr plain: What do I do?
+@ NAOMI
+NAOMI hold happy: You stand there.
+@ 120 -320 1.5
+ROWAN huh: And then?
+@ NAOMI
+NAOMI hold grin: It's a very safe place.
+@ ROWAN
+: ROWAN idle soft
+> ROWAN look down
+. 1.7
+@ ELI
+> ELI look ROWAN
+: ELI pocket worried
+. 1.5
+~ training .8
+= woods back | day | training .8 | ZOE -60 20 brace grin <, ROWAN 110 30 brace focus +noap +dry <, MATEO 300 20 fist grin <, MALIK 470 40 brace focus <, ELI 620 20 pocket plain <
+% bigtree on 880
+@ 230 -320 .9
+MATEO fist grin !: Okay! Ready? Go!
+> ZOE run -560 620
+> ROWAN run -500 600
+* zip 1
+* run .8
+. .75
+~ off
+@ -520 -300 1.1
+% bonk .9 -530 -290
+* clunk 1.2
+* thumpglass .6
+! shake .3 12
+: ZOE floor shock
+: ROWAN cover shock
+. 1
+= woods back | day | comic .6 | MALIK 60 30 idle focus <
+@ 0 -280 1.05
+> MALIK run -140 400
+. .35
+% vineup 2.4 -110
+* vines 1
+. .25
+: MALIK floor shock
+* fallgrass 1.1
+! shake .3 10
+. 1.1
+= woods back | day | | MATEO 60 30 idle grin >
+% bucketf on 260 40
+@ 150 -240 1.35
+* flame .4
+: MATEO reach grin
+% flamehand .6 MATEO
+. .6
+* fogsizzle 1
+* splash .5
+: MATEO reach worried
+. 1.3
+= woods back | day | | ELI 520 40 sit blank +intree <, ONYX 150 20 >
+% bigtree on 760
+@ 430 -380 .82
+* gulp .4
+. .8
+> ONYX look up
+. 1.2
+~ off
+@ 480 -420 1.3
+% hangleaf 2.4 420 -560 go
+* flutter .4
+. 2.2
+@ ELI
+ELI blank: I'm on page three.
+. .6
+= woods back | day | lonely .5 | ROWAN -400 20 idle worried +noap +dry <, ZOE -560 10 floor laugh, MALIK -180 20 floor laugh, NAOMI 220 30 idle sad <
+@ -330 -290 1
+> ROWAN walk -290 70
+. .6
+: ROWAN palmdown worried
+@ ROWAN
+ROWAN worried: That was me. Sorry. I've never had... people next to me.
+@ -380 -200 1.1
+* laughs .5
+: ZOE laugh
+: MALIK laugh
+. 2
+= woods back | day | | NAOMI -300 30 reach grit >, MATEO 250 30 idle worried <
+% bigtree on -130
+% plansheet on -130 -330 .8
+@ NAOMI x1.7
+@ 1s NAOMI x2.5
+* pencil .6
+. 1.1
+@ #plan rub
+* pencil 1
+* pencil 1 +.5
+* pencil 1 +1
+* rip 1 +1.5
+. 2.3
+= woods back | day | | NAOMI -300 30 idle worried >, MATEO 250 30 idle worried <
+% bigtree on -130
+% plansheet on -130 -330 .8 hole
+@ NAOMI
+NAOMI worried: Again. From the top. We have to get it right.
+~ off
+= woods cabin | day | | SENSEI 300 40 sitl plain +tea, ONYX 460 30 <
+@ SENSEI
+SENSEI plain: Why?
+= woods back | day | | NAOMI -300 30 idle huh >, MATEO 250 30 idle worried <
+% bigtree on -130
+% plansheet on -130 -330 .8 hole
+@ NAOMI
+. 1.3
+NAOMI huh: Because... it's WRONG.
+= woods cabin | day | old .5 | SENSEI 300 40 sitl soft +tea, ONYX 460 30 <
+@ SENSEI
+SENSEI plain: Hm.
+* gulp .3
+. .9
+SENSEI soft: Come inside. I want to show you something that nobody has ever gotten right.
+. .3
+! fadeout .5
+. .5
+# ---------------------------------------- the lantern room
+= lroom | lamp | mystery .8 | SENSEI -560 130 behind soft >, MATEO 390 110 idle awe <, ZOE 500 130 idle awe <, MALIK 610 110 idle awe <
+! table 1
+! tfront 0
+! fadein .6
+@ 0 -360 .78
+. 1
+% lightsw on -110 -130
+* warmchime .8
+* hum .6
+* riseall .7 +.5
+. 3.2
+@ MALIK
+MALIK awe: Whoa.
+= lroom | lamp | | SENSEI -420 130 behind soft >, NAOMI -180 120 idle awe <
+! table 1
+% lightsw on 60 -130
+@ SENSEI
+SENSEI soft: My teachers had one each. They weren't made in a fire. They were made of this.
+@ -360 -250 1.25
+: SENSEI point
+. 1.2
+> SENSEI look down
+. .9
+SENSEI soft: Everybody thinks a shadow is the bad part. It isn't.
+@ 1.4s SENSEI x2.5
+SENSEI plain: It's only the part you don't like to look at. Everything you wish you had done another way is in there.
+: SENSEI shrug
+SENSEI shrug soft: You reach in, and you pull.
+@ ZOE
+~ comic .6
+= lroom | lamp | comic .6 | ZOE 0 30 open shock, MALIK 190 50 idle huh <, ELI -190 50 pocket plain >
+! table 1
+! tfront 0
+@ ZOE
+ZOE open wide: That's IT?
+@ 0 -260 1.2
+: ZOE floor focus
+. .5
+* thumpglass 1
+! shake .2 8
+: ZOE floor shock
+ZOE shock !: OW.
+. .3
+= lroom | lamp | | MATEO -560 20 knees focus +dig >, ZOE -360 50 knees grit +dig >, MALIK -150 10 knees grit +dig >, NAOMI 60 50 knees focus +dig <, ELI 270 20 knees plain +dig <, ROWAN 480 50 knees focus +noap +dry +dig <
+! table 1
+% scratch on
+@ 2.5s -40 -240 .85
+* scrape .5
+* scrape .5 +.6
+* scrape .5 +1.2
+* scrape .5 +1.9
+. 2.8
+= lroom | lamp | | ONYX 0 20 <, SENSEI 220 50 idle soft <
+! table 1
+: ONYX +paw +shut
+@ ONYX x2.4
+* mewsad .5
+. 1.8
+~ off
+= lroom | lamp | | NAOMI -120 20 knees worried >, SENSEI 150 50 behind soft <
+! table 1
+@ NAOMI
+NAOMI worried: What's the trick? How deep? At what angle?
+@ SENSEI
+SENSEI plain: I don't know. I never had one. I tried it for sixty-one years.
+~ lonely .6
+@ NAOMI x1.8
+: NAOMI knees scared
+@ 2.2s NAOMI x2.9
+* heart .6
+* heart .6 +.9
+. 2.6
+! fadeout .6
+. .6
+# ================================================================ SCENE 2: THE FIRST PLATE
+~ slice .7
+= diner | warm | slice .7 | MATEO -420 sit happy >, ZOE -260 sit grin >, MALIK -95 sit happy >, NAOMI 75 sit focus >, ELI 235 sit plain >, ROWAN 900 20 hold happy +dry <
+! table x
+! booth 1
+! stars 1
+! tower 6
+% glassfl on 330 -182
+> ROWAN hold tray
+! fadein .7
+* diner .8
+* hallcrowd .4
+@ 40 -350 .9
+. 1.2
+> ROWAN walk 620 130
+. 1.9
+@ MATEO
+: MATEO wave grin
+> MATEO look ROWAN
+. .9
+@ ROWAN
+: ROWAN hold soft
+> ROWAN look MATEO
+. 1.3
+~ off
+= diner | warm | off | ROWAN 300 20 hold shock +dry, ELI -250 20 idle wide >
+@ 320 -240 1.2
+% platedrop .5 390 -200 20
+. .45
+% platebr on 400 20
+* crash 1
+* catch .9
+! shake .35 12
+: ROWAN hold shock
+. 2
+= diner | warm | | MATEO -420 sit wide >, ZOE -260 sit shock >, MALIK -95 sit wide >, NAOMI 75 sit shock >, ELI 235 sit worried >, ROWAN 560 20 idle shock +dry
+! table x
+% platebr on 660 30
+@ 90 -350 .88
+. 1.6
+@ 660 -40 1.9
+. 1.2
+@ ROWAN x1.9
+@ 1.6s ROWAN x2.6
+> ROWAN look down
+. 1
+~ lonely .6
+ROWAN worried: I'm sorry. I'll pay for it. I can...
+. .6
+ROWAN sad -: I never broke one.
+. .5
+= diner | warm | | BENNY 1000 40 idle plain <, ROWAN 430 20 idle sad +dry >
+% platebr on 540 30
+@ 620 -320 1.05
+> BENNY walk 690 210
+. 1.6
+@ BENNY
+> BENNY look 540,0
+. 1.1
+: BENNY cheeks shock
+. 1.1
+~ off
+@ ROWAN
+. .6
+@ BENNY
+~ slice .8
+BENNY up laugh !!: FINALLY!
+@ ROWAN
+: ROWAN idle huh
+. 1
+= diner | warm | slice .6 | BENNY 640 40 open happy <, ROWAN 420 20 idle huh +dry >
+@ BENNY
+BENNY open happy: I was worried about you! A month, and not one plate! Who's THAT careful?
+BENNY soft: Somebody who thinks he has to leave if he makes a mess!
+@ 530 -330 1.3
+: BENNY hold soft
+> BENNY hold halfh
+* cloth .4
+. .9
+: BENNY give
+: ROWAN hold awe
+> BENNY drop
+> ROWAN hold halfh
+. .6
+@ BENNY
+BENNY chest happy: In MY place, you aren't family until you break one.
+~ promise .7
+: BENNY point
+. .4
+@ #pwall pan
+. 4.6
+= diner | warm | | ROWAN 420 20 hold awe +dry >, BENNY 640 40 idle soft <
+> ROWAN hold halfh
+@ ROWAN x1.8
+@ 2s ROWAN x2.5
+> ROWAN look down
+. 2
+: ROWAN hold soft
+. 1.1
+@ #pocket7
+* cloth .5 +.5
+. 2.4
+# ---------------------------------------- page forty-two
+~ town .5
+= diner | warm | town .5 | MATEO -420 sit happy >, ZOE -260 sit happy >, MALIK -95 sit happy >, NAOMI 75 sitr focus <, ELI 235 sit plain <
+! table x
+% tpaper on 75 -178
+@ NAOMI x1.8
+> NAOMI look r
+. 1.3
+@ 1.2s NAOMI x2.5
+: NAOMI write huh
+> NAOMI look down
+* pencil .5
+. 1.2
+@ MATEO
+MATEO soft: Naomi. Eat something.
+@ NAOMI
+NAOMI worried: I can't. Somebody bumped his head today. Because of MY plan.
+@ ZOE
+ZOE grin !: It was MY head! I liked it!
+~ lonely .5
+@ NAOMI
+NAOMI worried: And if it's a real one next time?
+> NAOMI look r
+. .8
+NAOMI worried -: He's been here for ONE day. We got it wrong with him for a whole month.
+@ 1.5s NAOMI x3.1
+NAOMI sad -: If I get it wrong one more time, then maybe he'll...
+. 1.4
+@ #plan cross
+* pencil .9 +.5
+. 1.8
+~ mystery .7
+= diner | warm | | MATEO -420 sit huh, ZOE -260 sit huh, MALIK -95 sit huh, NAOMI 75 sit wide, ELI 235 sit huh, ROWAN 560 20 idle huh +dry <
+! table x
+@ 60 -340 .9
+* flick .5
+* flick .5 +.5
+. 1
+> ALL look down
+@ #six7
+* flick .5
+* flick .5 +.45
+* flick .5 +.9
+* flick .5 +1.35
+. 2
+SENSEI /lan: Children. Something odd. The lights aren't going out. They're... blinking.
+SENSEI /lan: On, off. On, off. Always the same.
+@ #six7
+. .5
+! fadeout .4
+. .4
+# ================================================================ SCENE 3: WOULD YOU LIKE TO TRY THAT AGAIN?
+~ town .6
+= street | day | town .6 | BAKER -620 20 cake happy >
+! fadein .5
+> BAKER hold cakeh
+@ -380 -330 .95
+> BAKER walk -330 130
+. 2
+@ BAKER
+. .1
+~ off
+= street | day | off | BAKER -330 20 cake shock >
+> BAKER hold cakeh
+@ -250 -260 1.15
+: BAKER shock
+. .3
+> BAKER drop
+% cakefall on -290 -110 -170 20
+: BAKER reach shock
+* whoosh .6
+. .42
+* splat7 1.2
+. 1.4
+: BAKER knees cry
+. 1.1
+# the shadow
+~ mystery .7
+= street | day | mystery .7 | BAKER -250 20 knees cry <, TIMEK 620 30 idle +print <
+% splat on -90 20
+! bottles 1
+@ -60 -330 .7
+* ticktock .7
+. .7
+> TIMEK walk 160 160
+* ticktock .8
+* ticktock .8 +1
+* ticktock .9 +2
+. 3
+@ TIMEK x2.6
+TIMEK soft: Oh, you poor man. And it was so pretty.
+: TIMEK +bend
+@ 1.2s -40 -350 .95
+* metalgroan .3
+. 1.2
+TIMEK soft: Would you like to try that again?
+@ BAKER
+> BAKER look TIMEK
+BAKER up wide !: YES!
+@ TIMEK x1.6
+* ticktock 1
+. .6
+= street | day | | BAKER -330 20 reach shock >, TIMEK 160 30 idle +print <
+% cakeup on -290 -110 -170 20
+@ -60 -330 .8
+% rewind 1.5
+* rewind7 1
+. .7
+> BAKER hold cakeh
+: BAKER cake happy
+% cakeup off
+. .6
+> BAKER walk -150 130
+. 1.3
+> BAKER drop
+% cakefall on -110 -110 10 30
+: BAKER reach shock
+. .42
+* splat7 1.2
+@ BAKER
+BAKER worried !: Again!
+# again and again
+= street | day | | BAKER -300 20 cake worried >
+> BAKER hold cakeh
+@ -160 -290 1.05
+% rewind .8
+* rewind7 .9
+. .5
+> BAKER walk -200 200
+. .5
+> BAKER drop
+% cakefall on -160 -110 -50 20
+. .4
+* splat7 1.1
+. .3
+= street | day | | BAKER -320 20 cake worried +gray >
+> BAKER hold cakeh
+@ -200 -290 1.1
+% rewind .7
+* rewind7 .9
+. .5
+> BAKER walk -240 200
+. .4
+> BAKER drop
+% cakefall on -200 -110 -100 20
+. .4
+* splat7 1.1
+. .3
+~ dread .6
+= street | day | | BAKER -260 20 cake blank +gray >, TIMEK 220 30 idle +print <
+> BAKER hold cakeh
+@ -40 -330 .78
+% domedown 1.2 BAKER
+* domeset 1
+. 1.1
+: BAKER +dome
+% domes on
+. 1.4
+@ BAKER x1.7
+. 1.7
+= street | day | | BAKER -330 20 cake blank +gray +dome >, TIMEK 130 30 idle +print +bend <
+> BAKER hold cakeh
+% domes on
+% sandrun on -240 -120 70 -110
+@ -60 -230 1.05
+* sandrun .8
+. 1.6
+@ #bottle
+* sandrun .8
+. 2.2
+= street | day | comic .6 | TIMEK 0 30 idle +print +peek +ctalk <
+@ 30 -560 1.6
+* boxopen .8
+CUCKOO !: CUCKOO! That was HIS minute! He needed that!
+@ TIMEK x2.7
+: TIMEK -peek -ctalk +ask
+* click1 .7
+TIMEK soft: He didn't like it, dear.
+. .4
+# ---------------------------------------- the bus stop
+~ town .5
+= street | day | town .5 | MAIL -60 20 idle plain <, PRYCE -330 30 behind plain >
+% coach on 640 1
+% stopsign on 120
+> MAIL hold suitc l
+! bottles 2
+@ -60 -350 .75
+. 2
+@ MAIL
+: MAIL shy
+MAIL_N shy: Well. Goodbye, then.
+@ PRYCE
+PRYCE plain: Goodbye.
+@ -150 -330 1.2
+> MAIL walk 60 90
+. .9
+@ MAIL x2.8
+: MAIL worried
+. .9
+: MAIL palm
+~ mystery .6
+* ticktock .8
+. .9
+= street | day | | MAIL 40 20 idle sad <, PRYCE -330 30 behind plain >, TIMEK 400 50 idle +print +bend <
+% coach on 760 1
+% stopsign on 120
+> MAIL hold suitc l
+@ 120 -350 .85
+* ticktock .8
+. .7
+TIMEK soft: Oh, no. Not like THAT. Would you like to try it again?
+@ MAIL
+> MAIL look TIMEK
+MAIL_N sad: ...Please.
+= street | day | | MAIL -60 20 idle shy <, PRYCE -330 30 behind plain >
+% coach on 640 1
+% stopsign on 120
+> MAIL hold suitc l
+@ -150 -330 1.2
+% rewind 1.3
+* rewind7 1
+. 1.3
+@ MAIL
+MAIL_N shy: Well. It was... The weather's nice.
+: MAIL shut
+. .7
+MAIL_N shut: Again.
+= street | day | | MAIL -60 20 idle shy +gray <, PRYCE -330 30 behind huh >
+% coach on 640 1
+% stopsign on 120
+> MAIL hold suitc l
+@ -150 -330 1.2
+% rewind 1
+* rewind7 1
+. 1
+@ MAIL
+MAIL_N worried: I have a suitcase.
+@ -100 -330 .95
+% domedown 1.2 MAIL
+* domeset 1
+. 1.1
+: MAIL +dome
+% domes on
+: PRYCE cover shock
+. 1.6
+# ---------------------------------------- Malik's street
+~ comic .7
+= street | day | comic .7 | IMANI -560 20 bike grin >
+% bike on
+! bottles 2
+@ -330 -260 .9
+* bikering .7
+> IMANI walk -60 190
+@ 2.2s 0 -250 .9
+. 1.4
+: IMANI bike wide
+. 1.1
+= street | day | | IMANI 180 20 floor shock >, TIMEK -560 50 idle +print >
+% leafheap on 190 20
+% bikedown on 0 30
+@ 140 -230 1.1
+* fallgrass 1.2
+! shake .3 8
+. 1.5
+* ticktock .7
+@ -60 -330 .75
+> TIMEK walk -230 190
+. 1.7
+: TIMEK +bend
+TIMEK soft: Oh, you poor little thing! Would you like to...
+@ IMANI
+IMANI plain ~.95: No, thank you.
+= street | day | | IMANI 150 20 idle happy <, TIMEK -230 50 idle +print +bend >
+% bikedown on 330 30
+% mud on
+@ 0 -330 .88
+* cloth .4
+: IMANI hips
+. .6
+TIMEK soft: But you fell down.
+@ IMANI
+IMANI hips happy ! ~.9: I KNOW. That was number eleven.
+IMANI chest proud: Yesterday I only got to four.
+= street | day | | IMANI 120 20 bike grin >, TIMEK -230 50 idle +print >
+% bike on
+@ -20 -330 .85
+> IMANI walk 760 190
+* bikering .7
+. 1.4
+@ TIMEK x2.3
+. .6
+* ticktock .6
+. 1.2
+* ticktock .4
+. 1.3
+: TIMEK +peek +ctalk
+* boxopen .8
+@ -200 -560 1.6
+CUCKOO !: HA! Cuckoo.
+. .1
+! fadeout .5
+. .5
+# ================================================================ SCENE 4: ONE PERFECT MINUTE
+~ mystery .8
+= square | day | mystery .8 | MAN -820 90 idle blank +gray +dome, LADY -430 60 wave blank +gray +dome, KID -70 50 up blank +gray +dome, BRIDE 260 60 wave blank +gray +dome, TUBA 640 80 idle blank +gray +dome, KIN 960 60 wave blank +gray +dome
+! statue off
+! fest 0
+! bottles 3
+% veil on BRIDE
+% domes on
+% hoop on 90 0
+% ball on -40 -250 90 -470
+% car on 640 30
+! fadein .6
+@ -300 -380 .78
+@ 5s 300 -360 .78
+* ticktock .6
+* ticktock .6 +1.2
+* ticktock .6 +2.4
+* ticktock .6 +3.6
+. 4.8
+= square | day | | BRIDE -160 40 wave blank +gray +dome, KID 200 40 up blank +gray +dome, TIMEK 760 110 idle +print <
+! statue off
+% veil on BRIDE
+% domes on
+% hoop on 340 0
+% ball on 230 -250 340 -470
+@ 3s BRIDE KID 230
+* sandrun .5
+. 1.6
+: BRIDE idle
+. .5
+: BRIDE wave
+. 1.2
+@ 1.4s 560 -380 .9
+. 1.6
+~ force .9
+= square | day | force .9 | MATEO -1120 20 idle plain +arm +embers >, ZOE -1220 40 idle plain +arm >, MALIK -1320 20 idle plain +arm >, NAOMI -1010 40 idle plain +arm >, ELI -1420 30 idle plain +arm >, ROWAN -1520 40 idle plain +arm >, TIMEK 380 60 idle +print +ask <
+! statue off
+@ -520 -380 .76
+* run .9
+> MATEO run -330 430
+> NAOMI run -190 430
+> ZOE run -470 430
+> MALIK run -600 430
+> ELI run -740 430
+> ROWAN run -880 430
+. 1.9
+@ 1s -150 -380 .72
+. .8
+@ 380 -330 1.15
+* plink .4
+* plink .4 +.6
+. 1.3
+@ MATEO x1.5
+MATEO point !: Hey! Grandpa! What time is it?
+~ mystery .6
+@ TIMEK x2.6
+> TIMEK look MATEO
+TIMEK soft: Oh, children. It's always too late.
+~ force .8
+= square | day | force .8 | NAOMI -60 20 finger plain +arm <, MATEO -230 20 fist plain +arm +embers >, ZOE -380 40 skate plain +arm >, MALIK -530 20 hold plain +arm >, ELI -680 40 pocket plain +arm >, ROWAN 130 50 idle plain +arm <
+! statue off
+> MALIK hold hammer
+@ -270 -340 .85
+. .5
+@ NAOMI x1.6
+NAOMI point ! ~.93: Everybody listen! Page twelve! Zoe left, Malik throws, Eli the shadow, Mateo the light, I hold the shield! Rowan, you stand there!
+@ 60 -320 1.2
+> ROWAN look down
+> ROWAN walk 210 90
+. 1.1
+: ROWAN idle
+. .7
+@ NAOMI x1.8
+: NAOMI fingerl
+. .9
+NAOMI up !: And... NOW!
+# ---- take one
+= square | day | | ZOE -620 20 skate grin +arm +fast +board >, MALIK -250 40 hold focus +arm >, NAOMI -60 20 halt plain +arm >, TIMEK 480 60 idle +print +ask <
+! statue off
+> MALIK hold hammer
+@ -60 -360 .76
+> ZOE slide 260 1000
+* zip 1
+. .8
+: MALIK smash
+* whoosh .8
+. .5
+~ off
+@ MALIK x1.7
+: MALIK up
+. .5
+* sneeze 1.4 +.2
+. .5
+: MALIK smash
+. .25
+= square | day | | TIMEK 300 60 idle +print +ask <, MALIK -330 40 smash plain +arm >
+! statue off
+@ 300 -430 .76
+% hamfly 1.1 -290 -200 300 -720 960 -330
+* whoosh 1
+* whoosh .8 +.4
+. 1.1
+% awnhole on 960 -322
+* rip 1.3
+* clang .9 +.1
+! shake .3 10
+@ 800 -330 1
+. 1.5
+~ mystery .7
+= square | day | | NAOMI -40 30 idle plain +arm >, TIMEK 330 50 idle +print +bend <
+! statue off
+@ 60 -350 .95
+: NAOMI palm
+* ticktock .8
+* ticktock .6 +1.1
+. 1.7
+@ TIMEK x2.9
+TIMEK soft: It was such a beautiful plan. Would you like to try that again?
+@ NAOMI x1.8
+@ 2.4s NAOMI x2.7
+: NAOMI behind
+> NAOMI look TIMEK
+. 1.2
+> NAOMI look down
+. 1.4
+NAOMI think: ...Just once.
+# ---- take two
+= square | day | comic .8 | MATEO -230 20 fist plain +arm +embers >, NAOMI -60 20 idle plain +arm <, ZOE -380 40 skate plain +arm >, MALIK -530 20 hold plain +arm >, ELI -680 40 pocket plain +arm >, ROWAN 110 50 idle plain +arm <
+! statue off
+> MALIK hold hammer
+@ -270 -340 .85
+% rewind 1.5
+* rewind7 1.1
+. 1.5
+> NAOMI look l
+. .5
+@ MATEO x1.5
+MATEO point !: Hey! Grandpa! What time is it?
+@ NAOMI x1.6
+NAOMI finger ~1.15 !!: Malik, hold your nose!
+@ MALIK x1.6
+MALIK huh: What? Why?
+@ NAOMI x1.6
+NAOMI point !: NOW!
+= square | day | | ZOE -620 20 skate grin +arm +fast +board >, MALIK -250 40 palm plain +arm >, MATEO 20 30 idle plain +arm +embers >, TIMEK 520 60 idle +print +ask <
+! statue off
+@ -60 -360 .76
+> ZOE slide 260 1000
+* zip 1
+. .6
+% hamfly .8 -210 -200 440 -300
+* whoosh .9
+. .8
+* clang .8
+. .5
+@ 40 -330 1.3
+% pigin .8 MATEO
+* flap .8
+. .8
+% onhelm on MATEO
+* coo .9
+: MATEO reach
+. .9
+> MATEO walk 210 210
+. .7
+@ 210 -330 1.1
+% bonk .9 260 -330
+* clunk 1.2
+! shake .3 10
+: MATEO floor
+. 1.1
+@ NAOMI x1.6
+= square | day | | NAOMI -40 30 cover plain +arm >, TIMEK 330 50 idle +print +bend <
+! statue off
+@ NAOMI x1.7
+NAOMI up !: Again!
+# ---- take three
+= square | day | | MATEO -230 20 fist plain +arm +embers >, NAOMI -60 20 idle plain +arm +pale <, ZOE -380 40 skate plain +arm >, MALIK -530 20 hold plain +arm >, ELI -680 40 pocket plain +arm >, ROWAN 110 50 idle plain +arm <
+! statue off
+> MALIK hold hammer
+@ -200 -340 .9
+% rewind 1.2
+* rewind7 1.1
+. 1.2
+@ MATEO x1.5
+MATEO point !: Hey! Grandpa! What...
+@ NAOMI x1.5
+NAOMI finger !!: Malik, nose! Mateo, duck! There's a pigeon!
+= square | day | | ZOE -620 20 skate grin +arm +fast +board >, MALIK -250 40 palm plain +arm >, MATEO 20 30 duck plain +arm +embers >, TIMEK 520 60 idle +print +ask <, NAOMI -420 40 halt plain +arm +pale >
+! statue off
+@ -60 -360 .76
+> ZOE slide 260 1000
+* zip 1
+. .5
+% hamfly .8 -210 -200 440 -300
+* whoosh .9
+. .8
+* clang .8
+% pigeonoff 1.4
+* flap .8
+. 1
+@ -400 -330 1.15
+: NAOMI cheer
+
+> NAOMI jump 70 .5
+. 1.1
+> NAOMI walk -330 170
+. .3
+~ off
+@ #lace
+* boing .5 +.5
+. 1.4
+= square | day | off | NAOMI -140 30 knees shock +arm +pale >, ZOE 120 40 idle plain +arm <
+! statue off
+@ -40 -240 1.15
+* fallgrass 1
+* thumpglass .9
+! shake .25 9
+. 1
+> ZOE walk 0 120
+ZOE worried ~.9: Naomi? Are you okay?
+~ dread .6
+= square | day | dread .6 | NAOMI -140 30 knees scared +arm +pale +nohelm >
+! statue off
+@ NAOMI x1.8
+> NAOMI look down
+. 1.5
+NAOMI worried -: No. No, no. I can do it. I can get it RIGHT.
+@ .8s NAOMI x3
+. .5
+NAOMI scream !: AGAIN!
+= square | day | | NAOMI -40 30 knees blank +arm +pale +nohelm, ZOE 250 40 reachl plain +arm <, MATEO 400 30 idle plain +arm +embers <
+! statue off
+@ 90 -360 .8
+% rewind .6
+* rewind7 .8
+. .5
+% domedown 1.3 NAOMI
+* domeset 1.3
+. 1.2
+: NAOMI idle +dome
+% domes on
+! shake .3 8
+. 1.2
+~ lonely .8
+= square | day | lonely .8 | NAOMI 0 30 reach blank +arm +pale +nohelm +dome, MATEO -620 20 idle plain +arm +embers >, MALIK -740 40 idle plain +arm >, ELI 640 30 idle plain +arm <, ZOE 760 40 idle plain +arm <, ROWAN 900 20 idle plain +arm <
+! statue off
+% domes on
+@ 0 -340 .8
+* run .8
+> MATEO run -190 440
+> MALIK run -340 440
+> ELI run 330 400
+> ZOE run 200 500
+> ROWAN run 480 430
+. 1.5
+@ 1.2s 0 -330 1.05
+. 1.4
+# ---- under the glass
+= indome | in | lonely .8 | NAOMI 40 50 reach focus +arm +pale +nohelm
+% pfigs on
+@ 4s 60 -230 .9
+* hum .5
+. 1.2
+> NAOMI walk 260 180
+. 1.4
+: NAOMI reachl
+> NAOMI walk -160 190
+. 2
+: NAOMI reach
+@ NAOMI x2
+. 1.4
+= square | day | | NAOMI 0 30 reach focus +arm +pale +nohelm +dome, MATEO -190 20 pound plain +arm +embers >, ROWAN 330 40 idle plain +arm <
+! statue off
+% domes on
+% sandrun on 70 -60 480 20
+@ 20 -320 1.1
+MATEO pound !: NAOMI!
+* dingglass 1
+. .5
+* dingglass .9
+. 1.1
+@ #bottle
+* sandrun 1
+. 2
+# ---- Lord Hollow
+~ dread 1
+= square | sun | dread 1 | TIMEK 180 60 idle +print >, MALIK -560 30 idle plain +arm >, ELI -700 40 idle plain +arm >, ZOE -430 50 idle plain +arm >
+! statue off
+! bottles 5
+% lordsq on 620 -780 .9
+@ 100 -560 .62
+* lowhum 1
+* frostbreath .8
+> ALL look 620,-700
+. 2.4
+: TIMEK +offer
+* plink .5
+* plink .5 +.3
+. 1.4
+@ #bottle full
+LORDV: Almost an hour.
+. .2
+* sandrun .5 +.1
+. 1.3
+= square | sun | | TIMEK 180 60 idle +print >, MALIK -560 30 idle plain +arm >
+! statue off
+! bottles 0
+% lordsq on 620 -780 .9
+@ 560 -700 .9
+LORDV ~.86: You have no idea how much can GROW in an hour like that.
+. .3
+% lordsq off
+* sink .9
+* whoosh .6
+. .7
+~ lonely .7
+= square | sun | lonely .7 | MALIK -240 30 idle worried +arm +nohelm, MATEO -60 20 idle worried +arm +embers +nohelm, ZOE 120 30 idle worried +arm +nohelm, ELI 290 40 idle worried +arm +nohelm, ROWAN 460 30 idle worried +arm +nohelm
+! statue off
+@ MALIK
+MALIK worried: What does he need it for?
+@ 110 -330 .98
+. 1.6
+> ALL look r
+: MATEO sad
+. 1.6
+@ 110 -330 .98
+= square | sun | | NAOMI 0 30 reach focus +arm +pale +nohelm +dome, MALIK -560 50 idle worried +arm +nohelm >, MATEO -380 30 idle worried +arm +embers +nohelm >, ZOE 330 40 idle worried +arm +nohelm <, ELI 480 50 idle worried +arm +nohelm <
+! statue off
+% domes on
+@ 2.4s 0 -340 .95
+. 3
+! fadeout .5
+. .5
+# ================================================================ SCENE 5: THE HALF PLATE
+~ mystery .7
+= square | sun | mystery .7 | TIMEK 620 100 idle +print <, MATEO -250 30 idle worried +arm +embers +nohelm >, ZOE -100 40 idle worried +arm +nohelm >, MALIK -410 50 idle worried +arm +nohelm >, ELI -560 40 idle worried +arm +nohelm >, ROWAN -700 30 idle worried +arm +nohelm >
+! statue off
+! bottles 1
+! fadein .5
+@ 20 -380 .74
+> TIMEK walk 260 130
+* ticktock .8
+* ticktock .8 +1.2
+* ticktock .8 +2.2
+. 2.8
+@ TIMEK x2.5
+TIMEK soft: And you, dears? Isn't there anything that you'd like to do over?
+@ -400 -340 1
+> ALL look down
+. 1.3
+@ ZOE x1.9
+: ZOE sad
+. .9
+@ MALIK x1.9
+: MALIK sad
+. .9
+@ ROWAN x1.9
+: ROWAN sad
+. 1.1
+~ comic .7
+IMANI /far !: TWELVE!
+> ALL look r
+: ALL huh
+. .5
+= square | sun | | IMANI 1080 30 bike grin <, TIMEK 120 90 idle +print >
+! statue off
+% bike on
+% hedge on -560 20
+@ 420 -330 .8
+* bikering .9
+> IMANI walk 300 260
+@ 2.6s 100 -320 .8
+. 2.8
+@ -250 -300 .8
+> IMANI walk -430 300
+. 1.9
+* fallgrass 1.3
+
+! shake .25 8
+% leafheap 1.6 -540 -20
+. .2
+> IMANI at -540 30
+: IMANI +offbike floor shock
+* bikering .4
+. 1
+@ 1.2s -140 -380 .82
+: TIMEK +bend
+> TIMEK look l
+TIMEK soft: Oh! Would you like...
+@ -550 -200 1.6
+* fallgrass .5
+IMANI up happy ! ~.9: NO! I'm KEEPING it! That was my best one!
+@ 120 -380 .85
+: TIMEK -bend +cscared
+> TIMEK slide 210 200
+* metalgroan .5
+* ticktock 1.1
+* clunk .6 +.3
+. 1.5
+~ rise .5
+= square | sun | rise .5 | ELI -40 30 idle wide +arm +nohelm >, MATEO -220 40 idle huh +arm +embers +nohelm >, ROWAN -400 30 idle worried +arm +nohelm >, TIMEK 420 90 idle +print <
+! statue off
+@ ELI
+. .7
+ELI point focus: It can't take that. She doesn't give it away.
+@ MATEO
+MATEO point focus !: Hold him off! Rowan! You talk to her!
+@ ROWAN
+ROWAN chest shock: Me?
+@ MATEO
+MATEO soft: She isn't scared about ME leaving.
+~ force .7
+= square | sun | force .7 | TIMEK 480 90 idle +print +mad <, ZOE -700 20 idle plain +arm +fast >, MALIK -560 40 idle plain +arm >, MATEO -420 30 idle plain +arm +embers >, ELI -300 50 idle plain +arm >
+! statue off
+@ 20 -370 .72
+* run .9
+> ZOE run 330 700
+> MALIK run 230 560
+> MATEO run 130 560
+> ELI run 640 620
+. .9
+* clang .9
+! shake .3 8
+: MALIK brace
+: MATEO pound
+. .9
+~ lonely .5
+= square | sun | lonely .5 | NAOMI -40 30 reach focus +arm +pale +nohelm +dome, ROWAN 620 40 idle plain +arm <
+! statue off
+% domes on
+@ 200 -330 .95
+> ROWAN walk 190 190
+. 2.2
+: ROWAN kneel
+. .6
+@ 90 -280 1.35
+: ROWAN +nohelm worried
+* cloth .7
+. 1
+@ ROWAN
+> ROWAN look NAOMI
+ROWAN soft: Naomi.
+. .4
+# ---- she and he, and the glass between them
+= indome | in | | NAOMI 40 50 reach focus +arm +pale +nohelm, ROWAN -560 60 kneel worried +arm +nohelm >
+% pfigs on
+% glasswall on -360
+! gx 1
+@ -60 -230 .8
+* pat .5
+. 1.3
+! gx 2
+* pat .5
+. 1.3
+! gx 0
+* pat .5
+. 1
+@ NAOMI x2.1
+> NAOMI look down
+NAOMI focus: If you stand here, nothing falls on you. But then you're alone.
+@ 1.4s NAOMI x2.6
+NAOMI worried: If you stand there, you aren't alone. But then something could go wrong.
+@ 250 -190 1
+NAOMI sad: I've done it nine hundred times. There isn't any right place.
+= square | sun | | NAOMI -40 30 idle sad +arm +pale +nohelm +dome, ROWAN 190 40 kneel worried +arm +nohelm <
+! statue off
+% domes on
+@ ROWAN
+ROWAN soft ~.88: You put me where nothing happens.
+= indome | in | | NAOMI 40 50 idle sad +arm +pale +nohelm <, ROWAN -560 60 kneel worried +arm +nohelm >
+% pfigs on
+% glasswall on -360
+@ NAOMI x1.9
+> NAOMI look ROWAN
+NAOMI open cry !: We didn't even SEE you. For a whole month!
+@ NAOMI x2.5
+NAOMI cry: If I make one more mistake, you'll take off your apron, and write on a pizza box, and go!
+. .3
+@ 1.2s NAOMI x3.2
+NAOMI sad -: And then it's my fault, because I had the PLAN!
+. 1
+= square | sun | | NAOMI -40 30 idle sad +arm +pale +nohelm +dome >, ROWAN 190 40 kneel worried +arm +nohelm <
+! statue off
+% domes on
+@ ROWAN x1.9
+> ROWAN look down
+. 1.5
+: ROWAN belly soft
+* cloth .5
+. 1.2
+~ promise .7
+@ #halfp
+* dingglass .4
+. 2.2
+@ ROWAN
+ROWAN soft: I broke this today.
+= indome | in | | NAOMI 40 50 idle awe +arm +pale +nohelm <, ROWAN -560 60 kneel soft +arm +nohelm >
+> ROWAN hold halfh
+% pfigs on
+% glasswall on -360
+@ NAOMI x2.3
+. 2
+= square | sun | | NAOMI -40 30 idle awe +arm +pale +nohelm +dome >, ROWAN 190 40 kneel soft +arm +nohelm <
+! statue off
+% domes on
+> ROWAN hold halfh
+@ ROWAN
+ROWAN soft: I thought that's it. Now I have to go.
+. .6
+ROWAN happy ~.88: He hung the other half on the wall.
+@ #pwall new
+ROWAN soft: With my name on it.
+. 1
+* ticktock .7
+* ticktock .7 +.9
+. 1.4
+= square | sun | | NAOMI -40 30 idle awe +arm +pale +nohelm +dome >, ROWAN 190 40 kneel soft +arm +nohelm <
+! statue off
+% domes on
+@ 80 -290 1.3
+ROWAN shrug soft ~.9: I bumped into Zoe. I tripped Malik. I got Eli stuck in a tree.
+@ ROWAN
+ROWAN happy: It was the best morning I've had in two years.
+. 1
+> ROWAN look NAOMI
+@ 1.2s ROWAN x3.3
+ROWAN focus ~.88: I don't want a safe place. I want arrows.
+~ hope .6
+= indome | in | hope .6 | NAOMI 40 50 idle worried +arm +pale +nohelm >
+% pfigs on
+! gx 3
+@ NAOMI x1.9
+> NAOMI look down
+. 1.6
+@ 200 -200 1
+. 1.6
+: NAOMI reach focus
+> NAOMI walk 430 200
+. 2
+@ 2s 260 -190 1
+! gx 4
+! pf 1
+* pat .8
+* rattle .7 +.5
+* catch .6 +.8
+. 2.6
+@ NAOMI
+> NAOMI look down
+. 1.7
+: NAOMI idle soft
+. .7
+NAOMI soft: It was a bad plan.
+~ rise .6
+= square | sun | rise .6 | TIMEK 300 90 idle +print +mad <, MALIK 90 50 brace plain +arm >, MATEO 560 40 brace plain +arm +embers <
+! statue off
+@ TIMEK x2
+TIMEK worried ~1.2 !!: Would you like to...
+= indome | in | | NAOMI 200 50 knees focus +arm +pale +nohelm <
+% pfigs on
+@ NAOMI x1.7
+NAOMI focus !: No.
+: NAOMI idle focus
+* riseall .6
+. .9
+@ NAOMI
+NAOMI focus: I made that. It's wrong, and it's MINE.
+! light full .7
+: NAOMI fist -pale
+. .2
+NAOMI fist grit !: And I'm KEEPING it!
+~ off
+= square | sun | off | NAOMI -40 30 fist grit +arm +nohelm +dome, ROWAN 190 40 kneel awe +arm +nohelm <
+! statue off
+% domes on
+@ -20 -300 1.25
+% crack7 1.5 -20 0 440
+* glasscrack 1.3
+* glasscrack 1.3 +.5
+. 1.3
+~ force .9
+= square | sun | force .9 | NAOMI -40 30 up grit +arm +nohelm +static, ROWAN 190 40 kneel awe +arm +nohelm <
+! statue off
+@ -20 -330 1
+! white .5
+! shake .7 18
+% glassburst 2.2 -40 -230
+* glassburst 1.3
+* lightning 1
+. 2.4
+: NAOMI hips happy
+> ROWAN look NAOMI
+. .8
+@ -40 -60 1.9
+. 1
+= square | sun | | NAOMI -40 30 hips soft +arm +nohelm >, ROWAN 190 30 idle soft +arm +nohelm <
+! statue off
+@ ROWAN
+ROWAN happy: What's the plan?
+@ 60 -330 1.2
+: NAOMI hold grin
+> NAOMI hold planh
+* paper .7
+. 1.3
+> NAOMI drop
+: NAOMI up laugh
+% pages 5 -40 -300
+* paper 1
+* flutter .8 +.2
+
+@ .8s 60 -420 .85
+. 1.7
+@ NAOMI
+NAOMI up laugh !: I haven't got one!
+: NAOMI idle awe
+. .6
+@ NAOMI x3
+NAOMI grin !: Let's make a MESS!
+# ================================================================ SCENE 6: THE BIG MESS
+~ fight 1
+= square | sun | fight 1 | TIMEK 240 90 idle +print +mad <, ZOE -900 20 idle plain +arm +fast >, ROWAN -1000 50 idle plain +arm >
+! statue off
+@ -250 -370 .7
+> ZOE run 130 720
+> ROWAN run 60 740
+* zip 1
+* run .8
+. 1.5
+@ 180 -330 1.05
+% bonk .9 130 -350
+* clunk 1.3
+! shake .4 14
+: ZOE reach
+: ROWAN reach
+. .5
+* metalgroan .9
+: TIMEK +stop
+* clang .7
+. 1
+@ TIMEK x2.3
+TIMEK worried: Oh! That went wrong! Would you like to...
+@ 90 -330 1.5
+TWOZ cheer laugh !: KEEPING IT!
+. .2
+= square | sun | | MALIK -60 40 hold plain +arm >, ELI -260 50 idle plain +arm >
+! statue off
+> MALIK hold hammer
+@ MALIK x1.6
+: MALIK up
+* sneeze 1.5 +.3
+. .8
+: MALIK smash
+> MALIK drop
+. .2
+= square | sun | | TIMEK 420 90 idle +print +mad <, MALIK 60 40 smash plain +arm <
+! statue off
+@ -60 -380 .7
+% hamfly 1.5 20 -200 -540 -330 380 -560
+* whoosh 1
+. .7
+* clang 1
+. .75
+* bellbong 1.3
+% ringwave 1 420 -480
+! shake .6 16
+: TIMEK +cscared
+. 1.3
+= square | sun | | MALIK -60 40 hips plain +arm >, ELI 130 50 idle plain +arm <
+! statue off
+@ MALIK x1.6
+MALIK thumb ! ~.9: I meant to do that!
+@ ELI x1.6
+ELI shrug: You didn't!
+@ MALIK x1.7
+MALIK cheer !: KEEPING IT!
+= square | sun | | ELI -300 50 idle plain +arm >, TIMEK 360 90 idle +print +mad <
+! statue off
+@ 20 -360 .78
+% gateb 1.4 -300 20 130
+* sink 1
+. .7
+: ELI off
+. .6
+% gateb 1 360 -230 90
+* metalgroan .5
+. .7
+@ #inclock
+* tocktock .6
+* clunk .8 +.2
+. 1.7
+CUCKOO !: Cuckoo! Finally, a visitor! The handprint is on the back of the pendulum!
+@ #inclock
+= square | sun | | TIMEK 200 90 idle +print +mad +cscared <
+! statue off
+@ TIMEK x2.2
+TIMEK scream !: DEAR!
+. .2
+~ giant .9
+= square | sun | giant .9 | TIMEK 60 90 idle +print +mad <, MATEO -420 30 brace plain +arm +embers >, ZOE -270 10 brace plain +arm >, MALIK 420 30 brace plain +arm <, NAOMI 560 20 brace plain +arm <, ROWAN -560 40 brace plain +arm >, ELI 700 40 brace plain +arm <
+! statue off
+@ 60 -420 .64
+* metalgroan 1
+! shake 1 4
+. .9
+% handspin 2.6 60 -330
+* whoosh 1
+* whoosh 1 +.5
+* whoosh 1.1 +1
+* whoosh 1.1 +1.5
+. .9
+: ZOE floor
+: MATEO floor
+* yelp .8
+! shake .8 14
+> ZOE slide -560 700
+> MATEO slide -640 600
+. .5
+: MALIK floor
+: NAOMI floor
+: ELI floor
+: ROWAN floor
+> MALIK slide 620 500
+> NAOMI slide 740 500
+> ELI slide 850 500
+> ROWAN slide -780 500
+* clang 1
+* rattle .9
+. 1.4
+# ---- the heap
+~ off
+= square | sun | off | ROWAN -360 60 floor worried +arm +nohelm, ELI -240 30 floor worried +arm +nohelm, MATEO -110 60 floor worried +arm +embers +nohelm, NAOMI 30 30 knees worried +arm +nohelm, ZOE 170 60 floor worried +arm +nohelm, MALIK 310 30 floor worried +arm +nohelm
+! statue off
+% floorstuff on 0 30
+@ -20 -230 .92
+* rattle .5
+* clang .4 +.6
+. 2.2
+~ lonely .6
+= square | sun | lonely .6 | TIMEK 0 90 idle +print <
+! statue off
+@ 0 -420 .85
+* ticktock .8
+. .6
+@ TIMEK x2.4
+TIMEK sad: You sad children! Don't you have ANYTHING that you're sorry for?
+. .4
+= square | sun | | ROWAN -380 -10 floor worried +arm +nohelm, ELI -230 -40 floor worried +arm +nohelm, MATEO -80 -10 floor worried +arm +embers +nohelm, NAOMI 70 -40 knees worried +arm +nohelm, ZOE 220 -10 floor worried +arm +nohelm, MALIK 370 -40 floor worried +arm +nohelm
+! statue off
+% longsh on
+@ 3s -60 -60 .88
+. 2
+@ NAOMI x1.9
+> NAOMI look down
+. 1.5
+@ 1.5s NAOMI x2.7
+: NAOMI knees huh
+NAOMI awe -: "Everything you wish you had done another way is in there."
+@ MATEO
+MATEO huh: What?
+~ wonder .7
+@ NAOMI
+NAOMI awe: We've been digging for a sword. That's not what's in there!
+. .3
+= square | sun | wonder .7 | NAOMI 0 20 knees soft +arm +nohelm, MATEO -200 40 floor awe +arm +embers +nohelm >, ROWAN 210 50 floor awe +arm +nohelm <
+! statue off
+% longsh on
+@ 1.6s 0 -190 1.35
+. 1.7
+@ #shand NAOMI touch
+* pat .5 +.7
+. .9
+NAOMI soft: I was so afraid of getting it wrong that I didn't ask you. I'm sorry.
+. .3
+NAOMI soft: And I'm keeping it.
+* drips .6
+* hum .7
+. .7
+~ promise .9
+@ #shand NAOMI
+* swordpull 1.1
+. 2
+= square | sun | | NAOMI 0 20 idle awe +arm +nohelm +sword, MATEO -240 40 floor awe +arm +embers +nohelm >, ROWAN 240 50 floor awe +arm +nohelm <, ZOE -400 50 floor awe +arm +nohelm >, MALIK 400 50 floor awe +arm +nohelm <
+! statue off
+@ 2.4s 20 -340 1.1
+* swordhum .8
+* warmchime .8
+: NAOMI hold
+. 2.9
+@ NAOMI x2
+. 1.3
+@ 20 -340 1
+. 1
+# ---- one after another
+= square | sun | | ZOE 0 20 knees soft +arm +nohelm, MALIK 210 50 knees awe +arm +nohelm <
+! statue off
+@ ZOE
+> ZOE look down
+. .5
+ZOE sad ~.9: I called him "Pepper guy".
+@ #shand ZOE
+* swordpull 1
+. 1.9
+= square | sun | | ZOE 0 20 hold awe +arm +nohelm +sword, MALIK 230 50 knees awe +arm +nohelm <
+! statue off
+@ 30 -320 1.3
+* warmchime .7
+. 1.4
+= square | sun | | MALIK 0 20 knees sad +arm +nohelm, MATEO -230 50 knees soft +arm +embers +nohelm >
+! statue off
+@ MALIK
+> MALIK look down
+MALIK sad: I knocked over the cups.
+@ #shand MALIK
+* swordpull 1
+. 1.9
+= square | sun | | MALIK 0 20 hold awe +arm +nohelm +sword
+! statue off
+@ 30 -320 1.3
+* warmchime .7
+. 1.3
+= square | sun | | MATEO 0 20 knees sad +arm +embers +nohelm, ELI 230 50 knees plain +arm +nohelm <
+! statue off
+@ MATEO
+MATEO sad: I ran ahead. In the fog, on the very first day.
+MATEO shy: I still do it.
+@ #shand MATEO
+* swordpull 1
+. 1.9
+= square | sun | | MATEO 0 20 hold awe +arm +embers +nohelm +sword
+! statue off
+@ 30 -320 1.3
+* warmchime .7
+* flameup .5
+. 1.3
+= square | sun | | ELI 0 20 knees soft +arm +nohelm, ROWAN 230 50 knees worried +arm +nohelm <
+! statue off
+@ ELI
+> ELI look down
+. .5
+ELI sad: I saw that somebody was alone.
+. .3
+ELI soft: And I didn't ask.
+@ #shand ELI
+* swordpull 1
+. 1.9
+= square | sun | | ELI 0 20 hold soft +arm +nohelm +sword
+! statue off
+@ 30 -320 1.3
+* warmchime .7
+. 1.3
+~ off
+= square | sun | off | NAOMI -480 20 hold soft +arm +nohelm +sword >, ZOE -340 50 hold soft +arm +nohelm +sword >, MALIK -190 30 hold soft +arm +nohelm +sword >, MATEO -40 50 hold soft +arm +embers +nohelm +sword >, ELI 110 20 hold soft +arm +nohelm +sword >, ROWAN 330 20 knees worried +arm +nohelm <
+! statue off
+% longsh on
+@ -80 -310 .92
+> ALL look ROWAN
+. 1.6
+@ ROWAN x1.8
+@ 2.2s ROWAN x2.8
+> ROWAN look down
+. 2
+: ROWAN knees sad
+. .8
+ROWAN sad: I said, "I've got plates."
+~ promise 1
+@ #shand ROWAN
+* swordpull 1.1
+* vines .5
+. 1.6
+= square | sun | | ROWAN 0 20 hold soft +arm +nohelm +sword
+! statue off
+% flowertrail on -260 260 30
+@ 2s 20 -300 1.2
+* flowers 1
+* warmchime .9
+. 2.6
+~ rise 1
+= square | sun | rise 1 | NAOMI -430 20 hold plain +arm +sword, ZOE -260 30 hold plain +arm +sword, MATEO -90 20 hold plain +arm +embers +sword, MALIK 90 30 hold plain +arm +sword, ELI 260 20 hold plain +arm +sword, ROWAN 430 30 hold plain +arm +sword
+! statue off
+@ 2.8s 0 -330 .9
+* swordhum 1.1
+* stompall .7
+. 3.2
+@ 0 -330 .9
+# ---- why would anybody keep that
+~ lonely .4
+= square | sun | lonely .4 | TIMEK 300 80 idle +print +stop <, NAOMI -220 30 hold soft +arm +nohelm +sword >
+! statue off
+@ TIMEK x2.6
+TIMEK sad -: But that hurts. Why would anybody want to KEEP that?
+@ NAOMI
+NAOMI soft: Because otherwise we'd have to learn it all over again.
+. .5
+@ #pend back
+* ticktock .8
+. .4
+@ 300 -330 1.5
+: TIMEK -stop
+* ticktock 1
+. 1.2
+@ #pend back
+* gongdeep .4
+. 1.1
+~ force 1
+@ NAOMI x1.9
+NAOMI up grin !: Everybody! Wherever you like!
+= square | sun | force 1 | TIMEK 60 100 idle +print +mad <, NAOMI -820 20 hold plain +arm +sword >, ZOE -980 50 hold plain +arm +sword +fast >, MATEO -900 -20 hold plain +arm +embers +sword >, MALIK 860 20 hold plain +arm +sword <, ELI 980 50 hold plain +arm +sword <, ROWAN 920 -20 hold plain +arm +sword <
+! statue off
+@ 40 -380 .62
+* run 1
+* zip .8
+> NAOMI run -260 520
+> ZOE run -130 760
+> MATEO run -400 520
+> MALIK run 330 480
+> ELI run 220 700
+> ROWAN run 470 440
+. 1.2
+> MATEO jump 220 .8
+> ROWAN jump 220 .8
+> ZOE jump 260 .8
+. .25
+SIXA cheer ! ~.88: SIX shadows, one light!
+= square | sun | | TIMEK 0 100 idle +print <
+! statue off
+@ 0 -360 .8
+% swordstar 2.6 0 -330
+* whoosh 1
+* whoosh 1 +.15
+* whoosh 1 +.3
+* swordpull 1 +.1
+* swordhum 1.1 +.4
+! white .5
+. 2.4
+~ off
+@ #stopped
+* freeze .5
+. 2.6
+= square | sun | off | NAOMI -260 20 hold plain +arm +sword, MATEO -430 30 hold plain +arm +embers +sword, ROWAN 330 20 hold plain +arm +sword
+! statue off
+% oldclock on 30 20 .5
+% hangleaf 2.2 150 -430
+@ 60 -380 .95
+. 2.1
+% hangleaf 5 150 -430 go
+* warmchime .6
+* fogwind .3
+. .7
+~ hope .9
+* dongwarm 1.5
+. 2.4
+= square | sun | | TIMEK 0 20 idle off
+! statue off
+% sqclock on 0 20
+@ 10 -420 .95
+. .7
+! peekc 1
+* boxopen .9
+@ 30 -560 1.6
+. .5
+CUCKOO !: Cuckoo!
+. .7
+CUCKOO: I'm never working with THAT guy again.
+. .2
+# ---- the glass goes
+= square | sun | party .7 | MAN -640 40 idle happy +wasdome, LADY -360 50 cheer happy +wasdome, KID -110 40 up laugh +wasdome, BRIDE 180 50 wave happy +wasdome, TUBA 460 40 cheer happy +wasdome, KIN 720 50 cheer happy +wasdome
+! statue off
+~ party .7
+% veil on BRIDE
+@ 30 -360 .74
+% domepop 1.8
+* popbub 1.1
+* popbub .9 +.5
+* crowd .7 +.9
+. 3.2
+= street | sun | | BAKER -260 20 cake happy >
+> BAKER hold cakeh
+@ -150 -300 1.05
+. .8
+> BAKER walk -150 150
+. .7
+> BAKER drop
+: BAKER reach shock
+% cakefall on -110 -110 0 20
+. .42
+* splat7 1.2
+. 1.3
+> BAKER look down
+: BAKER kneel huh
+. .9
+@ BAKER
+: BAKER finger plain
+* munch .6
+. 1.2
+BAKER awe: ...It's still good.
+BAKER up laugh !: WHO WANTS CAKE?
+. .3
+~ town .6
+= street | sun | town .6 | MAIL -60 20 idle blank <, PRYCE -330 30 behind soft >
+% coachgo on 640
+% stopsign on 120
+> MAIL hold suitc l
+@ -40 -350 .74
+* doorslam .5
+* busgo 1 +.3
+: MAIL huh
+. .9
+> MAIL look l
+. 1.9
+= street | sun | | MAIL -60 20 idle huh <, PRYCE -330 30 behind soft >
+% stopsign on 120
+> MAIL hold suitc l
+@ PRYCE
+PRYCE soft: You missed your bus.
+@ MAIL
+> MAIL look l
+. 1.4
+> MAIL look PRYCE
+: MAIL soft
+. .8
+@ -180 -330 1.2
+> MAIL drop
+* clunk .5
+% caseon 9 -110 20
+. 1
+MAIL_N happy: I'm keeping that.
+: PRYCE happy
+. 1.4
+! fadeout .7
+. .7
+# ================================================================ SCENE 7: STARLIGHT SLICE
+~ slice .7
+= diner | room | slice .7 | MATEO -420 sit happy, ZOE -260 sit laugh, MALIK -95 sit happy, NAOMI 75 sit happy, ELI 235 sit soft, ROWAN 410 sit happy +noap +dry, BENNY 700 50 open happy <
+! table x
+! booth 1
+! stars 1
+! tower 0
+! peekc 0
+% slices on -330 -172 9
+% jukeclock on 930 20 .42
+! fadein .7
+* diner .6
+@ 190 -360 .74
+. 1.8
+@ BENNY
+BENNY open laugh !: Somebody left it on the square! Can you believe that? It was in my ATTIC!
+: BENNY think huh
+. 1
+BENNY shrug huh: I lie down for five minutes, and my furniture goes for a walk!
+! peekc 1
+* boxopen .9
+@ 820 -420 1.2
+CUCKOO !: CUCKOO!
+~ comic .6
+= diner | room | | MATEO -420 sit shock, ZOE -260 sit shock, MALIK -95 sit shock, NAOMI 75 sit shock, ELI 235 sit wide, ROWAN 410 sit shock +noap +dry
+! table x
+% slices on -330 -172 9
+@ 0 -350 .95
+* yelp .6
+! shake .2 5
+. 1
+= diner | room | | BENNY 560 40 belly laugh <
+@ BENNY x1.9
+* laughs .7
+: BENNY belly laugh
+. 2.2
+~ mystery .6
+= diner | room | mystery .6 | NAOMI 75 sit happy >, ELI 235 sit plain >, ROWAN 410 sit happy +noap +dry <
+! table x
+% slices on -330 -172 9
+@ ELI x1.9
+> ELI look r
+. 1.3
+> ELI look down
+. 1
+ELI plain: It's slow. All the clocks are. The one on the tower, too.
+: ELI think
+. 1.2
+@ ELI
+ELI worried ~.9: An hour's missing.
+@ NAOMI
+NAOMI worried: The sand. He took it with him. We got all the PEOPLE back. But not the time.
+= diner | room | | MATEO -420 sit worried, ZOE -260 sit worried, MALIK -95 sit worried, NAOMI 75 sit worried, ELI 235 sit worried, ROWAN 410 sit worried +noap +dry
+! table x
+% slices on -330 -172 9
+@ 2s 0 -350 .95
+* frostbreath .5
+> ROWAN shiver .6
+. 2
+@ MATEO
+MATEO worried: What does he do with an hour?
+. .8
+@ #handles
+* rattle .3
+* magclick 1 +.75
+* magclick 1 +1.2
+* magclick 1 +1.6
+* hum .5 +2
+. 3.4
+SENSEI /lan: They do that? Interesting.
+* gulp .5
+. .7
+SENSEI /lan: Then they want to be something together. Don't ask me what. I never got that far.
+@ #handles
+~ town .6
+= diner | room | town .6 | MATEO -420 sit happy >, ZOE -260 sit huh >, MALIK -95 sit happy >, NAOMI 75 sit soft, ELI 235 sit plain <, ROWAN 410 sit plain +noap +dry <
+! table x
+% slices on -330 -172 9
+@ ZOE
+ZOE huh: Is there a plan?
+@ 0 -350 1
+> ALL look NAOMI
+. 1.6
+@ NAOMI
+: NAOMI sit grin
+* paper .7
+. 1
+@ #plan b
+* paper .6
+. 3.4
+@ ROWAN
+ROWAN happy: I like it.
+~ hope .7
+= diner | room | hope .7 | NAOMI 250 40 reach happy >
+% planwall on 412 -330 .34
+@ 330 -330 1.5
+* tapezip .7
+. 1.2
+: NAOMI idle happy
+. .9
+@ NAOMI x1.9
+> NAOMI look 412,-330
+: NAOMI focus
+. 1.2
+@ 380 -330 2
+. 1
+@ NAOMI x1.9
+: NAOMI reach grit
+> NAOMI shiver .6
+. 1.2
+: NAOMI behind grit
+> NAOMI shiver 0
+. .9
+@ NAOMI
+NAOMI happy: ...I'm keeping it.
+. .6
+@ #pwall new
+* warmchime .7
+. 2.8
+! fadeout .8
+. .8
+# ================================================================ THE LAST SHOT
+~ dread .8
+= diner | dim | dread .8 | MAN 2000 0 off
+! peekc 0
+% darkbooth on .8
+% jukeclock on 930 20 .42
+% planwall on 412 -400 .34
+% chairsup on -960 -680
+! fadein .9
+@ -640 -330 .85
+@ 4s 420 -350 .85
+* ticktock .7
+* ticktock .7 +1.3
+* ticktock .7 +2.6
+. 3.8
+@ #feet7
+
+* pat 1 +.5
+* pat .9 +.95
+* pat 1 +1.4
+* pat .9 +1.8
+* pat 1 +2.2
+* pat 1 +2.6
+* pat 1 +3
+. 4
+= diner | dim | | E_MATEO 1060 30 idle plain <, E_ZOE 1200 30 idle plain <, E_MALIK 1340 30 idle plain <, E_NAOMI 1480 30 idle plain <, E_ELI 1620 30 idle plain <
+% darkbooth on .5
+@ 420 -340 .85
+* stompall .5
+> E_MATEO walk -160 190
+> E_ZOE walk -20 190
+> E_MALIK walk 120 190
+> E_NAOMI walk 260 190
+> E_ELI walk 400 190
+. 3.6
+@ E_MATEO x1.9
+. 1.1
+@ E_ZOE x1.9
+. 1
+@ 120 -330 .9
+. 1.2
+= diner | dim | | E_MATEO -420 sit plain, E_ZOE -260 sit plain, E_MALIK -95 sit plain, E_NAOMI 75 sit plain, E_ELI 235 sit plain
+! table x
+% darkbooth on .5
+@ 3s -20 -350 .95
+* lowhum .7
+* cloth .6
+. 2.6
+@ 330 -330 1.3
+. 1.5
+= kitchen | dim | | E_ROWAN 0 -10 wash plain
+! kn 1
+% darkbooth on .5
+% kitnight on .5
+@ 30 -340 1.05
+* drips .5
+. 2
+@ E_ROWAN x1.8
+. 1
+~ off
+@ #edrop
+* plink .3
+. 2
+= kitchen | dim | off | E_ROWAN 0 -10 idle plain
+! kn 1
+% darkbooth on .5
+% kitnight on .5
+@ 60 -200 1.15
+% platebr on 110 60
+* crash 1.2
+! shake .3 10
+. 1.2
+@ E_ROWAN x1.6
+@ 1.6s E_ROWAN x3
+. 2
+= diner | dim | | MAN 2000 0 off
+% darkbooth on .6
+% jukeclock on 200 20 .5 sc
+! peekc 1
+@ 220 -520 1.6
+. .5
+CUCKOO -: ...Cuckoo.
+! peekc 0
+* click1 .6
+. .7
+~ dread 1
+= diner | dim | dread 1 | E_MATEO -420 sit plain, E_ZOE -260 sit plain, E_MALIK -95 sit plain, E_NAOMI 75 sit plain, E_ELI 235 sit plain, E_ROWAN 480 30 idle plain <
+! table x
+% lordsq on 0 -760 .95
+% darkbooth on .35
+@ 3s 0 -470 .68
+* lowhum 1
+. 1.5
+LORDV ~.95: One hour. And look how big you are.
+@ 1.4s 0 -690 1.1
+LORDV ~.9: Tomorrow you'll go out and say hello.
+. .2
+LORDV ~.88: Everybody in this town already loves your faces.
+. .4
+= diner | dim | | E_NAOMI 250 40 idle plain >
+% planwall on 412 -330 .34
+% darkbooth on .4
+@ 330 -330 1.4
+> E_NAOMI look 412,-330
+. 1.5
+@ E_NAOMI x1.9
+> E_NAOMI look r
+. 1.2
+= diner | dim | | E_NAOMI 250 40 reach plain >
+% planwall on 412 -330 .34 fix
+% darkbooth on .4
+@ 350 -330 1.7
+* paper .6 +1
+. 2.3
+* ticktock .7
+. .5
+~ off
+% dark on .1 1
+* cutblack .6
+. .9
+% card 6 TO_BE_CONTINUED
+* logohit .9
+~ tag 1
+. 6.2
