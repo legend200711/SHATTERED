@@ -1,6 +1,6 @@
 // What everybody wears, their hats and beards, and the shadow armour. dress[who](o) runs just before somebody is drawn.
 module.exports=(reg,K,Q)=>{const X=K.X=K.X||{},{sin,cos,PI,max,min,abs,lerp,mix,al,lit,drk,lin,box,poly,oval,pen,fill,at,clip,glow,text,R}=K,INK='#1d1322',L=Q.A.LOOK,D=X.dress={};
-const COL=X.COL={MATEO:'#ff463a',ZOE:'#ff66b2',MALIK:'#ffc62e',NAOMI:'#3f9cff',ELI:'#dcd6ff'};
+const COL=X.COL={MATEO:'#ff463a',ZOE:'#ff66b2',MALIK:'#ffc62e',NAOMI:'#3f9cff',ELI:'#dcd6ff',GREEN:'#4dff8e'};
 Object.assign(L.ZOE,{trim:'#b8467c',tee:'#f6eee2'});Object.assign(L.MALIK,{trim:'#3a3230',tee:'#f1eadc',slv:'#efe6d2'});Object.assign(L.ELI,{tee:'#75738a',long:120});Object.assign(L.PRYCE,{long:56});Object.assign(L.LIBR,{long:70});Object.assign(L.FOUNDER,{long:190,tee:'#c89c5c'});
 const T=()=>K.env?.T||0;
 // ── everyday clothes
@@ -37,7 +37,7 @@ const hexP=(x,y,r)=>{let p='M';for(let i=0;i<6;i++)p+=(i?'L':'')+(x+cos(i*PI/3+.
 const plate=(d,c=DK)=>{fill(d,c,3.2,'#07060f')};
 // The hero suits: bright, in one colour each, with a full helmet and a shiny visor, light gloves and boots, a belt, and the eclipse
 // (a ring with a moon in it) as the team's sign. Our own designs: no diamonds, no animals, no mouths, no morphers.
-const SUIT=X.SUIT={MATEO:['#e8323a','#a3162c'],ZOE:['#ff62ae','#c42f7e'],MALIK:['#ffc526','#c98706'],NAOMI:['#2f86f2','#1a50b0'],ELI:['#34323f','#1b1a24']},LT='#f6f3fa',LT2='#c9c4da',GD='#ffd76a',VIS='#120f22';
+const SUIT=X.SUIT={MATEO:['#e8323a','#a3162c'],ZOE:['#ff62ae','#c42f7e'],MALIK:['#ffc526','#c98706'],NAOMI:['#2f86f2','#1a50b0'],ELI:['#34323f','#1b1a24'],GREEN:['#1fa653','#0c6a35']},LT='#f6f3fa',LT2='#c9c4da',GD='#ffd76a',VIS='#120f22';
 const eclipse=(x,y,r,c)=>{oval(x,y,r,r,LT,0,3,INK);oval(x,y,r*.76,r*.76,VIS);oval(x+r*.2,y-r*.1,r*.6,r*.6,c);oval(x+r*.36,y-r*.18,r*.46,r*.46,VIS);if(!K.tone)glow(x,y,r*2.6,c,.45)};X.eclipse=eclipse;
 const HEL={ // what stands on top of or behind each helmet
 MATEO(c,d){fill('M-20-96C-34-140-12-168 0-206C10-184 8-172 14-160C24-172 26-180 28-192C46-160 40-124 22-94Z','#ff9a2e',3,INK);fill('M-8-98C-16-128-4-144 2-164C16-140 20-120 10-96Z','#ffe27a')},
@@ -45,6 +45,7 @@ ZOE(c,d){for(const q of[-1,1]){fill(`M${q*66} -40L${q*138} -112L${q*124} -62L${q
 MALIK(c,d){for(const q of[-1,1]){fill(`M${q*56} -76L${q*92} -134L${q*104} -40L${q*82} -14Z`,d,3,INK);fill(`M${q*66} -72L${q*88} -112L${q*94} -46Z`,GD)}},
 NAOMI(c,d){for(const q of[-1,1]){fill(hexP(q*84,0,30),LT,3,INK);fill(hexP(q*84,0,19),c,2.4,INK)}fill('M-16-100L0-142L16-100Z',LT,3,INK)},
 ELI(c,d){for(const[w,a]of[[24,.14],[13,.3],[6,1]]){const g=K.g;g.save();g.globalAlpha*=a;g.beginPath();g.arc(0,-24,124,PI*.86,PI*2.14);g.lineWidth=w;g.lineCap='round';g.strokeStyle=K.tone?K.tone('#e8e2ff'):'#e8e2ff';g.stroke();g.restore()}}};
+HEL.GREEN=(c,d)=>{for(const q of[-1,1]){fill(`M${q*70} -30C${q*96} -60 ${q*104} -118 ${q*150} -150C${q*152} -96 ${q*134} -40 ${q*78} 4Z`,c,3,INK);pen(`M${q*78} -14C${q*104} -50 ${q*118} -96 ${q*140} -132M${q*100} -50L${q*128} -62M${q*112} -84L${q*142} -98`,'#b8ffd0',4)}fill('M-22-98C-40-136-20-176 4-214C30-176 40-134 22-98Z','#7be06a',3,INK);pen('M2-100V-196M2-130L-16-148M2-130L20-148M2-156L-10-172M2-156L14-172','#e6ffd8',4)};
 const helm=(n,o)=>()=>{const[c,d]=SUIT[n],gl=COL[n],tn=(o.turn||0)*14;HEL[n](c,d);const S='M-80-14C-82-80-48-112 0-112C48-112 82-80 80-14C80 30 66 62 46 84C28 102-28 102-46 84C-66 62-80 30-80-14Z';fill(S,c,3.4,INK);
  clip(S,()=>{fill('M34-120L110-120V120H-6C44 84 64 40 60-10C58-60 48-90 34-120Z',al(d,.85));K.g.save();K.g.translate(tn,0);
   if(n==='MATEO'){fill('M-13-116H13L8-46H-8Z',LT,2.4,INK);for(const q of[-1,1])fill(`M${q*20} -112C${q*30} -90 ${q*56} -70 ${q*86} -58L${q*86} -74C${q*62} -84 ${q*44} -98 ${q*36} -116Z`,'#ff9a2e')}
@@ -52,16 +53,18 @@ const helm=(n,o)=>()=>{const[c,d]=SUIT[n],gl=COL[n],tn=(o.turn||0)*14;HEL[n](c,d
   if(n==='MALIK'){fill('M-34-116H34L22-46H-22Z','#2b2736',2.6,INK);fill('M-14-116H14L9-46H-9Z',GD)}
   if(n==='NAOMI')for(const[x,y]of[[0,-82],[-32,-64],[32,-64],[-32,-100],[32,-100]])fill(hexP(x,y,17),x?mix(c,'#ffffff',.3):LT,2.2,INK);
   if(n==='ELI'){fill('M-3-116H3L2-46H-2Z','#e8e2ff')}
+  if(n==='GREEN')for(const q of[-1,1]){fill(`M${q*8} -114C${q*40} -104 ${q*70} -84 ${q*88} -50C${q*56} -52 ${q*24} -70 ${q*8} -114Z`,LT,2.4,INK);pen(`M${q*16} -104C${q*36} -84 ${q*56} -70 ${q*80} -56`,c,4)}
   K.g.restore();
   // light jaw guard
   K.g.save();K.g.translate(tn,0);fill('M-58 40C-36 58 36 58 58 40L50 74C30 104-30 104-50 74Z',LT,3,INK);clip('M-58 40C-36 58 36 58 58 40L50 74C30 104-30 104-50 74Z',()=>fill('M20 30H90V120H6Z',LT2));pen('M-26 66L0 76L26 66','#a8a2c0',4);K.g.restore();
   fill('M-66-44C-58-76-36-96-12-102C-32-84-44-66-50-40Z',al('#ffffff',.38))});
- K.g.save();K.g.translate(tn,0);const V={MATEO:'M-68-30C-40-50 40-50 68-30L60 22C36 44 16 34 0 26C-16 34-36 44-60 22Z',ZOE:'M-70-22C-40-52 40-52 70-22C62 16 34 40 0 44C-34 40-62 16-70-22Z',MALIK:'M-68-38H68L62 22L36 38H-36L-62 22Z',NAOMI:'M-52-44H52L70-4L48 38H-48L-70-4Z',ELI:'M-70-34L0-20L70-34L58 24L0 46L-58 24Z'}[n];
+ K.g.save();K.g.translate(tn,0);const V={MATEO:'M-68-30C-40-50 40-50 68-30L60 22C36 44 16 34 0 26C-16 34-36 44-60 22Z',ZOE:'M-70-22C-40-52 40-52 70-22C62 16 34 40 0 44C-34 40-62 16-70-22Z',MALIK:'M-68-38H68L62 22L36 38H-36L-62 22Z',NAOMI:'M-52-44H52L70-4L48 38H-48L-70-4Z',ELI:'M-70-34L0-20L70-34L58 24L0 46L-58 24Z',GREEN:'M0-34C26-52 52-50 74-42C72 0 46 34 0 42C-46 34-72 0-74-42C-52-50-26-52 0-34Z'}[n];
  fill(V,LT,3,INK);at(0,-1,()=>{fill(V,VIS,3,INK);clip(V,()=>{K.g.fillStyle=K.tone?K.tone('#2c2850'):lin(0,-40,0,44,mix(gl,VIS,.35),VIS);K.g.fillRect(-80,-60,160,120);const s=(sin(T()*.9+o.x*.01)*.5)*18;fill(`M${-46+s} -60L${-20+s} -60L${-44+s} 60L${-70+s} 60Z`,al('#ffffff',.34));fill(`M${-10+s} -60L${-2+s} -60L${-26+s} 60L${-34+s} 60Z`,al('#ffffff',.24));const b=o.e?.open<.15,h=o.e?.smile>.45;for(const q of[-1,1])if(!b)fill(h?`M${q*14} 8Q${q*32} -18 ${q*50} 4Q${q*32} -6 ${q*14} 8Z`:`M${q*14} 2Q${q*30} -12 ${q*50} -14Q${q*46} 6 ${q*32} 9Q${q*20} 9 ${q*14} 2Z`,al(mix(gl,'#ffffff',.75),.95))})},.86);if(!K.tone)glow(0,0,86,gl,.22);K.g.restore()};
 X.arm=(o,n)=>{const[c,d]=SUIT[n],gl=COL[n],f=Q.fem(n),wd=L[n].w||1,big=n==='MALIK',tr=n==='ELI'?'#e8e2ff':LT;
  o.wear='sweater';o.collar=0;o.apron=0;o.behind=null;o.cape=null;o.sleeve=c;o.cuff=c;o.pants=c;o.shoe=LT;o.glove={skin:LT,shade:LT2};o.helm=1;o.topc={c,d,e:lit(c,.25)};o.neck='#1d1a2b';o.band=null;o.hairBack=null;o.hat=helm(n,o);
  const tube=(a,b,w,q)=>{const P=`M${a[0]} ${a[1]}L${b[0]} ${b[1]}`,g=K.g;pen(P,INK,w+6);pen(P,q,w);const x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y)||1,k=w*.27;pen(`M${a[0]+abs(y)/l*k} ${a[1]-x/l*k*(y<0?-1:1)}L${b[0]+abs(y)/l*k} ${b[1]-x/l*k*(y<0?-1:1)}`,LT2,w*.42)},P=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
  o.armFx=(a,j,e,W,sd,fa)=>{pen(`M${a[0]+sd*W*.2} ${a[1]+34}L${j[0]+sd*W*.12} ${j[1]}`,tr,6);tube(P(j,e,.5),P(j,e,.97),W*.72,LT);const m=P(j,e,.44);at(m[0],m[1],()=>{box(-W*.52,-13,W*1.04,24,n==='ELI'?'#8d86ac':big?GD:d,7,3,INK)},1,fa);
+  if(n==='GREEN')at(m[0],m[1],()=>{for(const k of[0,1])fill(`M${sd*W*.36} ${10-k*26}C${sd*W*.8} ${4-k*26} ${sd*W*1.1} ${-24-k*26} ${sd*W*1.16} ${-50-k*26}C${sd*W*.7} ${-46-k*26} ${sd*W*.44} ${-28-k*26} ${sd*W*.36} ${10-k*26}Z`,k?'#7be06a':LT,2.8,INK)},1,fa);
   if(n==='ZOE')at(m[0],m[1],()=>fill(`M${sd*W*.4} 12L${sd*W*1.15} -40L${sd*W*.4} -16Z`,LT,2.8,INK),1,fa);
   at(a[0]+sd*4,a[1]+4,()=>{if(big){fill('M-58 34C-68-26-28-54 4-52C46-50 70-16 60 34C28 18-24 16-58 34Z',GD,3.2,INK);fill('M-44 18C-22 4 22 4 46 18L48 32C24 18-22 18-50 32Z','#2b2736')}else if(n==='NAOMI'){fill(hexP(sd*2,0,40),LT,3,INK);fill(hexP(sd*2,0,27),c,2.6,INK)}else{fill('M-44 26C-50-22-22-40 2-38C32-36 50-14 46 26C20 12-18 12-44 26Z',n==='ELI'?'#8d86ac':LT,3,INK);pen('M-32 10C-12 0 14 0 34 10',n==='ELI'?'#e8e2ff':n==='MATEO'?'#ff9a2e':c,6)}});
   at(e[0],e[1],()=>{box(-W*.46,-20,W*.92,24,'#2b2736',8,3,INK);oval(0,-8,11,11,gl,0,2.4,INK);oval(-2,-10,4.5,4.5,'#fff');if(!K.tone)glow(0,-8,64,gl,o.bandGlow??.5)},1,fa)};
@@ -72,6 +75,7 @@ X.arm=(o,n)=>{const[c,d]=SUIT[n],gl=COL[n],f=Q.fem(n),wd=L[n].w||1,big=n==='MALI
   if(n==='MALIK'){fill(`M${-w} 24C${-w*.6}-14 ${w*.6}-14 ${w} 24L${w*.88} 150L${w*.4} 206H${-w*.4}L${-w*.88} 150Z`,'#2b2736',3.2,INK);for(const q of[-1,1])fill(`M${q*w*.84} 40L${q*w*.46} 28L${q*w*.4} 176L${q*w*.74} 140Z`,GD,2.6,INK)}
   if(n==='NAOMI'){fill(Y,LT,3,INK);clip(Y,()=>{for(let i=0;i<24;i++)fill(hexP(-138+(i%6)*52+(Math.floor(i/6)%2)*26,4+Math.floor(i/6)*45,26),i%3?mix(c,'#ffffff',.35):mix(c,'#ffffff',.62),3,INK)})}
   if(n==='ELI'){fill(Y,'#8d86ac',3,INK);fill(`M${-w*.86} 28C${-w*.5}-4 ${w*.5}-4 ${w*.86} 28L${w*.74} 82L0 136L${-w*.74} 82Z`,'#1b1a24',2.6,INK)}
+  if(n==='GREEN'){const F=`M${-w} 20C${-w*.6}-14 ${w*.6}-14 ${w} 20L${w*.9} 74C${w*.62} 84 ${w*.52} 120 ${w*.46} 158C${w*.34} 220 ${w*.14} 262 0 292C${-w*.14} 262 ${-w*.34} 220 ${-w*.46} 158C${-w*.52} 120 ${-w*.62} 84 ${-w*.9} 74Z`;fill(F,LT,3,INK);fill(`M${-w*.84} 28C${-w*.5}-4 ${w*.5}-4 ${w*.84} 28L${w*.76} 60C${w*.5} 74 ${w*.42} 112 ${w*.36} 150C${w*.26} 204 ${w*.1} 240 0 268C${-w*.1} 240 ${-w*.26} 204 ${-w*.36} 150C${-w*.42} 112 ${-w*.5} 74 ${-w*.76} 60Z`,'#7be06a',2.6,INK);pen(`M0 130V262`,d,5);for(const q of[-1,1])pen(`M0 236L${q*w*.16} 208M0 204L${q*w*.27} 170M0 168L${q*w*.34} 128M${q*w*.3} 60L${q*w*.66} 36`,d,4)}
   fill('M-38-30Q0 14 38-30L46 8Q0 42-46 8Z',n==='ELI'?'#8d86ac':LT,3,INK);eclipse(0,96,34*(big?1.15:1),gl);
   const b=(f?88:106)*wd;for(const q of[-1,1])pen(`M${q*b*.92} 168L${q*b*.8} 300`,tr,6);box(-b*1.02,304,b*2.04,50,big||n==='ELI'?'#8d86ac':LT,8,3.2,INK);if(big){box(-b*1.02,304,b*2.04,50,'#2b2736',8,3.2,INK)}for(const q of[-1,1])box(q*b*.62-15,312,30,34,n==='ELI'?'#4a465c':d,6,2.6,INK);eclipse(0,329,27,gl)};
 };
