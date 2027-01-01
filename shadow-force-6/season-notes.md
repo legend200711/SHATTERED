@@ -67,7 +67,7 @@ sunset in episode 8. So no helmets come off in episode 9: there they only pick t
 own (`sets/99zzzzh10.js`) and wears it whenever anybody else is there; only the viewers see their faces, when the six are alone. They go to Riverside High
 (`sets/99zzzzi.js`), and nobody there knows it either. They meet the heroes only in battle and are never friendly with them. In episode 10 they transform
 on screen, the heroes keep their helmets on in battles, and Zoe only notices that the one with the pink line stopped in the middle of a fight; she doesn't
-know why, and not even her name. This replaces everything above about the heroes' class and the gloves. All four are on hold until the owner's yes to each.
+know why, and not even her name. This replaces everything above about the heroes' class and the gloves. Episode 7 is approved and comes on by itself on January 2, 2027 at 6:00 AM Central; 8, 9 and 10 are on hold until the owner's yes to each.
 
 ## The seasons (the owner's decision of January 1, 2027; it replaces "episode 26 is the last of season 1")
 
