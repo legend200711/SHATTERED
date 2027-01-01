@@ -1,7 +1,7 @@
 # SHADOW FORCE 6
 ## Episode 3: "The Mask Maker" (the Halloween special)
 
-*Script, first draft, for the owner's approval. About 30 minutes. Safe for kids: nobody gets hurt, the heroes never fight real people, and only the cloth copies come apart.*
+*Script, approved by the owner on December 31, 2026. About 30 minutes. Safe for kids: nobody gets hurt, the heroes never fight real people, and only the cloth copies come apart.*
 
 ### New in this episode
 

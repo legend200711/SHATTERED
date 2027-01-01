@@ -17,11 +17,11 @@ The owner's ideas, in order. Each episode still needs their yes before it is wri
 - **Episode 26 is the last of season 1.** They finally fight Lord Hollow himself, beat him and send him back into the box. The power goes in
   too: all six give up their powers until season 2, if there is one.
 
-In the episode 3 script (waiting for the owner's yes): the green hero is Rowan, the new dishwasher at Starlight Slice; plants; the Evergreen Bow. One house stays dark at the end, which can be the person he lost. The Mask Maker cut a piece of each of the five shadows: that is where the evil six come from. There are marks on the back of the heroes' half page.
+In the approved episode 3 script: the green hero is Rowan, the new dishwasher at Starlight Slice; plants; the Evergreen Bow. One house stays dark at the end, which can be the person he lost. The Mask Maker cut a piece of each of the five shadows: that is where the evil six come from. There are marks on the back of the heroes' half page.
 
 Not decided yet: who the evil six are.
-Suggested, not approved: the Mask Maker (a monster sewn from old costumes), a copy of Malik, copies have no shadow, midnight as the
+Also approved with that script: the Mask Maker (a monster sewn from old costumes), a copy of Malik, copies have no shadow, midnight as the
 deadline, the green hero never talks in episode 3.
-The giant's name and look must be our own: never "Megazord", "Zord" or "Ranger", and no machine made of animals or vehicles. Suggested, not
+Suggested, not approved, below. The giant's name and look must be our own: never "Megazord", "Zord" or "Ranger", and no machine made of animals or vehicles. Suggested, not
 approved: the six swords join and their six shadows rise together as one giant made of shadow and light, the Eclipse Giant; Lord Hollow
 gets their half in episode 24 or 25, and the whole page also tells how to beat him; in episode 26 they learn about Benny and set him free.
