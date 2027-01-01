@@ -4,9 +4,9 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 
 ## Release schedule (the owner's choice, December 31, 2026)
 
-- New Year's Eve was a sneak peek of everything. At midnight (Central) two episodes of each season stay on; the others go back and come on by themselves at 6:00 AM Central, two a day, from January 1 to 11, 2027 (`releaseAt` in `programs.js`): one Shadow & Chris (3 to 12) and one other (Battling Through the Odds 3, The Legend of Shadows 3 and 4, Channel 13 episodes 3 to 10). "On the air" below means approved; this schedule says when.
-- Both movies, "Lost in San Antonio" and The Man in the Woods, stay locked until the owner presses Release. Never release them for the owner. The trailers of The Man in the Woods keep running.
-- New episodes come on at 6:00 AM Central.
+- Everything that was out on December 31, 2026 stays on the air, with all its episodes. Don't take any of it back.
+- Every new episode from January 1, 2027 on goes on the schedule: after the owner's yes it comes on by itself at 6:00 AM Central (`releaseAt` in `programs.js`), on the next free day, at most two a day.
+- "Lost in San Antonio" stays locked until the owner presses Release. Never release it for them.
 
 ## Shadow & Chris
 
@@ -21,7 +21,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - Commercials for every show and movie (the owner's wish): three each, 30 seconds, cut from the real episodes, and each day another one. On 7, 8 and 10 only commercials for kids shows. Send each set to the owner; it airs only after their yes. On the air: Shadow & Chris, Battling Through the Odds, Legend & Fallen Angel and The Man in the Woods (`kids: false`, so never on 7, 8 or 10). Keep the ones for "Lost in San Antonio" off the air until the owner releases it or says to tease it.
 - Number them in order (season, episode) in `programs.js` with `kids: true`. They air only on channel 7, KIDS TV.
 - Phone numbers shown must be made up (555-01xx), and card creatures must be original drawings.
-- Season 1: episodes 1 and 2 are out, and the owner approved 3 to 12 (the four-week trip to Canada, `studio/trip/`), which come back one a day, see Release schedule. The tools and upload steps are in `studio/README.md`; the files live in Cloudflare R2, with a second copy in Supabase and a third in the owner's Google Drive (`studio/drive/`), not in this repository.
+- Season 1: episodes 1 and 2 are out, and the owner approved 3 to 12 (the four-week trip to Canada, `studio/trip/`), which all come on by themselves on December 31, 2026 at 12:30 PM Central (the owner's New Year's Eve marathon, a one-time exception to the limit of two new episodes a day). The tools and upload steps are in `studio/README.md`; the files live in Cloudflare R2, with a second copy in Supabase and a third in the owner's Google Drive (`studio/drive/`), not in this repository.
 
 ## Battling Through the Odds
 
@@ -29,7 +29,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - Chris has flames and a blue belt, Maria has lightning and a yellow belt, both teleport; mentors Shadow and Salem; minions are zombies and evil ninjas; a new animal boss each episode. The opening plays before every episode, they transform into ninja uniforms every time, and battles end with "Stay legendary!"
 - From episode 2 on they transform by calling their spirit animals (Chris: a wolf, Maria: a black cat) and fight with samurai swords. The swords never hurt anyone: they only break dark magic (minions go "poof").
 - From episode 3 on they are a team of five: Diego (tiger, wind, green belt), Jade (snake, water, purple belt) and Marcus (lion, earth, red belt) teleport too. Jade invented the Legend Links, devices like cell phones; Shadow and Salem need none, they talk through the Links with their minds.
-- It airs only on its own channel, 8 (the owner's choice), not on KIDS TV. Episodes 1 to 3 are approved: 1 and 2 stay on, 3 comes back, see Release schedule.
+- It airs only on its own channel, 8 (the owner's choice), not on KIDS TV. Episodes 1 to 3 are approved: 1 is on the air, and 2 and 3 come on by themselves on December 31, 2026 at 12:30 PM Central, in the same marathon.
 - Season 1: 30 episodes of 10 minutes. The same rules apply: safe for kids, one episode at a time after the owner's yes, and on the air only after they say yes to that finished episode.
 
 ## Legend & Fallen Angel
@@ -68,4 +68,4 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The owner's horror movie, in `the-man-in-the-woods/`, 22 minutes: one story made of three of theirs, with the people from The Legend of Shadows. It is its own story: no mental-health theme, no heads-up card, no 988, no other show's title.
 - Not for kids: never `kids: true`, never on KIDS TV. Scary, but no blood, nobody dies on screen, and never show what happened to anybody.
 - The script is approved word for word: change or add no spoken words without asking.
-- It is approved and airs only on its own channel, 11 (the owner's choice, in place of The Legend of Shadows). From January 1, 2027 it is locked until the owner presses Release.
+- It is approved and on the air, only on its own channel, 11 (the owner's choice, in place of The Legend of Shadows).

@@ -780,9 +780,7 @@ async function handleDelete(request, env, origin, key) {
  * { [programId]: file name in video/programs/ }. Add new ones here too.
  * "Watch it first" in Station control asks for a pass that opens it for four hours.
  */
-const HELD = { "station-lost-in-san-antonio": "lost-in-san-antonio", "station-the-man-in-the-woods": "the-man-in-the-woods" };
-// A sneak peek: not locked before this time (sneakUntil in programs.js)
-const OPEN_UNTIL = { "station-the-man-in-the-woods": Date.parse("2027-01-01T06:00:00Z") };
+const HELD = { "station-lost-in-san-antonio": "lost-in-san-antonio" };
 const PASS_MS = 4 * 60 * 60 * 1000;
 
 const heldShow = key => Object.keys(HELD).find(id => new RegExp(`^video/programs/${HELD[id]}(-\\d+)?\\.mp4$`).test(key));
@@ -824,7 +822,7 @@ async function handleMedia(request, env, origin, key, pass) {
 
   const held = heldShow(key);
   let locked = false;
-  if (held && !(Date.now() < OPEN_UNTIL[held])) {
+  if (held) {
     try {
       locked = !(await readStation(env)).station.released[held];
       if (locked && !await passFits(env, held, pass)) return noStore(json({ error: "This show is not out yet." }, 403, origin));
