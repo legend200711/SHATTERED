@@ -71,3 +71,7 @@ sunset in episode 8. So no helmets come off in episode 9: there they only pick t
   the last fight against Lord Hollow, the box and giving up the powers move to the end of season 2.
 - Also approved with it: the Torn (minions of black paper, not people and not ninjas; **the owner's wish: only 8 to 10 at a time, all through the episode, never an army**), the Midnight Sword and the Midnight Giant, the pink glove,
   it stays midnight in Lantern Falls, and Asher starts to want the town for the six instead of for Lord Hollow.
+
+**Episode 10, "Midnight"** (21 minutes) is approved and comes on by itself on January 4, 2027 at 6:00 AM Central. Where it ends, for season 2: the clock stands at twelve and morning doesn't come; the Eclipse Giant and
+its sword are broken, the six sword handles and the bands are dark and lie on booth four; Mateo asked "Are we still a team?" and nobody answered; Sloane has Zoe's pink glove; one small leaf still grows for Rowan; Benny is
+pale and went up to the attic; Asher said "Ours." One dark handle rolled by itself. The film is made from `show/ep/10a.txt` to `10d.txt` (written by `gen10a.py` to `gen10d.py`; `chk10.sh` joins them and checks every word).
