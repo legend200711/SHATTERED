@@ -27,7 +27,7 @@ X.timek=(x,y,s=1,o={})=>at(x,y,()=>{const g=K.g,t=T(),day=o.day,bow=day?0:sin(t*
  const fy=-936;oval(0,fy,146,146,BR,0,8,INK);oval(0,fy,128,128,day?'#d8ccb0':'#fbf2da',0,5,INK);g.save();g.beginPath();g.arc(0,fy,126,0,7);g.clip();fill(`M20 ${fy-140}H160V${fy+150}H-50Q66 ${fy+40} 20 ${fy-140}Z`,al('#b89058',.34));g.restore();
  const RM=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];for(let i=0;i<12;i++){const a=i*PI/6-PI/2;if(!(i%3))text(RM[i],cos(a)*104,fy+sin(a)*104+9,25,'#5a3a2c');else pen(`M${cos(a)*100} ${fy+sin(a)*100}L${cos(a)*114} ${fy+sin(a)*114}`,'#5a3a2c',5)}
  // hands of the clock: a moustache when it's awake
- if(day){at(0,fy,()=>{pen('M0 0V-84',INK,9);pen('M0 0L52 30',INK,12)});oval(0,fy,11,11,BR,0,4,INK)}
+ if(day){const hr=+(K.env?.v?.('clk',4)??4);at(0,fy,()=>{pen('M0 0V-84',INK,9)},1,hr%1*2*PI);at(0,fy,()=>{pen('M0 0V-60',INK,12)},1,hr*PI/6);oval(0,fy,11,11,BR,0,4,INK)}
  else{const bl=(t%3.9)<.13,sad=o.sad??1;for(const q of[-1,1]){if(bl)pen(`M${q*46-24} ${fy-20}q24 13 48 0`,INK,8);else{oval(q*46,fy-20,27,31,'#fff',0,5,INK);oval(q*46+(o.look||0)*8,fy-16,13,17,'#3a3a8c');oval(q*46+(o.look||0)*8,fy-16,7,10,INK);oval(q*46+6+(o.look||0)*8,fy-24,5,6,'#fff');fill(`M${q*46-29} ${fy-54}H${q*46+29}L${q*46+q*29} ${fy-20}Q${q*46} ${fy-46} ${q*46-q*29} ${fy-34}Z`,o.mad?'#00000000':'#f0dcb4',0)}
    pen(o.mad?`M${q*80} ${fy-68}L${q*18} ${fy-46}`:`M${q*84} ${fy-44+sad*4}Q${q*56} ${fy-62} ${q*18} ${fy-70-sad*12}`,'#5a3a2c',10)}
   oval(0,fy+14,15,14,'#e8a078',0,4.5,INK);const m=o.talk?4+15*sin(t*13)**2:0;if(m>1)oval(0,fy+62,18,m,'#4a1f2c',0,4.5,INK);else pen(o.mad?`M-26 ${fy+66}Q0 ${fy+48} 26 ${fy+66}`:`M-20 ${fy+66}Q0 ${fy+56} 20 ${fy+66}`,'#5a2a30',7);

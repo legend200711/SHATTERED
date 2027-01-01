@@ -66,7 +66,8 @@
   },
   "pitch": 0.9,
   "pace": 0.84,
-  "fx": "hollow"
+  "fx": "hollow",
+  "warp": 0.93
  },
  "IMANI": {
   "mix": {
@@ -74,7 +75,8 @@
    "af_sarah": 0.5
   },
   "pitch": 1.15,
-  "pace": 0.86
+  "pace": 0.86,
+  "warp": 1.1
  },
  "PRYCE": {
   "mix": {
@@ -364,5 +366,77 @@
   },
   "pitch": 1.2,
   "pace": 0.84
+ },
+ "E_MATEO": {
+  "mix": {
+   "am_puck": 0.6,
+   "em_alex": 0.4
+  },
+  "pitch": 1.06,
+  "pace": 0.81,
+  "fx": "glass"
+ },
+ "E_ZOE": {
+  "mix": {
+   "af_bella": 0.5,
+   "af_sky": 0.5
+  },
+  "pitch": 1.08,
+  "pace": 0.84,
+  "fx": "glass"
+ },
+ "E_MALIK": {
+  "mix": {
+   "am_onyx": 0.5,
+   "am_michael": 0.5
+  },
+  "pitch": 1.0,
+  "pace": 0.79,
+  "fx": "glass"
+ },
+ "E_NAOMI": {
+  "mix": {
+   "af_sarah": 0.6,
+   "af_kore": 0.4
+  },
+  "pitch": 1.06,
+  "pace": 0.8,
+  "fx": "glass"
+ },
+ "E_ELI": {
+  "mix": {
+   "am_echo": 0.7,
+   "am_liam": 0.3
+  },
+  "pitch": 1.08,
+  "pace": 0.77,
+  "fx": "glass"
+ },
+ "E_ROWAN": {
+  "mix": {
+   "am_liam": 0.6,
+   "am_puck": 0.4
+  },
+  "pitch": 1.0,
+  "pace": 0.74,
+  "fx": "glass"
+ },
+ "ESIX": {
+  "all": [
+   "E_MATEO",
+   "E_ZOE",
+   "E_MALIK",
+   "E_NAOMI",
+   "E_ELI",
+   "E_ROWAN"
+  ]
+ },
+ "BRIDE": {
+  "mix": {
+   "af_heart": 0.4,
+   "af_bella": 0.6
+  },
+  "pitch": 1.1,
+  "pace": 0.9
  }
 }

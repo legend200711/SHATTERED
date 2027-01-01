@@ -7,12 +7,12 @@ for(const n of SIX){const k='E_'+n,d0=D[k];D[k]=o=>o._bright?X.arm(o,hero(n)):d0
 const p0=X.person;X.person=(g,o,env,p)=>{
  if(isE(o.who)&&o.fl('bright')){const has=o.a.flag.some(q=>q.k==='melt'&&q.t<=env.T),u=has?X.ramp1(o,'melt',2.6):0;
   if(u<.001){o._bright=1;return p0(g,o,env,p)}
-  if(u<.999){const k=o.s/.42,top=o.y-(o.up||0)-690*k,y=lerp(top,o.y+30,u),c=COL[o.who],w=230*k,P=[];for(let i=0;i<=16;i++)P.push([o.x-w+i*w/8,y+(R(i*3+o.who.length)-.3)*150*k*sin(u*PI)]);const edge=P.map(q=>q.join(' '));
+  if(u<.999){const k=o.s/.42,top=o.y-(o.up||0)-310*k,y=lerp(top,o.y+30,u),c=COL[o.who],w=230*k,P=[];for(let i=0;i<=16;i++)P.push([o.x-w+i*w/8,y+(R(i*3+o.who.length)-.3)*60*k*sin(u*PI)]);const edge=P.map(q=>q.join(' '));
    const part=(d,b)=>{g.save();g.beginPath();g.clip(new K.Path2D(d));const q={...o,_bright:b};p0(g,q,env,p);g.restore()};
    part(`M${o.x-w} ${y-2200}H${o.x+w}L${[...edge].reverse().join('L')}Z`,0);part(`M${edge.join('L')}L${o.x+w} ${o.y+300}H${o.x-w}Z`,1);
-   oval(o.x,o.y+6,130*k*u+20,22*k*u+4,al(c,.85),0,3,INK);
-   for(let i=0;i<9;i++){const v=(T()*1.3+R(i))%1,x=o.x+(R(i+5)-.5)*150*k,Y=lerp(y,o.y,v*v);fill(`M${x} ${Y-15}C${x+9} ${Y-2} ${x+9} ${Y+9} ${x} ${Y+9}C${x-9} ${Y+9} ${x-9} ${Y-2} ${x} ${Y-15}Z`,c,2.5,INK)}return}
-  const v=min(1,(X.since(o,'melt')-2.6)/2.5);oval(o.x,o.y+6,150*(1-v*.5),26*(1-v*.5),al(COL[o.who],.85*(1-v)))}
+   oval(o.x,o.y+6,80*k*u+20,15*k*u+4,al(c,.85),0,3,INK);
+   for(let i=0;i<9;i++){const v=(T()*1.3+R(i))%1,x=o.x+(R(i+5)-.5)*110*k,Y=lerp(y,o.y,v*v);fill(`M${x} ${Y-15}C${x+9} ${Y-2} ${x+9} ${Y+9} ${x} ${Y+9}C${x-9} ${Y+9} ${x-9} ${Y-2} ${x} ${Y-15}Z`,c,2.5,INK)}return}
+  const v=min(1,(X.since(o,'melt')-2.6)/2.5);oval(o.x,o.y+6,100*(1-v*.5),19*(1-v*.5),al(COL[o.who],.85*(1-v)))}
  if(o.fl('inwin'))return inwin(g,o,env,p);
  p0(g,o,env,p)};
 const c0=X.cast;X.cast=(g,o,env)=>isE(o.who)?0:c0(g,o,env);
