@@ -75,6 +75,9 @@ export const ADS = [
   { id: "station-ad-battling-team-of-five", series: "Battling Through the Odds", title: "Team of Five", downloadURL: episode("ad-battling-team-of-five"), backupURL: cloudinary("ad-battling-team-of-five") },
   { id: "station-ad-battling-time-to-transform", series: "Battling Through the Odds", title: "Time to Transform", downloadURL: episode("ad-battling-time-to-transform"), backupURL: cloudinary("ad-battling-time-to-transform") },
   { id: "station-ad-battling-the-big-bosses", series: "Battling Through the Odds", title: "The Big Bosses", downloadURL: episode("ad-battling-the-big-bosses"), backupURL: cloudinary("ad-battling-the-big-bosses") },
+  { id: "station-ad-legend-meet-the-guys", series: "Legend & Fallen Angel", title: "Meet the Guys", downloadURL: episode("ad-legend-meet-the-guys"), backupURL: cloudinary("ad-legend-meet-the-guys") },
+  { id: "station-ad-legend-who-wants-peanut-butter", series: "Legend & Fallen Angel", title: "Who Wants Peanut Butter?", downloadURL: episode("ad-legend-who-wants-peanut-butter"), backupURL: cloudinary("ad-legend-who-wants-peanut-butter") },
+  { id: "station-ad-legend-one-hundred-reasons", series: "Legend & Fallen Angel", title: "One Hundred Reasons", downloadURL: episode("ad-legend-one-hundred-reasons"), backupURL: cloudinary("ad-legend-one-hundred-reasons") },
 ].map(a => ({ ...a, artist: `${a.series} commercial`, genre: "Commercial", kids: true, ad: true, program: true, durationSec: 30, mediaType: "video", publicationStatus: "published" }));
 
 /** Has its release time come, and has the owner released it if it needs that? `released` is the station's list of released ids. */

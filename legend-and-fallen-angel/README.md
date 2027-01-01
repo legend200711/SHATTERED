@@ -21,6 +21,6 @@ Work in a copy outside the repository. `../studio/README.md` explains how to get
     ./make.sh                                 # pilot.mp4, must stay under 50 MB and between 5 and 10 minutes
 
 The commercials are `ads.js`: real scenes from the pilot and an end card, exactly 30 seconds, numbers 1 to 3. Nobody says anything new
-in them except the announcer. They air only after the owner says yes to them.
+in them except the announcer. They are on the air as `ad-legend-...`.
 
     AD=1 python voice.py MODEL_DIR && AD=1 python music.py && ./ads.sh 1      # ad1.mp4
