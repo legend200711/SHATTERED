@@ -11,6 +11,8 @@ The characters are drawn cartoons. The owner's photos are private: never put the
 Episode 1, the pilot, "We Were Going Out to Eat": 5 minutes, approved by the owner, on the air from January 3, 2027 at 6:00 AM Central.
 Episode 2, "Game Day", in `02-game-day/`: 5 minutes, approved by the owner, on the air from January 4, 2027 at 6:00 AM Central. It uses the people
 and places of this folder (`art.js`, `places.js`) and its own story, film, voices and music. All video games in it are made up.
+Episode 3, "Laid-Back Day", in `03-laid-back-day/`: 9 minutes 36 seconds, approved by the owner, on the air from January 5, 2027 at 6:00 AM Central. It is
+built like episode 2. The mall, its stores and the toys in it are made up.
 The scripts are approved word for word: change or add no spoken words without asking.
 
 Everything is drawn and composed in code. Fonts: Bangers and Patrick Hand (Open Font License). Voices: Kokoro (Apache 2.0), blended for this show.
