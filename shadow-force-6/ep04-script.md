@@ -1,7 +1,7 @@
 # SHADOW FORCE 6
 ## Episode 4: "The One Who Stands Alone"
 
-*Script, first draft, waiting for the owner's yes. About 27 minutes. Safe for kids: nobody gets hurt, and the heroes never fight real people.*
+*Script, approved by the owner. About 27 minutes. Safe for kids: nobody gets hurt, and the heroes never fight real people.*
 
 ### New in this episode
 
