@@ -74,7 +74,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The owner's comedy with themselves as the main character, in `whats-happening-chris/`: Chris, their sister Maria and their friend John start with everyday things that turn into crazy adventures. Never serious trouble, only people telling them to act like adults. Catchphrase: "What's happening?" It is its own show: never share looks, voices, world or music with the others, and this Chris is not the Chris of any other show.
 - They are drawn cartoons. The owner's photos are private: never in this repository or on the website. The real first names are fine (the owner said yes).
 - For the whole family. The owner approves the script first, then the finished episode; only then does it air, on the release schedule.
-- It airs only on its own channel, 16 (the owner's choice), not on KIDS TV. The pilot, "We Were Going Out to Eat" (5 minutes), is approved and comes on by itself on January 3, 2027 at 6:00 AM Central. Make no new episode without the owner's yes.
+- It airs only on its own channel, 16 (the owner's choice), not on KIDS TV. The pilot, "We Were Going Out to Eat" (5 minutes), is approved and comes on by itself on January 3, 2027 at 6:00 AM Central. Episode 2, "Game Day" (5 minutes), is approved and comes on by itself on January 4, 2027 at 6:00 AM Central. The games in it are our own made-up ones: never use real game names, characters or consoles. Make no new episode without the owner's yes.
 
 ## The Man in the Woods
 
