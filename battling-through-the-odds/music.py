@@ -209,7 +209,7 @@ for e in st['fx']:
     if e['n'] not in S:raise SystemExit('no sound '+e['n'])
     S[e['n']](max(0,e['t']))
 V=np.load(f'voice{EP:02d}.npz')
-for l in st['lines']:put(vox,V[l['who']+'|'+l['x']],l['t'],1.5 if l['who']=='FIVE' else 1.45 if l['who']=='DRAKE' else 1.3 if l['x']=='Black cat!' else 1.05)
+for l in st['lines']:put(vox,V[l['who']+'|'+l['x']],l['t'],1.5 if l['who']=='FIVE' else 1.45 if l['who']=='DRAKE' else 1.3 if l['x'] in('Black cat!','Go LEFT!') else 1.05)
 sg={} if EP>40 else np.load('song.npz');lead=np.zeros((2,N),np.float32)    # 41 and up are commercials: nobody sings
 for who,p in(('CHRIS',-.22),('MARIA',.22))if sg else():put(lead,sg[who],0,1.0,p)
 ir=np.exp(-tt(1.3)*4.5)*rng.standard_normal(int(1.3*SR));ir=filt(ir,[300,5000],'band');ir/=np.sqrt((ir**2).sum())
