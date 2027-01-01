@@ -35,4 +35,4 @@ Plan, waiting for the owner's yes. It is made after episodes 6 to 8, one at a ti
 
 ## Anthony's look
 
-Drawn in `anthony.js` from reference pictures the owner sent (not in this repository): short dark hair with a tuft, strong eyebrows, calm eyes, goatee, broad build, gray shirt. On his hand a star, a smiley and the word LEGEND. The drawing waits for the owner's yes. Show him, or say his name, only when the mask comes off.
+Drawn in `anthony.js` from reference pictures the owner sent (not in this repository): a teenager with a wide, round face, short dark hair with a tuft, strong eyebrows, calm eyes, a light first moustache and chin fuzz, broad build, gray shirt. No tattoos (the owner's choice). The drawing waits for the owner's yes. Show him, or say his name, only when the mask comes off.
