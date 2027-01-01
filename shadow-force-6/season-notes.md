@@ -41,7 +41,7 @@ hero because he opened the door himself, and he joined; he sits at the end of bo
 all six swords on the page answered, the sixth tip is green; Ms. Pryce and the mail carrier held hands; Lord Hollow laid the negative of Rowan in the sewing box, so the
 evil six are complete (the sixth is made from the negative; the real Rowan stays good). The five scraps are almost as big as children.
 
-Episode 7, "Plan B": the script in `ep07-script.md` and the designs are approved; the finished film waits for the owner's yes. What later episodes must remember: the
+Episode 7, "Plan B": the script in `ep07-script.md` the designs and the finished film are approved (on the air from January 2, 2027, 6:00 AM Central). What later episodes must remember: the
 Timekeeper (a monster made from Benny's old grandfather clock) and the wooden Cuckoo, who is good and now lives in the clock next to the jukebox; the rule that a mistake
 you keep can't be taken; the six swords come out of their own shadows when they say what they're sorry for and keep it, and they never touch a person; their handles stick
 together like magnets and "want to be something together" (the hint for the later giant); Lord Hollow kept one hour of stolen time, all clocks in town are an hour slow, and
