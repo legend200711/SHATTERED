@@ -25,3 +25,7 @@ deadline, the green hero never talks in episode 3.
 Suggested, not approved, below. The giant's name and look must be our own: never "Megazord", "Zord" or "Ranger", and no machine made of animals or vehicles. Suggested, not
 approved: the six swords join and their six shadows rise together as one giant made of shadow and light, the Eclipse Giant; Lord Hollow
 gets their half in episode 24 or 25, and the whole page also tells how to beat him; in episode 26 they learn about Benny and set him free.
+
+Episode 4, "The One Who Stands Alone": first draft in `ep04-script.md`, waiting for the owner's yes. Suggested in it, not approved yet: the Echo (a monster
+made from an old record player that repeats voices), Rowan's dark house full of plants with a second coat and cup that are never explained, Onyx visiting him,
+his one word in the suit ("No."), and Lord Hollow giving the five scraps voices and planning to make a sixth himself.
