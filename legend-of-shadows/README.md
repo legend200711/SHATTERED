@@ -9,7 +9,7 @@ The owner's own show for adults: Chris's daily life, played out in real scenes. 
 
 - Episode 1, "I'm Okay" (8:41), stored as `legend-of-shadows-im-okay-2`: the second version, without losing a friend. The first one (9:09, `legend-of-shadows-im-okay`) is kept, but never air it again.
 - Episode 2, "3 AM" (8:28), episode 3, "The Mirror" (6:37), and episode 4, "My Sister" (6:12).
-- Episodes 5 and 6 were finished and 10 to 12 were written before the show was stopped. Not on the air.
+- Episode 5, "Read, Not Answered" (6:32), and episode 6, "Green Heart" (5:50), the last ones (the owner's choice): on January 2, 2027 at 6:00 AM Central.
 - An earlier film with the same people, "Still Here", was turned down for its story. Never air it. It is in the git history.
 
 Rules: never show or describe self-harm, or how someone died, and leave out losing a friend. No instant cure. Every episode has light moments too, starts with a heads-up card and
