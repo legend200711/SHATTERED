@@ -12,7 +12,7 @@ CAST={'CHRIS':({'am_liam':.55,'am_eric':.45},1.13,.93,'en-us',''),'MARIA':({'af_
 'VENDOR':({'am_fenrir':.6,'am_santa':.4},1.05,1.05,'en-us',''),'TIGER':({'am_puck':.45,'am_onyx':.55},1.0,1.08,'en-us','rough'),'CUB':({'am_puck':.6,'af_kore':.4},1.24,.9,'en-us',''),'GIRL':({'af_river':.7,'af_alloy':.3},1.04,.98,'en-us',''),
 'DIEGO':({'am_puck':.55,'am_eric':.45},1.2,1.0,'en-us',''),'JADE':({'af_aoede':.6,'af_nova':.4},1.07,.92,'en-us',''),'MARCUS':({'am_adam':.6,'am_fenrir':.4},1.0,.88,'en-us',''),
 'STING':({'bm_lewis':.65,'am_fenrir':.35},.88,.9,'en-gb','rough'),'STINGY':({'bm_lewis':.65,'am_fenrir':.35},1.36,.92,'en-gb',''),
-'CROW':({'am_echo':.55,'bm_daniel':.45},1.14,.95,'en-gb','caw'),'CROWB':({'af_kore':.6,'bf_lily':.4},1.14,.98,'en-us','caw'),
+'CROW':({'bm_daniel':.55,'am_onyx':.45},.93,.8,'en-gb','caw'),'CROWB':({'bf_lily':.5,'bf_alice':.5},.96,.82,'en-gb','caw'),
 'DRAKE':({'bm_george':1},1,1,'en-us','v2'),'DRAKEA':({'bm_george':.5,'am_fenrir':.5},.9,.8,'en-us','cave'),'DRAKEB':({'bm_lewis':.65,'am_fenrir':.35},.98,.8,'en-gb',''),
 'NARRATOR':({'am_michael':.5,'bm_daniel':.5},.96,1.02,'en-us','')}
 def words(x):
