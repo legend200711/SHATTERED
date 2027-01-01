@@ -1,4 +1,4 @@
-const CACHE="shattered-shell-v64";
+const CACHE="shattered-shell-v65";
 const ASSETS=[
   "./",
   "./index.html",

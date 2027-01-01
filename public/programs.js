@@ -78,6 +78,9 @@ export const ADS = [
   { id: "station-ad-legend-meet-the-guys", series: "Legend & Fallen Angel", title: "Meet the Guys", downloadURL: episode("ad-legend-meet-the-guys"), backupURL: cloudinary("ad-legend-meet-the-guys") },
   { id: "station-ad-legend-who-wants-peanut-butter", series: "Legend & Fallen Angel", title: "Who Wants Peanut Butter?", downloadURL: episode("ad-legend-who-wants-peanut-butter"), backupURL: cloudinary("ad-legend-who-wants-peanut-butter") },
   { id: "station-ad-legend-one-hundred-reasons", series: "Legend & Fallen Angel", title: "One Hundred Reasons", downloadURL: episode("ad-legend-one-hundred-reasons"), backupURL: cloudinary("ad-legend-one-hundred-reasons") },
+  { id: "station-ad-woods-stay-away-from-the-woods", series: "The Man in the Woods", kids: false, title: "Stay Away from the Woods", downloadURL: episode("ad-woods-stay-away-from-the-woods"), backupURL: cloudinary("ad-woods-stay-away-from-the-woods") },
+  { id: "station-ad-woods-dont-knock-back", series: "The Man in the Woods", kids: false, title: "Don't Knock Back", downloadURL: episode("ad-woods-dont-knock-back"), backupURL: cloudinary("ad-woods-dont-knock-back") },
+  { id: "station-ad-woods-dont-let-it-see-you", series: "The Man in the Woods", kids: false, title: "Don't Let It See You", downloadURL: episode("ad-woods-dont-let-it-see-you"), backupURL: cloudinary("ad-woods-dont-let-it-see-you") },
 ].map(a => ({ kids: true, ...a, artist: `${a.series} commercial`, genre: "Commercial", ad: true, program: true, durationSec: 30, mediaType: "video", publicationStatus: "published" }));
 
 /** Has its release time come, and has the owner released it if it needs that? `released` is the station's list of released ids. */

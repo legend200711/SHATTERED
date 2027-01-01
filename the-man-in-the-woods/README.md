@@ -34,7 +34,7 @@ Work in a copy outside the repository. `places.js`, `lora.woff2`, `lora-italic.w
 
 Three, 30 seconds each, made of real shots of the movie: 1 "Stay Away from the Woods", 2 "Don't Knock Back", 3 "Don't Let It See You".
 No announcer: every spoken word is from the approved script. Never on the kids channels (`kids: false` in `ADS` in `programs.js`).
-They air only after the owner says yes to them.
+They are approved and on the air as `ad-woods-...`.
 
 - `ads.js` the shots of each trailer; the last card is `adCard` in `pz.js`; `admusic.py` the sound; `adhear.py` can the words be followed?
 - After `voice.py`, save the voices and sounds of the movie without its music: in a copy of `music.py`, before the line `mix=(music+fx*...`, add
