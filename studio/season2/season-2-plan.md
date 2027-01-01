@@ -10,13 +10,13 @@ Season 2 comes after the movie. This is a plan to read and change. No video has 
 - They make new friends all along the way, and in some states they visit old friends.
 - They visit Canada again, because it is connected to the United States, and see their friends there.
 - Alaska is the last stop. Then they go home to San Antonio, Texas.
+- Where the map comes from: Salem knocks over an old trunk, and it falls out.
+- The ending: when all 50 states light up, the map shows one secret spot in their own backyard. A time capsule is there, and they add something for the next kids to find.
 
 ## Ideas waiting for the owner's OK
 - 27 episodes: two states each in 1 to 24, then Washington and Canada, then Alaska, then home.
 - Canada comes right before Alaska, because the road to Alaska goes through it.
 - Canada is not a state, so Maple gives them a bonus item: a golden maple leaf for the corner of the map.
-- Where the map comes from: Salem knocks over an old trunk, and it falls out.
-- The ending: when all 50 states light up, the map shows one secret spot in their own backyard. A time capsule is there, and they add something for the next kids to find.
 - The items, the friends and Salem's trouble below.
 
 ## The episodes
