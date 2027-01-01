@@ -76,7 +76,7 @@ function compile(txt){
     if(nw){C.push(cur={t:T,d:0,...nw});ct=T}}
    if(a)prev=l.who});eat(1e9);s.cam=C.sort((a,b)=>a.t-b.t)}
  return out}
-const out={title:'',night:0};
+const out={title:'',night:0};reg.out=out;
 
 // ---- what the world looks like at one moment
 const lastOf=(L,T)=>{let r=L[0];for(const q of L)if(q.t<=T)r=q;else break;return r};

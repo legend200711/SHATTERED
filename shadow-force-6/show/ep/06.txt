@@ -69,6 +69,7 @@ LORDV: Rowan. Sixteen. The last house on the street. You have a door with a key 
 ! kn 1
 % kitnight on .5
 % kpot on 400 1
+@ ROWAN x1.80
 @ 2s ROWAN x2.5
 > ROWAN look down
 LORDV: They save a seat, every night. But who is it for, Rowan? It's for a HERO. What will they say when they find out that it's only the boy with the plates?
@@ -852,6 +853,7 @@ LOCKK: Excuse me, sir. Your door is open.
 % inlk on full
 % helmarm on ROWAN
 % wetd on
+@ ROWAN x1.94
 @ 1.5s ROWAN
 * cloth .5
 > ROWAN look down
@@ -1078,6 +1080,7 @@ ELI soft -: I'm asking now.
 % dimm on .5
 % inlk on full
 % helmg on -40 50
+@ ROWAN x1.37
 @ 1.6s ROWAN x1.9
 : ROWAN cover
 * sniff .6
@@ -1097,6 +1100,7 @@ MATEO reach soft: Yeah. Of course.
 = rhouse | night | | ROWAN -405 -4 knees awe +arm +nohelm
 % dimm on .5
 % inlk on full
+@ ROWAN x2.09
 @ 3s ROWAN x2.9
 . 1.2
 : ROWAN cry
@@ -1178,6 +1182,7 @@ ELI hug shut: Not from you.
 % dimm on .4
 % inlk on full
 % helmarm on ROWAN
+@ ROWAN x1.58
 @ 2.4s ROWAN x2.2
 . 1.4
 : ROWAN focus
@@ -1708,6 +1713,7 @@ MATEO fist !!: Everybody! NOW!
 ~ promise .8
 . 1
 = rstreet | night | | ROWAN 300 30 idle plain +arm <
+@ ROWAN x1.25
 @ 1.8s ROWAN x1.6
 > ROWAN look l
 . 2
@@ -1908,6 +1914,7 @@ MATEO reachl soft: It's cold.
 ~ promise .8
 = diner | warm | promise .8 | ROWAN -420 40 idle soft +noap +dry >
 ! table x
+@ ROWAN x1.87
 @ 1.6s ROWAN x2.6
 . 1.4
 ROWAN soft -: I like it cold.
@@ -2001,6 +2008,7 @@ BENNY hug happy: Ooh! My hands are like ice! Isn't that funny?
 = diner | warm | off | BENNY 650 40 hug happy <, ROWAN 560 30 hug happy +noap +dry >
 ! table x
 % around on BENNY ROWAN
+@ ROWAN x1.73
 @ 1s ROWAN x2.4
 . .6
 : ROWAN hug worried
@@ -2153,6 +2161,7 @@ SENSEI stern -: Then something else is coming that needs all six of you.
 . 2.4
 = attic | night | | BENNY -330 20 idle asleep +pj +noshade >, S_BENNY 60 60 sit plain >
 % oldcam on -700 30 .42
+@ S_BENNY x1.73
 @ 1.6s S_BENNY x2.4
 LORDV -: He said no. Three times.
 . .5
