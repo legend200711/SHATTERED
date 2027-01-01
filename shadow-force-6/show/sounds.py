@@ -317,10 +317,49 @@ def sleephum(): return seq(*[(t*1.1,voicey(.95,[f,f*1.01,f*.99],[(300,1),(650,.2
 def candleout(): return seq((0,band(nz(T(.4)),700,3500)*np.exp(-T(.4)/.09),.6),(.05,sweep(.3,700,260)*np.exp(-T(.3)/.1),.12))
 def room(k,n):                                              # what a place sounds like when nobody talks
     t=np.arange(n)/SR; w=np.random.default_rng(5).normal(size=(n,2)); f=lambda a,b:np.stack([band(w[:,i],a,b) for i in(0,1)],1)
-    if k in('square','street','alley','school','woods','front','stream','town','roof','pstreet','sky'): return f(120,700)*.045*(1+.5*np.sin(t*.5))[:,None]
+    if k in('square','street','alley','school','woods','front','stream','town','roof','pstreet','sky','hallroof','over'): return f(120,700)*.045*(1+.5*np.sin(t*.5))[:,None]
     if k=='cabin': return f(60,320)*.03+f(900,5000)*.016*(np.random.default_rng(4).random(n)[:,None]>.9993)*6
     if k in('mill','milltop'): return f(200,3000)*.05+f(60,240)*.05
     if k=='trans': return f(60,200)*.0
     return f(60,320)*.04
 def steps(d,run=0,v=.13):
     k=.27 if run else .46; return seq(*[(i*k,thud(120+15*(i%2),.09),v) for i in range(max(1,int(d/k)))])
+bell=lambda k,d,v:note('vib',m(k),d,v)
+@D
+def snip(): return seq((0,band(nz(T(.16)),2500,9000)*np.linspace(.2,1,int(.16*SR))**2,.9),(.15,click(3800,.05),1.5),(.16,bell('E7',.9,.3),.5))
+@D
+def scissors(): return seq(*[(i*.28,S['snip'],.6) for i in range(3)])
+@D
+def thwip(): return seq((0,note('gtr',m('E3'),.3,.9),.7),(.02,wh(.35,2500,8000),1.2),(.34,thud(140,.2),1),(.35,click(1500,.05),1))
+@D
+def bowdraw(): return creak(.6,420)*.7
+@D
+def vines(): return seq((0,thud(45,1),1.6),*[(.1+i*.11,creak(.5,170+i*35),.8) for i in range(9)],(.05,band(nz(T(1.6)),200,1800)*np.exp(-T(1.6)/.6),.8),(.3,shimmer(1),.5))
+@D
+def ragburst(): return seq((0,band(nz(T(.35)),600,5000)*np.exp(-T(.35)/.08),1.2),(.05,S['cloth'],1.2),(0,thud(160,.2),.9),(.25,click(3000,.04),.5))
+@D
+def rip(): return band(nz(T(.9)),900,6000)*(np.abs(np.sin(T(.9)*70))**2)*np.linspace(.4,1,int(.9*SR))*.8
+@D
+def tapezip(): return seq((0,band(nz(T(.8)),1500,6000)*(np.sign(np.sin(2*np.pi*48*T(.8)))*.5+.5)*.6,.9),(.7,click(1200,.06),1))
+@D
+def bubble(): return seq((0,sweep(.07,500,1500)*np.exp(-T(.07)/.03),.7))
+@D
+def towerbell(): t=T(2.6); return sum(np.sin(2*np.pi*f*t)*g*np.exp(-t/d) for f,g,d in((196,.6,1.5),(392,.5,1.1),(466,.3,.9),(588,.3,.7),(784,.2,.5)))*np.minimum(1,t/.003)*.9
+@D
+def needles(): return seq(*[(rng.uniform(0,1.1),bell(k,.5,.3),.6) for k in ['E7','G6','B6','D7','F#6','A6','E6','B6','G6','D7','E7','A6']])
+@D
+def cheer(): return seq((0,babble(3,200,300,900),.6),*[(rng.uniform(0,1.6),voicey(rng.uniform(.6,1.3),[f:=rng.uniform(260,560),f*1.2,f*1.05],[(850,1),(1400,.6)],.2),.16) for _ in range(16)],*[(rng.uniform(0,2.6),S['clap'],.14) for _ in range(70)])
+@D
+def applause(): return seq(*[(rng.uniform(0,3.4),S['clap'],.2) for _ in range(150)])
+@D
+def photo(): return seq((0,click(2600,.05),1.2),(.06,band(nz(T(.5)),3000,9000)*np.exp(-T(.5)/.12),.5))
+@D
+def bark(): return seq(*[(t,voicey(.13,[420,300],[(700,1),(1500,.5)],.4),1) for t in(0,.28,.8)])
+@D
+def unsew(): return seq(*[(i*.16,S['rip'][:int(.3*SR)],.8) for i in range(9)],(0,S['spin'],1))
+@D
+def streetcrack(): return seq((0,thud(48,.9),2),(.02,click(600,.2),1.4),*[(.05+i*.06,click(rng.uniform(400,1600),.07),1) for i in range(9)])
+@D
+def dishcrash(): return seq(*[(rng.uniform(0,.5),bell(k,.3,.4),.8) for k in ['E7','F#7','B6','D7','G6','A7','C7','F7']],*[(rng.uniform(0,.7),click(rng.uniform(2500,6000),.07),1.1) for _ in range(14)],(.9,bell('E6',.9,.2),.4))
+@D
+def lightsup(): return seq(*[(i*.09,bell(k,1,.4),.6) for i,k in enumerate(['E5','G5','B5','D6','E6','G6','B6','D7'])])

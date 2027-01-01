@@ -11,13 +11,13 @@ def add(b,t,y,g=1,p=0):
     if i<0: y=y[-i:]; i=0
     y=np.stack([y*(1-max(0,p)),y*(1+min(0,p))],1) if y.ndim==1 else y; j=min(len(b),i+len(y))
     if j>i: b[i:j]+=(y[:j-i]*g).astype(np.float32)
-ROOM={'square':.05,'street':.06,'alley':.12,'school':.06,'woods':.04,'stream':.04,'hall':.17,'class':.12,'diner':.09,'cabin':.07,'trans':.22,'front':.05,'shed':.14,'lroom':.2,'shaft':.18,'under':.07,'mill':.09,'milltop':.07,'roof':.05,'sky':.12,'pstreet':.1}
+ROOM={'square':.05,'street':.06,'alley':.12,'school':.06,'woods':.04,'stream':.04,'hall':.17,'class':.12,'diner':.09,'cabin':.07,'trans':.22,'front':.05,'shed':.14,'lroom':.2,'shaft':.18,'under':.07,'mill':.09,'milltop':.07,'roof':.05,'sky':.12,'pstreet':.1,'theater':.2,'kitchen':.1,'tent':.12,'pbooth':.04,'hallroof':.07,'over':.14}
 talk=np.zeros(N+SR*8,np.float32)
 for l in J['lines']:
     a=Z[l['key']]; add(vo,l['t'],a,l['vol']); add(rv,l['t'],a,l['vol']*ROOM.get(l['set'],.08)); i=int(l['t']*SR); talk[i:i+len(a)]=1.2 if l['x'] in('Black Shadow. You see me now?','...Warm.','Was that us?','Together this time.') else 1
 rms=lambda y:np.sqrt((y[np.abs(y)>.02*np.abs(y).max()]**2).mean())
 for s in J['sfx']:
-    y=np.asarray(sounds.S[s['n']]); g=min(1,.42/rms(y))*(2.2 if s['n'] in('laughs','laughs5','groans','yelp','giggle','screams','moans') else 1.6 if s['n'] in('crowd','diner','hallcrowd') else 1); add(fx,s['t'],y,.42*s['v']*g); add(rv,s['t'],y,.42*s['v']*g*.22)
+    y=np.asarray(sounds.S[s['n']]); g=min(1,.42/rms(y))*(2.2 if s['n'] in('laughs','laughs5','groans','yelp','giggle','screams','moans','cheer') else 1.6 if s['n'] in('crowd','diner','hallcrowd') else 1); add(fx,s['t'],y,.42*s['v']*g); add(rv,s['t'],y,.42*s['v']*g*.22)
 for q in J['steps']:
     k=sum(1 for z in J['steps'] if z['t']<q['t']+q['d'] and q['t']<z['t']+z['d']); add(fx,q['t'],sounds.steps(q['d'],q['run']),1 if k<4 else 1.4/k)
 for s in J['scenes']:
@@ -29,7 +29,7 @@ M=[]
 for q in J['music']:
     if M and M[-1]['n']==q['n'] and q['n'] not in('tag','endsting'): M[-1]['v'].append((q['t'],q['f']))
     else: M.append({'n':q['n'],'t':q['t'],'v':[(q['t'],q['f'])]})
-LEVEL={'theme':.14,'force':.12,'training':.13,'fight':.115,'giant':.13,'chase':.15,'tag':.16,'dawn':.15,'rise':.14}
+LEVEL={'theme':.14,'force':.12,'training':.13,'fight':.115,'giant':.13,'chase':.15,'tag':.16,'dawn':.15,'rise':.14,'party':.12,'green':.13,'waltz':.14}
 for i,q in enumerate(M):
     e=M[i+1]['t'] if i+1<len(M) else LEN; d=e-q['t']
     if q['n']=='off' or d<.3: continue

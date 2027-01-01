@@ -150,5 +150,62 @@
 "pitch": 0.86,
 "pace": 0.62,
 "fx": "cold"
+},
+"ROWAN": {
+"mix": {
+"am_liam": 0.6,
+"am_puck": 0.4
+},
+"pitch": 1.0,
+"pace": 0.84
+},
+"MASKM": {
+"mix": {
+"bm_fable": 0.7,
+"bm_lewis": 0.3
+},
+"pitch": 0.9,
+"pace": 0.8,
+"fx": "silk"
+},
+"OLIVER": {
+"mix": {
+"af_nova": 0.5,
+"af_jessica": 0.5
+},
+"pitch": 1.27,
+"pace": 0.82
+},
+"MANC": {
+"mix": {
+"am_eric": 0.6,
+"am_fenrir": 0.4
+},
+"pitch": 1.0,
+"pace": 0.95
+},
+"WOMC": {
+"mix": {
+"af_kore": 0.5,
+"af_nicole": 0.0,
+"af_alloy": 0.5
+},
+"pitch": 1.04,
+"pace": 0.95
+},
+"KIN": {
+"mix": {
+"am_eric": 0.5,
+"am_michael": 0.5
+},
+"pitch": 1.05,
+"pace": 0.86
+},
+"MAIL_N": {
+"mix": {
+"am_adam": 1
+},
+"pitch": 0.95,
+"pace": 0.88
 }
 }

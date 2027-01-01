@@ -19,6 +19,8 @@ def fx(a,k):
     if k=='whisper': b=world(a,lambda f,s,p:(f*0,s*(np.linspace(.35,1.6,s.shape[1])**2),np.ones_like(p))); return level(bnd(b,250,9000),.085)
     if k=='hollow':                                          # like wind in a bottle: a low voice, one under it, and breath
         low=world(a,lambda f,s,p:(f*.75,s,p)); br=world(a,lambda f,s,p:(f*0,s,np.ones_like(p))); n=min(map(len,(a,low,br))); y=a[:n]*.9+low[:n]*.38+level(bnd(br,900,8000),.05)[:n]; y=y+.35*bnd(y,1800,4500); return level(echo(y,[(.024,.22),(.19,.13),(.37,.09)]),.12)
+    if k=='silk':                                            # soft and close, with a second one just behind it
+        lo=world(a,lambda f,s,p:(f*.5,s,np.clip(p+.2,0,1))); br=world(a,lambda f,s,p:(f*0,s,np.ones_like(p))); n=min(map(len,(a,lo,br))); return level(echo(a[:n]*.9+lo[:n]*.22+level(bnd(br,1500,9000),.04)[:n],[(.03,.16),(.11,.1)]),.11)
     if k=='cold': b=world(a,lambda f,s,p:(f*(1-.12*np.linspace(0,1,len(f)))*(1+.03*np.sin(np.arange(len(f))*.12)),s,np.clip(p*1.4+.1,0,1))); return level(echo(b,[(.06,.3),(.17,.2)]),.085)
     if k=='lan': return level(echo(np.tanh(bnd(a,420,3400)*4)*.3,[(.012,.3)]),.1)   # out of a Pocket Lantern
     if k=='twin': o=np.zeros(len(a)+int(.2*SR)); o[:len(a)]+=a; o[int(.2*SR):]+=level(np.tanh(bnd(a,420,3400)*4)*.3,.09); return o   # the real one, and the lantern a little late
@@ -35,7 +37,7 @@ def info(a):
     m=int(np.ceil(len(a)/SR*24)); r=np.array([np.sqrt((a[int(j*SR/24):int((j+1)*SR/24)+1]**2).mean()) for j in range(m)])
     return {'dur':round(len(a)/SR,2),'mouth':[int(v) for v in np.clip(r/.15,0,1)*9]}
 def speak(V,l):
-    who=l['who']; c=CAST[who]; x=SAY.get(l['x'],l['x']).lstrip('. ')
+    who=l['who']; who=who+'_N' if 'n' in l['fx'].split('+') else who; c=CAST[who]; x=SAY.get(l['x'],l['x']).lstrip('. ')
     if 'all' in c:
         L=[V.say(w,x,l['pace']) for w in c['all']]
         if who=='FIVE':                                     # they shout together: everybody as long as the middle one

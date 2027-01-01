@@ -249,7 +249,32 @@ def sneak(d):
         s.drum(t,{'h':'3...3...3...3.3.'},.5)
         if b%2: s.line('vib',t,[(0,'E5',.3),(.75,'F5',.3),(1.5,'E5',.3),(2.25,'B4',.9)],.3,.2)
     return loop(d,108,['Em','Em','C','B'],f)
-MOODS={k.strip('_'):v for k,v in dict(beat=beat,sneak=sneak,training=training,descent=descent,theme=theme,force=force,fight=fight,giant=giant,chase=chase,dread=dread,mystery=mystery,town=town,school=school,slice=slice_,lonely=lonely,promise=promise,onyx=onyx,cabin=cabin,old=old,wonder=wonder,comic=comic,hope=hope,rise=rise,dawn=dawn,endsting=endsting,tag=tag).items()}
+def party(d):                                               # the band in the square on Halloween
+    def f(s,t,b,r,ch):
+        s.drum(t,{'k':'9.....9.9.......','s':'....9.......9..5','h':'7.57.7.57.57.7.5','p':'....6.......6...'},.8)
+        for q,x in enumerate([0,4 if ch[1][0]+ch[1][1:] not in('G3',) else 3,7,9,10,9,7,4]): s.n('bass',t+q/2,r+12+x,.42,.75)
+        for q in(.5,1.5,2.5,3.5): s.n('org',t+q,ch,.3,.5,.2)
+        s.n('gtr',t+1,ch,.3,.5,-.3); s.n('gtr',t+3,ch,.3,.5,-.3)
+        if b%8<4: s.line('brass',t,[[(0,'E4',.4),(.5,'G4',.4),(1,'A4',.4),(1.5,'A#4',.4),(2,'B4',1.2)],[(0,'E5',.4),(.5,'D5',.4),(1,'B4',.9),(2.5,'A4',.4),(3,'G4',.8)],[(0,'A4',.4),(.5,'C5',.4),(1,'E5',.9),(2,'C5',.4),(2.5,'A4',.9)],[(0,'B4',.4),(.5,'A4',.4),(1,'G4',.4),(1.5,'F#4',.4),(2,'E4',1.5)]][b%4],.5,-.1)
+        else: s.line('theremin',t,[[(0,'B5',1.4),(1.5,'A5',.4),(2,'G5',1.6)],[(0,'E5',1),(1,'G5',1),(2,'A#5',1.8)],[(0,'A5',1.4),(1.5,'C6',.4),(2,'A5',1.6)],[(0,'B5',.9),(1,'F#5',.9),(2,'E5',1.8)]][b%4],.28,.15)
+    return loop(d,148,['Em','Em','Am','Em','Em','C','Am','B'],f,.28)
+def waltz(d):                                               # the Mask Maker: very polite, three steps at a time
+    s=Song(d,104); P=['Em','Em','Am','Em','F','Em','B','Em']
+    for b in range(int(s.beats//3)+1):
+        t=b*3; r,c=CH[P[b%8]]; r=m(r); s.n('bass',t,r+12,.8,.5); s.n('pad',t,c,3,.24)
+        for q in(1,2): s.n('box',t+q,[m(k)+12 for k in c],.5,.3,.25)
+        s.line('box',t,[[(0,'B5',1),(1,'E6',1),(2,'D#6',.9)],[(0,'E6',1.9),(2,'B5',.9)],[(0,'C6',1),(1,'A5',1),(2,'E5',.9)],[(0,'G5',2.8)],[(0,'A5',1),(1,'C6',1),(2,'F6',.9)],[(0,'E6',1.4),(1.5,'D#6',.4),(2,'E6',.9)],[(0,'F#5',1),(1,'A5',1),(2,'D#6',.9)],[(0,'E5',2.6)]][b%8],.6,-.1)
+        if b%8>3: s.n('theremin',t,['C5','B4','A4','E4'][b%4],2.7,.2)
+    return s
+def green(d):                                               # the one who stands alone
+    def f(s,t,b,r,ch):
+        s.drum(t,{'T':'9..6..8.9..6..8.','k':'9.......9.......','h':'5.7.5.7.5.7.5.7.'},.75); s.n('bass',t,r,1.8,.8); s.n('bass',t+2,r,1.8,.7)
+        for q in range(8): s.n('gtr',t+q/2,[ch[q%3],m(ch[(q+1)%3])+12],.5,.55,.3*(-1)**q)
+        for q in range(16): s.n('str',t+q/4,m(ch[q%3])+12,.22,.4 if q%4 else .6,-.2)
+        s.line('whistle',t,[[(0,'B4',.5),(.5,'E5',1.5),(2,'F#5',.5),(2.5,'G5',1.4)],[(0,'F#5',.5),(.5,'D5',1.5),(2,'A4',1.9)],[(0,'C5',.5),(.5,'E5',1.5),(2,'G5',.5),(2.5,'A5',1.4)],[(0,'B5',2.8),(3,'F#5',.9)]][b%4],.55,.1)
+        if b>3: s.n('choir',t,ch,3.9,.3); s.n('brass',t,[r+12,r+19],3.6,.3)
+    return loop(d,138,['Em','D','C','Bm'],f)
+MOODS={k.strip('_'):v for k,v in dict(party=party,waltz=waltz,green=green,beat=beat,sneak=sneak,training=training,descent=descent,theme=theme,force=force,fight=fight,giant=giant,chase=chase,dread=dread,mystery=mystery,town=town,school=school,slice=slice_,lonely=lonely,promise=promise,onyx=onyx,cabin=cabin,old=old,wonder=wonder,comic=comic,hope=hope,rise=rise,dawn=dawn,endsting=endsting,tag=tag).items()}
 # what they sing: (beat, how long, notes, word); v = verse voices, a = everybody, r = the answer
 W=lambda at,who,*q:[(at*4+b,d,n.split(),w,who) for b,d,n,w in q]
 SONG=W(4,'v',(0,.5,'E4','When'),(.5,.5,'E4','the'),(1,1,'G4','lights'),(2,.5,'F#4','go'),(2.5,1,'E4','out'),(3.5,.5,'D4','and'),(4,.5,'E4','the'),(4.5,1,'G4','cold'),(5.5,.5,'A4','comes'),(6,1.75,'B4','near'))+\
