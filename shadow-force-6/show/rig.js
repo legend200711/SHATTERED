@@ -71,7 +71,7 @@ function human(o){const g=K.g,who=o.who,c0=L[who].top?0:(L[who].top=L[who].knit,
      else for(const y of wear==='coat'?[120,200,280]:[150,240])if(sd<0)oval(oi-16,y,6.5,6.5,drk(J,.6))});
     pen(`M${sd*36} -20C${oi} 120 ${oi+sd*4} 240 ${oi+sd*6} ${352+long}`,jk?'#c9d4ea':drk(J,.5),jk?3.4:3)}
    if(jk){for(const sd of[-1,1])fill(`M${sd*30} -34C${sd*48} -30 ${sd*58} -12 ${sd*56} 8C${sd*50} 26 ${sd*42} 32 ${sd*35} 26C${sd*42} 6 ${sd*38} -18 ${sd*30} -34Z`,trim,2.8,INK)}
-   if(wear==='work'&&!jk){box(48,92,56,30,'#efe9da',5,2.4,INK);text('WALT',76,114,19,'#3b2530',{f:'SE'});box(-92,226,52,58,'#6f5d4c',6,2.6,INK)}}
+   if(wear==='work'&&!jk&&!o.notag){box(48,92,56,30,'#efe9da',5,2.4,INK);text('WALT',76,114,19,'#3b2530',{f:'SE'});box(-92,226,52,58,'#6f5d4c',6,2.6,INK)}}
   // collar, hood, scarf, headphones, as we know them
   if(wear==='hood'){g.save();g.translate(ox*.4,-180);if(!jk)fill('M-64 122C-104 136-112 178-86 196C-52 214-22 214 0 208C22 214 52 214 86 196C112 178 104 136 64 122C58 158 30 180 0 180C-30 180-58 158-64 122Z',top.e,3,INK);else fill('M-46 140C-50 176-30 196 0 198C30 196 50 176 46 140C34 170 16 178 0 178C-16 178-34 170-46 140Z',top.e,2.6,INK);
     pen(jk?'M-18 194C-20 226-18 250-20 282M18 194C20 222 18 240 20 268':'M-26 206C-30 250-24 280-28 316M26 206C30 246 24 270 27 298','#d9d2c4',4);
