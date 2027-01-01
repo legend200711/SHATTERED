@@ -341,5 +341,28 @@
    "ELI",
    "ROWAN"
   ]
+ },
+ "TWOZ": {
+  "all": [
+   "ZOE",
+   "ROWAN"
+  ]
+ },
+ "TIMEK": {
+  "mix": {
+   "bm_fable": 0.5,
+   "bm_george": 0.5
+  },
+  "pitch": 0.97,
+  "pace": 0.84,
+  "warm": 1
+ },
+ "CUCKOO": {
+  "mix": {
+   "am_puck": 0.5,
+   "am_michael": 0.5
+  },
+  "pitch": 1.2,
+  "pace": 0.84
  }
 }

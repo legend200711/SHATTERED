@@ -84,7 +84,7 @@ const sortT=L=>L.sort((a,b)=>a.t-b.t);
 function prep(o){for(const s of o.scenes)for(const a of Object.values(s.act))for(const k of['pose','face','look','dir','vis','item','flag','jump'])sortT(a[k]);sortT(o.vars);sortT(o.over);return o}
 const val=(k,T,d)=>{let r=null;for(const q of out.vars)if(q.k===k&&q.t<=T)r=q;return r?{v:r.v,t:T-r.t}:{v:d,t:1e9}};
 const blinkAt=(T,k)=>{let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))%997;const p=(T+h*.37)%(3.1+h%5*.45);return p<.15?1-abs(p-.075)/.075:0};
-const says=(l,k)=>l.who===k||(l.who==='FIVE'&&CREW.includes(k))||(l.who==='SIXA'&&(CREW.includes(k)||k==='ROWAN'))||(l.who==='FOUR'&&CREW.includes(k)&&k!=='MATEO')||(l.who==='HOLLOWS'&&!CREW.includes(k)&&!PUP[k])||(l.who==='LORDV'&&k==='LORD');
+const says=(l,k)=>l.who===k||(l.who==='FIVE'&&CREW.includes(k))||(l.who==='SIXA'&&(CREW.includes(k)||k==='ROWAN'))||(l.who==='TWOZ'&&(k==='ZOE'||k==='ROWAN'))||(l.who==='CUCKOO'&&0)||(l.who==='FOUR'&&CREW.includes(k)&&k!=='MATEO')||(l.who==='HOLLOWS'&&!CREW.includes(k)&&!PUP[k])||(l.who==='LORDV'&&k==='LORD');
 function stateOf(sc,a,T,spk){const f=PUP[a.k]?0:Q.fem(a.k),pi=(()=>{let r=0;a.pos.forEach((q,i)=>{if(q.t0<=T)r=i});return a.pos[r]})();
  const mv=T<pi.t1,k=mv?(pi.m==='slide'?sm(seg(T,pi.t0,pi.t1)):seg(T,pi.t0,pi.t1)):1,x=lerp(pi.x0,pi.x1,k),z=lerp(pi.z0,pi.z1,k),s=a.s*(1-z*.0015);
  let i=0;a.pose.forEach((q,j)=>{if(q.t<=T)i=j});const pc=a.pose[i],pp=a.pose[max(0,i-1)],arg=(q)=>({...(q.seat||{}),...ACT.POSE[String(q.p).replace(/\(.*/,'')]});let o=ACT.pose(f,arg(pp),arg(pc),seg(T,pc.t,pc.t+pc.d));
@@ -107,6 +107,7 @@ function stateOf(sc,a,T,spk){const f=PUP[a.k]?0:Q.fem(a.k),pi=(()=>{let r=0;a.po
  const shv=max(e.shiver||0,fl('shiv')||0);if(shv>.2){o.hx+=sin(T*46+h)*3.2*shv;o.tilt+=sin(T*39)*.01*shv}
  const bl=blinkAt(T,a.k);if(e.open>.3)e.open=lerp(e.open,.03,bl);
  if(fl('onbed'))o.up=(o.up||0)+(PUP[a.k]?150:78);
+ if(fl('intree'))o.up=(o.up||0)+300;
  if(fl('float')){o.up=(o.up||0)+X_ramp({T,out})*.62+sin(T*1.8+o.x)*7;o.rot=(o.rot||0)+sin(T*1.3)*.06}
  o.a=a;return ACT.elbows(o)}
 const headOf=o=>{const p=PUP[o.who]||PUP[o.who.replace(/\d+$/,'')];return p?[o.x+(p.hx||0)*o.s*(o.dir0||1),o.y-(o.up||0)-(p.h||200)*o.s]:((h=>o.who==='GUS'?[h[0],h[1]-26]:h)(Q.headAt(o)))};
