@@ -72,6 +72,8 @@ export const PROGRAMS = [
   { id: "station-shadow-force-6-too-heavy", series: "Shadow Force 6", season: 1, episode: 9, title: "Too Heavy", genre: "Superhero team", origin: "AI-generated", durationSec: 1084, releaseAt: "2027-01-04T12:00:00Z", downloadURL: episode("shadow-force-6-too-heavy-3") },
   { id: "station-shadow-force-6-midnight", series: "Shadow Force 6", season: 1, episode: 10, title: "Midnight", genre: "Superhero team", origin: "AI-generated", durationSec: 1299, releaseAt: "2027-01-05T12:00:00Z", downloadURL: episode("shadow-force-6-midnight-2") },
   // Shadow Force 6: never air the old files (plan-b, plan-b-2, hello, hello-2, too-heavy, too-heavy-2, midnight), where the evil six show their faces to the heroes
+  // What's Happening, Chris? has its own channel, 16. A comedy for the whole family, not a KIDS TV show
+  { id: "station-whats-happening-chris-going-out-to-eat", series: "What's Happening, Chris?", season: 1, episode: 1, title: "We Were Going Out to Eat", genre: "Comedy", origin: "AI-generated", durationSec: 300, releaseAt: "2027-01-03T12:00:00Z", downloadURL: episode("whats-happening-chris-going-out-to-eat") },
   // The movie: it continues after episode 12, and only the owner decides when it comes out
   { id: "station-lost-in-san-antonio", series: "Shadow & Chris", title: "Lost in San Antonio", genre: "Kids movie", kids: true, needsApproval: true, origin: "AI-generated", durationSec: 5536, createdAt: "2026-12-30T23:00:00Z", downloadURL: episode("lost-in-san-antonio") },
 ].map(p => ({ createdAt: p.releaseAt, ...p, artist: p.season ? `${p.series} · Season ${p.season}, Episode ${p.episode}` : `${p.series} · The Movie`, program: true, mediaType: "video", publicationStatus: "published" }));

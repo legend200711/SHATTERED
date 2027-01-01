@@ -2,7 +2,7 @@
  * tv.js — the SHATTERED television set.
  *
  * Owns everything about playback:
- *   - a wooden TV with channels 2–15, drawn on a canvas "picture tube"
+ *   - a wooden TV with channels 2–16, drawn on a canvas "picture tube"
  *   - live broadcast channels: videos run on a clock-based schedule, so anyone
  *     tuned to the same channel joins the same video at the same point
  *   - a VCR: any video can be inserted as a VHS tape and played, paused,
@@ -46,6 +46,7 @@ export const CHANNELS = [
   { n: 13, name: "CHANNEL 13", kind: "music", pick: LINEUPS.all, series: "Channel 13", slogan: "It's 2:00 AM. Stay legendary.", empty: "The next night is coming soon." },
   { n: 14, name: "TEST PATTERN",    kind: "bars" },
   { n: 15, name: "SHADOW FORCE 6", kind: "music", pick: LINEUPS.all, series: "Shadow Force 6", slogan: "Shadows, rise!", empty: "The next episode is coming soon." },
+  { n: 16, name: "WHAT'S HAPPENING, CHRIS?", kind: "music", pick: LINEUPS.all, series: "What's Happening, Chris?", slogan: "We were going out to eat.", empty: "The first episode is coming soon!" },
 ];
 
 const LAST = CHANNELS.at(-1).n;
