@@ -18,3 +18,7 @@
 - Black and silver with a cracked mask, never green. Keep him different from Rowan in Shadow Force 6.
 - The name Tommy together with this story is very close to the Green Ranger of Power Rangers: another name was suggested.
 - Still open: his name as the evil ninja, and when the sword breaks.
+
+## Seasons (the owner's choice, January 1, 2027)
+
+30 episodes in all, split into three seasons of 10. Season 1 ends with episode 10, the 15-minute finale where the friend is freed and joins the team. He fights with them in Season 2. Season 3 has no story yet.
