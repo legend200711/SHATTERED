@@ -990,7 +990,7 @@ NAOMI sit awe: Maybe they aren't six swords.
 @ 120 -1000 .85
 KNOX /huge+as_KNOXG ~.95: You again. Do you want to hold it again?
 ~ off
-= field | eve | | MATEO -330 30 idle plain +arm +nohelm, ZOE -170 20 idle plain +arm +nohelm, MALIK 0 50 idle soft +arm +nohelm, NAOMI 170 20 idle plain +arm +nohelm, ELI 320 20 idle plain +arm +nohelm, ROWAN 470 30 idle plain +arm +nohelm
+= field | eve | | MATEO -330 30 idle plain +arm, ZOE -170 20 idle plain +arm, MALIK 0 50 idle soft +arm, NAOMI 170 20 idle plain +arm, ELI 320 20 idle plain +arm, ROWAN 470 30 idle plain +arm
 % ground on
 @ MALIK
 . .7
@@ -1078,7 +1078,7 @@ BAKER awe !: FIVE hills.
 . .4
 # ---- inside
 ~ wonder .7
-= ingiant | in | wonder .7 | MATEO -420 60 idle awe +arm +nohelm <, ZOE -250 110 idle awe +arm +nohelm <, MALIK -60 150 idle awe +arm +nohelm, NAOMI 250 110 idle awe +arm +nohelm >, ELI 420 60 idle awe +arm +nohelm >, ROWAN 110 20 idle awe +arm +nohelm
+= ingiant | in | wonder .7 | MATEO -420 60 idle awe +arm <, ZOE -250 110 idle awe +arm <, MALIK -60 150 idle awe +arm, NAOMI 250 110 idle awe +arm >, ELI 420 60 idle awe +arm >, ROWAN 110 20 idle awe +arm
 % stuck9 on
 @ 0 -420 1
 > ALL look up
@@ -1122,12 +1122,12 @@ MATEO shrug huh: Maybe we just... walk?
 * whoosh .6
 * splash .7 +2
 . 2.3
-= ingiant | in | | ZOE -120 110 floor wide +arm +nohelm >, MATEO -330 60 floor wide +arm +nohelm >, NAOMI 90 60 floor wide +arm +nohelm <, MALIK 290 130 floor wide +arm +nohelm <, ELI 470 60 floor flat +arm +nohelm <
+= ingiant | in | | ZOE -120 110 floor wide +arm >, MATEO -330 60 floor wide +arm >, NAOMI 90 60 floor wide +arm <, MALIK 290 130 floor wide +arm <, ELI 470 60 floor flat +arm <
 @ 40 -200 1
 . .6
 @ ZOE
 ZOE floor shy !: Sorry! That was left! MY left!
-= ingiant | in | | NAOMI 0 60 idle happy +arm +nohelm, MATEO -230 60 idle huh +arm +nohelm >, ZOE -400 90 idle huh +arm +nohelm >, MALIK 230 60 idle huh +arm +nohelm <, ELI 400 60 idle plain +arm +nohelm <, ROWAN 560 90 idle happy +arm +nohelm <
+= ingiant | in | | NAOMI 0 60 idle happy +arm, MATEO -230 60 idle huh +arm >, ZOE -400 90 idle huh +arm >, MALIK 230 60 idle huh +arm <, ELI 400 60 idle plain +arm <, ROWAN 560 90 idle happy +arm <
 @ NAOMI
 NAOMI finger grin !: I've got a plan!
 . .7
@@ -1161,7 +1161,7 @@ MALIK sad ~.95: I want to be the part in the middle. That's where you all lean o
 @ MATEO
 MATEO soft: But only if you lean back.
 . .3
-= ingiant | in | | MALIK 0 0 idle soft +arm +nohelm, MATEO -150 60 idle soft +arm +nohelm <, ROWAN 160 60 idle soft +arm +nohelm >, ZOE -290 90 idle soft +arm +nohelm <, NAOMI 300 90 idle soft +arm +nohelm >, ELI 60 170 idle soft +arm +nohelm
+= ingiant | in | | MALIK 0 0 idle soft +arm, MATEO -150 60 idle soft +arm <, ROWAN 160 60 idle soft +arm >, ZOE -290 90 idle soft +arm <, NAOMI 300 90 idle soft +arm >, ELI 60 170 idle soft +arm
 % stuck9 on
 @ 0 -290 .95
 . .8
@@ -1223,7 +1223,7 @@ ZOE cheer grin !: That was me!
 % gvines on 190 -760 760 -900
 * vines 1.2
 . 1.9
-= ingiant | in | | ELI 0 80 idle plain +arm +nohelm >
+= ingiant | in | | ELI 0 80 idle plain +arm >
 @ ELI
 > ELI look l
 . .3
@@ -1259,7 +1259,7 @@ MATEO - ! ^^: Careful! Somebody's laundry!
 . .8
 ! shake 1.4 14
 . 1.9
-= ingiant | in | | MALIK 0 0 brace grit +arm +nohelm, MATEO -170 70 brace grit +arm +nohelm <, ROWAN 180 70 brace grit +arm +nohelm >, ZOE -330 90 brace grit +arm +nohelm <, NAOMI 340 90 brace grit +arm +nohelm >, ELI 70 180 brace grit +arm +nohelm
+= ingiant | in | | MALIK 0 0 brace grit +arm, MATEO -170 70 brace grit +arm <, ROWAN 180 70 brace grit +arm >, ZOE -330 90 brace grit +arm <, NAOMI 340 90 brace grit +arm >, ELI 70 180 brace grit +arm
 @ 0 -270 .95
 ! shake 1.2 8
 KNOX /huge+as_KNOXG ! ~.95: You're tired!
@@ -1306,7 +1306,7 @@ ASHER: Then leave it.
 * fogwind .7
 . 2.4
 ~ force 1
-= ingiant | in | | MATEO 0 90 idle stern +arm +nohelm >
+= ingiant | in | | MATEO 0 90 idle stern +arm >
 @ MATEO
 MATEO point scream !: NOW!
 = field | night | |
@@ -1364,7 +1364,7 @@ MATEO point scream !: NOW!
 : SLOANE up
 . 2.3
 ~ rise .8
-= ingiant | in | rise .8 | ZOE -90 80 idle shock +arm +nohelm >, ROWAN 110 90 idle stern +arm +nohelm >
+= ingiant | in | rise .8 | ZOE -90 80 idle shock +arm >, ROWAN 110 90 idle stern +arm >
 @ ZOE
 ZOE reach scream !: Rowan! Left hand!
 @ ROWAN
@@ -1384,7 +1384,7 @@ ROWAN reach focus: I see her.
 . 2.1
 : SLOANE floor awe
 . .6
-= ingiant | in | | ZOE 0 90 chest scared +arm +nohelm
+= ingiant | in | | ZOE 0 90 chest scared +arm
 @ ZOE x1.5
 * heart .8
 * heart .8 +.8
@@ -1395,10 +1395,12 @@ ROWAN reach focus: I see her.
 % palm9 on 0 10 .8
 @ 0 -230 .95
 . .8
+> SLOANE shiver 2.4
+* breath .7
 @ 2.2s SLOANE x1.5
 > SLOANE look up
 . 3
-= ingiant | in | | ZOE 0 90 chest wide +arm +nohelm
+= ingiant | in | | ZOE 0 90 chest wide +arm
 @ ZOE
 ZOE wide -: She's... scared.
 . .4
@@ -1727,7 +1729,7 @@ ASHER idle happy: Yes. That's me.
 . 1.2
 LORDV ~.9: Names.
 . .2
-LORDV ~.9: And nobody in this town remembers your faces.
+LORDV ~.9: And nobody in this town has ever seen your faces. Keep it that way.
 . .2
 LORDV ~.9: Look at this, children.
 @ #hback
@@ -1746,6 +1748,8 @@ ASHER stern: Where do they learn new things?
 @ 0 -690 1.1
 . .5
 LORDV ~.87: At school.
+. .4
+LORDV ~.87: But not at theirs. Across the river. Nobody may ever know who you are.
 . .5
 ~ lonely .6
 @ SLOANE x1.4
@@ -1758,26 +1762,29 @@ LORDV ~.87: At school.
 . .8
 # ================================================================ THE LAST SHOT
 ~ school .6
-! book 0
 ! clk 9
-= class | room | school .6 | PRYCE 190 96 idle plain <, NAOMI -428 sit happy >, ZOE -167 sit happy, MALIK 93 sit happy, MATEO 353 sit happy, ELI 613 sit plain, ROWAN -688 sit happy +noap +dry >
-! fadein .6
-% sunb9 on
-* schoolbell .7
-* hallcrowd .6
-@ -20 -330 .82
+= rschool | day | school .6 | KID 2000 0 off
+! fadein .7
+* birds .6
+* crowd .4
+@ -700 -430 .62
+@ 3.6s 140 -480 .8
 . 2.2
-@ PRYCE
+* schoolbell .7
+. 1.9
+= rclass | room | | TEACHR 190 96 idle happy <, RGIRL -428 sit happy >, RBOY -167 sit happy, KID2 93 sit happy, LADY3 613 sit plain
+* hallcrowd .5
+@ -20 -330 .82
+. 1.5
+@ TEACHR
 * knock2 .9
-PRYCE flat: Quiet, please. We have new students.
-. .3
-: PRYCE look focus
-. .6
-PRYCE plain: Six of them.
-PRYCE happy: How nice.
+TEACHR happy: Quiet, please. We have new students.
+. .5
+TEACHR plain: Six of them. How nice.
 ~ mystery .7
 * doorswing .7
 = hall | room | mystery .7 | ASHER -700 40 idle smug >, SLOANE -860 30 idle plain >, KNOX -1030 40 pocket stern >, VERA -1190 30 idle plain >, SILAS -1340 40 idle smug >, THORNE -1490 30 idle grin >
+% cool10 on
 @ -480 -300 .85
 > ASHER walk 500 150
 > SLOANE walk 340 150
@@ -1787,54 +1794,44 @@ PRYCE happy: How nice.
 > THORNE walk -290 150
 @ 5s 120 -300 .85
 . 5.2
-= class | room | | ASHER -110 96 idle smug, SLOANE -330 96 idle plain, KNOX 120 96 pocket stern, VERA 350 96 idle plain, SILAS -540 96 idle smug, THORNE 570 96 hip grin, NAOMI -428 sit wide >, ZOE -167 sit happy, MALIK 93 sit huh, MATEO 353 sit huh, ELI 613 sit plain, ROWAN -688 sit huh +noap +dry >
-% sunb9 on
+= rclass | room | | ASHER -110 96 idle smug, SLOANE -330 96 idle plain, KNOX 120 96 pocket stern, VERA 350 96 idle plain, SILAS -540 96 idle smug, THORNE 570 96 hip grin, RGIRL -428 sit wide >, RBOY -167 sit wide, KID2 93 sit huh, LADY3 613 sit huh
 * mumble .7
 @ 15 -330 .8
-. 2.6
-= class | room | | ZOE -167 sit wide, MATEO 353 sit happy
-@ ZOE x1.7
-* breath .7
-. 1.1
-ZOE scared -: Oh no.
-. .6
-= class | room | | SLOANE -330 60 idle plain
-@ SLOANE x1.4
-. .5
-: SLOANE wide
-. .5
-> SLOANE look down
-. .6
-> SLOANE look r
-. .7
-= class | room | | ELI 613 sit plain
-@ ELI
-> ELI look down
-. 1
+. 2.2
+= rclass | room | | RGIRL -428 sit happy >, RBOY -167 sit huh <, ASHER -110 96 idle smug <, SLOANE -560 96 idle plain
+@ RGIRL x1.5
+RGIRL sit happy: Hi! Where are you from?
+@ ASHER x1.5
+> ASHER look RGIRL
+ASHER plain: Across the river.
+@ RBOY x1.5
+RBOY sit wide !: Lantern Falls? Where the HEROES are? Have you ever SEEN them?
+= rclass | room | | SLOANE -330 96 idle plain, KNOX 120 96 pocket stern, VERA 350 96 idle plain, SILAS -540 96 idle smug, THORNE 570 96 hip grin, ASHER -110 96 idle plain
+@ 15 -360 .95
+. .4
+> SLOANE look ASHER
+> KNOX look ASHER
+> VERA look ASHER
+> SILAS look ASHER
+> THORNE look ASHER
+. 1.3
+@ ASHER x1.6
+ASHER smug ~.92: Once or twice.
+= rclass | room | | RGIRL -428 sit huh >, RBOY -167 sit wide <
+@ RGIRL x1.5
+RGIRL sit worried: I heard there are six bad ones, too. And nobody knows who they are!
 ~ dread .8
 @ #floor9
 * lowhum .8
-. 5.2
-@ ELI x1.7
-: ELI sit wide
-. 1.2
+. 5
 ~ off
-= class | room | | ASHER 200 60 idle smug >, MATEO 353 sit huh <
-@ ASHER
-. .6
-ASHER happy: Hello.
+= rclass | room | | ASHER -110 96 idle plain
+@ ASHER x1.5
+. .7
+ASHER happy ~.9: Is that so?
 . .5
-@ MATEO x1.6
-: MATEO sit wide
-. .9
-= class | room | | MATEO 93 sit worried, ASHER 353 sit smug <
-@ 200 -300 1.5
-* slide .5
-. .9
-> MATEO look cam
-. 1.2
-@ 1.2s ASHER x1.5
-. 1.4
+@ 1.6s ASHER x2.6
+. 1.9
 % dark on .1 1
 * cutblack .6
 . .9

@@ -254,7 +254,7 @@ IMANI bike laugh !: FIFTEEN!
 @ ASHER x1.9
 ASHER: You should be lying down.
 ~ promise .8
-= square | night | promise .8 | MATEO 0 50 idle plain +arm +embers +nohelm >, ZOE -190 20 idle stern +arm >, MALIK 190 20 idle stern +arm >, NAOMI -360 20 idle stern +arm >, ELI 360 20 idle stern +arm >, ROWAN 530 30 idle stern +arm >
+= square | night | promise .8 | MATEO 0 50 idle plain +arm +embers >, ZOE -190 20 idle stern +arm >, MALIK 190 20 idle stern +arm >, NAOMI -360 20 idle stern +arm >, ELI 360 20 idle stern +arm >, ROWAN 530 30 idle stern +arm >
 ! statue off
 @ 60 -320 .9
 . .7
@@ -357,7 +357,7 @@ MATEO up scream !: Everybody! SWITCH!
 . 1.2
 # ---- Naomi
 ~ comic .7
-= square | night | comic .7 | NAOMI -130 40 hips happy +arm +nohelm >, VERA 130 40 idle plain +suit <
+= square | night | comic .7 | NAOMI -130 40 hips happy +arm >, VERA 130 40 idle plain +suit <
 ! statue off
 @ 0 -310 1.15
 . .5
@@ -375,7 +375,7 @@ NAOMI laugh: That's great! What is it?
 . 1.2
 @ VERA x1.9
 . 1.6
-= square | night | | NAOMI -130 40 idle grin +arm +nohelm >, VERA 130 40 think plain +suit <, ZOE 420 50 sneak grin +arm <
+= square | night | | NAOMI -130 40 idle grin +arm >, VERA 130 40 think plain +suit <, ZOE 420 50 sneak grin +arm <
 ! statue off
 @ 90 -310 1.1
 > ZOE sneak 220 130
@@ -408,7 +408,7 @@ NAOMI laugh: That's great! What is it?
 . 1.4
 @ 1.5s 20 -130 1.7
 . 1.8
-= square | night | | ZOE -300 40 idle grin +arm +nohelm >, SLOANE 120 40 floor plain +suit <
+= square | night | | ZOE -300 40 idle grin +arm >, SLOANE 120 40 floor plain +suit <
 ! statue off
 : SLOANE reach
 @ ZOE x1.8
@@ -653,11 +653,36 @@ CUCKOO !: ...SIX! The RIGHT ones!
 . .8
 # ================================================================ THE LAST SHOT
 ~ dread .8
-= attic | night | dread .8 | VERA -430 40 idle plain +suit, SLOANE -260 50 idle plain +suit, ASHER -90 40 idle stern +suit, KNOX 90 50 idle stern +suit, SILAS 260 40 idle smug +suit, THORNE 430 50 idle grin +suit
+= attic | night | dread .8 | VERA -430 40 idle plain +suit +helm, SLOANE -260 50 idle plain +suit +helm, ASHER -90 40 idle stern +suit +helm, KNOX 90 50 idle stern +suit +helm, SILAS 260 40 idle smug +suit +helm, THORNE 430 50 idle grin +suit +helm
 ! peekc 0
 ! fadein .9
 @ 0 -290 .85
-. 1.8
+. 1.4
+* fogsizzle .6
+% shut10 .7 VERA
+% shut10 .7 SLOANE
+% shut10 .7 ASHER
+% shut10 .7 KNOX
+% shut10 .7 SILAS
+% shut10 .7 THORNE
+. .35
+: VERA,SLOANE,ASHER,KNOX,SILAS,THORNE -helm
+* click1 .8
+. 1.2
+@ ASHER x1.8
+. .8
+@ SLOANE x1.8
+. .8
+@ KNOX x1.8
+. .7
+@ VERA x1.8
+. .7
+@ SILAS x1.8
+. .7
+@ THORNE x1.8
+. .7
+@ 0 -290 .85
+. .4
 > VERA look down
 > SLOANE look down
 > ASHER look down

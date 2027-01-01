@@ -523,5 +523,29 @@
   },
   "pitch": 0.95,
   "pace": 0.79
+ },
+ "TEACHR": {
+  "mix": {
+   "bm_george": 0.55,
+   "am_michael": 0.45
+  },
+  "pitch": 0.97,
+  "pace": 0.9
+ },
+ "RGIRL": {
+  "mix": {
+   "af_heart": 0.5,
+   "af_nova": 0.5
+  },
+  "pitch": 1.06,
+  "pace": 0.94
+ },
+ "RBOY": {
+  "mix": {
+   "am_puck": 0.6,
+   "am_eric": 0.4
+  },
+  "pitch": 1.12,
+  "pace": 0.95
  }
 }

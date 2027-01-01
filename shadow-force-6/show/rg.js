@@ -1,0 +1,2 @@
+// node rg.js out.png t0 t1 n : n frames between two times
+const S=require('./stage.js'),K=require('./kit.js'),fs=require('fs');const o=S.load(),[,,out,a,b,n]=process.argv,N=+n,W=7,c=K.createCanvas(W*300,Math.ceil(N/W)*225),x=c.getContext('2d');x.font='15px RU';x.fillStyle='#fff';for(let i=0;i<N;i++){const t=+a+(b-a)*(i+.5)/N;x.drawImage(S.paint(t),i%W*300,(i/W|0)*225,300,225);x.fillText(t.toFixed(1),i%W*300+4,(i/W|0)*225+15)}fs.writeFileSync(out,c.toBuffer('image/png'));

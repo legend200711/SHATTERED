@@ -531,7 +531,7 @@
 
 *For one moment they almost look like a bunch of friends. Then Lord Hollow's shadow falls over them.*
 
-**LORD HOLLOW** *(slowly. He's starting to like it)*: Names. And nobody in this town remembers your faces. *(he spreads out his half of the page. He runs one finger along the torn edge)* Look at this, children.
+**LORD HOLLOW** *(slowly. He's starting to like it)*: Names. And nobody in this town has ever seen your faces. Keep it that way. *(he spreads out his half of the page. He runs one finger along the torn edge)* Look at this, children.
 
 *We see it now. On the back, all the way across the paper, somebody once drew a GIANT. His half has one arm, and one leg. Then comes the tear.*
 
@@ -539,34 +539,40 @@
 
 **ASHER**: Where do they learn new things?
 
-**LORD HOLLOW** *(you can hear him smile)*: At school.
+**LORD HOLLOW** *(you can hear him smile)*: At school. But not at theirs. Across the river. Nobody may ever know who you are.
 
 *Sloane looks at the grass on her boots. She doesn't wipe it off. She doesn't say anything about it.*
 
 ---
 
-## THE LAST SHOT (1:00)
+## THE LAST SHOT (1:15)
 
-**INSIDE. THE SCHOOL. MONDAY MORNING.**
+**OUTSIDE. ANOTHER SCHOOL, ACROSS THE RIVER. MONDAY MORNING.**
 
-*Sunshine. Noise. MS. PRYCE knocks on her desk. MATEO, ZOE, MALIK, NAOMI, ELI and ROWAN sit in their places.*
+*A long bridge, and a big modern building with a blue sign: RIVERSIDE HIGH. Far away, on the other bank, lies Lantern Falls.*
 
-**MS. PRYCE**: Quiet, please. We have new students. *(she puts on her glasses)* Six of them. How nice.
+**INSIDE. A CLASSROOM.**
 
-*The door opens. They come in, one after another, in their own clothes. The long dark coat. The silver jacket. The gray hoodie. The closed buttons. The hair over one eye. The leaf behind the ear. The whole class whispers. They look so COOL.*
+*Sunshine. Noise. MR. DALTON knocks on his desk.*
 
-*The heroes know at once who just walked in. And they can't say a word.*
+**MR. DALTON**: Quiet, please. We have new students. Six of them. How nice.
 
-**ZOE** *(very small)*: Oh no.
+*The door opens. They come in, one after another, in their own clothes. The long dark coat. The silver jacket. The gray hoodie. The closed buttons. The hair over one eye. The leaf behind the ear. The whole class whispers. They look so COOL. Nobody here knows who they are. Nobody anywhere does.*
 
-*Sloane sees her. For half a second she doesn't know where to look.*
+**GIRL**: Hi! Where are you from?
 
-*Eli isn't looking at their faces. He's looking at the floor. The morning sun falls through the windows, and every chair has a shadow, and every desk.*
+**ASHER**: Across the river.
 
-*The six new ones have none.*
+**BOY**: Lantern Falls? Where the HEROES are? Have you ever SEEN them?
 
-**ASHER** *(he smiles very politely, straight at Mateo)*: Hello.
+*The five look at Asher.*
 
-*He sits down right behind him.*
+**ASHER**: Once or twice.
+
+**GIRL**: I heard there are six bad ones, too. And nobody knows who they are!
+
+*The camera sinks to the floor. The morning sun falls through the windows, and every chair has a shadow, and every desk. The six new ones have none. Nobody notices.*
+
+**ASHER** *(he smiles very politely)*: Is that so?
 
 **TITLE: SHADOW FORCE 6. TO BE CONTINUED.**

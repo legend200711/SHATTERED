@@ -1,7 +1,8 @@
 from lib10 import *
 w("# ================================================ SCENE 2: TWELVE")
 suit(0)
-from gen10e import E,HS,ES
+from gen10e import E,HS,ES,echange,echange_all
+KID=lambda *a:E(*a).replace(' +suit','')
 w("""= station | eve | dread .6 | 
 ! fadein .8
 @ 0 -700 .62
@@ -9,6 +10,9 @@ w("""= station | eve | dread .6 |
 * fogwind .7
 * metalgroan .3 +1
 . 3.4""")
+S('station',', '.join(KID(n,x-340,z,'idle') for n,x,z,f in ES),"@ 0 -330 .9\n. 1.4\n> SLOANE look down\n. .8\n@ ASHER x1.7\n. .5\n: ASHER upone\n. .6",'dread 1')
+echange()
+S('station',', '.join(E(n,x-340,z,'brace') for n,x,z,f in ES),"@ 0 -330 .85\n! white .3\n* stompall 1.2\n* bigboom .7\n! shake .4 10\n. 1.6")
 S('station',', '.join(H(n,x-760,z,'idle','stern','>') for n,x,z in HS)+', '+', '.join(E(n,x+760,z,'idle') for n,x,z,f in ES),"@ 0 -360 .72\n"+'\n'.join(f"> {n} walk {x-40} 330" for n,x,z in HS)+'\n'+'\n'.join(f"> {n} walk {x+40} 330" for n,x,z,f in ES)+"\n* stompall .5\n* stompall .5 +.5\n* stompall .5 +1\n. 2.1")
 S('station',E('ASHER',60,40,'idle')+', '+E('KNOX',240,20,'idle')+', '+H('MATEO',-260,40,'idle','mad','>','+band')+', '+H('ZOE',-420,20,'idle','worried','>','+band'),"""@ ASHER x1.8
 ASHER ~.93: No town. No people. Nobody to save. Just us.
@@ -218,7 +222,7 @@ S('station',H('ROWAN',-380,40,'halt','mad','>')+', '+E('THORNE',380,40,'halt','g
 # the pink lines
 w('~ rise 1')
 S('station','',"% race10 on 200 900\n@ 200 -360 .62\n* zip 1\n* zip .8 +.5\n* zip .9 +1\n* spark1 .6 +.7\n% lamps11 on\n. 1.5\n* lightsup .9\n@ 1s 500 -420 .9\n. 1",'rise 1')
-S('station',H('ZOE',-700,40,'idle','grit','>','+fast')+', '+E('SLOANE',-900,40,'idle','plain','>','+glove2'),"""@ 0 -300 .85
+S('station',H('ZOE',-700,40,'idle','grit','>','+fast')+', '+E('SLOANE',-900,40,'idle','plain','>','+glove1'),"""@ 0 -300 .85
 > ZOE slide 60 1500
 * zip 1.1
 % pinkstreak .5 -700 60
@@ -234,14 +238,14 @@ S('station',H('ZOE',-700,40,'idle','grit','>','+fast')+', '+E('SLOANE',-900,40,'
 > SLOANE hold halfs10
 * swordpull .8
 . .9""")
-S('station',H('ZOE',40,40,'kneel','scared','<')+', '+E('SLOANE',-130,40,'up','plain','>','+glove2'),"""> SLOANE hold halfs10
+S('station',H('ZOE',40,40,'kneel','scared','<')+', '+E('SLOANE',-130,40,'up','plain','>','+glove1'),"""> SLOANE hold halfs10
 @ -50 -290 1.5
 * breath .6
 . 1.1
 @ ZOE x1.8
 . .9""")
-S('station',E('ASHER',0,40,'reach','mad','<')+', '+E('KNOX',200,20,'fist','stern','<'),"@ ASHER x1.7\nASHER scream !: Sloane! Now!")
-S('station',H('ZOE',40,40,'kneel','scared','<')+', '+E('SLOANE',-130,40,'up','plain','>','+glove2'),"""> SLOANE hold halfs10
+S('station',E('ASHER',0,40,'reach','mad','<')+', '+E('KNOX',200,20,'fist','stern','<'),"@ ASHER x1.7\nASHER scream !: Now! Finish it!")
+S('station',H('ZOE',40,40,'kneel','scared','<')+', '+E('SLOANE',-130,40,'up','plain','>','+glove1'),"""> SLOANE hold halfs10
 @ SLOANE x1.9
 * heart .8
 . 1
@@ -297,7 +301,7 @@ ASHER stern ~.9: Back.
 : ASHER,KNOX,THORNE,VERA,SILAS,SLOANE off
 . 1.4""")
 w('~ lonely .6')
-S('station',', '.join([H('ZOE',0,40,'kneel','sad','>','+nohelm'),H('MATEO',-240,40,'fist','happy','>','+nohelm +embers'),H('MALIK',-420,20,'cheer','happy','>','+nohelm'),H('NAOMI',260,40,'idle','happy','<','+nohelm'),H('ELI',430,20,'idle','plain','<','+nohelm')]),"""@ 0 -310 .9
+S('station',', '.join([H('ZOE',0,40,'kneel','sad','>',''),H('MATEO',-240,40,'fist','happy','>','+embers'),H('MALIK',-420,20,'cheer','happy','>',''),H('NAOMI',260,40,'idle','happy','<',''),H('ELI',430,20,'idle','plain','<','')]),"""@ 0 -310 .9
 . 1.4
 : MATEO idle huh
 > MATEO look ZOE
@@ -357,7 +361,7 @@ MALIK knees worried ~.95: That's the third time this week.
 . .8
 ZOE worried: She stopped. You all saw it. We have to talk to her. We could bring her to the Lantern Room.
 @ NAOMI
-NAOMI open mad: That's exactly what they want! That's why they came to our school!
+NAOMI open mad: That's exactly what they want! We don't even know who she IS!
 @ ZOE
 ZOE open mad !: She could have beaten me, and she didn't!
 @ ELI x1.8
@@ -382,7 +386,7 @@ MATEO sad ~.9: We can't.
 MATEO stern ~.9: She's one of them, Zoe.
 @ ZOE x1.9
 . 1.5""")
-w("""= alley | night | | SLOANE 60 40 idle sad +glove2 <
+w("""= alley | night | | SLOANE 60 40 idle sad +suit +glove1 <
 @ 60 -300 1.1
 * breath .5
 . 1.2
@@ -392,8 +396,8 @@ w("""= alley | night | | SLOANE 60 40 idle sad +glove2 <
 : SLOANE sad
 > SLOANE look l
 . 1""")
-S('street',H('ZOE',-420,40,'idle','sad','>'),"% gloveon10 on 150 20\n@ -60 -310 .95\n> ZOE walk 40 170\n. 2\n: ZOE huh\n> ZOE look down\n. .7\n@ #glove10\n* pat .4\n. 2.4\n@ 60 -250 1.3\n: ZOE kneel sad\n. .8")
-S('street',H('ZOE',60,40,'hold','sad','<')+', '+H('MATEO',-300,40,'idle','sad','>'),"> ZOE hold glovep\n@ ZOE x1.7\n> ZOE look down\n. 1.3\n> ZOE look MATEO\n. .8\n@ MATEO x1.9\n. 1.5\n@ 1.8s -110 -300 .8\n. 1.8\n! fadeout .8\n. .8")
+S('street',H('ZOE',-420,40,'idle','sad','>'),"@ -60 -310 .95\n> ZOE walk 40 170\n. 1.6\n% pinkstreak .5 200 1000\n* zip .7\n* fogwind .5\n. .3\n: ZOE huh\n> ZOE look r\n. 1.2\n@ ZOE x1.7\n. 1.4")
+S('street',H('ZOE',60,40,'idle','sad','<')+', '+H('MATEO',-300,40,'idle','sad','>'),"@ -110 -300 .95\n> ZOE look MATEO\n. 1\n@ MATEO x1.9\n. 1.3\n@ 1.8s -110 -300 .8\n> ZOE look down\n. 1.8\n! fadeout .8\n. .8")
 # ================================================ SCENE 3
 w("# ================================================ SCENE 3: THE SAME PAGE\n~ dread .6")
 AT=[('VERA',-430,40),('ASHER',-90,40),('KNOX',90,60),('SILAS',260,40),('THORNE',430,60)]

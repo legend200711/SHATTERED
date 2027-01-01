@@ -35,7 +35,7 @@
 
 **ROWAN**: They didn't even try to win.
 
-*High up on the bridge tower stands somebody with round dark glasses. She's writing. She has filled eleven pages.*
+*High up on the bridge tower stands somebody in a black helmet, with two round, glowing lenses. She's writing. She has filled eleven pages.*
 
 **VERA** *(she closes the book)*: Now we know.
 
@@ -49,39 +49,41 @@
 
 ---
 
-## SCENE 1: THE ROW BEHIND (2:30)
+## SCENE 1: ANYBODY (2:30)
 
-**INSIDE. THE SCHOOL. MORNING.**
+**INSIDE. LANTERN FALLS SCHOOL. MORNING.**
 
-*Two weeks later. Six heroes in the front row. Six new students in the row behind. MS. PRYCE writes on the board, and has no idea that she has a war in her classroom.*
+*Two weeks later. Six heroes at their desks, with dark rings under their eyes.*
 
-**MATEO** *(very quietly, without turning around)*: We could do this right now. Outside.
+**MATEO**: Two weeks. Paper on the bridge. Paper on the roofs. And never THEM.
 
-**ASHER** *(just as quietly)*: There are thirty people in this room who don't know who you are. I do. So you'll sit still.
+**NAOMI**: We don't know what they look like. They could be anybody.
 
-*He's right. Mateo's hand closes around his pencil. It breaks.*
+**ELI**: They could be sitting right behind us.
 
-*Asher leans forward, and lays a new one on his desk. Very politely.*
+*All six turn around, very slowly. Behind them stands a little girl. She waves.*
 
-**ASHER**: You're doing well, by the way. You say sorry a lot. I've been counting.
+**INSIDE. RIVERSIDE HIGH, THE SCHOOL ACROSS THE RIVER. THE SAME MORNING.**
 
-**OUTSIDE. THE SCHOOL STEPS. LUNCH.**
+*Six new students in a row. They're very quiet, and very good at math. Nobody here knows who they are.*
 
-*SLOANE sits alone. It's cold. She wears her one pink glove. The other hand is in her pocket. ZOE sits down next to her. Not close.*
+**BOY**: Hey! Did you hear the big bang last night? Over on the bridge?
 
-*For a while nobody says anything.*
+**ASHER** *(he smiles politely)*: No. We were asleep.
 
-**SLOANE**: Why did you catch me?
+**OUTSIDE. A BENCH BY THE DOOR. LUNCH.**
 
-**ZOE**: You were falling.
+*SLOANE sits alone, and looks at her hand. ASHER comes, and stands next to her.*
 
-*Sloane waits for the rest. There isn't any.*
+**SLOANE**: Why did they catch me?
 
-*Zoe takes off her own glove. It's pink. It's the left one. She puts it down on the step between them, gets up, and goes back in.*
+**ASHER**: You were falling.
 
-*Sloane looks at it. She puts it on. It doesn't match. She doesn't take it off.*
+*She looks up at him.*
 
-*Up at the window stands Asher. He saw it.*
+**SLOANE**: I know. You were there.
+
+*He has no answer. He goes back in. She stays where she is.*
 
 ---
 
@@ -89,7 +91,11 @@
 
 **OUTSIDE. THE OLD TRAIN STATION. EVENING.**
 
-*Empty tracks. Broken lamps. Six heroes come from the left. Six black suits come from the right. Nobody waves.*
+*Empty tracks. Broken lamps. Six teenagers stand on the platform, all alone. Asher lifts one finger.*
+
+*And we SEE it: they transform, one after the other. The shadow comes up out of the ground, with a line of color in it. Red. Pink. Yellow. Blue. Silver. Green. Six black suits. And at the very end, the black helmets close. Now nobody can see who they are.*
+
+*Six heroes come from the left. Six black suits come from the right. Nobody waves.*
 
 **ASHER**: No town. No people. Nobody to save. Just us.
 
@@ -111,9 +117,9 @@
 
 *They stop. Zoe has lost her balance. She's on one knee. Sloane stands over her, with half a sword in her hand. One step. That's all it would take.*
 
-**ASHER**: Sloane! Now!
+**ASHER**: Now! Finish it!
 
-*Sloane has two gloves on. She looks at them.*
+*Sloane looks at her own hand. Somebody caught that hand once.*
 
 *She doesn't do it.*
 
@@ -139,7 +145,7 @@
 
 **ZOE**: She stopped. You all saw it. We have to talk to her. We could bring her to the Lantern Room.
 
-**NAOMI**: That's exactly what they want! That's why they came to our school!
+**NAOMI**: That's exactly what they want! We don't even know who she IS!
 
 **ZOE**: She could have beaten me, and she didn't!
 
@@ -149,11 +155,9 @@
 
 **MATEO**: We can't. *(a pause)* She's one of them, Zoe.
 
-*Around the corner, with her back against the wall, stands Sloane. She'd come to say something. She'd practiced it.*
+*Around the corner, with her back against the wall, stands somebody in a black helmet, with one pink line. She heard it.*
 
-*When Zoe walks past, there's nobody there. On the sidewalk lies a pink glove. The left one.*
-
-*Zoe picks it up. She looks at Mateo. He's seen it, too.*
+*When Zoe walks past, there's only a bit of wind, and a streak of pink light. She looks after it. She looks at Mateo. He's seen it, too.*
 
 ---
 
@@ -249,6 +253,8 @@
 
 **NAOMI**: The bridge. The station. The street. *(she's getting slow)* They never wanted to beat us. They only wanted us to be tired.
 
+*High up on the roof of the town hall stand six teenagers. Nobody looks up. Asher smiles. They transform, all six at once, and the helmets close.*
+
 *Clap. Clap. Clap.*
 
 *Six black suits come walking down the steps of the town hall. In a row. In step. Six boots, and it sounds like one.*
@@ -261,13 +267,15 @@
 
 **ELI**: They're doing it better.
 
-*Zoe and Sloane stand face to face. Zoe takes the pink glove out of her belt.*
+*Zoe and the one with the pink line stand face to face.*
 
-**ZOE**: Sloane. I didn't say it. I wanted to ask you in!
+**ZOE**: You stopped! At the station! I SAW it!
 
-*Something in Sloane's face moves. She looks over at Mateo. She looks at the glove.*
+*The black helmet doesn't move.*
 
-**SLOANE**: I know. *(she steps back, into the black row)* But they came back for me.
+**ZOE** *(very small)*: Why?
+
+*No answer. The pink one looks over at Mateo. Then she steps back, into the black row.*
 
 *The row closes around her.*
 
@@ -327,7 +335,7 @@
 
 **ASHER** *(quietly)*: Do you know why you're going to lose? You taught us.
 
-*Mateo looks to the side. He sees Zoe. She's holding her sword with one hand. In the other one, she has the glove. She isn't looking at him.*
+*Mateo looks to the side. He sees Zoe. She isn't looking at him. She's looking across, at the black helmet with the pink line.*
 
 *CRACK.*
 
@@ -387,9 +395,7 @@
 
 *The door shuts. The field is empty.*
 
-*Knox bends down, and picks up something very small out of the grass. It's the pink glove. He gives it to her.*
-
-*She doesn't put it on. She puts it in her pocket.*
+*Sloane is still looking at the spot where the door was. Knox puts his big hand on her shoulder. She turns around.*
 
 ---
 
@@ -411,11 +417,11 @@
 
 *Zoe looks at Mateo for the first time.*
 
-**ZOE**: She came to talk to us. She was standing right there. And you said, "She's one of them."
+**ZOE**: She stopped. She could have beaten me, and she stopped. And you said, "She's one of them."
 
 **MATEO**: I know.
 
-**ZOE**: We could have been SEVEN.
+**ZOE**: We never even asked her NAME.
 
 *Mateo has no answer. He has never had no answer.*
 

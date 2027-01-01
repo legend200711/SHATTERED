@@ -570,7 +570,7 @@
 
 *They don't fold anymore. They don't fall down.*
 
-*They come out of the dark, one after another, in suits as black as the bottom of a well, torn on one side, each with one line of color. Red. Pink. Yellow. Blue. Silver. No helmets. They're teenagers, and nobody has ever seen them before. Only their eyes are cold.*
+*They come out of the dark, one after another, in suits as black as the bottom of a well, torn on one side, each with one line of color. Red. Pink. Yellow. Blue. Silver. Each of them wears a black helmet of their own, and nobody can see who is inside. Only the eyes glow.*
 
 *They sit down. In booth four. Each one in the right place.*
 

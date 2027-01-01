@@ -45,7 +45,7 @@ backs('bridge','ZOE','MATEO',[0,1,2,6],'pink','red',fb='+sword +embers')
 # the last one
 S('bridge',', '.join([H('MATEO',-330,40,'hold','mad','>','+sword +embers'),H('ELI',330,40,'brace','mad','<'),H('ZOE',-480,20,'brace','mad','>'),H('MALIK',480,20,'fist','mad','<'),T(0,0,40,'brace','>','+blade')]),"@ 0 -310 .92\n> TORN0 look l\n. .5\n> TORN0 look r\n. .5\n: TORN0 up\n> MATEO run -40 900\n. .25\n: MATEO slash\n% arc10 .7 0 -240 1 1.2 red\n* swoosh 1.3\n* flameup .8\n! white .25\n"+pop(0,0,-230,2)+"\n. 1.3")
 w('~ mystery .7')
-S('bridge',', '.join([H('MATEO',-60,40,'idle','plain','>','+nohelm'),H('ZOE',140,30,'idle','huh','<','+nohelm'),H('ROWAN',330,40,'idle','plain','<','+nohelm'),H('MALIK',-240,20,'idle','plain','>','+nohelm'),H('NAOMI',-420,40,'idle','plain','>','+nohelm'),H('ELI',480,20,'idle','plain','<','+nohelm')]),"""% pscraps on 16
+S('bridge',', '.join([H('MATEO',-60,40,'idle','plain','>',''),H('ZOE',140,30,'idle','huh','<',''),H('ROWAN',330,40,'idle','plain','<',''),H('MALIK',-240,20,'idle','plain','>',''),H('NAOMI',-420,40,'idle','plain','>',''),H('ELI',480,20,'idle','plain','<','')]),"""% pscraps on 16
 @ 30 -330 .88
 . 1.3
 @ ZOE
@@ -81,39 +81,66 @@ suit(0)
 w("# ================================================ SCENE 1: THE ROW BEHIND")
 front="PRYCE 60 200 write plain, ROWAN -688 sit plain +noap +dry, NAOMI -428 sit plain, ZOE -167 sit plain, MALIK 93 sit plain, MATEO 353 sit mad, ELI 613 sit plain"
 back="SILAS -560 120 idle smug, THORNE -300 120 idle grin, SLOANE -40 120 idle plain, KNOX 222 120 idle stern, ASHER 480 120 idle stern, VERA 745 120 write plain"
-w(f"= class | room | mystery .5 | {front}, {back}\n! fadein .7\n% sunb9 on\n* schoolbell .7\n@ 2.6s 30 -340 .74\n* pencil .6 +1\n. 3\n@ ZOE x1.5\n. .5\n> ZOE look l\n. .7\n@ SLOANE x1.9\n. .9\n@ KNOX x1.7\n> KNOX look MALIK\n. .8\n@ MALIK x1.6\n> MALIK look up\n. .8")
-w("""= class | room | | MATEO 353 sit mad, ASHER 500 120 idle stern <
-@ 420 -300 1.6
-. .7
-@ MATEO x1.9
-MATEO - sit mad ~.95 >cam: We could do this right now. Outside.
-. .3
-@ ASHER x2
-ASHER - ~.95: There are thirty people in this room who don't know who you are. I do. So you'll sit still.
+w(f"= class | room | mystery .5 | {front}\n! fadein .7\n% sunb9 on\n* schoolbell .7\n@ 2.6s 30 -340 .74\n* pencil .6 +1\n. 3")
+w("""= class | room | | MATEO 353 sit mad, ELI 613 sit plain, MALIK 93 sit plain, NAOMI -428 sit plain, ZOE -167 sit plain
+@ MATEO x1.7
 . .5
-@ #pencil10 break
-* ticktock .5
-* logcrack .5 +.38
-. .38
-
-* clunk .5
+MATEO sit mad ~.95: Two weeks. Paper on the bridge. Paper on the roofs. And never THEM.
+@ NAOMI x1.7
+NAOMI sit worried ~.95: We don't know what they look like. They could be anybody.
+@ ELI x1.7
+. .5
+ELI sit plain ~.9: They could be sitting right behind us.
+. .7""")
+w("""= class | room | | NAOMI -428 sit plain, ZOE -167 sit plain, MALIK 93 sit plain, MATEO 353 sit plain, ELI 613 sit plain, ROWAN -688 sit plain +noap +dry, KID -40 110 idle happy, TUBA 480 110 idle huh
+% sunb9 on
+@ 30 -340 .74
+. .5
+> ALL look cam
+. 1.3
+@ KID x1.5
+: KID wave happy
+* giggle .5
+. 1.5
+@ 30 -340 .74
+. .9
+! fadeout .4
+. .4""")
+w("""~ dread .5
+= rschool | day | dread .5 | KID 2000 0 off
+! fadein .5
+* birds .4
+* crowd .3
+@ 2.6s 140 -480 .8
+. 2.8
+= rclass | room | | TEACHR 60 200 write plain, SILAS -688 sit smug, THORNE -428 sit grin, SLOANE -167 sit plain, KNOX 93 sit stern, ASHER 353 sit stern, VERA 613 sit plain
+* pencil .6
+@ 2s 30 -340 .78
+. 2.4
+@ KNOX x1.6
+. .8
+@ THORNE x1.6
+. .8
+= rclass | room | | ASHER 353 sit plain, RBOY 130 110 idle wide >
+@ RBOY x1.5
+> RBOY look ASHER
+RBOY wide ~.97: Hey! Did you hear the big bang last night? Over on the bridge?
+@ ASHER x1.7
+> ASHER look RBOY
+. .5
+ASHER sit happy ~.9: No. We were asleep.
 . 1
-@ 420 -300 1.6
-: MATEO sit worried
-. .5
-: ASHER lean stern
-. .5
-@ #pencil10 new
-* slide .6 +.3
-. 1.7
-@ ASHER x2
-ASHER - ~.95: You're doing well, by the way. You say sorry a lot. I've been counting.
-@ MATEO x1.8
-. 1.1
-""")
-w(f"= class | room | | {front.replace('MATEO 353 sit mad','MATEO 353 sit worried')}, {back}\n% sunb9 on\n@ 1.6s 30 -340 .74\n. 1.8\n! fadeout .5\n. .5")
+@ 1.2s SLOANE x.1
+. .1
+= rclass | room | | SLOANE -167 sit plain
+@ SLOANE x1.6
+. .6
+> SLOANE look down
+. 1.3
+! fadeout .5
+. .5""".replace("@ 1.2s SLOANE x.1\n. .1\n",""))
 w("""~ lonely .6
-= school | day | lonely .6 | SLOANE -90 130 sit plain +glove1, KID 760 20 idle happy <, TUBA 900 40 idle happy <
+= rschool | day | lonely .6 | SLOANE -90 -60 sit plain +glove1, RGIRL 760 20 idle happy <, TEACHR 940 40 idle happy <
 ! fadein .6
 ! rain 0
 @ 200 -420 .62
@@ -124,70 +151,38 @@ w("""~ lonely .6
 . 2
 > SLOANE look down
 . 1
-= school | day | | SLOANE -90 130 sit plain +glove1, ZOE 520 60 idle plain <
+: SLOANE palms10
+. 1.5
+= rschool | day | | SLOANE -90 -60 sit plain +glove1, ASHER 520 -50 idle plain <
 @ 60 -310 .95
-> SLOANE look ZOE
-> ZOE walk 170 180 z130
-. 1.9
-: ZOE sit plain
-> ZOE look 700,-200
-* cloth .6
-. 1.7
+> SLOANE look ASHER
+> ASHER walk 170 180
+. 2.2
 > SLOANE look down
 @ 40 -290 1.35
 * fogwind .4
-. 1.9
-@ SLOANE x1.8
-SLOANE ~.9: Why did you catch me?
-@ ZOE x1.8
-> ZOE look SLOANE
-. .4
-ZOE sit soft ~.95: You were falling.
-@ SLOANE x1.8
-> SLOANE look ZOE
-. 1.8
-@ 40 -290 1.35
-. .9
-: ZOE chest soft
-* cloth .8
-. .8
-> ZOE hold glovep
-: ZOE reachl
-. .7
-> ZOE drop
-% gloveon10 on 40 -170
-* pat .7
-: ZOE sit soft
-. 1.1
-: ZOE idle soft
-. .5
-> ZOE walk 620 170 z110
-> SLOANE look ZOE
-. 1.9
-@ 1.6s -40 -250 1.9
-> SLOANE look down
-. 2""")
-w("""= school | day | | SLOANE -90 130 sit plain +glove1
-% gloveon10 1.2 40 -170
-@ -70 -270 1.5
-. .7
-: SLOANE reachr10 plain
-. .55
-: SLOANE sit plain +glove2
-* cloth .8
-. .8
-: SLOANE palms10
-> SLOANE look down
 . 1.4
-@ SLOANE x1.9
-. 1.2
-: SLOANE sit soft
+@ SLOANE x1.8
+SLOANE ~.9: Why did they catch me?
+@ ASHER x1.8
+> ASHER look SLOANE
+. .5
+ASHER plain ~.93: You were falling.
+@ SLOANE x1.8
+> SLOANE look ASHER
 . 1.3
-= school | day | dread .5 | 
-% awin10 on
-@ 0 -760 1
-@ 2s 0 -900 1.9
-* lowhum .7
+SLOANE sit sad ~.88: I know. You were there.
+@ ASHER x1.9
+. .8
+> ASHER look down
+. 1.3
+@ 40 -290 1.1
+. .6
+: ASHER >
+> ASHER walk 760 150
+. 2.4
+@ 1.8s -60 -260 1.9
+> SLOANE look down
 . 2.6
 ! fadeout .6
 . .6""")

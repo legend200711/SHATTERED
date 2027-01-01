@@ -5,7 +5,7 @@
 
 ### New in this episode
 
-- **THE EVIL SHADOW FORCE 6.** The heroes meet them for the first time. They were made from the pieces the Mask Maker cut out of the five shadows on Halloween, and from Rowan's negative. They call themselves **THE OTHER SIX**. They're six new teenagers, with their own faces, suits, voices and powers. Until sunset they wear the heroes' colors, helmets and voices as a disguise.
+- **THE EVIL SHADOW FORCE 6.** The heroes meet them for the first time. They were made from the pieces the Mask Maker cut out of the five shadows on Halloween, and from Rowan's negative. They call themselves **THE OTHER SIX**. They're six new teenagers, with their own suits, voices and powers. **Nobody knows who they are**: they wear black helmets of their own, and only we see their faces, when they're alone. Until sunset they wear the heroes' colors, helmets and voices as a disguise.
   **The rule:** they know everything the heroes knew on the day they were cut. They know nothing the heroes have learned since. And they have no shadow.
 - **MATEO'S EPISODE.** He can't say no to anybody, because he's so afraid of letting people down.
 - **THE LET-DOWN HOLLOWS.** Real people under the spell, as always. Somebody broke a promise to them. Now they stand gray at their dark windows and wait. Fighting doesn't set them free. Only one thing does: somebody has to come back.
@@ -55,7 +55,7 @@
 
 ## THE INTRO (1:00)
 
-*As before, with all six. But at the very end, when they stand there with their fists up, the lights flicker. For half a second, six strangers stand in their places, in black.*
+*As before, with all six. But at the very end, when they stand there with their fists up, the lights flicker. For half a second, six strangers in black helmets stand in their places.*
 
 *Under the title: "Hello".*
 
@@ -199,7 +199,7 @@
 
 *The sun goes down.*
 
-*The bright colors run off their suits like paint in the rain. The helmets run off, too. Underneath are SIX TEENAGERS. Nobody has ever seen them before. They wear black, as black as the bottom of a well, torn on one side, with one line of color each. They have no names yet. We call them ASHER, SLOANE, KNOX, VERA, SILAS and THORNE.*
+*The bright colors run off their suits like paint in the rain. The helmets run off, too. Underneath are six OTHER helmets, all black. Nobody can see who is inside. They wear black, as black as the bottom of a well, torn on one side, with one line of color each. They have no names yet. We call them ASHER, SLOANE, KNOX, VERA, SILAS and THORNE.*
 
 **SLOANE**: Ha. Ha. *(she says it like two words)* Is that how you do it?
 
@@ -237,11 +237,11 @@
 
 *The transformation. Six colors, six shadows, six suits. They land in a row.*
 
-*Across from them, six black suits land in a row. No helmets. Six faces.*
+*Across from them, six black suits land in a row. Six black helmets. Not one face.*
 
 **ASHER**: Hello.
 
-**MATEO**: They're our age.
+**MATEO**: Who ARE they?
 
 **ZOE**: Oh, I don't like that. I don't like that at ALL.
 
@@ -301,7 +301,7 @@
 
 *Six kids without helmets. Nobody has touched the tea. ONYX walks from one to the next, and sits on each one's feet for a moment.*
 
-**ZOE**: We lost to six kids nobody's ever SEEN before. That's so embarrassing.
+**ZOE**: We lost. And we don't even know who they ARE. That's so embarrassing.
 
 **NAOMI**: They know everything we do. Before we do it.
 
@@ -497,7 +497,7 @@
 
 **INSIDE. THE ATTIC. NIGHT.**
 
-*The Other Six stand in a row in front of Lord Hollow. They look at their hands. They're empty.*
+*The Other Six stand in a row in front of Lord Hollow. Nobody else is here. They take off their black helmets, and for the first time we see them: SIX TEENAGERS. Only we see them. They look at their hands. They're empty.*
 
 **ASHER**: They have swords. We have nothing to reach into.
 

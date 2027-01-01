@@ -271,7 +271,7 @@ NAOMI sit awe: Maybe they aren't six swords.
 @ 120 -1000 .85
 KNOX /huge+as_KNOXG ~.95: You again. Do you want to hold it again?
 ~ off
-= field | eve | | MATEO -330 30 idle plain +arm +nohelm, ZOE -170 20 idle plain +arm +nohelm, MALIK 0 50 idle soft +arm +nohelm, NAOMI 170 20 idle plain +arm +nohelm, ELI 320 20 idle plain +arm +nohelm, ROWAN 470 30 idle plain +arm +nohelm
+= field | eve | | MATEO -330 30 idle plain +arm, ZOE -170 20 idle plain +arm, MALIK 0 50 idle soft +arm, NAOMI 170 20 idle plain +arm, ELI 320 20 idle plain +arm, ROWAN 470 30 idle plain +arm
 % ground on
 @ MALIK
 . .7

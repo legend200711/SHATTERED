@@ -1,5 +1,5 @@
 from lib10 import *
-from gen10e import E,HS,ES
+from gen10e import E,HS,ES,echange,echange_all
 w("# ================================================ SCENE 4: THE SQUARE\n~ dread .6")
 suit(0)
 w("""= over | night | dread .6 |
@@ -173,9 +173,9 @@ S('square',', '.join([H('ROWAN',-470,60,'aim','grit','>','+bow +drawn'),H('NAOMI
 ! white .4
 """+pop(7,40,-290,2)+"\n. 1.2")
 w('~ hope .7')
-S('square',', '.join(H(n,x+300,z,'knees' if n in('MALIK','ROWAN') else 'brace','worried','','+nohelm '+('+embers' if n=='MATEO' else '')) for n,x,z in HS),"% pscraps on 30\n@ 0 -320 .85\n* breath 1\n* breath .9 +1\n. 2.2",'hope .7')
+S('square',', '.join(H(n,x+300,z,'knees' if n in('MALIK','ROWAN') else 'brace','worried','',''+('+embers' if n=='MATEO' else '')) for n,x,z in HS),"% pscraps on 30\n@ 0 -320 .85\n* breath 1\n* breath .9 +1\n. 2.2",'hope .7')
 w("@ #windows10\n* thumpglass .8\n* crowd .8\n* cheer .8\n. 2.4")
-S('square',', '.join(H(n,x+300,z,'knees' if n in('MALIK','ROWAN') else 'idle','happy','','+nohelm') for n,x,z in HS),"""@ 0 -320 .85
+S('square',', '.join(H(n,x+300,z,'knees' if n in('MALIK','ROWAN') else 'idle','happy','','') for n,x,z in HS),"""@ 0 -320 .85
 . .9
 : NAOMI think focus
 > NAOMI look down
@@ -186,15 +186,19 @@ NAOMI think focus ~.9: The bridge. The station. The street.
 ~ off
 : NAOMI idle worried
 NAOMI worried ~.9: They never wanted to beat us. They only wanted us to be tired.
-. .4
+. .6""")
+w("~ dread .9")
+S0='SILAS -400 20 idle smug, VERA -240 20 idle plain, ASHER -80 20 idle stern, SLOANE 80 20 idle plain +glove1, KNOX 250 20 idle stern, THORNE 420 20 idle grin'
+w(f"= hallroof | night | dread .9 | {S0}\n@ 0 -300 .85\n* fogwind .8\n. 1.2\n> ALL look down\n. .8\n@ ASHER x1.8\n. .7\n: ASHER happy\n. .9")
+w("~ rise .9"); echange_all()
+S('square',', '.join(H(n,x+300,z,'knees' if n in('MALIK','ROWAN') else 'idle','worried','','') for n,x,z in HS),"""@ 0 -320 .85
 * clap .9
 . .55
 > ALL look r
 * clap .9
 . .55
-@ 0 -320 .85
 * clap .9
-. .8""")
+. .8""",'dread 1')
 # ---- down the steps, in step
 w("~ dread 1")
 S('square',', '.join(E(n,x,z,'idle',None,'') for n,x,z in [('VERA',-400,150),('SLOANE',-240,150),('ASHER',-80,150),('KNOX',90,150),('SILAS',260,150),('THORNE',420,150)]),"""% hall10 on
@@ -409,46 +413,37 @@ NAOMI shock !: They're doing what WE do!
 . .2
 ELI worried ~.92: They're doing it better.
 . .3""")
-# ---- Zoe and Sloane
+# ---- Zoe asks. Nobody answers
 w('~ lonely .7')
 S('square',', '.join([H('ZOE',-170,40,'brace','mad','>'),E('SLOANE',170,40,'brace','plain','<','+glove1')]),"""@ 0 -300 1.1
 . 1.2
-: ZOE idle sad +nohelm
-
-. .7
-> ZOE hold glovep
-: ZOE hold worried
-* cloth .7
-. .9
+: ZOE idle sad
+. .6
 @ ZOE x1.8
-ZOE hold worried ~.95: Sloane.
-. .4
-ZOE hold sad !: I didn't say it. I wanted to ask you in!
+ZOE idle mad !: You stopped! At the station! I SAW it!
 @ SLOANE x2
 . .5
 : SLOANE idle sad
 * heart .8
-. 1.3
-> SLOANE look l
-. .8""",'lonely .7')
-S('square',H('MATEO',0,40,'kneel','sad','>','+nohelm +embers'),"@ MATEO x1.7\n. 1.1\n> MATEO look down\n. .7")
-S('square',', '.join([H('ZOE',-170,40,'hold','worried','>','+nohelm'),E('SLOANE',120,40,'idle','sad','<','+glove1'),E('ASHER',330,70,'idle','stern','<'),E('KNOX',480,90,'idle','stern','<'),E('VERA',620,70,'idle','plain','<')]),"""> ZOE hold glovep
+. 1.5
+@ ZOE x1.8
+ZOE sad ~.88: Why?
 @ SLOANE x1.9
 > SLOANE look down
+* heart .8
+. 1.4
+> SLOANE look l
+. .7""",'lonely .7')
+S('square',H('MATEO',0,40,'kneel','sad','>','+embers'),"@ MATEO x1.7\n. 1.1\n> MATEO look down\n. .7")
+S('square',', '.join([H('ZOE',-170,40,'idle','worried','>'),E('SLOANE',120,40,'idle','sad','<','+glove1'),E('ASHER',330,70,'idle','stern','<'),E('KNOX',480,90,'idle','stern','<'),E('VERA',620,70,'idle','plain','<')]),"""@ 120 -310 1
 . .9
-> SLOANE look ZOE
-. .3
-SLOANE sad ~.88: I know.
-. .5
-@ 120 -310 1
 > SLOANE slide 250 90
 * softland .5
-. 1.2
-@ SLOANE x1.9
-SLOANE plain ~.88: But they came back for me.
-. .5
+. 1.6
+: ZOE reach worried
+. .6
 @ ZOE x1.8
-. 1""")
+. 1.1""")
 w('~ dread .9')
 S('square',', '.join([E('SLOANE',0,70,'idle','plain','<','+glove1'),E('ASHER',-330,40,'idle','stern','<'),E('KNOX',330,40,'idle','stern','<'),E('VERA',-480,40,'idle','plain','<'),E('THORNE',480,40,'idle','grin','<'),E('SILAS',620,40,'idle','smug','<')]),"""@ 0 -320 .95
 > ASHER walk -75 190

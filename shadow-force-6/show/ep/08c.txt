@@ -303,10 +303,10 @@ SIXA fist scream !: RISE!
 @ ASHER x1.9
 ASHER smug: Hello.
 @ MATEO
-MATEO huh ~.84: They're our age.
+MATEO huh ~.84: Who ARE they?
 @ ZOE
 ZOE worried: Oh, I don't like that. I don't like that at ALL.
-= square | night | | NAOMI -140 40 idle plain +arm +nohelm >, ROWAN 60 30 idle plain +arm +nohelm >, THORNE 420 40 idle grin +suit <
+= square | night | | NAOMI -140 40 idle plain +arm >, ROWAN 60 30 idle plain +arm >, THORNE 420 40 idle grin +suit <
 % dusk on .32
 ! statue off
 > NAOMI look THORNE
@@ -569,7 +569,7 @@ ASHER: They were happy with me. I was early.
 ! white .3
 . .3
 ~ off
-= square | night | off | MATEO 0 50 floor sad +arm +embers +nohelm, ZOE -210 70 floor sad +arm +nohelm, MALIK 220 40 floor sad +arm +nohelm, NAOMI -400 40 floor sad +arm +nohelm, ELI 420 70 floor sad +arm +nohelm, ROWAN 600 40 floor sad +arm +nohelm
+= square | night | off | MATEO 0 50 floor sad +arm +embers, ZOE -210 70 floor sad +arm, MALIK 220 40 floor sad +arm, NAOMI -400 40 floor sad +arm, ELI 420 70 floor sad +arm, ROWAN 600 40 floor sad +arm
 % dusk on .32
 ! statue off
 % tower on 60 130 .8
@@ -597,7 +597,7 @@ TSIX -: Goodbye.
 . 1.5
 * purr .6
 @ ZOE
-ZOE sad: We lost to six kids nobody's ever SEEN before. That's so embarrassing.
+ZOE sad: We lost. And we don't even know who they ARE. That's so embarrassing.
 @ NAOMI
 NAOMI sad: They know everything we do. Before we do it.
 @ -80 -250 .95
