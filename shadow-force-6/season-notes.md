@@ -26,6 +26,6 @@ Suggested, not approved, below. The giant's name and look must be our own: never
 approved: the six swords join and their six shadows rise together as one giant made of shadow and light, the Eclipse Giant; Lord Hollow
 gets their half in episode 24 or 25, and the whole page also tells how to beat him; in episode 26 they learn about Benny and set him free.
 
-Episode 4, "The One Who Stands Alone": the script in `ep04-script.md` is approved, and so are the designs. Also approved with it: the Echo (a monster
+Episode 4, "The One Who Stands Alone": the script in `ep04-script.md` is approved, and so are the designs and the finished film (on the air January 2, 2027, 6:00 AM Central). Also approved with it: the Echo (a monster
 made from an old record player that repeats voices), Rowan's dark house full of plants with a second coat and cup that are never explained, Onyx visiting him,
 his one word in the suit ("No."), and Lord Hollow giving the five scraps voices and planning to make a sixth himself.
