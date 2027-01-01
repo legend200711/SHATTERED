@@ -70,4 +70,5 @@ const half=(c,r,a,i)=>{const P='M-92 0A92 92 0 0 1 92 0L60-12L34 12L6-10L-26 14L
 X.plates=(x,y,s=1,nw=0)=>at(x,y,()=>{for(const[t,u,v,c,r]of[...PL,...(nw?[['ROWAN, AGE 16',110,-36,'#ffffff','#2fa65a']]:[])]){const i=u*.013+v*.01;pen(`M${u}-${abs(v)+104}V${v-60}`,'#4a3a3a',4);oval(u,v-104,7,7,BR,0,3,INK);at(u,v,()=>half(c,r,sin(i)*.1),.94);if(nw&&t[0]==='R')glow(u,v-30,150,'#8dffb0',.35);box(u-88,v+18,176,34,'#fff6dc',5,3.5,INK);text(t,u,v+43,21,'#3a2634',{f:'FR'})}},s);
 // Rowan's half plate, held against the glass: close
 I.halfp=(g,e)=>{g.fillStyle=lin(0,0,0,HH,'#26305a','#141830');g.fillRect(0,0,WW,HH);glow(480,360,620,'#8fb0ff',.5);at(480,470,()=>half('#ffffff','#2fa65a',-.05),3.1);for(let i=0;i<5;i++)pen(`M${80+i*210} 0L${-60+i*210} 720`,al('#fff',.07),26)};
+X.etone=etone;X.eedge=edge;X.blade=SB;
 };
