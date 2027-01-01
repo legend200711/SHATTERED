@@ -62,3 +62,12 @@ mirrors), Silas (silver, forgetting), Thorne (green, thorns). They're made of sh
 **Second versions of episodes 7, 8 and 9** (January 1, 2027, the owner's wish; see `changes-07-08-09.md`): the evil six are never clones. They have
 their own faces, black suits, voices and powers from the last scene of episode 7 on, and wear the heroes' colors and helmets only as a disguise until
 sunset in episode 8. So no helmets come off in episode 9: there they only pick their names. This replaces what the notes above say about the same helmets.
+
+## The seasons (the owner's decision of January 1, 2027; it replaces "episode 26 is the last of season 1")
+
+- **Season 1 ends with episode 10**, the season finale, 20 to 30 minutes, full of action and not much joking: the evil six get on the same page (Sloane too), get a
+  stronger mega sword and a stronger giant, beat the heroes, and Shadow Force 6 has to retreat and doubts itself. The script is `ep10-script.md`, waiting for the owner's yes.
+- **Season 2 is the last one: 20 episodes.** It picks up right where episode 10 ends: can they bounce back as a team? The plans above for the two halves of the page,
+  the last fight against Lord Hollow, the box and giving up the powers move to the end of season 2.
+- Suggested in the script, not approved yet: the Torn (an army of black paper, not people and not ninjas), the Midnight Sword and the Midnight Giant, the pink glove,
+  it stays midnight in Lantern Falls, and Asher starts to want the town for the six instead of for Lord Hollow.
