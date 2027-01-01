@@ -25,13 +25,15 @@ The home page is a wooden television with a VCR and a remote. All playback goes 
 | 12 | THE LEGEND OF SHADOWS — only that series, for adults (`adult: true`); it airs on no other channel |
 | 13 | CHANNEL 13 — only that series; it airs on no other channel |
 | 14 | Test pattern |
+| 15 | SHADOW FORCE 6 — only that series; it airs on no other channel |
 
-- After every show, on every channel, one 30-second commercial from `ADS` in `programs.js` plays, then an 8-second station break. A channel with nothing to show, and the test pattern, get one every two minutes. The TV guide has a line for the show.
+- After every show, on every channel, one 30-second commercial from `ADS` in `programs.js` plays (each show runs a different one every day, changing at midnight in San Antonio, and the shows take turns: `adsToday` in `tv.js`), then an 8-second station break. A channel with nothing to show, and the test pattern, get one every two minutes. The TV guide has a line for the show.
 - The TV airs only videos; songs air on the four radio stations of the boombox. Both follow the clock (UTC day), so viewers join at about the same point. New uploads store `durationSec`; older tracks are measured in the browser.
 - Videos are `tracks` documents with `mediaType: "video"`. They upload in 10 MB chunks through `/api/video/*` in `worker.js` (max 500 MB), so the Worker must be deployed for video uploads to work.
-- Visitors see only the TV and the VHS library. Members can submit songs and videos, and nothing airs until the administrator approves it (enforced by the list in `admin/station.json` in R2).
+- Visitors see the TV, the boombox, the VHS library, the DVD collection and the chat. Members can submit songs and videos, and nothing airs until the administrator approves it (enforced by the list in `admin/station.json` in R2).
 - The administrator gets a **Station control** page (take uploads off the air, delete them, block creators). It is unlocked by the Worker secret `ADMIN_EMAIL` (`wrangler secret put ADMIN_EMAIL`), and that account's email must be verified.
 - The administrator can turn on phone alerts for new submissions in Station control (Web Push, signed with the Worker secret `VAPID_KEY`).
+- The DVD player has one disc per season (`discsOf` in `tv.js`) that plays every episode in order without commercials. Only episodes that are out are on it; new ones join by themselves. The place where a disc was stopped is kept on the viewer's device. Everyone has a page with every disc, the DVD collection (`dvdsView` in `app.js`).
 - Videos can be played on demand as VHS tapes in the VCR. Songs are on cassette and 8-track at the boombox, not on VHS.
 - FULL SCREEN, under the set, fills the display with the whole TV or, with PICTURE ONLY, just the picture. On iPhones, which don't allow real full screen for a page, it fills the browser window.
 - `tv.js` / `tv.css` hold the TV, `retro.css` the site-wide theme. Channels are defined at the top of `tv.js`.

@@ -71,7 +71,7 @@ It is too big for one upload. Cut it into equal pieces and upload each like an e
 
 `HELD` in `worker.js` locks its file until it is released; "Watch it first" gets the owner a four-hour pass.
 `needsApproval: true` in `programs.js` keeps it hidden, also when the station list can't be loaded, until the owner
-presses Release in Station control. It has no second copy in Supabase: it is over the limit per file there.
+presses Release in Station control. It is over the limit per file in Supabase; its second copy is in Neon, see below.
 
 ## Putting an episode on the air
 
@@ -117,14 +117,39 @@ run `start` once to turn it on. Every hour it reads `programs.js` and `/api/stat
 into the folder "SHATTERED storage", also the movie, which Supabase can't hold. It never deletes. So nothing extra is needed for a
 new episode: it is copied after step 4 above is merged. After a change to `Code.gs` the owner has to paste it in again.
 
-## Fourth copy in Dropbox
+## Fourth copy in Cloudinary
 
-The owner also wants Dropbox used. The folder "SHATTERED storage" in their Dropbox has a copy of every show, commercial and the movie; the website
-never plays from it. The Dropbox connector can't send videos from a cloud session, so they go in through the owner's own Dropbox
-"file request" called "SHATTERED storage" (the connector's `list_file_requests` gives its link: don't write it here, this repository is public).
-`dropbox.js` fills in that page:
+The owner's free Cloudinary account (cloud `mcecwwuz`) has every show and commercial except the movie: 100 MB a file is the limit.
+Copy a new one with the Cloudinary connector, `upload-asset`: `resource_type` video, `file` the show's address on the station
+(`/api/media/video%2Fprograms%2Fthe-name.mp4`), `public_id` `shattered/the-name`, `asset_folder` shattered, `overwrite` false.
+The `etag` in the answer is the file's md5 and must match the finished film.
 
-    REQUEST=the-link node dropbox.js the-name.mp4      # several files at once is fine
+The TV uses these copies only for files that have none in Supabase. Supabase is full (987 MB on December 31, 2026), so a new file's `backupURL` is made with `cloudinary()` in `programs.js`:
 
-Then list the folder with the connector: name and size must match. Dropbox adds "SHATTERED station - " in front of the name.
-A free Dropbox holds 2 GB, so look at the space used each time. Never delete copies or pay for more without the owner's yes.
+    https://res.cloudinary.com/mcecwwuz/video/upload/fl_original/shattered/the-name.mp4
+
+Keep `fl_original`: without it Cloudinary shrinks the video, and the first viewer can't skip into it. The plan has 25 credits a month,
+one for each GB stored or watched; look with `get-usage-details`. Never move to a paid plan without the owner's yes.
+
+`supabase/copy-episode.ts` can copy to Backblaze B2 or Tigris, but the owner passed on those: it has no keys and does nothing.
+
+## Second copy of the movie in Neon
+
+The owner's free Neon account has the project "SHATTERED storage" (`cool-violet-81126299`, branch `br-jolly-king-bn5aarap`) with the
+bucket `shattered`: the movie and one commercial. Keep it private, because the movie is hidden until the owner releases it. The TV
+doesn't play from it. The plan has 5 GB, and one file can be up to 5 GiB. Never move to a paid plan without the owner's yes.
+
+To add a file, get a link with the Neon connector (`presign_storage_object`, `operation` upload, `content_type` video/mp4) and send it:
+
+    curl -X PUT -H "Content-Type: video/mp4" -T movie.mp4 "THE_LINK"
+
+No keys are needed. Then get a download link, download it again and compare the sha256. The movie's starts with `412cdbb9`.
+
+## Copies in Dropbox
+
+The owner has 2,000 GB in Dropbox. The folder "SHATTERED storage" has every show, commercial and the movie. It is private, and the TV
+doesn't play from it. The Dropbox connector can't take video files, so they go in through the owner's file request "SHATTERED storage":
+get its address with the connector (`list_file_requests`; never write it down in this repository, because anyone with it can add files),
+then run `REQUEST_URL=... node dropbox/upload.js 500 the-name.mp4 ...`. It needs the hosts `www.dropbox.com`, `cfl.dropboxstatic.com`
+and `dl-web.dropbox.com`. Dropbox puts "SHATTERED station - " in front of each name. Check with the connector's `download_link`: its
+`content_hash` is the sha256 of the sha256 sums of every 4 MB piece. If the request is closed, ask the owner before making a new one.

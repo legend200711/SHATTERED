@@ -14,6 +14,8 @@ import { mediaUrl } from "./storage-service.js";
 const episode = name => mediaUrl(`video/programs/${name}.mp4`);
 // Second copy in Supabase, played only when the first one can't be. Leave it out if there is none.
 const backup = name => `https://ttslrlrdsyxfjgqhruue.supabase.co/storage/v1/object/public/programs/${name}.mp4`;
+// Second copy in Cloudinary, since Supabase is full. `fl_original` keeps the video as it is
+const cloudinary = name => `https://res.cloudinary.com/mcecwwuz/video/upload/fl_original/shattered/${name}.mp4`;
 
 export const PROGRAMS = [
   { id: "station-road-to-new-york", series: "Shadow & Chris", season: 1, episode: 1, title: "Road to New York", genre: "Kids show", kids: true, origin: "AI-generated", durationSec: 300, createdAt: "2026-12-30T18:00:00Z", downloadURL: episode("road-to-new-york-voices"), backupURL: backup("road-to-new-york-voices") },
@@ -43,6 +45,8 @@ export const PROGRAMS = [
   { id: "station-legend-of-shadows-3-am", series: "The Legend of Shadows", season: 1, episode: 2, title: "3 AM", genre: "Drama for adults", adult: true, origin: "AI-generated", durationSec: 508, createdAt: "2026-12-31T04:36:00Z", downloadURL: episode("legend-of-shadows-3-am"), backupURL: backup("legend-of-shadows-3-am") },
   { id: "station-legend-of-shadows-the-mirror", series: "The Legend of Shadows", season: 1, episode: 3, title: "The Mirror", genre: "Drama for adults", adult: true, origin: "AI-generated", durationSec: 397, createdAt: "2026-12-31T14:20:00Z", downloadURL: episode("legend-of-shadows-the-mirror"), backupURL: backup("legend-of-shadows-the-mirror") },
   { id: "station-legend-of-shadows-my-sister", series: "The Legend of Shadows", season: 1, episode: 4, title: "My Sister", genre: "Drama for adults", adult: true, origin: "AI-generated", durationSec: 372, createdAt: "2026-12-31T14:21:00Z", downloadURL: episode("legend-of-shadows-my-sister"), backupURL: backup("legend-of-shadows-my-sister") },
+  { id: "station-legend-of-shadows-read-not-answered", series: "The Legend of Shadows", season: 1, episode: 5, title: "Read, Not Answered", genre: "Drama for adults", adult: true, origin: "AI-generated", durationSec: 392, releaseAt: "2027-01-02T12:00:00Z", downloadURL: episode("legend-of-shadows-read-not-answered"), backupURL: cloudinary("legend-of-shadows-read-not-answered") },
+  { id: "station-legend-of-shadows-green-heart", series: "The Legend of Shadows", season: 1, episode: 6, title: "Green Heart", genre: "Drama for adults", adult: true, origin: "AI-generated", durationSec: 350, releaseAt: "2027-01-02T12:00:00Z", downloadURL: episode("legend-of-shadows-green-heart"), backupURL: cloudinary("legend-of-shadows-green-heart") },
   // Channel 13 has its own channel, 13. It is a spooky comedy about six friends, not a KIDS TV show
   { id: "station-channel-13-free-tv-station", series: "Channel 13", season: 1, episode: 1, title: "Free TV Station", genre: "Spooky comedy", origin: "AI-generated", durationSec: 595, createdAt: "2026-12-31T16:25:00Z", downloadURL: episode("channel-13-free-tv-station"), backupURL: backup("channel-13-free-tv-station") },
   { id: "station-channel-13-is-it-a-sandwich", series: "Channel 13", season: 1, episode: 2, title: "Is It a Sandwich?", genre: "Spooky comedy", origin: "AI-generated", durationSec: 594, createdAt: "2026-12-31T16:27:00Z", downloadURL: episode("channel-13-is-it-a-sandwich"), backupURL: backup("channel-13-is-it-a-sandwich") },
@@ -54,6 +58,11 @@ export const PROGRAMS = [
   { id: "station-channel-13-up-too-late", series: "Channel 13", season: 1, episode: 8, title: "Up Too Late", genre: "Spooky comedy", origin: "AI-generated", durationSec: 586, createdAt: "2026-12-31T19:04:00Z", downloadURL: episode("channel-13-up-too-late") },
   { id: "station-channel-13-please-stand-by", series: "Channel 13", season: 1, episode: 9, title: "Please Stand By", genre: "Spooky comedy", origin: "AI-generated", durationSec: 587, createdAt: "2026-12-31T19:04:00Z", downloadURL: episode("channel-13-please-stand-by") },
   { id: "station-channel-13-stay", series: "Channel 13", season: 1, episode: 10, title: "Stay", genre: "Spooky comedy", origin: "AI-generated", durationSec: 589, createdAt: "2026-12-31T19:09:00Z", downloadURL: episode("channel-13-stay") },
+  // Shadow Force 6 has its own channel, 15, and airs nowhere else. No second copy: Supabase is full
+  { id: "station-shadow-force-6-do-not-open", series: "Shadow Force 6", season: 1, episode: 1, title: "Do Not Open", genre: "Superhero team", origin: "AI-generated", durationSec: 1619, createdAt: "2026-12-31T20:25:00Z", downloadURL: episode("shadow-force-6-do-not-open") },
+  { id: "station-shadow-force-6-the-night-before-halloween", series: "Shadow Force 6", season: 1, episode: 2, title: "The Night Before Halloween", genre: "Superhero team", origin: "AI-generated", durationSec: 1497, createdAt: "2026-12-31T22:08:00Z", downloadURL: episode("shadow-force-6-the-night-before-halloween") },
+  // 12:00Z is 6 AM in San Antonio (winter time)
+  { id: "station-shadow-force-6-the-mask-maker", series: "Shadow Force 6", season: 1, episode: 3, title: "The Mask Maker", genre: "Superhero team", origin: "AI-generated", durationSec: 1560, releaseAt: "2027-01-01T12:00:00Z", downloadURL: episode("shadow-force-6-the-mask-maker") },
   // The movie: it continues after episode 12, and only the owner decides when it comes out
   { id: "station-lost-in-san-antonio", series: "Shadow & Chris", title: "Lost in San Antonio", genre: "Kids movie", kids: true, needsApproval: true, origin: "AI-generated", durationSec: 5536, createdAt: "2026-12-30T23:00:00Z", downloadURL: episode("lost-in-san-antonio") },
 ].map(p => ({ createdAt: p.releaseAt, ...p, artist: p.season ? `${p.series} · Season ${p.season}, Episode ${p.episode}` : `${p.series} · The Movie`, program: true, mediaType: "video", publicationStatus: "published" }));
@@ -64,10 +73,19 @@ export const PROGRAMS = [
  * The administrator can take one off the air in Station control.
  */
 export const ADS = [
-  { id: "station-ad-road-trip-time", title: "Road Trip Time", downloadURL: episode("ad-road-trip-time"), backupURL: backup("ad-road-trip-time") },
-  { id: "station-ad-are-we-there-yet", title: "Are We There Yet?", downloadURL: episode("ad-are-we-there-yet"), backupURL: backup("ad-are-we-there-yet") },
-  { id: "station-ad-sandwich-pillow", title: "The Sandwich Pillow", downloadURL: episode("ad-sandwich-pillow"), backupURL: backup("ad-sandwich-pillow") },
-].map(a => ({ ...a, artist: "Shadow & Chris commercial", genre: "Commercial", kids: true, ad: true, program: true, durationSec: 30, mediaType: "video", publicationStatus: "published" }));
+  { id: "station-ad-road-trip-time", series: "Shadow & Chris", title: "Road Trip Time", downloadURL: episode("ad-road-trip-time"), backupURL: backup("ad-road-trip-time") },
+  { id: "station-ad-are-we-there-yet", series: "Shadow & Chris", title: "Are We There Yet?", downloadURL: episode("ad-are-we-there-yet"), backupURL: backup("ad-are-we-there-yet") },
+  { id: "station-ad-sandwich-pillow", series: "Shadow & Chris", title: "The Sandwich Pillow", downloadURL: episode("ad-sandwich-pillow"), backupURL: backup("ad-sandwich-pillow") },
+  { id: "station-ad-battling-team-of-five", series: "Battling Through the Odds", title: "Team of Five", downloadURL: episode("ad-battling-team-of-five"), backupURL: cloudinary("ad-battling-team-of-five") },
+  { id: "station-ad-battling-time-to-transform", series: "Battling Through the Odds", title: "Time to Transform", downloadURL: episode("ad-battling-time-to-transform"), backupURL: cloudinary("ad-battling-time-to-transform") },
+  { id: "station-ad-battling-the-big-bosses", series: "Battling Through the Odds", title: "The Big Bosses", downloadURL: episode("ad-battling-the-big-bosses"), backupURL: cloudinary("ad-battling-the-big-bosses") },
+  { id: "station-ad-legend-meet-the-guys", series: "Legend & Fallen Angel", title: "Meet the Guys", downloadURL: episode("ad-legend-meet-the-guys"), backupURL: cloudinary("ad-legend-meet-the-guys") },
+  { id: "station-ad-legend-who-wants-peanut-butter", series: "Legend & Fallen Angel", title: "Who Wants Peanut Butter?", downloadURL: episode("ad-legend-who-wants-peanut-butter"), backupURL: cloudinary("ad-legend-who-wants-peanut-butter") },
+  { id: "station-ad-legend-one-hundred-reasons", series: "Legend & Fallen Angel", title: "One Hundred Reasons", downloadURL: episode("ad-legend-one-hundred-reasons"), backupURL: cloudinary("ad-legend-one-hundred-reasons") },
+  { id: "station-ad-woods-stay-away-from-the-woods", series: "The Man in the Woods", kids: false, title: "Stay Away from the Woods", downloadURL: episode("ad-woods-stay-away-from-the-woods"), backupURL: cloudinary("ad-woods-stay-away-from-the-woods") },
+  { id: "station-ad-woods-dont-knock-back", series: "The Man in the Woods", kids: false, title: "Don't Knock Back", downloadURL: episode("ad-woods-dont-knock-back"), backupURL: cloudinary("ad-woods-dont-knock-back") },
+  { id: "station-ad-woods-dont-let-it-see-you", series: "The Man in the Woods", kids: false, title: "Don't Let It See You", downloadURL: episode("ad-woods-dont-let-it-see-you"), backupURL: cloudinary("ad-woods-dont-let-it-see-you") },
+].map(a => ({ kids: true, ...a, artist: `${a.series} commercial`, genre: "Commercial", ad: true, program: true, durationSec: 30, mediaType: "video", publicationStatus: "published" }));
 
 /** Has its release time come, and has the owner released it if it needs that? `released` is the station's list of released ids. */
 export const isReleased = (p, released = []) => (!p.needsApproval || released.includes(p.id)) && (!p.releaseAt || Date.parse(p.releaseAt) <= Date.now());

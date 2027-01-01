@@ -1,0 +1,90 @@
+# the opening: 132 beats a minute, ". @4" waits for bar 4
+! mark
+= town | night | theme 1
+@ 0 -760 .5
+@ 7s 0 -520 .62
+. @2
+@ 3.5s 0 -330 .95
+. @4
+= trans MATEO | c | | MATEO 0 cross plain +band, S_MATEO 150 90 s:.6 idle +down
+@ 60 -345 .92
+: MATEO fist grin
+: S_MATEO cross plain -down
+* rise .7
+% name 3.1 MATEO MATEO
+. @5.75
+* whoosh .8
+= trans ZOE | c | | ZOE 0 idle happy +band, S_ZOE 150 90 s:.6 idle +down
+@ 60 -345 .92
+: ZOE hips grin
+: S_ZOE hips grin -down
+* rise .7
+% name 3.1 ZOE ZOE
+. @7.5
+* whoosh .8
+= trans MALIK | c | | MALIK 0 idle happy +band, S_MALIK 160 90 s:.6 idle +down
+@ 60 -345 .92
+: MALIK cross happy
+: S_MALIK up happy -down
+* rise .7
+% name 3.1 MALIK MALIK
+. @9.25
+* whoosh .8
+= trans NAOMI | c | | NAOMI 0 think focus +band, S_NAOMI 150 90 s:.6 idle +down
+@ 60 -345 .92
+: NAOMI finger happy
+: S_NAOMI finger happy -down
+* rise .7
+% name 3.1 NAOMI NAOMI
+. @11
+* whoosh .8
+= trans ELI | c | | ELI 0 pocket plain +band, S_ELI 150 90 s:.6 idle +down
+@ 60 -345 .92
+: S_ELI pocket plain -down
+: ELI soft
+* rise .7
+% name 3 ELI ELI
+. @12.6
+* whoosh
+= trans ALL | c | | MATEO 0 fist plain +arm +halo, ZOE -190 20 hips plain +arm +halo, MALIK 200 20 cross plain +arm +halo, NAOMI -390 40 halt plain +arm +halo, ELI 390 40 idle plain +arm +halo
+@ 0 -320 .74
+@ 3.4s 0 -300 .92
+. @14.2
+= square | eve | | GIANT 330 40 idle, MAIL -420 zomb +gray, TUBA -230 20 zomb +gray, LADY -590 30 zomb +gray, LORD -160 200 s:1.4 +here
+! statue off
+@ 0 -420 .66
+> GIANT walk 190 90
+@ 3s 40 -520 .74
+. @16
+= cabin | cabin | | SENSEI -140 sitl soft +tea, ONYX 60 -10 <
+! rope 1
+! open 0
+! print 0
+! hum 0
+@ #table
+. @18.6
+= woods | night | | S_LADY2 -900 60 idle plain
+! rain 0
+@ 0 -290 1
+> S_LADY2 walk 900 330
+. @20.6
+= square | eve | | ZOE -900 skate grin +arm +board +fast, MATEO -160 fist plain +arm +embers, MALIK 160 strong plain +arm, NAOMI -330 40 halt plain +arm, ELI 330 40 idle plain +arm
+! statue off
+@ 0 -320 .8
+> ZOE slide 900 1100
+* zip .8
+. @22
+@ MATEO ELI 170
+. @23.4
+@ NAOMI MALIK 170
+. @24.6
+= trans ALL | c | | S_MATEO 0 60 fistup plain +down, S_ZOE -190 60 fistup plain +down, S_MALIK 200 60 fistup plain +down, S_NAOMI -390 60 fistup plain +down, S_ELI 390 60 fistup plain +down, MATEO 0 fistup plain +arm, ZOE -190 fistup plain +arm, MALIK 200 fistup plain +arm, NAOMI -390 fistup plain +arm, ELI 390 fistup plain +arm
+@ 0 -320 .8
+: S_MATEO,S_ZOE,S_MALIK,S_NAOMI,S_ELI -down
+. @27
+@ 1s 0 -300 .9
+% title on x Do_Not_Open
+* logohit .9
+. @31.4
+! fadeout .5
+. .5

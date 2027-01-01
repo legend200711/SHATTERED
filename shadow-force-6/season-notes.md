@@ -1,0 +1,27 @@
+# Shadow Force 6: the owner's plan for the next episodes
+
+The owner's ideas, in order. Each episode still needs their yes before it is written, made and aired.
+
+- **Episode 3, the Halloween special.** The city celebrates Halloween. Lord Hollow sends a Halloween monster. Whoever it touches
+  becomes a Hollow, and an evil copy of them appears that serves him until the copy, the monster or Lord Hollow is beaten. The copies
+  are ninjas. The heroes fight only the monster and the copies, never the Hollows: those are the real people. First we only see
+  somebody pick up the green power; later he shows up and saves the five, who are about to lose. The two halves of the page stay apart.
+- **The green hero** is a boy. He fights alone, and nobody knows who he is until episode 6 or 7. Lord Hollow tries to win him
+  over to the dark side, but he never turns. He is never evil, not even for a moment: that is what makes him different from
+  other shows' green heroes.
+- **From episode 8** the six face their toughest enemies: an evil Shadow Force 6. They give them trouble until at least episode 25.
+- **Giants.** During the season the six get mega swords that combine into one giant fighter. The monsters and the evil six have half swords
+  that turn into a giant too, so the heroes need theirs to beat them.
+- **The page.** Lord Hollow fights the heroes for their half. When he has both halves he becomes much more powerful, until Shadow Force 6
+  finds a way to beat him.
+- **Episode 26 is the last of season 1.** They finally fight Lord Hollow himself, beat him and send him back into the box. The power goes in
+  too: all six give up their powers until season 2, if there is one.
+
+In the approved episode 3 script: the green hero is Rowan, the new dishwasher at Starlight Slice; plants; the Evergreen Bow. One house stays dark at the end, which can be the person he lost. The Mask Maker cut a piece of each of the five shadows: that is where the evil six come from. There are marks on the back of the heroes' half page.
+
+Not decided yet: who the evil six are.
+Also approved with that script: the Mask Maker (a monster sewn from old costumes), a copy of Malik, copies have no shadow, midnight as the
+deadline, the green hero never talks in episode 3.
+Suggested, not approved, below. The giant's name and look must be our own: never "Megazord", "Zord" or "Ranger", and no machine made of animals or vehicles. Suggested, not
+approved: the six swords join and their six shadows rise together as one giant made of shadow and light, the Eclipse Giant; Lord Hollow
+gets their half in episode 24 or 25, and the whole page also tells how to beat him; in episode 26 they learn about Benny and set him free.

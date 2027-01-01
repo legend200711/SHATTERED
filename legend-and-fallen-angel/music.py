@@ -1,8 +1,9 @@
 """Music, sounds and the mix, all made here with numpy: ukulele, marimba, whistle and surf drums. python music.py (after voice.py) -> audio.wav"""
-import numpy as np,json,subprocess
+import os,numpy as np,json,subprocess
 from scipy.signal import butter,sosfilt,fftconvolve,lfilter
 from scipy.io import wavfile
-st=json.loads(subprocess.check_output(['node','story.js']));SR=44100;N=int(st['len']*SR);rng=np.random.default_rng(21)
+AD=os.environ.get('AD','')                                 # 1 to 3: a commercial, see ads.js
+st=json.loads(subprocess.check_output(['node','ads.js' if AD else 'story.js']));SR=44100;N=int(st['len']*SR);rng=np.random.default_rng(21)
 mus,fx,vox=(np.zeros((2,N+SR*4),np.float32) for _ in range(3));T=lambda d:np.arange(int(d*SR))/SR;hz=lambda m:440*2**((m-69)/12)
 def flt(x,c,k='low',o=2):return sosfilt(butter(o,c,k,fs=SR,output='sos'),x)
 def ad(d,a=.005,r=.05):t=T(d);return np.minimum(1,t/a)*np.clip((d-t)/r,0,1)
@@ -117,7 +118,7 @@ for m,a,b,B in G:
 for q in st['fx']:
     if q['n'] in('doom',):i=int((q['t']-.05)*SR);k=int(1.7*SR);whole[:,i:i+k]*=.0
 def hush(a,b,v):i,j=int(a*SR),int(b*SR);whole[:,i:j]*=v
-bb=[s for s in st['scenes'] if s['id']=='beach'][0]['B']['goggles'];hush(bb['a'],bb['b'],0)
+if not AD:bb=[s for s in st['scenes'] if s['id']=='beach'][0]['B']['goggles'];hush(bb['a'],bb['b'],0)
 E=lambda q,x,g,p=0:add(fx,x,q,g,p)
 def swp(a,b,d,k=.4):t=T(d);return np.sin(2*np.pi*np.cumsum(a*(b/a)**(t/d))/SR)*ad(d,.008,d*k)
 def air(d,a,b):return nz(d,a,b)*np.sin(np.pi*T(d)/d)**1.6
@@ -130,9 +131,9 @@ FXS={'sea':lambda q:[E(q+i*2.6,air(3.2,200,1400),.22,(-1)**i*.3) for i in range(
 'squeak':lambda q:(E(q,swp(900,1700,.1),.25),E(q+.13,swp(1600,950,.12),.25)),'splat':splat,'hearts':lambda q:[E(q+i*.1,swp(600+i*90,900+i*90,.07),.2) for i in range(6)],'unroll':lambda q:[E(q+i*.05,nz(.05,1500,7000)*dec(.05,50),.45) for i in range(28)],'ding':lambda q:E(q,tone('bel',91,1.2),.5),
 'splash':lambda q:E(q,nz(1.2,400,6000)*dec(1.2,4),.5),'snap':lambda q:(E(q,clp,1),E(q,swp(1400,500,.06),.4)),'run':lambda q:[E(q+i*.13,nz(.07,150,900)*dec(.07,40),.8) for i in range(19)],'fall':lambda q:E(q,swp(1500,320,1.0,.1),.16),'blub':lambda q:[E(q+i*.14,swp(160,420,.09),.4) for i in range(3)],'plop':lambda q:E(q,swp(700,240,.09),.5)}
 for e in st['fx']:FXS[e['n']](e['t'])
-V=np.load('voice.npz')
+V=np.load(f'voice{AD}.npz')
 for l in st['lines']:add(vox,V[l['w']+'|'+l['x']],l['t'],1.05)
 e=fftconvolve(np.abs(vox[0]),np.ones(5000)/5000,'same');dk=fftconvolve(1-.76*np.clip(e/.05,0,1),np.ones(7000)/7000,'same')
 rms=lambda x:float(np.sqrt((x**2).mean()));print('music %.3f sounds %.3f voices %.3f'%(rms(whole),rms(fx),rms(vox)))
 mg=.062/max(rms(whole),1e-6);out=whole*mg*dk+fx*.42*(.35+.65*dk)+vox*1.3;out=out[:,:N];out=np.tanh(out*1.25)/1.12;out*=.93/np.abs(out).max();out[:,-SR//2:]*=np.linspace(1,0,SR//2)
-wavfile.write('audio.wav',SR,(out.T*32767).astype(np.int16));print(' | '.join('%s %.0f-%.0f %.3f'%(m,a,b,rms(out[:,int(a*SR):int(b*SR)])) for m,a,b,_ in G))
+wavfile.write(f'audio{AD}.wav',SR,(out.T*32767).astype(np.int16));print(' | '.join('%s %.0f-%.0f %.3f'%(m,a,b,rms(out[:,int(a*SR):int(b*SR)])) for m,a,b,_ in G))

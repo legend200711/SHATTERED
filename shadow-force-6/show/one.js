@@ -1,0 +1,1 @@
+const S=require('./stage.js'),fs=require('fs');S.load();const[o,...t]=process.argv.slice(2);const K=require('./kit.js');const c=K.createCanvas(t.length*640,480),x=c.getContext('2d');t.forEach((q,i)=>x.drawImage(S.paint(+q),i*640,0,640,480));fs.writeFileSync(o,c.toBuffer('image/png'))

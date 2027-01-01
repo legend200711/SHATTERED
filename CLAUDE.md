@@ -2,6 +2,12 @@
 
 A retro TV station (static site plus a Cloudflare Worker). See README.md.
 
+## Release schedule (the owner's choice, December 31, 2026)
+
+- Everything that was out on December 31, 2026 stays on the air, with all its episodes. Don't take any of it back.
+- Every new episode from January 1, 2027 on goes on the schedule: after the owner's yes it comes on by itself at 6:00 AM Central (`releaseAt` in `programs.js`), on the next free day, at most two a day.
+- "Lost in San Antonio" stays locked until the owner presses Release. Never release it for them.
+
 ## Shadow & Chris
 
 - It is a kids show: keep every episode friendly and safe for children.
@@ -12,6 +18,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The movie stays hidden (`needsApproval` in `programs.js`) until the owner presses Release in Station control. Never release it for them.
 - The story comes from the owner. If they gave no idea, ask; make one up only if they say to.
 - The 30-second commercials for the show (`studio/ads/`, `ADS` in `programs.js`) air on every channel, also 11 and 12 (the owner's choice); the show itself does not.
+- Commercials for every show and movie (the owner's wish): three each, 30 seconds, cut from the real episodes, and each day another one. On 7, 8 and 10 only commercials for kids shows. Send each set to the owner; it airs only after their yes. On the air: Shadow & Chris, Battling Through the Odds, Legend & Fallen Angel and The Man in the Woods (`kids: false`, so never on 7, 8 or 10). Keep the ones for "Lost in San Antonio" off the air until the owner releases it or says to tease it.
 - Number them in order (season, episode) in `programs.js` with `kids: true`. They air only on channel 7, KIDS TV.
 - Phone numbers shown must be made up (555-01xx), and card creatures must be original drawings.
 - Season 1: episodes 1 and 2 are out, and the owner approved 3 to 12 (the four-week trip to Canada, `studio/trip/`), which all come on by themselves on December 31, 2026 at 12:30 PM Central (the owner's New Year's Eve marathon, a one-time exception to the limit of two new episodes a day). The tools and upload steps are in `studio/README.md`; the files live in Cloudflare R2, with a second copy in Supabase, a third in the owner's Google Drive (`studio/drive/`) and a fourth in their Dropbox (`studio/dropbox.js`), not in this repository. Put every new episode in Dropbox too.
@@ -38,7 +45,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The owner approves the script first, then the finished episode; only then does it air. 5 to 10 minutes. Starts with a heads-up card, ends with 988. Never show self-harm or how someone died.
 - Leave out losing a friend: no lost friend, voicemail from one, empty seat or grief in any episode (the owner's choice).
 - Keep every episode in the style of the first two, "I'm Okay" and "3 AM", and leave the owner's published songs out (their choice).
-- The owner stopped this show on December 31, 2026 and brought it back the same day: episodes 1 to 4 are approved and on the air, only on its own channel, 12 (11 belongs to The Man in the Woods). Episode 1 airs in its second version, without losing a friend; never air the first one. Episodes 5, "Read, Not Answered", and 6, "Green Heart", are the last ones (the owner's choice): both are finished and in their Dropbox, and each airs only after their yes to it. Make no episode after 6, and no movie, without the owner asking.
+- The owner stopped this show on December 31, 2026 and brought it back the same day: episodes 1 to 4 are approved and on the air, only on its own channel, 12 (11 belongs to The Man in the Woods). Episode 1 airs in its second version, without losing a friend; never air the first one. Episodes 5, "Read, Not Answered", and 6, "Green Heart", are approved and come on by themselves on January 2, 2027 at 6:00 AM Central. They are the last ones (the owner's choice): make no episode after 6, and no movie, without the owner asking.
 
 ## The characters, kept for new shows
 
@@ -52,6 +59,16 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - A spooky comedy with the characters from `characters/`: six friends get a free old TV station, and at 2:00 AM what is on the air comes out. The owner gave full power for one season of 10 episodes of 10 minutes, made from their ideas. It is its own show, never narrated, with no lost friend.
 - The owner asked for the intro first and approved it: it opens every episode.
 - It airs only on its own channel, 13 (the owner's choice; the test pattern moved to 14), not on KIDS TV. Episodes 1 to 10 ("Free TV Station", "Is It a Sandwich?", "The Ninjas Work for Me", "Thirty-Five Levels", "Three Knocks", "Save My Number", "Six Chairs", "Up Too Late", "Please Stand By", "Stay") are approved and on the air. The season is complete. Make no new episode or season without the owner asking; a new one airs only after their yes to it.
+
+## Shadow Force 6
+
+- The owner's team-of-heroes show, in `shadow-force-6/`. Always write the full name with the 6. It must not use anything from Power Rangers (name, suits, coins, morphers, robots, catchphrases), and it is its own show: never share people, voices, world or music with the others. No ninjas, except the evil copies in episode 3 (the owner's wish), which must not look like those of Battling Through the Odds.
+- Five teenagers: Mateo (red, shadow fire), Zoe (pink, speed), Malik (yellow, strength), Naomi (blue, shields), Eli (black, walks through shadows). A sixth, a boy in green, first shows up in episode 3, fights alone, and joins when they learn who he is in episode 6 or 7, not before (the owner's choice); he is never evil, and the owner decides who he is. The owner's plan for the next episodes is in `shadow-force-6/season-notes.md`. Sensei Hoshi and his black cat Onyx guide them. They wear Shadow Bands and call "Shadows, rise!"
+- The villain is Benny, the pizza place owner, who doesn't know Lord Hollow lives inside him. The heroes don't know either. The zombies (Hollows) are townspeople under a spell: they are never hurt, and always set free.
+- Every episode has the intro and ends at Starlight Slice, the pizza place. The owner takes it one episode at a time; episodes are about 30 minutes. Season 1 ends with episode 26 (the owner's choice).
+- The people must look real, drawn like the characters of Channel 13 (the owner's choice; no flat shapes), but they are this show's own people.
+- When they transform they wear bright full-color hero suits in the style of animated ranger teams (the owner's wish): visor helmet, gloves, boots, belt. The designs are our own, with the eclipse as the team's sign.
+- It airs only on its own channel, 15 (the owner's choice; the test pattern stays on 14), not on KIDS TV. The pilot, "Do Not Open" (27 minutes), and episode 2, "The Night Before Halloween" (25 minutes), are approved and on the air. Episode 3, the Halloween special "The Mask Maker" (26 minutes), is approved and comes on by itself on January 1, 2027 at 6:00 AM Central. Make and air each next episode only after the owner's yes.
 
 ## The Man in the Woods
 

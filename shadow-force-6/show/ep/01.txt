@@ -1,0 +1,2319 @@
+title Do Not Open
+gap .42
+slow 1
+# ================================================================ COLD OPEN: THE BOX
+= woods cabin | night | mystery .7
+! rain 1
+! nobloom 0
+* rainbed 1
+@ 100 -560 .62
+@ 7s -60 -330 1.15
+. 1.6
+* thunder .7
+% zap .9
+. 5
+= cabin | cabinN | | 
+! rainw 1
+! rope 1
+! open 0
+! print 0
+! hum 0
+! door 0
+@ 0 -330 .8
+@ 5s 40 -420 1.1
+. 3.6
+! zap 1
+* thunder .9
+% zap .9
+. 1
+@ #tag
+* thunder .6 +.2
+. 3.6
+@ -1060 -330 1.25
+. .5
+* knock2 1
+. 1.7
+* knock2 1.1
+. 1.6
+! door 1
+* doorslow 1
+. 1.8
+@ #shoes
+* wetsteps .8 +.3
+. 1.6
+VISITOR: Hello? Anybody home?
+. 1.2
+@ #shoes stop
+* hum .8
+. 1.1
+@ #tag hum
+. 2.2
+@ #shoes stop
+VISITOR: ...Huh.
+. .5
+@ #reach
+. 1.7
+! print 1
+* pat .8
+. .5
+@ #reach touch away
+. .9
+= cabin | cabinN | | VISITOR -330 idle, ONYX 380 +wide +big
+! hum 1
+@ 90 -520 1.7
+> ONYX at 250 432 
+: ONYX +arch
+* hiss 1
+. 1.5
+@ #reach touch
+. .7
+* hum2 .9
+. 1.4
+VISITOR: Just a peek.
+. .4
+* click1 1
+. .7
+@ #reach touch gone
+! open 1
+* boxopen 1
+. .35
+@ #pour
+* boxroar 1
+. 1.7
+= cabin | cabinN | | VISITOR -240 halt
+! hum 1
+% smokeback 14
+% wall 14 VISITOR 300 1.75 #1a1040 grow turn stars strong
+@ 0 -400 .84
+! shake 2 5
+. 3
+@ 2.5s 40 -560 1.05
+. 3
+LORDV: Thank you, friend. I have been alone for such a long time. May I come in?
+. .3
+@ .5s -240 -330 1.6
+% dark on .7
+* rushin 1
+. 2.2
+@ #bottom
+% dark off
+* sparksup 1
+. 2.4
+= cabin | cabinN
+! hum 0
+@ 0 -380 .8
+% sparks 3 out
+* sparksfly 1
+. 3
+= woods cabin | night
+@ 200 -800 .62
+% skysparks 3
+. 2.6
+= cabin | cabinN | | SENSEI -430 hold worried +wood, ONYX 330 < 
+! door 0
+@ 0 -340 .84
+. .2
+* doorslam 1
+! door 1
+. 1.4
+@ SENSEI
+. 1.2
+@ 75 -430 2
+. 1.2
+@ wide
+: SENSEI -wood idle
+* woodfall 1
+% dust 1 -430 .7
+. 1.3
+@ ONYX x2.2
+> ONYX look SENSEI
+. 1
+> ONYX look 60,-520
+: ONYX +up
+. 1
+: ONYX -up
+> ONYX look SENSEI
+. .9
+@ SENSEI!
+SENSEI flat: I was gone for five minutes.
+. .4
+@ ONYX x2.4
+: ONYX +paw
+* mewsad .6
+. 2
+! fadeout .4
+. .4
+< intro
+# ================================================================ SCENE 1: A NORMAL DAY
+= square | day | town .8 | ZOE -1400 skate grin +board +toast, MALIK 330 idle happy, IMANI 520 idle happy
+! rain 0
+! statue on
+! fog 0
+! pigeon 0
+! arms 0
+! fadein .4
+@ -100 -1000 .7
+@ 4s 0 -420 .72
+* birds .7
+. 4
+@ 0 -640 2.2
+. 1.8
+@ -100 -330 .8
+* skateroll .8
+> ZOE slide -480 560
+. .55
+> ZOE jump 190 .9
+> ZOE slide -120 520
+* swoosh .7
+. .8
+: ZOE up
+@ ZOE x1.6
+> ZOE slide 120 420
+. .15
+* clap .9
+% bang .5 60 -470
+. .5
+@ 200 -310 1.15
+: ZOE skate
+> ZOE slide 150 200
+. .5
+: ZOE -toast -board idle
+. .2
+ZOE grin wave >MALIK: Morning, Malik! Is that breakfast?
+MALIK happy >ZOE +sandwich: This is before breakfast.
+IMANI smug finger >ZOE: He had two.
+@ MALIK
+MALIK shy >IMANI: We said that was private.
+. .5
+@ IMANI x1.5
+: IMANI huh +late
+> IMANI look down
+. .7
+: IMANI wave
+* plink .4 +.5
+. 2.2
+: IMANI idle
+. .5
+: IMANI wave worried
+. 2
+@ MALIK IMANI 170
+IMANI worried >MALIK: Malik? My shadow's slow today.
+MALIK happy shrug >IMANI: It's Monday. Everybody's slow.
+. .3
+: IMANI idle huh
+> IMANI look down
+. 1.3
+= hall | room | school .75 | NAOMI -360 kneel focus <
+! own 1
+! green 0
+! lockers 0
+* hallcrowd .5
+@ -260 -320 1
+@ 3s -330 -270 1.5
+. 2.2
+: NAOMI idle happy
+! own 0
+* clunk .7
+. .6
+@ #locker
+* ding .8 +.65
+! green 1
+. 1.7
+@ NAOMI
+NAOMI proud: Automatic locker. It opens when it hears my voice, and only my voice. Six weeks of work.
+. .2
+@ -60 -320 .84
+* run .7
+= hall | room |  | NAOMI -360 idle happy >, MATEO 1000 idle worried <
+@ -60 -320 .84
+> MATEO run -190 720
+. 1.55
+* crash 1
+! shake .5 14
+% bang .5 -190 -330
+: MATEO cover grit
+: NAOMI cheeks shock
+! lockers 1
+* lockers 1 +.1
+. 1.7
+@ MATEO
+MATEO worried halt: Sorry! Sorry. Was that important?
+@ NAOMI!
+. .9
+* breath .5
+: NAOMI asleep
+. 1
+NAOMI flat: Not anymore.
+. .5
+= hall | room | lonely .6 | ELI 60 read plain, LADY3 -700 idle happy >, MAN2 760 idle happy <, LADY2 900 30 idle happy <, MAN3 -900 30 idle plain >
+! lockers 0
+@ 60 -320 1
+> ELI hold schedule
+> LADY3 walk 700 200
+> MAN2 walk -760 200
+> LADY2 walk -900 220
+> MAN3 walk 900 190
+. 1.4
+: ELI huh +flipped
+. 1.5
+: ELI worried -flipped
+. 1.3
+* schoolbell .8
+> LADY3 run 1200
+> MAN2 run -1200
+> LADY2 run -1200
+> MAN3 run 1300
+. 2.2
+@ 4s 60 -330 1.6
+. 1.2
+ELI sad -: Day three. Still invisible.
+. .4
+= hall | room |  | ELI 60 read sad, MATEO -520 pocket happy >
+> ELI hold schedule
+@ -160 -300 1.05
+MATEO happy: You're holding it upside down.
+: ELI shock
+> ELI look MATEO
+. .8
+@ #sched
+. 1.7
+@ MATEO ELI 170
+> MATEO walk -160
+. .3
+MATEO happy talkr >ELI: Room twelve, right? Me too. Come on, if we're both late, she can only be half as mad at each of us.
+ELI flat >MATEO: I don't think that's how it works.
+MATEO grin thumb >ELI: It has never worked. Come on!
+> ELI drop
+* run .8
+> MATEO run -1300
+> ELI off
+. .1
+= hall | room |  | MATEO -400 idle grin <, ELI -60 idle happy <, S_ELI -20 -14 idle plain +down
+@ -20 -120 1.5
+: ELI +noshade
+> MATEO run -1500
+> ELI run -1400
+. 1.1
+@ -20 -60 1.9
+. .7
+: S_ELI wide halt
+* plink .5
+. .5
+@ -60 -160 1.2
+> S_ELI run -1300 700
+* zip .5
+. 1.2
+# classroom
+= class | room | school .55 | PRYCE 190 96 pointl flat <, NAOMI -428 sit happy >, ZOE -167 sit asleep, MALIK 93 sit happy, LADY3 -688 sit plain >, MATEO 1500 30 idle plain <, ELI 1640 30 idle worried <
+! book 1
+% zz 7 ZOE
+@ 0 -350 .74
+. .6
+> MATEO sneak 353 330
+> ELI sneak 613 330
+. 2.4
+@ 330 -330 .95
+. .5
+PRYCE flat: Good afternoon, Mateo.
+: MATEO shock
+MATEO shy: It's eight fifteen.
+> PRYCE look MATEO
+@ PRYCE!
+PRYCE flat hip: Then imagine how late you'd be in the afternoon. And you've brought... I'm sorry, dear, are you new?
+@ ELI
+ELI shy: I've been here since Thursday.
+. .1
+* giggle .7
+: LADY3 laugh
+. 1
+: ELI sad
+> ELI look down
+. .8
+@ MATEO ELI 150
+> MATEO look ELI
+. .8
+> MATEO look PRYCE
+MATEO stern hip >PRYCE: He's with me.
+: LADY3 plain
+. .3
+: MATEO sit happy
+: ELI sit soft
+. .8
+@ 0 -330 .8
+. .5
+@ 93 -330 2.6
+* munch .6
+: MALIK shy
+. 1.3
+@ -167 -260 2.4
+. 1.4
+@ PRYCE
+PRYCE plain talkl: As I was saying. Who can tell me why this town is called Lantern Falls? Zoe?
+@ ZOE
+ZOE shock !: Because lanterns... fall?
+! book 0
+@ PRYCE
+PRYCE flat: Naomi.
+@ NAOMI
+NAOMI proud: The first families kept a lantern burning in every window, all night long. There's an old story that something in the valley was afraid of the light.
+@ 100 -640 1.7
+@ 6s -230 -600 2
+PRYCE huh finger: Something. What sort of something?
+@ NAOMI
+NAOMI worried: The book doesn't say. Somebody tore the page out.
+@ ELI
+. .7
+ELI plain -: Maybe it wasn't afraid of the light. Maybe it was jealous.
+@ 0 -330 .74
+> NAOMI look ELI
+> ZOE look ELI
+> MALIK look ELI
+> MATEO look ELI
+> LADY3 look ELI
+: NAOMI,ZOE,MALIK wide
+. 1.4
+@ ELI
+: ELI shy
+. .8
+@ PRYCE
+PRYCE smug: Now that is an interesting answer. For Friday, you'll work on it in a group. You five who came in late, slept, ate, or knew too much. Together.
+@ 60 -330 .78
+FIVE shock !: What?
+@ PRYCE!
+PRYCE smug: Friday!
+* schoolbell .7
+. 1.1
+# ================================================================ SCENE 2: STARLIGHT SLICE
+= diner | room | slice .8 | BENNY -760 20 idle grin >, LADY 700 60 idle happy <, MAN 860 60 idle laugh <, MALIK -470 idle happy <, ZOE -1500 skate grin > +board, ELI 330 20 sit plain
+! table 
+! stars 1
+! booth 1
+> BENNY hold dough
+: BENNY up
+@ -560 -330 .9
+* diner .5
+. 2.4
+> ZOE slide -590 620
+* skateroll .7
+. .4
+@ -640 -310 1.05
+BENNY grin >ZOE: Zoe! Wheels off the floor! Malik! The usual?
+: ZOE -board idle shy
+MALIK happy >BENNY: Yes, please.
+> BENNY drop
+@ BENNY
+BENNY laugh wavel !: One of everything!
+. .1
+: BENNY hold grin
+* clap 1
+* poofflour 1 +.05
+@ -640 -310 1.05
+% flour 2 BENNY
+: ZOE,MALIK laugh
+* laughs .7 +.2
+. 1.3
+: BENNY scream cover
+* sneeze 1
+. .9
+: BENNY laugh hips
+. 1.1
+= diner | room | slice .6 | ELI 420 sit plain, MATEO -900 idle happy >, ZOE 1000 idle happy <, MALIK -1100 idle happy >, NAOMI 1200 read focus <, LADY 760 80 idle happy <, BENNY -1600 idle happy
+! table cups
+@ 0 -310 .84
+. .5
+> MATEO walk -200 330
+> MALIK walk -400 330
+> ZOE walk 200 380
+> NAOMI walk 30 480
+. 2.4
+: MATEO,MALIK,ZOE,NAOMI huh
+. .8
+@ ELI
+ELI flat: Hi.
+@ wide
+: MATEO,ZOE cheeks shock
+: MALIK,NAOMI halt shock
+* yelp .7
+! shake .3 8
+. 1.1
+ZOE worried >ELI: How long have you been there?
+ELI flat >ZOE: Twenty minutes.
+> BENNY enter -1300 -640 walk 420
+. .4
+@ -300 -310 .95
+BENNY happy open: Aw, share the booth! Best friends I ever made, I made because there was nowhere else to sit.
+. .2
+= diner | room | off | MATEO -400 sit plain, ZOE -200 sit plain, MALIK 0 sit plain, NAOMI 205 sit plain, ELI 420 sit plain
+! table cups plate
+! px 480
+! left 8
+@ 0 -290 .84
+. 2
+> MATEO look l
+> ZOE look up
+> NAOMI look down
+> ELI look r
+> MALIK look down
+* cricket .5
+. 2.2
+@ MALIK
+. .8
+@ #plate 8
+* slide .6 +.5
+. 2.2
+@ MALIK
+MALIK plain ~.95: I don't share food with just anybody. I want you all to know this is a big deal.
+@ 0 -290 .84
+: MATEO,ZOE laugh
+: NAOMI,MALIK grin
+: ELI happy
+* laughs5 .8
+~ slice .55
+. 1.4
+@ #plate 6 all
+. 2.6
+@ 0 -290 .84
+! left 3
+: MATEO,ZOE,MALIK,NAOMI happy
+> MATEO hold slice
+> ZOE hold slice
+> ELI hold slice
+: MATEO,ZOE toast
+. .7
+ZOE smug: So. The group project. I vote we say the lanterns fell and go home.
+NAOMI proud: I made a schedule. Everybody has a color.
+! table cups plate pages
+MATEO huh: You made a schedule since this morning?
+NAOMI happy: I made it during lunch. It's only four pages.
+MALIK happy: I can bring snacks.
+NAOMI proud: That's on page two.
+@ MATEO ELI 150
+MATEO happy >ELI: Where did you live before this?
+~ lonely .55
+@ ELI
+ELI plain: Everywhere. My mom fixes bridges. When the bridge is done, we go. This is my sixth school.
+ZOE grin >ELI: Six? What's the trick? How do you make friends that fast?
+@ ELI
+: ELI plain
+> ELI look down
+. 1.7
+ELI sad -: I don't.
+. .8
+@ 0 -290 .84
+: MATEO,MALIK,NAOMI sad
+: ZOE worried
+. 1.4
+@ ZOE
+. 1
+@ #sauce
+* slide .6 +.4
+. 2.2
+! table cups plate pages sauce
+! sx 690
+@ ELI
+: ELI soft
+> ELI look ZOE
+. 1.6
+@ ZOE
+: ZOE soft
+. 1.1
+= diner | room | mystery .4 | MATEO -400 sit happy, ZOE -200 sit happy, MALIK 0 sit happy, NAOMI 205 sit worried, ELI 420 sit plain, BENNY 660 -20 hold plain <
+> BENNY hold tray
+@ NAOMI BENNY 170
+NAOMI worried >BENNY: Benny, are you okay? You look tired.
+@ BENNY
+BENNY happy: Me? Funny thing. I had a delivery last night, way out in the woods, in all that rain. I remember driving out. I remember being home in bed. And the middle...
+> BENNY drop
+: BENNY palm blank
+! flicker 1
+* flick .8
+% dim 1.6 .35
+@ BENNY!
+: BENNY blank
+. 1.7
+: BENNY idle grin
+~ slice .4
+BENNY grin open: ...Must've been a good nap! Who wants garlic knots?
+> BENNY walk 1500 300
+@ 160 -300 .9
+. 1.2
+@ ELI
+: ELI focus
+> ELI look r
+. 1.8
+~ off
+* jukeslow 1
+@ 800 -330 1.6
+. 3
+@ 0 -330 .84
+! light dim 3
+: ALL huh
+> MATEO look up
+> ZOE look up
+> NAOMI look up
+. 2
+@ 2.5s 40 -720 1.5
+* fogwind .8
+. 3
+# ================================================================ SCENE 3: THE HOLLOWS
+= square | day | dread .8 | MAIL -260 idle happy >, GUARD 330 20 idle happy <, LIBR 560 50 read happy <, LADY -620 60 idle happy >
+! statue on
+! fog 0
+> LIBR hold book
+@ 0 -400 .7
+! light fog 4
+! fog 1
+* fogwind 1
+. 1.6
+: MAIL,GUARD,LIBR,LADY huh
+. 1.8
+@ MAIL
+> MAIL look down
+: MAIL worried
+. 1.4
+@ -200 -200 1.1
+: MAIL scared
+. .6
+: MAIL +noshade
+% peel 2.2 MAIL
+* peel 1
+. 1.6
+: MAIL +gray idle moon
+* freeze .8
+. 1.5
+@ MAIL!
+. .9
+: MAIL zomb
+. .5
+MAIL: Coooold.
+. .3
+= square | fog | dread .9 | GUARD -300 20 halt scared, LIBR 40 cheeks scared, TUBA 360 idle worried, BAND1 520 40 idle worried, BAND2 680 60 idle worried
+! fog 1
+> TUBA hold tuba c
+@ -200 -290 1
+: GUARD +noshade
+% peel 1.8 GUARD -1
+* peel .9
+. 1.1
+: GUARD +gray zomb moon
+* freeze .6
+. .3
+: LIBR +noshade
+% peel 1.8 LIBR
+* peel .9
+. 1.1
+: LIBR +gray zomb moon
+* freeze .6
+. .5
+@ .8s 500 -310 1
+: TUBA,BAND1,BAND2 +noshade scared
+% peel 1.8 TUBA
+% peel 1.9 BAND1
+% peel 2 BAND2
+* peel 1
+. 1.2
+: TUBA,BAND1,BAND2 +gray moon
+: BAND1,BAND2 zomb
+* freeze .8
+. 1.3
+@ TUBA
+. .4
+* tubanote 1
+% notes 2.6 TUBA
+. 3
+# inside
+= diner | dim | dread .6 | ZOE -300 60 idle scared, MATEO -120 60 idle worried, NAOMI 60 60 idle scared, MALIK 240 60 idle worried, ELI 430 60 idle worried
+! booth 0
+! stars .35
+@ 60 -420 .85
+> ZOE look up
+> MATEO look up
+> NAOMI look up
+> MALIK look up
+> ELI look up
+. 1.5
+ZOE scared >NAOMI: Okay. So. Zombies. On a Monday.
+@ NAOMI
+NAOMI flat >ZOE: There's no such thing as zombies.
+@ #glass
+* thumpglass 1
+: NAOMI shock
+. 1.1
+MAIL: Coooold.
+. .3
+@ NAOMI!
+NAOMI scared: I would like to change my answer.
+@ wide
+MATEO worried ! >BENNY: Benny! Lock the... Benny?
+> MATEO look l
+> NAOMI look l
+> ZOE look l
+> MALIK look l
+> ELI look l
+! swing 1
+@ .6s -880 -640 1.3
+* doorswing .8
+% flourfall 5 -880 -700 260
+. 2.6
+@ MALIK!
+MALIK scared: Imani. My sister gets out of school right now.
+@ 100 -320 .84
+! swing 0
+~ chase .8
+> MALIK run 1300
+. .5
+> MATEO look MALIK
+. .3
+= square | fog | chase .8 | MAIL 100 zomb moon +gray <, MALIK -900 idle worried >, LADY 620 50 zomb moon +gray
+! booth 1
+@ -60 -300 1
+> MALIK run -70 560
+. 1.6
+: MALIK hold
+. .2
+> MAIL slide 300 260
+> MALIK slide 140 260
+. .8
+: MALIK idle
+* plink .5
+. .5
+> MALIK run 1300
+. 1
+= diner | dim |  | ZOE -300 60 idle scared, MATEO -80 40 idle worried, NAOMI 110 60 idle scared, ELI 330 60 idle worried
+@ MATEO NAOMI 170
+MATEO worried point !: He can't go alone! Come on!
+NAOMI scared halt: We don't have a plan!
+MATEO grit fist !: The plan is "come on"!
+@ wide
+> MATEO run 1300
+> ELI run 1500
+> ZOE run 1200
+. .4
+> NAOMI run 1300
+. .9
+# the street
+= street | fog | chase 1 | MALIK -500 idle worried >, MATEO -800 idle grit >, ZOE -1060 skate grit +board, NAOMI -1210 pull scared >, ELI -1000 40 idle worried >, MAN -60 60 zomb +gray moon, LADY2 420 70 zomb +gray moon, MAN2 900 60 zomb +gray moon
+! fog 1
+@ -500 -300 .85
+> MALIK run 1200 520
+> MATEO run 900 520
+> ELI run 760 520
+> ZOE slide 700 520
+> NAOMI slide 550 520
+* skateroll .8
+> MAN walk -260 60
+> LADY2 walk 250 50
+@ 3.2s 500 -300 .85
+. 3
+= street | fog |  | ZOE -1300 skate grit +board, NAOMI -1450 pull scream >, MAN3 0 70 zomb +gray moon, LADY3 -300 90 zomb +gray moon, LADY 500 80 zomb +gray moon
+@ -300 -290 1
+> ZOE slide 1300 700
+> NAOMI slide 1150 700
+* skateroll 1
+. .8
+> ZOE jump 90 .6
+> NAOMI jump 120 .7
+@ 2s 500 -290 1
+. 2.6
+# the school steps
+= school | fog | dread .5 | IMANI 60 idle moon +gray +noshade, MALIK -1100 idle worried >
+! fog 1
+: IMANI +away
+@ -200 -320 .8
+> MALIK run -190 520
+. 1.8
+@ -60 -270 1.25
+MALIK worried >IMANI !: Imani! I'm here! I've got you!
+. .5
+@ 60 -200 2.6
+~ off
+* freeze 1
+. 1.6
+IMANI moon ~.8 >MALIK: Malik? I'm coooold.
+. .3
+@ MALIK!
+: MALIK sad
+. 2.4
+~ promise .8
+@ -50 -240 1.3
+: MALIK +nojacket hold
+> MALIK slide -90 160
+* cloth .7
+. 1.2
+: MALIK kneel sad
+. .7
+: IMANI +wrapped
+* cloth .5
+. 1.4
+MALIK soft - ~.9: I know. I know you are. I'm going to fix it. I promise.
+. 1.2
+= school | fog | dread .9 | IMANI 640 90 idle moon +gray +wrapped, MALIK 0 idle sad +nojacket, MATEO -170 brace grit <, ZOE 180 brace scared >, NAOMI -330 30 halt scared <, ELI 340 30 brace worried >, MAIL -1200 zomb +gray moon, GUARD 1200 zomb +gray moon, TUBA -1400 40 zomb +gray moon, LIBR 1050 60 zomb +gray moon, MAN -900 80 zomb +gray moon, LADY 1350 40 zomb +gray moon, LORD 0 200 s:1.15
+@ 0 -330 .7
+> MAIL walk -560 130
+> GUARD walk 620 130
+> TUBA walk -800 130
+> LIBR walk 820 90
+> MAN walk -650 90
+> LADY walk 900 120
+* moans .8
+. 2.6
+: LORD +here
+* fogwind 1
+@ 3s 0 -560 .66
+. 2.6
+LORDV: Five little lights. How warm you look.
+: ZOE,NAOMI,ELI,MATEO scared
+. .8
+~ onyx .8
+= school | fog | onyx .8 | MATEO -170 brace scared, ZOE 180 brace scared, NAOMI -330 30 halt scared, ELI 340 30 brace worried, MALIK 20 idle sad +nojacket, MAIL -620 60 zomb +gray moon, GUARD 640 60 zomb +gray moon, LADY 820 80 zomb +gray moon, ONYX -760 -60 >
+@ -560 -170 1.3
+> ONYX walk 40 170
+* paws .5
+@ 4.2s -60 -200 1.2
+. 4.8
+: MATEO,ZOE,NAOMI,ELI huh idle
+@ ONYX x2.3
+> ONYX look MATEO
+. 1.4
+@ 60 -230 1
+> ONYX walk 560 210
+. 1.6
+: ONYX <
+> ONYX look ELI
+. 1.1
+@ ELI
+ELI wide point: I think she wants us to follow her.
+NAOMI mad halt: We can't follow a cat!
+@ ONYX x2.4
+* meow 1
+: ONYX +open
+. .7
+: ONYX -open
+. .7
+@ ZOE
+ZOE flat thumb: I'm following the cat.
+> ONYX run 1300 420
+> ZOE run 1300
+> NAOMI run 1300
+> MATEO run 1300
+. 1.3
+~ promise .5
+@ MALIK ELI 170
+> ELI walk 190 260
+: MALIK sad
+> MALIK look l
+. 1.4
+ELI soft - >MALIK: We can't help her from in here. We'll come back. All of us.
+. .4
+@ MALIK!
+> MALIK look ELI
+. 1.3
+: MALIK stern
+. .9
+@ wide
+~ chase .8
+> MALIK run 1300
+> ELI run 1400
+. 1.4
+# the way out
+= alley | fog | chase .9 | ONYX -900 40 >, ZOE -1300 idle grin >, MATEO -1450 idle grit >, NAOMI -1600 idle scared >, MALIK -1750 idle worried > +nojacket, ELI -1900 idle worried >
+! fog 1
+: ONYX +run
+@ 0 -330 .8
+> ONYX run 1300 520
+> ZOE run 1200 520
+> MATEO run 1100 520
+> NAOMI run 1000 520
+> MALIK run 900 520
+> ELI run 800 520
+* paws .5
+. 1.6
+> ZOE jump 60 .5
+. .4
+> MATEO jump 60 .5
+. 1.9
+= street | fog | chase .7 | ONYX 300 > , ZOE -60 idle huh >, MALIK -260 idle worried > +nojacket, NAOMI -460 idle scared >, MATEO -660 idle grit >, ELI -850 idle worried >
+@ -200 -290 .85
+> ONYX walk 1300 260
+> ZOE run 1000 270
+> MALIK run 800 270
+> NAOMI run 600 270
+> MATEO run 400 270
+> ELI run 210 270
+@ 4.2s 700 -290 .85
+ZOE huh !: Question! Does anybody know this cat?
+MALIK huh: She has a collar. It says "Onyx."
+@ #collar
+. 1
+NAOMI worried: Does it say where she's taking us?
+@ #collar back
+* ding .5 +.2
+MALIK flat: On the back it says "Don't ask."
+. .9
+# the log
+= stream | fog | dread .6 | ONYX -560 137 >, MATEO -1000 137 idle grit >, ZOE -1160 137 idle grin >, ELI -1320 137 idle worried >, NAOMI -1500 60 idle scared >, MALIK -1700 40 idle worried > +nojacket
+! fog .35
+! broken 0
+* streamsnd .7
+@ -200 -330 .8
+> ONYX walk 620 260
+> MATEO walk 700 330
+> ZOE walk 850 330
+> ELI walk 560 330
+. 1.6
+> NAOMI run -520 520
+> MALIK run -720 520
+@ 3s 0 -330 .8
+. 3
+@ NAOMI
+: NAOMI think worried
+* count .4
+. 1.4
+NAOMI worried finger: The angle's wrong. It's wet. I need a minute to work it out.
+. .2
+= stream | fog | dread 1 | MAIL -1250 zomb +gray moon, TUBA -1080 40 zomb +gray moon, GUARD -1330 60 zomb +gray moon, LADY -920 70 zomb +gray moon, MAN -1180 90 zomb +gray moon, LIBR -1000 20 zomb +gray moon
+! fog 1
+@ -900 -330 1
+> MAIL walk -1000 90
+> TUBA walk -760 90
+> GUARD walk -1160 90
+> LADY walk -520 90
+> LIBR walk -640 90
+> MAN walk -880 90
+. .9
+HOLLOWS: Coooold.
+. .3
+= stream | fog | promise .6 | NAOMI -430 idle scared, MALIK -640 idle worried > +nojacket
+! fog .5
+@ MALIK NAOMI 170
+MALIK plain >NAOMI: You don't have a minute. Do you trust me?
+NAOMI scared >MALIK open !: I met you today!
+@ MALIK
+MALIK soft chest >NAOMI: I shared my pizza with you.
+. .4
+@ NAOMI
+> NAOMI look l
+. .9
+> NAOMI look MALIK
+. .8
+NAOMI flat: That is a surprisingly good argument.
+. .3
+= stream | fog | chase .6 | MALIK -460 137 idle focus > +nojacket +carry, NAOMI -460 141 idle scared +ride, MATEO 620 100 idle worried <, ELI 780 100 idle worried <, ZOE 940 90 cheeks scared <, ONYX 990 -20 <
+! fog .4
+@ -150 -400 .84
+> MALIK walk 240 105
+@ 6s 120 -400 .9
+. 4.2
+* logcrack .8
+! shake .4 6
+: MALIK shock
+: NAOMI scream
+. .8
+: MALIK focus
+. 1.4
+* logbreak 1
+! broken 1
+! shake .8 14
+> MALIK jump 170 .9
+> MALIK slide 500 330
+: MALIK halt shock
+% splash 1.2 0
+. .85
+: MATEO,ELI reachl grit
+* catch 1
+: MALIK idle worried
+@ .5s 480 -360 1
+. 1.6
+@ 1s 100 -200 .9
+. 1.9
+@ 480 -400 1.3
+NAOMI flat: You can put me down now.
+MALIK shy: Oh. Right. I forgot you were there.
+. .7
+# ================================================================ SCENE 4: THE CABIN
+= woods cabin | day | cabin .8 | SENSEI -290 20 behind plain >, ONYX 1000 >, MATEO 1300 idle sleepy <, ZOE 1400 idle sleepy <, NAOMI 1520 idle sleepy <, MALIK 1660 idle sleepy < +nojacket, ELI 1800 idle sleepy <
+! mist 1
+! tea5 1
+! rain 0
+@ 500 -400 .7
+. .6
+> ONYX walk -120 420
+> MATEO run 130 480
+> ZOE run 300 480
+> NAOMI run 470 480
+> MALIK run 640 480
+> ELI run 810 480
+@ 2.6s 160 -330 .74
+. 3.4
+: MATEO,ZOE,NAOMI,MALIK,ELI floor sleepy
+* fallgrass .8
+% dust 1 470 1.4
+. 1.8
+@ SENSEI
+. .5
+SENSEI plain: You're late.
+@ MATEO
+MATEO shock: You were expecting us?
+@ SENSEI
+SENSEI flat: I was expecting you at four. Onyx, what happened?
+@ ONYX x2.3
+: ONYX +lick
+. 1.6
+@ SENSEI ONYX 190
+SENSEI flat: She says you argued about following a cat.
+@ 470 -280 1
+: ALL flat
+: MATEO,ZOE,NAOMI,MALIK,ELI shy
+. 1.2
+# inside
+= cabin | cabin | cabin .6 | NAOMI -170 idle worried >, ZOE 20 20 idle huh, MATEO 190 20 idle huh, MALIK 370 idle worried < +nojacket, ELI -340 20 idle plain >, SENSEI 590 behind plain <, ONYX -560 -20 >
+! open 1
+! print 1
+! rope 0
+! hum 0
+! door 0
+! rainw 0
+@ 40 -400 .84
+. .8
+@ #tagread
+NAOMI: "Do not open."
+ZOE: "Really."
+@ SENSEI
+SENSEI flat: I thought the second part would help.
+. .4
+~ old .7
+: SENSEI tiny sad
+@ SENSEI x1.9
+. 2.2
+SENSEI soft ~.92: Long ago, something came to this valley. It has no body and no name of its own. We called it Lord Hollow. It can't stand to be alone, so it takes people's shadows for company.
+@ 40 -400 .84
+SENSEI soft ~.92: My teachers locked it in this box. I have kept it for sixty-one years.
+@ MALIK
+MALIK worried: My sister. Can she get hers back?
+SENSEI soft ~.92: Yes. A stolen shadow wants to go home. When Hollow is beaten back, they return. All of them.
+@ MALIK!
+: MALIK asleep
+* breath .6
+. .9
+: MALIK soft
+. .9
+@ NAOMI
+NAOMI worried >SENSEI: Who opened it?
+@ SENSEI
+SENSEI worried ~.92: I don't know. But Hollow can't walk in the world by itself. It needs somebody to hide in. Whoever opened this box is carrying it now, and may not even know.
+~ mystery .5
+@ ELI
+: ELI focus
+. .6
+@ #print 1
+. 2.4
+@ ELI
+: ELI band focus
+. .4
+ELI huh -: What is this? Chalk?
+@ SENSEI
+SENSEI flat: I have wondered that all day.
+. .3
+= cabin | cabin | wonder .9 | NAOMI -330 idle shock, ZOE -110 idle shock, MATEO 90 idle shock, MALIK 300 idle shock +nojacket, ELI -520 20 idle shock, SENSEI 560 idle wide <, ONYX 420 -20 <
+! windowopen 1
+* windowbang 1
+@ .4s 420 -560 1.1
+. .7
+% sparks 7 ring 0 -470
+* sparksfly 1
+. .7
+@ 1.2s 0 -420 .8
+. 2.2
+ZOE awe >SENSEI: Uh. Sensei? Your ceiling is doing something.
+@ SENSEI!
+SENSEI soft - ~.9: There you are.
+. .8
+= cabin | cabin | wonder 1 | MATEO -20 idle awe, SENSEI 560 idle soft <
+% sparks 60 ring 0 -520 0
+@ MATEO x1.35
+% spark 3 MATEO 0 -700 spin
+* spark1 .8
+. .8
+: MATEO band grin
+. 2.1
+% wrap 1 MATEO
+: MATEO +band +glow
+* wrap 1
+. 1.4
+= cabin | cabin |  | ZOE -20 idle awe
+% sparks 60 ring 0 -520 0 1
+@ ZOE x1.9
+% spark 3.2 ZOE 100 -760 nose
+* spark1 .8
+. 1.1
+: ZOE laugh
+. .9
+: ZOE band grin
+. 1.1
+% wrap 1 ZOE
+: ZOE +band +glow
+* wrap 1
+. 1.3
+= cabin | cabin |  | MALIK -20 hold soft +nojacket
+% sparks 60 ring 0 -520 0 1 2
+@ MALIK x1.35
+% spark 2.6 MALIK -100 -760
+* spark1 .8
+. 2.6
+% wrap 1 MALIK
+: MALIK +band +glow happy
+* wrap 1
+. 1.4
+= cabin | cabin |  | NAOMI -20 think wide
+% sparks 6 ring 0 -520 0 1 2 3
+@ NAOMI x1.4
+% spark 4 NAOMI 170 -430 wait
+* spark1 .8
+. 2.2
+: NAOMI band happy
+. 1.8
+% wrap 1 NAOMI
+: NAOMI +band +glow
+* wrap 1
+. 1.5
+= cabin | cabin | wonder .7 | ELI -200 idle worried >, MATEO 330 30 idle happy < +band, ZOE 500 40 idle happy < +band, SENSEI 680 idle soft <
+% hover 60 60 -420
+@ -20 -340 1.05
+* hum .4
+. 1.6
+> ELI walk -300 120
+. .9
+@ ELI
+ELI sad halt: It's probably looking for someone else.
+% hover off
+@ -200 -330 1.2
+: ELI shock
+% spark .9 ELI 60 -420
+* sparksfly .9
+. .9
+% wrap 1.2 ELI
+: ELI +band +glow idle
+* wrap 1.1
+. 1.6
+@ ELI!
+: ELI awe
+> ELI look down
+. 1.5
+@ SENSEI
+SENSEI soft ~.92: When my teachers made the box, they put a light in with the dark, so the dark would never be the only thing in there. Those lights chose you.
+. .2
+= cabin | cabin | old .7 | NAOMI -260 idle worried +band >, ELI -440 idle soft +band >, MATEO -90 20 idle happy +band >, ZOE 80 20 idle happy +band >, MALIK 250 20 idle happy +band +nojacket >, SENSEI 500 idle soft <
+! windowopen 0
+@ -30 -330 .9
+NAOMI huh >SENSEI: Why us? We only really met today. Over pizza.
+@ SENSEI
+SENSEI happy ~.92: Then you have already done the hard part.
+. .3
+= cabin | cabinN | old .8 | SENSEI -170 up plain >
+% handshade 40
+@ 120 -420 .9
+* flameup .4
+. 2.4
+SENSEI soft ~.9 up: People think a shadow is the dark part of you. No. It only ever shows up when there is light. It has been next to you your whole life, and it has never once left.
+@ SENSEI x2
+SENSEI happy ~.9 up: Today you ask it to stand up.
+. .3
+= cabin | cabin | comic .7 | ZOE -300 idle huh +band >, MATEO 0 idle happy +band, SENSEI 330 behind plain <, MALIK -480 20 idle happy +band +nojacket >, NAOMI 620 20 idle focus +band <, ELI 780 30 idle plain +band <
+@ 0 -330 .88
+ZOE huh >SENSEI: How?
+SENSEI plain: You say, "Shadows, rise." And you mean it.
+@ MATEO x1.5
+MATEO grin thumb: Easy!
+: MATEO fistup proud
+* swoosh .6
+. .4
+MATEO proud fistup !: Shadows, rise!
+. .9
+* frog .8
+. 1.6
+@ 0 -330 .88
+: MATEO shy
+. .7
+: MATEO cheer grin
+. .3
+MATEO grin cheer !: Shadows! RISE!
+. .6
+= cabin | cabin |  | MATEO 60 cheer grin +band +noshade, S_MATEO 100 50 sit plain +down +asleep, ZOE -330 idle huh +band >, SENSEI 420 behind plain <
+@ 60 -190 1.35
+. .8
+: S_MATEO -asleep flat
+* plink .4
+. .9
+: S_MATEO shrug
+* sadhorn .6
+. 1.5
+: S_MATEO idle +asleep
+: MATEO huh idle
+> MATEO look down
+. 1.1
+@ ZOE MATEO 160
+ZOE laugh >MATEO: Did your shadow just say no?
+@ SENSEI
+SENSEI plain: You said it alone.
+. .8
+# behind the cabin
+= woods back | day | comic .9 | ZOE -260 hips grin +band +noshade, S_ZOE -220 40 idle plain +down, ONYX 520 70 <, SENSEI 760 20 behind plain <
+! mist 0
+> ONYX at 521 127
+@ 0 -330 .84
+. .8
+: ZOE fistup
+* swoosh .5
+. .4
+: S_ZOE -down skate grin
+* rise .6
+. 1.2
+> S_ZOE slide -1300 760
+* skateroll .7
+: ZOE halt shock
+. 1.4
+@ ONYX x2.2
+: ONYX +shut
+. 1.1
+= woods back | day |  | MALIK -160 fist happy +band +noshade +nojacket, S_MALIK -120 40 idle plain +down +asleep, ONYX 520 70 <
+> ONYX at 521 127
+% zz 5 S_MALIK
+@ -100 -290 1
+* snore .7
+. 1.4
+: MALIK huh
+> MALIK look down
+. 1.2
+: MALIK think shy
+. 1
+= woods back | day |  | NAOMI -300 read focus +band +noshade, S_NAOMI 10 30 hip flat, ONYX 520 70 <
+> ONYX at 521 127
+> NAOMI hold list
+@ -130 -300 1.1
+* mumble .7
+. 1.8
+: S_NAOMI ears
+* plink .5
+. 1.2
+: NAOMI mad
+. 1
+@ ONYX x2.3
+: ONYX +paw
+. 1.3
+= woods back | day | comic .6 | ZOE -420 idle sleepy +band, MATEO -240 idle flat +band, NAOMI -40 read worried +band, MALIK 160 idle huh +band +nojacket, ELI -600 20 idle plain +band, SENSEI 370 behind plain <, ONYX 520 70 <
+> ONYX at 521 127
+> NAOMI hold list
+@ -60 -320 .84
+NAOMI worried >SENSEI: Is there a manual?
+@ SENSEI
+SENSEI flat: There was. Onyx sat on it for forty years. You can't read it now.
+@ ZOE SENSEI 130
+ZOE sleepy >SENSEI: How long did it take you to learn this?
+@ SENSEI
+SENSEI happy: Oh, I never could.
+~ off
+@ -60 -320 .84
+: ZOE,MATEO,NAOMI,MALIK,ELI wide
+. 1.5
+MATEO huh >SENSEI: You can't do it?
+~ old .7
+@ SENSEI
+SENSEI soft ~.92: I was chosen to keep the box. That was my part. I sat in these woods for sixty-one years and hoped I would never have to meet you.
+: SENSEI happy
+. .9
+SENSEI shy ~.95: I'm sorry. I meant that as a nice thing.
+@ ELI
+ELI sad - >SENSEI: You were out here by yourself all that time?
+@ SENSEI!
+. .6
+SENSEI soft - ~.9: I had a cat.
+. .5
+= woods back | day |  | SENSEI 200 behind soft, ONYX 620 <, ELI -420 20 idle soft +band, MATEO -240 20 idle soft +band, ZOE -90 30 idle soft +band
+@ 320 -190 1.4
+* paws .4
+> ONYX walk 290 170
+. 2.1
+: ONYX +shut +happy
+* purr .7
+> SENSEI look down
+. 2.2
+@ SENSEI x2
+> SENSEI look auto
+SENSEI worried ~.92 finger: Listen to me, all of you. Hollow will find what you are afraid of, and it will tell you that you are the only one. That is its whole trick. It only has the one. But it's a very good one.
+. .8
+# at the window
+= cabin | cabin | promise .7 | MATEO 430 pocket sad +band >
+! light cabinN 9
+@ 330 -340 1
+@ 5s 400 -330 1.4
+> MATEO look 700,-560
+. 3
+= cabin | cabinN |  | MATEO 430 pocket sad +band >, MALIK -300 idle plain +band +nojacket >
+@ 330 -330 1.15
+> MALIK walk 230 230
+. 2
+MALIK soft >MATEO: You okay?
+@ MATEO
+MATEO grin >MALIK: Yeah! Yeah. Great.
+. .5
+MATEO sad - ~.93: What if they picked wrong? I'm the guy who opens every locker in the hallway.
+@ MALIK
+MALIK soft ~.95: Imani says the same prayer every night. She always asks for somebody brave to look after me.
+. .2
+MALIK happy shrug: I thought that was funny, because I'm the big one.
+@ MATEO!
+: MATEO soft
+. 2.2
+~ off
+* boom .8
+! shake .5 8
+: MATEO,MALIK shock
+. .5
+* screams .4
+. .9
+@ 420 -400 1.1
+> MATEO look 700,-560
+> MALIK look 700,-560
+* boom 1
+! shake .6 12
+. 1.3
+~ chase .7
+MATEO grit !: There are people down there. We don't have time for this!
+> MATEO run -1300
+. 1.1
+= cabin | cabinN |  | NAOMI -200 halt shock +band <, SENSEI 180 behind flat <, ONYX 360 -10 <
+! door 1
+@ NAOMI
+NAOMI worried !: Mateo! We still don't have a plan!
+. .3
+@ SENSEI ONYX 170
+> SENSEI look ONYX
+SENSEI flat: Every time. It's always the red one.
+: ONYX +shut
+. .9
+! fadeout .3
+. .3
+# ================================================================ SCENE 5: THE FOUNDER
+= square | eve | giant .9 | MAIL -520 60 zomb +gray moon, LADY 460 70 zomb +gray moon, GUARD 700 40 zomb +gray moon, LIBR -760 80 zomb +gray moon
+! door 0
+! statue off
+! fog 1
+! gone 1
+@ 0 -280 1.3
+* moans .7
+. 2
+* boom 1
+! shake .6 12
+@ 1.2s 0 -420 .72
+. 2
+= square | eve | giant 1 | GIANT 1500 110 idle flat <, MAIL -520 60 zomb +gray moon, LADY -760 70 zomb +gray moon
+@ 560 -300 .84
+> GIANT walk 480 190
+* boom 1 +.6
+* boom 1 +2
+* boom 1.1 +3.4
+! shake 5 6
+@ 5s 420 -760 .62
+. 5.4
+@ 470 -1040 1.7
+* snore .4
+. 1.6
+= square | eve |  | GIANT 480 110 idle flat <, MATEO -1300 idle grit +band >
+@ -300 -420 .68
+> MATEO run -330 600
+. 1.7
+@ MATEO
+MATEO grin cheer !: Hey! Mustache! Over here!
+@ 0 -560 .5
+* metalgroan .9
+> GIANT look MATEO
+. 1.5
+@ GIANT
+. 1.6
+@ MATEO!
+MATEO scared: ...I didn't think he'd really turn around.
+. .3
+@ -330 -300 1.35
+: MATEO fistup grit
+. .5
+MATEO grit fistup !: Shadows, rise!
+. .8
+MATEO worried band: Come on. Rise! Please?
+. .8
+@ -20 -560 .5
+: GIANT brace
+* metalgroan 1
+> GIANT jump 260 1.5
+> GIANT slide -120 420
+. .5
+: MATEO shock
+> MATEO run -760 800
+. .9
+* bigboom 1.2
+! shake 1.2 26
+% dust 1.6 -100 3
+. 1.5
+= square | eve | dread .9 | MATEO -420 duck scared +band, GIANT 700 130 idle flat <
+@ -420 -250 1.3
+. .7
+% fogpull 60 MATEO
+* fogwind 1
+: MATEO brace scared
+. 2
+LORDV: You came alone. They always come alone, the brave ones. Aren't you cold?
+@ MATEO!
+: MATEO +faded sad hug
+. 2.2
+MATEO sad - ~.88: I just didn't want anyone to get hurt because I was too slow.
+. .4
+@ 3s -420 -330 .9
+LORDV: And now nobody is coming.
+. 1.4
+~ off
+= square | eve |  | MATEO -420 tiny sad +band +faded, ZOE 1700 skate grit +band +board +fast <
+% fogpull 2.6 MATEO
+@ -420 -250 1.2
+. .4
+~ hope .9
+ZOE !: Exxxxcuse meeeee!
+> ZOE slide -300 900
+* skateroll 1
+@ .8s -100 -290 .84
+. 1.5
+: MATEO -faded idle shock
+: ZOE givel grin
+> ZOE slide -290 60
+* snapfog 1
+% bang .5 -360 -260 #ffb0d8
+! shake .4 10
+. 1.2
+= square | eve | hope .7 | MATEO -150 idle worried +band, ZOE 30 idle grin +band <, NAOMI 1000 idle mad +band <, MALIK 1160 idle worried +band +nojacket <, ELI 1320 20 idle worried +band <
+@ 60 -310 .84
+> NAOMI run 220 640
+> MALIK run 410 640
+> ELI run 590 640
+. 1.6
+@ NAOMI
+NAOMI mad finger >MATEO !: For the record, the plan was to go TOGETHER!
+@ MATEO
+MATEO sad >NAOMI: I know. I'm sorry. I got scared, so I ran at it.
+@ ZOE
+ZOE shy: I get scared and tell jokes. I've told eleven since lunch.
+@ MALIK
+MALIK sad: I'm scared I can't keep my promise.
+@ NAOMI
+NAOMI worried: I'm scared because I don't have a plan. I always have a plan.
+@ ELI
+> MATEO look ELI
+> ZOE look ELI
+> NAOMI look ELI
+> MALIK look ELI
+: ELI sad
+> ELI look down
+. 2.2
+> ELI look auto
+ELI sad - ~.92: I'm scared that when this is over, nobody will remember I was here.
+. .8
+@ MATEO ELI 170
+MATEO soft >ELI: You're holding it upside down again.
+ELI huh >MATEO: Holding what?
+> MATEO walk 330 220
+> NAOMI walk 60 260
+> ZOE walk -120 260
+> MALIK slide 150 200
+@ MATEO ELI 170
+MATEO soft >ELI ~.95: We came to get you at the table. The cat came to get you. That spark crossed the whole room to get you.
+: MATEO give soft
+. .8
+MATEO soft give >ELI: Stand with us.
+. .9
+@ ELI!
+. 1.3
+~ rise .9
+@ #hands 5
+* pat .8 +.4
+* pat .7 +.8
+* pat .7 +1.2
+* pat .8 +1.6
+* charge 1 +1.4
+. 3.8
+= square | eve | rise 1 | MATEO 0 brace grit +band +glow +halo +noshade, ZOE -190 20 brace grin +band +glow +halo +noshade, MALIK 190 20 brace grit +band +glow +halo +nojacket +noshade, NAOMI -370 40 brace grit +band +glow +halo +noshade, ELI 370 40 brace grit +band +glow +halo +noshade, S_MATEO 20 50 idle plain +down +asleep, S_ZOE -170 60 idle plain +down +asleep, S_MALIK 210 60 idle plain +down +asleep, S_NAOMI -350 70 idle plain +down +asleep, S_ELI 390 70 idle plain +down +asleep, LORD 0 260 s:1.3 +here
+% fivelight 40
+% rollback 4
+@ 0 -330 .8
+. 1.4
+@ 40 -90 1.5
+* plink .6 +.2
+: S_MATEO -asleep
+. .3
+: S_ZOE,S_MALIK -asleep
+. .3
+: S_NAOMI,S_ELI -asleep
+. 1.2
+@ 0 -700 .9
+LORDV: No. Stop that.
+@ 0 -330 .84
+: MATEO,ZOE,MALIK,NAOMI,ELI fistup grit
+. .2
+FIVE ! grit fistup: SHADOWS, RISE!
+* riseall 1
+. .5
+# ================================================================ SCENE 6: SHADOW FORCE
+= trans MATEO | c | force 1 | MATEO 0 brace grit +band +glow, S_MATEO 30 40 idle plain +down
+@ 0 -290 1.05
+. .5
+: S_MATEO -down
+* rise 1
+> S_MATEO slide 150 260
+. 1.3
+: S_MATEO givel plain
+: MATEO grin idle
+> MATEO look S_MATEO
+@ .6s 60 -330 1.35
+. 1.2
+@ .4s 0 -300 1.15
+> S_MATEO slide 0 420
+% change 2.4 MATEO
+* change 1
+: MATEO fistup
+. .9
+> S_MATEO off
+. .3
+: MATEO +arm +embers -band
+. 1.4
+@ MATEO!
+. .8
+@ 0 -290 1.05
+: MATEO fist
+% name 3.4 MATEO RED_SHADOW! SHADOW_FIRE!
+% flamehand 3.4 MATEO
+* flame 1
+MATEO fist !: Red Shadow! Shadow fire!
+. 1
+= trans ZOE | c |  | ZOE 0 hips grin +band +glow, S_ZOE -30 40 skate grin +down
+@ 0 -290 1.05
+. .4
+: S_ZOE -down +board
+* rise 1
+. .9
+> S_ZOE slide -420 700
+. .5
+> S_ZOE jump 260 1
+> S_ZOE slide 0 430
+* swoosh 1
+: ZOE up
+. .7
+% change 2.4 ZOE
+* change 1
+. .9
+> S_ZOE off
+. .3
+: ZOE +arm -band
+. 1.4
+@ ZOE!
+. .7
+@ 0 -280 1.05
+: ZOE skate +board
+% name 3.6 ZOE PINK_SHADOW! CATCH_ME_IF_YOU_CAN!
+% speed 3.6 #ff66b2
+* zip 1
+ZOE skate !: Pink Shadow! Catch me if you can!
+. .9
+= trans MALIK | c |  | MALIK 0 idle soft +band +glow +nojacket, S_MALIK 40 40 idle happy +down
+@ 0 -290 1.05
+. .4
+: S_MALIK -down
+* rise 1
+> S_MALIK slide 190 260
+. 1.2
+: S_MALIK reachl happy
+. .5
+> S_MALIK slide 40 300
+: S_MALIK hug
+: MALIK hug happy
+@ .6s 20 -330 1.4
+. 1.5
+@ .4s 0 -300 1.1
+% change 2.4 MALIK
+* change 1
+. .9
+> S_MALIK off
+. .3
+: MALIK +arm -band idle
+. 1.4
+@ MALIK!
+. .7
+@ 0 -290 1.05
+: MALIK strong
+% name 3.8 MALIK YELLOW_SHADOW! BIG_HEART,_BIGGER_HANDS!
+! shake .5 14
+* bigboom .8
+% dust 1.2 0 1.6
+MALIK strong !: Yellow Shadow! Big heart, bigger hands!
+. .9
+= trans NAOMI | c |  | NAOMI 0 finger happy +band +glow, S_NAOMI -40 40 read focus +down
+@ 0 -290 1.05
+. .4
+: S_NAOMI -down
+* rise 1
+> S_NAOMI slide -190 260
+> S_NAOMI hold list
+. 1.3
+@ .5s -90 -330 1.35
+. .3
+* plink .6
+. .3
+* plink .6
+: S_NAOMI happy thumb
+. .9
+@ .4s 0 -300 1.1
+> S_NAOMI slide 0 420
+% change 2.4 NAOMI
+% hexback 2.6 0 -290 460 600
+* hexon 1
+* change .8
+. .9
+> S_NAOMI off
+. .3
+: NAOMI +arm -band
+. 1.5
+@ NAOMI!
+. .7
+@ 0 -280 1.05
+: NAOMI halt
+% name 3.8 NAOMI BLUE_SHADOW! NOW_I_HAVE_A_PLAN!
+% hexback 3.6 0 -290 900 560
+* hexon .8
+NAOMI halt !: Blue Shadow! NOW I have a plan!
+. .9
+= trans ELI | c |  | ELI 0 idle plain +band +glow, S_ELI 26 60 s:.44 idle plain
+@ 0 -290 1.05
+* rise .7
+. 1.4
+> ELI look S_ELI
+: ELI soft
+@ ELI x2.2
+. 1.4
+: ELI asleep
+. .5
+: ELI plain
+. .5
+@ .4s 0 -300 1.1
+% change 2.6 ELI
+* change 1
+. 1
+> S_ELI off
+. .3
+: ELI +arm -band
+. 1.4
+@ ELI!
+. .9
+@ 0 -290 1.05
+: ELI pocket
+% name 3.8 ELI BLACK_SHADOW. YOU_SEE_ME_NOW?
+% eclipse 3.8
+* gongdeep .9
+ELI pocket: Black Shadow. You see me now?
+. 1.1
+# all five
+= square | eve | force 1 | MATEO 0 fist plain +arm +halo +embers, ZOE -190 20 hips plain +arm +halo, MALIK 200 20 cross plain +arm +halo, NAOMI -380 40 hip2 plain +arm +halo, ELI 390 40 idle plain +arm +halo
+% rollback 3
+! fog .55
+@ 0 -120 1.2
+@ 2s 0 -310 .84
+* stompall 1
+. 2.4
+@ MATEO
+MATEO fist: Together this time.
+@ 0 -320 .74
+: MATEO,ZOE,MALIK,NAOMI,ELI fistup
+. .2
+FIVE !: SHADOW FORCE!
+% lampboom 1.6 763 -520
+* explode 1
+! shake .4 10
+: ZOE cheeks shock
+: MATEO,MALIK,NAOMI,ELI idle
+. 1.3
+@ ZOE
+ZOE worried shrug: Was that us?
+. .5
+# the fight
+= square | eve | fight 1 | MAIL -300 zomb +gray moon, TUBA 60 20 zomb +gray moon, BAND1 260 40 zomb +gray moon, BAND2 430 30 zomb +gray moon, LADY -620 60 zomb +gray moon, GUARD 760 50 zomb +gray moon, LIBR -800 50 zomb +gray moon
+@ 0 -330 .7
+> TUBA hold tuba
+> MAIL walk 60 90
+> TUBA walk 260 80
+> LADY walk -340 90
+> GUARD walk 500 80
+* moans .9
+. 2.2
+= square | eve |  | TUBA 60 zomb +gray moon, BAND1 230 20 zomb +gray moon, BAND2 400 zomb +gray moon, ZOE -1500 skate plain +arm +board +fast
+> TUBA hold tuba
+@ 200 -300 .88
+. .3
+> ZOE slide 1300 2300
+* zip 1
+. .5
+> ZOE at 1300
+> ZOE slide -1200 2300
+* zip .9
+. .45
+> BAND1 at 420 30
+: BAND1 sit
+% blur 2 300 330
+. .8
+> ZOE slide 1300 2300
+* zip 1
+. .5
+> BAND2 at 580 30
+: BAND2 sit
+> TUBA at 740 30
+: TUBA sit
+. .8
+* ding .7
+. .3
+= square | eve |  | BAND1 420 24 sit +gray moon, BAND2 575 24 sit +gray moon, TUBA 735 24 sit +gray moon, ZOE 180 hips grin +arm >
+@ 480 -260 1.05
+> TUBA hold tuba
+. 1.3
+> ZOE hold tuba
+> TUBA drop
+* swoosh .7
+. .5
+ZOE hold grin >TUBA: You can have this back when you feel better.
+. .8
+# the bus
+= square | eve |  | BUS 100 40 +riders, MALIK -560 idle plain +arm >
+@ -100 -400 .68
+* moans .6
+> MALIK walk 100 480
+. 1.6
+: MALIK lift
+: BUS +lift
+* lift 1
+@ 1.4s 100 -640 .58
+. 1.9
+: BUS +turned
+* metalgroan .5
+. 1.7
+MALIK lift: Watch your heads.
+: BUS -lift
+. 1.3
+* bigboom .5
+! shake .4 6
+> MALIK walk -420 520
+. 1
+@ MALIK
+: MALIK thumb
+MALIK thumb: There you go.
+. .5
+# through shadows
+= street | eve |  | ELI -330 idle plain +arm >, MAIL 420 zomb +gray moon >
+! fog .6
+@ 40 -300 .84
+> ELI walk -200 200
+. .8
+: ELI +sink
+* sink 1
+. 1.2
+> ELI at 230
+. .3
+: ELI -sink
+* sinkup 1
+. 1
+@ ELI MAIL 170
+: ELI reach
+. .6
+> MAIL walk 700 160
+: MAIL <
+* plink .5
+. .9
+@ ELI
+ELI chest: I can walk through shadows. That's new.
+. .2
+: ELI +sink
+* sink .9
+. 1.1
+= square | eve |  | ELI -100 idle plain +arm +sink
+! fog .5
+@ 60 -220 1.1
+% flowers 60 -100
+. .5
+> ELI at 0 
+: ELI -sink tip
+: ELI +side
+* boing .8
+* sinkup .8
+% leaves 1.2 0
+. 1.7
+ELI tip: I'm still learning it.
+. .7
+# fire that is not hot
+= school | eve |  | MATEO -420 fist plain +arm +embers >, KID 110 cheeks scared, KID2 -30 20 cheeks scared, KID3 240 20 cheeks scared, BOY 60 -30 zomb +gray moon, LADY 700 40 zomb +gray moon <, MAN -900 60 zomb +gray moon >
+! fog .7
+@ -200 -300 .9
+% flamehand 2.6 MATEO
+* flame 1
+. 1.4
+@ 40 -290 .84
+: MATEO swing
+% ring 60 100 150 34
+* flamering 1
+. 1.3
+: KID,KID2,KID3 awe idle
+* fogsizzle .8
+> LADY walk 820 60
+. 1
+: MATEO idle
+> MATEO walk -330 200
+@ MATEO KID 150
+MATEO chest >KID: Stay inside the circle, okay? It's warm in there.
+: KID,KID2,KID3 happy
+@ 60 -190 2.4
+: BOY idle
+> BOY look down
+. 1
+: BOY -gray soft
+* warmchime .6
+. 1.1
+BOY soft - ~.8: ...Warm.
+. .4
+: BOY +gray moon
+. .5
+@ MATEO
+MATEO chest >BOY: Yeah, buddy. Hang on. We're almost done.
+. .3
+~ giant 1
+* boom 1.1
+! shake .7 16
+. .8
+# the Founder and the lamp
+= square | eve | giant 1 | GIANT 560 90 reach flat <, ZOE -520 brace plain +arm >, MATEO -320 brace plain +arm >, NAOMI -700 20 brace plain +arm >, MALIK -880 30 brace plain +arm >, ELI -150 20 brace plain +arm >, LORD -60 260 s:1.5
+! fog 1
+@ 520 -620 .62
+. .7
+* metalgroan 1
+: GIANT up +lamp
+* bigboom .6
+! shake .5 10
+. 1.8
+: LORD +here
+@ 0 -640 .56
+. .8
+LORDV: They made him a statue so they would never forget him. Do you know what he told me? A hundred and fifty years in the middle of town, and nobody ever looks up.
+@ ZOE
+ZOE mad !: I high-five him every morning!
+~ off
+@ GIANT
+: GIANT -lamp sad
+* clunk .8
+. 1.2
+: GIANT band sad
+> GIANT look down
+* warmchime .5
+. 1.8
+@ ELI
+ELI point: Did you see that? There's still something of him in there.
+@ NAOMI
+NAOMI fist: Then we get the fog out and leave the rest.
+. .2
+~ fight 1
+= square | eve |  | GIANT 480 90 smash mad <, NAOMI -260 brace plain +arm >, ZOE -520 30 duck plain +arm, MATEO -660 20 duck plain +arm, MALIK -800 30 duck plain +arm, ELI -940 40 duck plain +arm
+@ -40 -540 .56
+* metalgroan .8
+. .7
+: NAOMI halt
+% hexwall 3.4 -20 -420 420 760 0 .75
+* hexon 1
+. .45
+: GIANT swing
+. .3
+* clang 1.2
+! shake .8 20
+. 1.6
+@ NAOMI
+NAOMI halt !: He's hollow! Listen! It's a statue with fog in it. There has to be a place where the fog got in!
+. .3
+# up on the hat
+= square | eve |  | ELI -420 idle plain +arm
+@ -400 -290 1.2
+: ELI +sink
+* sink 1
+. 1
+@ #hat
+* sinkup .8 +.4
+. 2
+ELI: Excuse me.
+. .3
+@ #crack 1
+. .5
+ELI !: There's a crack in the back of his neck! It's full of stars!
+. .5
+= square | eve | fight .6 | MATEO -100 brace plain +arm, NAOMI 120 think plain +arm, ZOE -300 20 brace plain +arm, MALIK 330 20 brace plain +arm
+! fog .8
+@ MATEO NAOMI 150
+MATEO chest >NAOMI: Naomi. What's the plan?
+@ NAOMI!
+: NAOMI grin
+. 1.3
+NAOMI grin hips: I thought you'd never ask. Zoe, make him dizzy. Malik, take his foot. Eli, show us the spot. Mateo, wait until I say so.
+@ MATEO!
+MATEO huh: Wait?
+@ NAOMI!
+NAOMI flat: WAIT.
+. .2
+= square | eve | fight 1 | GIANT 200 60 brace shock, ZOE -1300 skate plain +arm +board +fast
+@ 160 -560 .56
+> ZOE slide 0 1200
+* zip 1
+. .9
+> ZOE off
+% blur 5 200 620
+% blur 5 200 420
+: GIANT +dizzy
+* spin 1
+. 2.6
+@ GIANT
+* metalgroan .8
+. 1.8
+= square | eve |  | GIANT 260 60 brace mad +dizzy, MALIK -130 idle plain +arm >
+@ 0 -420 .68
+: MALIK push
+> GIANT slide 90 200
+* bigboom .9
+! shake .6 14
+. .9
+> MALIK slide -330 90
+: GIANT -dizzy
+* scrape .9
+. 1.6
+@ MALIK!
+. .8
+= school | eve | promise .7 | IMANI 0 idle +gray moon +wrapped
+@ IMANI x1.7
+. 1.9
+= square | eve | fight 1 | GIANT 60 60 brace mad, MALIK -330 push plain +arm >, NAOMI 900 halt plain +arm <, ELI 1200 40 idle plain +arm, MATEO -760 brace plain +arm >
+@ MALIK
+MALIK push ! grit: I made... a promise!
+@ 100 -520 .56
+> MALIK slide -90 260
+* lift 1
+: GIANT +tip shock
+* metalgroan 1
+. .9
+% hexwall 9 620 -260 760 330 0 1
+* hexon 1
+@ 1.2s 330 -480 .62
+. 1.8
+* softland .9
+! shake .4 6
+. .6
+@ #crack 2
+ELI !: Here!
+. .5
+@ MATEO
+: MATEO fist
+> MATEO shiver 1
+* heart .8
+. 2.2
+@ NAOMI
+. 1.2
+@ MATEO!
+. 1.4
+@ NAOMI!
+. .5
+NAOMI !: ...NOW!
+~ off
+= square | eve | rise 1 | MATEO 0 brace plain +arm +halo, ZOE -190 20 brace plain +arm +halo, MALIK 190 20 brace plain +arm +halo, NAOMI -370 40 brace plain +arm +halo, ELI 370 40 brace plain +arm +halo
+@ 0 -320 .8
+> MATEO at -500
+> MATEO run 0 900
+. .6
+: MATEO brace
+@ #hands 5 arm
+* charge 1
+. 1.4
+FIVE !: FIVE SHADOWS, ONE LIGHT!
+. .1
+= square | eve | force 1 | GIANT 260 60 brace shock +tip, MATEO -560 reach plain +arm +halo >, ZOE -700 20 reach plain +arm +halo >, MALIK -840 20 reach plain +arm +halo >, NAOMI -980 40 reach plain +arm +halo >, ELI -1100 40 reach plain +arm +halo >, LORD 420 260 s:1.6
+@ 0 -560 .54
+% hexwall 6 720 -240 620 330
+% beam 3.4 -470 -330 770 -790
+* beam 1.2
+! shake 2.6 8
+. 1.6
+: GIANT +lit shock
+% burst 2.6 790 -820
+* shatter 1
+. 2
+@ 1.5s 300 -800 .54
+: LORD +here +reach
+* lordscream 1
+. 1
+LORDV !: This is only the first night! I am closer than you think. I am so much closer than you think!
+: LORD -here
+. 1.2
+# the sun comes back
+= square | sun | dawn 1 | MAIL -300 idle +gray moon, TUBA 360 idle +gray moon, GUARD -520 40 idle +gray moon, LADY 560 40 idle +gray moon, LIBR -720 50 idle +gray moon, BAND1 760 50 idle +gray moon
+! statue on
+! gone 0
+! arms 1
+! fog 0
+! fadein .8
+@ 0 -900 .6
+% home 7
+* birdshome 1
+. 2.6
+@ 2.5s 0 -360 .74
+. 2.2
+: MAIL -gray soft
+% homeglow 1.2 MAIL
+* warmchime .8
+. .5
+: GUARD,LADY -gray soft
+% homeglow 1.2 GUARD
+. .5
+: LIBR,BAND1,TUBA -gray soft
+% homeglow 1.2 TUBA
+* warmchime .7
+. 1.2
+@ MAIL
+: MAIL awe
+> MAIL look down
+. 1.4
+@ TUBA x1.6
+: TUBA huh
+> TUBA look l
+. .8
+> TUBA look r
+: TUBA shrug
+. 1.2
+= school | sun | promise .9 | IMANI 60 idle +gray moon +wrapped, MALIK 620 idle plain +arm <
+% home 3
+@ 60 -200 2
+. 1.2
+: IMANI -gray soft
+% homeglow 1.4 IMANI
+* warmchime .9
+. 1.8
+: IMANI awe
+> IMANI look down
+. .8
+@ 160 -280 1
+> MALIK walk 270 190
+. 1.6
+> IMANI look MALIK
+@ IMANI x1.5
+IMANI awe >MALIK: I had the weirdest dream.
+. .3
+* sniff .6
+: IMANI asleep
+. .7
+IMANI huh >MALIK: This smells like my brother.
+@ 160 -250 1.15
+: MALIK kneel
+. 1.2
+MALIK kneel - ~.93 >IMANI: He's, uh, on his way. He told me to tell you he's never late.
+@ IMANI x1.5
+IMANI smug: He's always late.
+. .5
+@ 160 -240 1.25
+> IMANI walk 190 130
+. 1
+: IMANI hug happy
+: MALIK hug
+. 2.6
+= square | sun | dawn .7 | ZOE -300 hips grin +arm, MATEO -120 hips plain +arm, NAOMI 120 hips happy +arm, ELI 310 20 pocket plain +arm
+@ 0 -760 1.1
+. 1.6
+@ 1s 0 -640 2.2
+! pigeon 1
+* coo .8
+. 2
+! pigeon 0
+. 1.6
+! fadeout .6
+. .6
+# ================================================================ SCENE 7: BACK AT STARLIGHT SLICE
+= diner | warm | slice .7 | MATEO -400 sit happy +band, ZOE -215 sit happy +band, MALIK -30 sit happy +band, IMANI 98 6 sit asleep +wrapped +boost, NAOMI 235 sit happy +band, ELI 420 sit happy +band, LADY 760 80 idle laugh <, MAN 900 80 idle laugh <, GUARD -760 80 idle happy >, LIBR -900 90 idle happy >
+! stars 1
+! booth 1
+! table cups
+! left 8
+! fadein .5
+* crowd .7
+@ 0 -330 .72
+@ 3.5s 0 -290 .9
+. 3.2
+ZOE huh: So we just go to school tomorrow? Like people?
+NAOMI happy: Sensei says training is at five.
+MALIK happy: After school. Good.
+@ NAOMI
+NAOMI flat: In the morning.
+@ ZOE!
+. .5
+ZOE flat: Five. In the morning. When it's dark.
+@ MALIK
+MALIK huh: Do you think he makes breakfast?
+@ NAOMI
+NAOMI plain: He said to bring rice, five buckets and a fish. The fish is for Onyx. He underlined it.
+@ 0 -290 .88
+: MATEO,ZOE,MALIK laugh
+: NAOMI,ELI happy
+* laughs5 .8
+. 2
+: ALL soft
+: IMANI asleep
+~ promise .5
+. 1.6
+@ MATEO NAOMI 140
+MATEO soft >NAOMI: Naomi. Today, when you said wait...
+NAOMI soft >MATEO: You waited.
+@ MATEO
+MATEO soft >NAOMI: It was the hardest thing I've ever done. I mean it. Harder than the statue.
+@ NAOMI
+NAOMI happy >MATEO: And I ran into a fog full of zombies without a plan. So I think we're even.
+~ slice .4
+@ MALIK
+MALIK worried: What do we tell people? About us?
+@ ELI
+ELI plain: Nothing. Whoever is carrying Hollow could be anybody. It could be a teacher. It could be somebody in this room.
+= diner | warm | slice .7 | PRYCE -200 idle grin, MAIL 0 idle grin, TUBA 420 idle proud, LADY 620 30 ears ew <, MAN 760 40 ears ew <, KID -480 20 cheer grin
+! booth 0
+> TUBA hold tuba
+@ -40 -310 .88
+: PRYCE cheer
+: MAIL cheer
+> PRYCE slide -120 90
+> MAIL slide -40 90
+. .7
+: PRYCE hip
+: MAIL hip2
+> PRYCE jump 24 .35
+> MAIL jump 24 .4
+. .6
+: PRYCE cheer
+: MAIL cheer
+. .6
+@ .5s 480 -310 1
+% notes 2.6 TUBA
+* tubanote .9
+. 2.6
+= diner | warm | slice .5 | MATEO -400 sit worried +band, ZOE -215 sit worried +band, MALIK -30 sit worried +band, IMANI 98 6 sit asleep +wrapped +boost, NAOMI 235 sit worried +band, ELI 420 sit plain +band, BENNY -1400 -20 hold grin >
+! booth 1
+> MATEO look l
+> NAOMI look r
+> ZOE look up
+@ 0 -290 .88
+. 1
+@ ZOE
+ZOE flat >ELI: Well, that's creepy. Thank you, Eli.
+@ ELI
+ELI happy: You're welcome.
+@ 0 -290 .84
+: MATEO,ZOE,MALIK,NAOMI flat
+* groans .6
+. 1.4
+> BENNY hold tray
+> BENNY walk -640 420
+. 1.4
+@ -330 -300 .95
+BENNY laugh: On the house! For my favorite booth. You kids missed everything! There were heroes! Five of them!
+> BENNY drop
+! table cups big
+* clunk .5
+ZOE awe >BENNY: No way. Were they cool?
+@ BENNY
+BENNY happy: The pink one fell over a trash can.
+@ ZOE!
+ZOE mad !: She did NOT...
+: ZOE shy
+. .7
+ZOE shy: I mean. Did she?
+@ MATEO BENNY 150
+MATEO huh >BENNY: Where were you, Benny? We looked for you.
+~ mystery .4
+@ BENNY
+BENNY happy: Me? I was...
+: BENNY blank
+. 2
+@ BENNY!
+BENNY plain ~.9: You know, I must have been in the kitchen. The whole time. Isn't that funny?
+. .6
+: BENNY grin hold
+@ -330 -310 .9
+~ slice .4
+* clap 1
+* poofflour 1 +.05
+% flour 2.2 BENNY
+. .3
+: MATEO,ZOE,MALIK,NAOMI laugh
+* laughs5 .7
+. 1.3
+@ ELI
+% flourfall 9 420 -560 220
+: ELI huh
+. 2
+@ #palmflour
+~ mystery .6
+. 2.6
+@ ELI!
+: ELI focus
+. 1.6
+@ MATEO
+~ promise .5
+MATEO happy >ELI !: Eli! Hey. We saved you the last slice.
+@ ELI
+: ELI huh
+. .9
+@ -60 -290 .96
+> MATEO look ELI
+> ZOE look ELI
+> MALIK look ELI
+> NAOMI look ELI
+: MATEO,ZOE,MALIK,NAOMI happy
+. 1.7
+@ ELI!
+: ELI soft
+. 1
+ELI soft -: You remembered.
+@ MATEO ELI 130
+MATEO happy >ELI: Of course we did.
+> MATEO hold cup
+: MATEO toast happy
+. .5
+MATEO happy toast: To the Shadow Force.
+> ZOE hold cup
+> MALIK hold cup
+> NAOMI hold cup
+> ELI hold cup
+! table big
+% wall 8 MATEO 40 1.12 #3a1830 late
+% wall 8 ZOE 40 1.12 #3a1830 late
+% wall 8 MALIK 40 1.12 #3a1830 late
+% wall 8 NAOMI 40 1.12 #3a1830 late
+% wall 8 ELI 40 1.12 #3a1830 late
+@ 0 -320 .86
+: MATEO,ZOE,MALIK,NAOMI,ELI toast happy
+. .3
+FIVE - toast happy: Shadow Force!
+: MATEO,ZOE,MALIK,NAOMI,ELI fistup grin
+@ 2.5s 0 -430 .92
+. 3.2
+! fadeout .5
+. .5
+# ================================================================ THE LAST SHOT
+= square | night | lonely .6 | ZOE -30 idle happy +band, MATEO -240 idle happy +band, NAOMI 200 idle happy +band, MALIK 400 idle happy +band, ELI 590 20 pocket soft +band
+! statue on
+! arms 1
+! fog 0
+! fadein .5
+* crickets .5
+@ 100 -480 .72
+. 1.6
+: ZOE up grin
+> ZOE jump 90 .6
+. .3
+* clap .7
+. .4
+@ ZOE
+ZOE happy: Goodnight, Mustache.
+@ 100 -400 .74
+: ZOE idle
+: MATEO wave
+. .8
+> ZOE walk -1400 260
+> MATEO walk -1500 230
+> NAOMI walk 1500 240
+. .3
+> MALIK walk 1600 230
+. 3
+@ 3s 560 -300 1.2
+. 2.2
+> ELI hold schedule
+: ELI read
+. 1.6
+@ #note
+* pencil .7
+. 4.6
+@ ELI!
+: ELI soft
+. 2.4
+@ ELI x1.4
+> ELI drop
+: ELI pocket happy
+* paper .5
+. 2
+# closing time
+= front | night | lonely .5 | BENNY 230 idle happy, LADY 420 idle happy >, MAN -160 idle happy <
+! sign 1
+@ 40 -560 .66
+> LADY walk 1400 210
+> MAN walk -1400 210
+. 2.6
+@ 2s 200 -320 1.05
+. 1.6
+BENNY happy wave !: Goodnight, kids! Get home safe!
+. .3
+~ endsting .8
+: BENNY wave soft
+. 2.4
+% wall 14 BENNY 330 1.55 #0b0820 still strong stars turn
+@ 4.5s 500 -470 1.05
+. 5
+@ 4s 540 -560 1.5
+* lowhum .9
+. 4.6
+* hum .5
+. 1.8
+* switchoff 1
+! sign 0
+% dark on .12 1
+. 1.5
+# in the woods
+= cabin | cabinN | mystery .7 | SENSEI -120 idle plain >, ONYX 420 >
+! open 1
+! rope 0
+! print 1
+! rainw 0
+! door 0
+! table 1
+@ 60 -380 .92
+. 1.2
+! open 0
+* boxclose .9
+. .8
+* rattle .8
+: SENSEI huh
+. 1.4
+! open 1
+* boxopen .7
+. .7
+@ #bottom sixth
+* sixth .9 +.6
+. 3.6
+@ SENSEI
+: SENSEI worried
+. .8
+SENSEI worried - ~.9: Onyx. How many lights came out of here?
+@ ONYX x2.3
+. .8
+> ONYX look 700,-500
+: ONYX +up +wide
+. 1.6
+= woods | night | off
+@ 300 -330 1
+@ 5s 520 -330 1.5
+* crickets .5
+. 1
+! gleam 1
+* sixth .8
+. 4.2
+% dark on .05 1
+* cutblack .8
+. 1.2
+% card 5.4 TO_BE_CONTINUED
+* logohit .9
+~ tag 1
+. 5.6
