@@ -123,6 +123,25 @@ def seg(m,a,b):
             elif s<b-.8:
                 for q in CH[pr[i%8]][1]:put(mus,note('str',q+12,bt*3.9),s,.4)
     elif m=='boss': rock(a,b,60/118,['Am','F','Dm','E'],.75,'heavy')
+    elif m=='hush':
+        for i in range(int(d/4)+1):
+            s=a+i*4
+            if s<b-1:
+                for q,g in((33,.5),(40,.3),(45+(i%2),.28)):put(mus,note('str',q,min(4.3,b-s)),s,g)
+                put(mus,note('choir',57+(0,1,0,-1)[i%4],min(3.8,b-s)),s,.3);put(mus,note('piano',(81,80,76,77)[i%4],1.6),s+1,.22,.3)
+    elif m=='fang':          # Night Fang: slow drums and a falling tune
+        bt=.625
+        for i in range(int(d/(bt*4))+1):
+            s=a+i*bt*4;ro,ch=CH[['Am','Am','F','E'][i%4]]
+            for o,g in((0,.75),(1.5,.45),(2,.6),(3.5,.4)):
+                if s+o*bt<b-.3:put(mus,taiko,s+o*bt,g)
+            for j in range(8):
+                if s+j*bt/2<b-.2:put(mus,note('stab',ro if ro<46 else ro-12,.2),s+j*bt/2,.5)
+            if s<b-.8:
+                put(mus,note('bass',ro if ro<46 else ro-12,min(bt*3.9,b-s)),s,.5)
+                for q in ch:put(mus,note('choir',q,min(bt*3.9,b-s)),s,.38)
+                for o,q in zip((0,1,1.5,2,3),((76,75,0,72,71),(69,68,0,69,64),(77,76,0,72,69),(71,68,0,64,68))[i%4]):
+                    if q and s+o*bt<b-.3:put(mus,note('brass',q-12,bt*.9),s+o*bt,.34)
     elif m=='sad':
         for i in range(int(d/3.2)+1):
             s=a+i*3.2;ro,ch=CH[['F','C','Dm','Am','F','C','G','G'][i%8]]
@@ -203,6 +222,8 @@ S={'hit':lambda q:(E(q,bang(.16,300,5000,28),1.0),E(q,np.tanh(kick*1.5),.6),E(q,
 'meow':lambda q:E(q,filt(sum(np.sin(h*2*np.pi*np.cumsum(np.interp(tt(.7),[0,.15,.4,.7],[520,820,760,480]))/SR)/h for h in range(1,7))*env(.7,.05,.25),[500,3600],'band'),.5),'purr':lambda q:E(q,bang(1.6,60,420,.4)*(.5+.5*np.sign(np.sin(2*np.pi*24*tt(1.6))))*env(1.6,.2,.5),.9),
 'slash':lambda q:(E(q,swoosh(.2,2500,11000),.6,rng.uniform(-.3,.3)),E(q+.05,tone(2900,.5,9)+tone(4350,.5,11)*.6,.07)),'clang':lambda q:(E(q,sum(tone(f,.8,6+i)/(i+1) for i,f in enumerate((1480,2210,3170,4630))),.24),E(q,bang(.08,2000,9000,50),.6)),'cart':lambda q:E(q,nz(1.6,900,3800)*env(1.6,.2,.4)*(.5+.5*np.sin(2*np.pi*13*tt(1.6))),.2),'crack':lambda q:E(q,bang(.12,1500,8000,40),.6),
 'bonk':lambda q:(E(q,tone(320,.35,14),.5),E(q,tone(215,.4,12),.4),E(q,taiko,.5)),'caw':lambda q:[E(q+i*.32,filt(voicey(430-i*30,330,.24,40),700,'high'),.3) for i in range(2)],'flap':lambda q:[E(q+i*.13,swoosh(.14,200,1400),.5) for i in range(4)],'gust':lambda q:(E(q,swoosh(.9,300,3800)*1.2,.75),E(q+.12,swoosh(.6,900,6000),.35)),'splash':lambda q:(E(q,bang(.7,500,6500,6),.5),E(q,swoosh(.7,200,1500),.6),[E(q+.1+i*.07,sweep(500+i*90,900+i*120,.06),.1) for i in range(5)]),
+'tap':lambda q:(E(q,bang(.09,200,2400,60),.55),E(q,tone(110,.12,35),.35)),'heart':lambda q:[E(q+o,tone(52,.3,13)*g,.9) for o,g in((0,1),(.24,.7))],
+'breath':lambda q:(E(q,swoosh(1.1,300,1600),.32),E(q+1.2,swoosh(1.2,200,1000),.28)),'elephant':lambda q:E(q,filt(voicey(330,620,.5,34),300,'high'),.3) or E(q+.45,filt(voicey(620,420,.8,34),300,'high'),.3),
 'rock':lambda q:(E(q,bang(.6,40,420,6)*2,.75),E(q,taiko,.5),E(q+.08,bang(.3,700,3000,16),.4)),'ring':lambda q:[E(q+i*.4+j*.09,tone(F(m),.22,12),.2) for i in range(2) for j,m in enumerate((88,93,88,96))],'hiss':lambda q:E(q,filt(rng.uniform(-1,1,int(1.1*SR)),4200,'high')*env(1.1,.15,.5)*(.75+.25*np.sin(2*np.pi*22*tt(1.1))),.22),
 'growl':lambda q:E(q,voicey(130,85,1.3,28),.42),'gong':lambda q:E(q,sum(tone(f,3.5,1.1+i*.3)/(i+1) for i,f in enumerate((98,147,211,262,340,455))),.5)}
 for e in st['fx']:
