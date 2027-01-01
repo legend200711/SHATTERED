@@ -28,4 +28,7 @@ Work in a copy outside the repository.
     ./make.sh 1                               # episode01.mp4, and episode01-air.mp4 under 50 MB
     python flash.py episode01.mp4             # must list nothing: safe for photosensitive viewers
 
+The commercials are `ads.js`: real scenes from the episodes and an end card, exactly 30 seconds, numbers 41 to 43. Nobody says
+anything new in them except the announcer. Make one with `python voice.py 41 MODEL_DIR && python music.py 41 && ./ads.sh 41`.
+
 Length must stay between 5 and 10 minutes (`node story.js 1` prints `len`). Beaten minions go "poof"; nobody gets hurt.
