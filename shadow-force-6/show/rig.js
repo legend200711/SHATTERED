@@ -40,7 +40,7 @@ function human(o){const g=K.g,who=o.who,c0=L[who].top?0:(L[who].top=L[who].knit,
  const slv=o.sleeve?o.sleeve:jk?(c.slv||NV):wear==='coat'?c.top:wear==='work'?'#7d6a58':wear==='shirt'?'#e6e4dc':top.c,slv2=drk(slv,.34),cuff=o.sleeve?(o.cuff||o.sleeve):jk?trim:wear==='coat'?c.top3:wear==='work'?'#6a5848':wear==='shirt'?'#f4f2ea':top.e;
  const U=f?156:166,F2=f?146:154,SW=(f?54:62)*(.45+wd*.55);
  const armOf=i=>{const sd=i?1:-1,H=(i?o.rh:o.lh)||[sd*(sw+20),352],up=(o.shrug||0)*22,sx=sd*(sw-26)-tn*6*sd,sy=46-up-br,b=(i?o.rb:o.lb)??(H[1]<sy-20?sd:-sd),q=joint(sx,sy,H[0],H[1],U,F2,b),fa=atan2(q.e[1]-q.j[1],q.e[0]-q.j[0])-PI/2,cl=(i?o.rf:o.lf)??.6,ha=fa+((i?o.ra:o.la)||0);
-  const hd=()=>hand(q.e[0]-sin(fa)*4,q.e[1]+cos(fa)*4,ha,cl,o.glove||c,f?.82:.92,(i?o.rfl:o.lfl)||(sd>0?-1:1)),P=tube([sx,sy],q.j,q.e,SW*1.1,SW*.98,SW*.78,.7);
+  const hd=()=>hand(q.e[0]-sin(fa)*4,q.e[1]+cos(fa)*4,ha,cl,(i?o.gloveR:o.gloveL)||o.glove||c,f?.82:.92,(i?o.rfl:o.lfl)||(sd>0?-1:1)),P=tube([sx,sy],q.j,q.e,SW*1.1,SW*.98,SW*.78,.7);
   const item=i?o.rItem:o.lItem;if(item&&item.behind)at(q.e[0],q.e[1],()=>item.draw(),1,ha);
   {const M=g.getTransform();(K.wr=K.wr||{})[who+(sd>0?'R':'L')]=[M.a*q.e[0]+M.c*q.e[1]+M.e,M.b*q.e[0]+M.d*q.e[1]+M.f]}hd();fill(P,slv,3,INK);clip(P,()=>{const m=P.mid,p=new Path2D();m.forEach((k,j)=>j?p.lineTo(k[0]+SW*.3,k[1]+6):p.moveTo(k[0]+SW*.3,k[1]+6));pen(p,al(slv2,.8),SW*.5);if(jk){const h=new Path2D();m.forEach((k,j)=>j?h.lineTo(k[0]-SW*.22,k[1]-3):h.moveTo(k[0]-SW*.22,k[1]-3));pen(h,al(lit(NV,.42),.5),SW*.12)}
    pen(`M${q.j[0]-sin(fa)*8-cos(fa)*SW*.4} ${q.j[1]+cos(fa)*8-sin(fa)*SW*.4}Q${q.j[0]} ${q.j[1]+4} ${q.j[0]+cos(fa)*SW*.36} ${q.j[1]+sin(fa)*SW*.36}`,slv2,3)});

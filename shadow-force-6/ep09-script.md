@@ -155,7 +155,7 @@
 
 **MAIL CARRIER**: I know. *(a little smile)* Me too.
 
-*Naomi has watched them. *
+*Naomi has watched them. Something clicks in her head.*
 
 **NAOMI**: It isn't the papers. It's the ALONE.
 

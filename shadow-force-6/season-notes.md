@@ -53,8 +53,8 @@ Episode 8, "Hello": the script in `ep08-script.md` is approved. Also approved wi
 knew on Halloween; frost shuts the Cuckoo's beak when he wants to say where they come from; the Let-Down Hollows are set free when somebody comes back; Zoe feels sorry for the
 Other Zoe; Lord Hollow's side of the page has six broken black swords, and when they join, something as big as a mountain gets up behind the hills (the first step to the giants). The designs are approved too. The film is made from `show/ep/08a.txt` to `08d.txt` (`chk8.sh` joins them and checks every word against the script); it is approved and comes on by itself on January 3, 2027 at 6:00 AM Central.
 
-Episode 9, "Too Heavy": the script in `ep09-script.md` waits for the owner's yes. Suggested in it, not approved yet: it's Malik's episode; the Half Giant (the Other Six
+Episode 9, "Too Heavy": the script in `ep09-script.md` is approved. Also approved with it: it's Malik's episode; the Half Giant (the Other Six
 with their half swords; its steps make everything heavier that somebody carries alone); the Eclipse Giant (the six shadows stand up as one, no machine and no animals); the
 giant's hand catches the Other Zoe when her own side leaves her; the giant is drawn across both halves of the page, so Lord Hollow now wants the heroes' half. In it the Other Six take off their helmets: **the owner's wish** is that the evil six are six NEW
-teenagers with their own faces and powers, not twins of the heroes. Suggested names and looks, not approved yet: Asher (red, cold fire), Sloane (pink, speed), Knox (yellow, weight), Vera (blue,
+teenagers with their own faces and powers, not twins of the heroes. Their names and powers, approved with the script (the drawings are not yet): Asher (red, cold fire), Sloane (pink, speed), Knox (yellow, weight), Vera (blue,
 mirrors), Silas (silver, forgetting), Thorne (green, thorns). They're made of shadow, not real children under a spell, and come to the heroes' school as new students to get invited to the Lantern Room.
