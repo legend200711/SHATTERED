@@ -1,7 +1,7 @@
 # SHADOW FORCE 6
 ## Episode 10: "Midnight" (the season finale)
 
-*Script, waiting for the owner's yes. About 25 minutes, more than half of it battles. Safe for kids: nobody gets hurt, and the heroes never fight real people. The story is the owner's: the evil six get on the same page, their sword and their giant get stronger than the heroes', and Shadow Force 6 has to retreat.*
+*Script, approved by the owner on January 1, 2027. About 25 minutes, more than half of it battles. Safe for kids: nobody gets hurt, and the heroes never fight real people. The story is the owner's: the evil six get on the same page, their sword and their giant get stronger than the heroes', and Shadow Force 6 has to retreat.*
 
 ### New in this episode
 

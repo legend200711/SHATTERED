@@ -66,8 +66,8 @@ sunset in episode 8. So no helmets come off in episode 9: there they only pick t
 ## The seasons (the owner's decision of January 1, 2027; it replaces "episode 26 is the last of season 1")
 
 - **Season 1 ends with episode 10**, the season finale, 20 to 30 minutes, full of action and not much joking: the evil six get on the same page (Sloane too), get a
-  stronger mega sword and a stronger giant, beat the heroes, and Shadow Force 6 has to retreat and doubts itself. The script is `ep10-script.md`, waiting for the owner's yes.
+  stronger mega sword and a stronger giant, beat the heroes, and Shadow Force 6 has to retreat and doubts itself. The script `ep10-script.md` is approved.
 - **Season 2 is the last one: 20 episodes.** It picks up right where episode 10 ends: can they bounce back as a team? The plans above for the two halves of the page,
   the last fight against Lord Hollow, the box and giving up the powers move to the end of season 2.
-- Suggested in the script, not approved yet: the Torn (minions of black paper, not people and not ninjas; **the owner's wish: only 8 to 10 at a time, all through the episode, never an army**), the Midnight Sword and the Midnight Giant, the pink glove,
+- Also approved with it: the Torn (minions of black paper, not people and not ninjas; **the owner's wish: only 8 to 10 at a time, all through the episode, never an army**), the Midnight Sword and the Midnight Giant, the pink glove,
   it stays midnight in Lantern Falls, and Asher starts to want the town for the six instead of for Lord Hollow.
