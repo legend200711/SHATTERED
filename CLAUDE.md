@@ -8,6 +8,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - Late on December 31, 2026 the owner had everything finished released before midnight, "the last time": from then on the 6:00 AM schedule holds.
 - Every new episode from January 1, 2027 on goes on the schedule: after the owner's yes it comes on by itself at 6:00 AM Central (`releaseAt` in `programs.js`), on the next free day, at most two a day.
 - "Lost in San Antonio" stays locked until the owner presses Release. Never release it for them.
+- The owner sees every finished show early, on their own VHS and DVD pages only (their wish); everyone else gets it on its release date. That works by itself for anything in `programs.js` with `releaseAt` or `needsApproval`. Leave `backupURL` out until it is out: that copy has no lock.
 
 ## Shadow & Chris
 

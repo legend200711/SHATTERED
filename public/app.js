@@ -97,6 +97,8 @@ let allTracks = [];       // every published upload; `tracks` leaves out what th
 let station = { removed: [], blocked: [], approved: {}, released: [] };
 let admin = null;         // the server's answer about station control, or null
 let adminQuery = "";
+let early = [];           // station shows that are not out yet: on the administrator's VHS and DVD pages only
+const passes = {};        // what opens their locked files: { [id]: { src, until } }
 let currentUser = null;   // Firebase Auth user, null for public visitors
 let firestoreUnsubscribes = [];
 // ── Messaging state ──────────────────────────────────────────────────────────
@@ -417,7 +419,7 @@ function trackCard(t,i=0) {
          </div>
        </div>`
     : "";
-  return `<article class="track-card" id="track-card-${esc(t.id)}">${coverMarkup(t,i)}${ownerMenu}<h3 title="${esc(t.title)}">${esc(t.title)}</h3><p>${esc(t.artist)} · ${esc(t.genre||"Independent")}</p><div class="track-meta"><small>${esc(t.origin||"Creator upload")}</small><button class="play-btn" data-play="${esc(t.id)}" aria-label="Play ${esc(t.title)} ${isVideo(t)?"in the VCR":"on the boombox"}">▶</button></div></article>`;
+  return `<article class="track-card" id="track-card-${esc(t.id)}">${coverMarkup(t,i)}${ownerMenu}<h3 title="${esc(t.title)}">${esc(t.title)}</h3><p>${esc(t.artist)} · ${esc(t.genre||"Independent")}</p>${t.early?`<p class="early">ONLY YOU · ${esc(t.early)}</p>`:""}<div class="track-meta"><small>${esc(t.origin||"Creator upload")}</small><button class="play-btn" data-play="${esc(t.id)}" aria-label="Play ${esc(t.title)} ${isVideo(t)?"in the VCR":"on the boombox"}">▶</button></div></article>`;
 }
 
 function showDeleteTrackConfirm(track, onConfirm) {
@@ -616,13 +618,25 @@ function applyTracks(){
   // Only approved uploads air, and exactly as they were approved
   const next=allTracks.filter(t=>station.approved[t.id]&&!removed.has(t.id)&&!blocked.has(t.ownerUid)).map(t=>asApproved(t,station.approved[t.id])), ids=new Set(next.map(t=>t.id));
   for(const p of PROGRAMS)if(isReleased(p,station.released)&&!removed.has(p.id)){ next.push(p); ids.add(p.id); }
-  const dropped=tracks.filter(t=>!ids.has(t.id));
-  tracks=next;
+  const ahead=admin?.admin?PROGRAMS.filter(p=>!isReleased(p,station.released)&&!removed.has(p.id)).map(p=>({...p,early:comesOut(p)})):[];
+  ahead.forEach(p=>ids.add(p.id));
+  const dropped=[...tracks,...early].filter(t=>!ids.has(t.id));
+  tracks=next; early=ahead; getPasses();
   dropped.forEach(t=>{tv.removeTrack(t.id);boom.removeTrack(t.id);});
   updateCounts(); tv.dataChanged(); boom.dataChanged(); redrawLists();
   const waiting=admin?.admin?allTracks.filter(isPending).length:0;
   $$(".admin-count").forEach(el=>{el.textContent=waiting||"";el.hidden=!waiting;});
 }
+const comesOut=p=>p.needsApproval?"Until you release it":`Comes out ${new Date(p.releaseAt).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`;
+/** Files of shows that aren't out yet are locked. The server gives the administrator a pass for four hours; get a new one in time. */
+async function getPasses(){
+  await Promise.all(early.filter(t=>!(passes[t.id]?.until>Date.now())).map(async t=>{
+    passes[t.id]={src:null,until:Date.now()+60*1000};          // asked; try again after a minute if it fails
+    try{ passes[t.id]={src:`${t.downloadURL}?pass=${(await adminAction("preview",t.id)).pass}`,until:Date.now()+2*60*60*1000}; }catch(err){ console.warn("No pass for",t.title,err.message); }
+  }));
+}
+/** Everything this person may watch on the VHS and DVD pages. The channels and the home page only use `tracks`. */
+const canWatch=()=>[...tracks,...early];
 /** Refresh an open list page in place, unless the library is showing search results. */
 function redrawLists(){
   const page=document.body.dataset.view;
@@ -721,7 +735,7 @@ async function runAdmin(act,id,name){
   const track=[...allTracks,...PROGRAMS,...ADS].find(t=>t.id===id);
   if(act==="play"){ if(track){ const video=isVideo(track); let tapeIn=track;
      // A show that isn't released yet is locked; the administrator gets a pass to watch it first
-     if(track.needsApproval&&!station.released.includes(track.id)){
+     if(PROGRAMS.includes(track)&&!isReleased(track,station.released)){
        try{ tapeIn={...track,downloadURL:`${track.downloadURL}?pass=${(await adminAction("preview",id)).pass}`}; }catch(err){ toast(err.message); return; }
      }
      (video?tv:boom).insert(track.storagePath?{...track,blob:null,downloadURL:mediaUrl(track.storagePath)}:tapeIn);   // play the real stored file
@@ -759,7 +773,7 @@ function shelves(videos){
     +(rest.length?`<div class="section-head"><h2>More videos</h2></div>${tapeGrid(rest)}`:"");
 }
 function musicView(){
-  const videos=tracks.filter(isVideo);
+  const videos=canWatch().filter(isVideo);
   const submit = currentUser ? `<button class="btn primary" data-page="upload">＋ Submit to TV</button>` : "";
   return `<div class="eyebrow">BE KIND, REWIND</div><h1 class="page-title">VHS library</h1><p class="page-intro">Every video on the station. Press play to put one in the VCR. Looking for songs? <button class="text-link" data-page="boombox">Open the boombox ↗</button></p><div class="section-head"><h2>All tapes (${videos.length})</h2>${submit}</div><div id="library">${videos.length?shelves(videos):`<div class="empty-state"><b>No tapes yet</b>Approved videos show up here.</div>`}</div>`;
 }
@@ -829,7 +843,7 @@ function profileView(){
 
 /** The DVD collection: whole seasons and movies. The single tapes are in the VHS library. */
 function dvdsView(){
-  const cases=tv?.discCases()||"";
+  const cases=tv?.discCases(true)||"";
   return `<div class="eyebrow">WATCH IT ALL, IN ORDER</div><h1 class="page-title">DVD collection</h1><p class="page-intro">Every season and movie on disc. Press play and the DVD player shows the episodes in order, without commercials. Want just one episode? <button class="text-link" data-page="music">Open the VHS library ↗</button></p>${cases?`<div class="dvd-wall">${cases}</div>`:`<div class="empty-state"><b>No discs yet</b>Shows get a disc as soon as their first episode is out.</div>`}`;
 }
 
@@ -1323,11 +1337,12 @@ function trackSrc(t){
     if(!objectUrls.has(t.id))objectUrls.set(t.id,URL.createObjectURL(t.blob));
     return objectUrls.get(t.id);
   }
+  if(t.early) return passes[t.id]?.src || null;
   return t.downloadURL || null;
 }
 /** Videos go in the VCR, songs in the boombox. Pressing play on the tape that is already in pauses it. */
 function playTrack(id,el){
-  const t=tracks.find(x=>x.id===id);
+  const t=canWatch().find(x=>x.id===id);
   if(!t)return;
   const video=isVideo(t), deck=video?tv:boom, page=video?"home":"boombox";
   if(machine()===deck&&deck.isTape()&&currentTrackId===id)return deck.toggle();
@@ -1366,7 +1381,7 @@ function initTV(){
   chat=createChat({getUser:()=>currentUser,isAdmin:()=>!!admin?.admin,toast,getShows:()=>[...new Set(PROGRAMS.filter(p=>isReleased(p,station.released)&&!station.removed.includes(p.id)).map(p=>p.series))]});
   tv=createTV({
     root:$("#tvRoom"), audio:$("#audio"), srcOf:trackSrc, toast, onState:st=>machineState("tv",st), onProgress:(a,l)=>{if(active==="tv")showProgress(a,l);},
-    getTracks:()=>tracks, getAds:()=>ADS.filter(a=>!station.removed.includes(a.id)), getSeasonSize:key=>PROGRAMS.filter(p=>discKey(p)===key&&!station.removed.includes(p.id)).length, getLyrics:()=>lyrics, getPosts:()=>posts, getCollabs:()=>collabs,
+    getTracks:()=>tracks, getAll:canWatch, getAds:()=>ADS.filter(a=>!station.removed.includes(a.id)), getSeasonSize:key=>PROGRAMS.filter(p=>discKey(p)===key&&!station.removed.includes(p.id)).length, getLyrics:()=>lyrics, getPosts:()=>posts, getCollabs:()=>collabs,
   });
   boom=createBoombox({
     root:$("#boomRoom"), audio:$("#boomAudio"), srcOf:trackSrc, toast, getTracks:()=>tracks,
@@ -1389,8 +1404,8 @@ document.addEventListener("click",async e=>{
     try{ await runAdmin(ad.dataset.admin,ad.dataset.id,ad.dataset.name); }finally{ ad.disabled=false; }
     return;
   }
-  const box=e.target.closest("[data-play-disc]");if(box){setPage("home");tv.insertDisc(box.dataset.playDisc);return;}
-  const dvd=e.target.closest("#main [data-disc]");if(dvd){setPage("home");tv.insertDisc(dvd.dataset.disc,dvd.hasAttribute("data-resume"));return;}
+  const box=e.target.closest("[data-play-disc]");if(box){setPage("home");tv.insertDisc(box.dataset.playDisc,false,true);return;}
+  const dvd=e.target.closest("#main [data-disc]");if(dvd){setPage("home");tv.insertDisc(dvd.dataset.disc,dvd.hasAttribute("data-resume"),true);return;}
   const play=e.target.closest("[data-play]");if(play){playTrack(play.dataset.play,play);return;}
 
   // ── Track owner ⋮ menu toggle ──────────────────────────────────────────────
@@ -1673,7 +1688,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const q=e.target.value.trim().toLowerCase();
       if(!q){redrawLists();return;}
       setPage("music");
-      const filtered=tracks.filter(t=>[t.title,t.artist,t.genre,t.description,t.origin].join(" ").toLowerCase().includes(q));
+      const filtered=canWatch().filter(t=>[t.title,t.artist,t.genre,t.description,t.origin].join(" ").toLowerCase().includes(q));
       const library=$("#library");
       if(library)library.innerHTML=filtered.length?tapeGrid(filtered):`<div class="empty-state">No tracks match "${esc(q)}".</div>`;
     });
@@ -1799,7 +1814,7 @@ async function init(){
     setInterval(() => { if (!document.hidden) loadStation(); }, 5 * 60 * 1000);
     // A scheduled episode comes on by itself, also in an app that has been open for days
     let released = PROGRAMS.filter(p => isReleased(p)).length;
-    setInterval(() => { const n = PROGRAMS.filter(p => isReleased(p)).length; if (n !== released) { released = n; applyTracks(); } }, 15 * 1000);
+    setInterval(() => { getPasses(); const n = PROGRAMS.filter(p => isReleased(p)).length; if (n !== released) { released = n; applyTracks(); } }, 15 * 1000);
 
     // The first paint happened before we knew who was signed in
     if (currentUser) setPage($$("[data-page].active")[0]?.dataset.page || "home");

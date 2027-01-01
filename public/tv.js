@@ -246,7 +246,7 @@ function markup() {
 }
 
 // ── The set ──────────────────────────────────────────────────────────────────
-export function createTV({ root, audio: songPlayer, getTracks, getAds = () => [], getSeasonSize = () => 0, getLyrics, getPosts, getCollabs, srcOf, toast, onState, onProgress }) {
+export function createTV({ root, audio: songPlayer, getTracks, getAll = getTracks, getAds = () => [], getSeasonSize = () => 0, getLyrics, getPosts, getCollabs, srcOf, toast, onState, onProgress }) {
   root.innerHTML = markup();
   const $ = s => root.querySelector(s);
   const videoPlayer = $("#tvVideo"), players = [songPlayer, videoPlayer];
@@ -262,6 +262,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   let tape = null, deck = "stop";  // deck: stop | play | pause | rew | ff
   let tapePos = 0;
   let disc = null, ep = null, dvd = "stop", dvdPos = 0;   // disc: its key; ep: the episode it is on; dvd: stop | play | pause | end
+  let discAll = false;             // put in from the DVD or VHS page, where the administrator also has the shows that are not out yet
   const marks = readStore(DVD_KEY);
   let cur = null, gen = 0;         // track loaded in <audio>, and a token that invalidates stale loads
   let ready = false, warmRun = 0;
@@ -583,8 +584,8 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   }
 
   // ── DVD player ─────────────────────────────────────────────────────────────
-  const discs = () => discsOf(getTracks());
-  const discNow = () => discs().find(d => d.key === disc) || null;
+  const discs = (all = false) => discsOf((all ? getAll : getTracks)());
+  const discNow = () => discs(discAll).find(d => d.key === disc) || null;
   /** Remember the episode and the spot, so the disc can carry on later. */
   function saveDisc() {
     if (!disc || !ep || mode !== "dvd" || cur?.id !== ep.id || dvd !== "play" && dvd !== "pause" || audio.src === SILENT_WAV) return;
@@ -593,12 +594,12 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   }
   function leaveDisc() { if (mode !== "dvd") return; saveDisc(); if (dvd !== "end") dvd = "stop"; }
   /** Put a disc in and play everything on it, from the first episode or from where it was stopped. */
-  function insertDisc(key, resume = false) {
-    const d = discs().find(x => x.key === key); if (!d) return;
+  function insertDisc(key, resume = false, all = false) {
+    const d = discs(all).find(x => x.key === key); if (!d) return;
     const mark = resume && marks[key], from = mark && d.episodes.find(e => e.id === mark.id);
     stopFlight(); powerOn(); leaveDisc();
     const fresh = disc !== key;
-    disc = key; sfx("clunk");
+    disc = key; discAll = all; sfx("clunk");
     if (fresh) { const el = $("#dvdDisc"); el.classList.remove("in"); void el.offsetWidth; el.classList.add("in"); }
     playEpisode(from || d.episodes[0], from ? mark.at : 0);
     renderDiscs();
@@ -655,7 +656,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
   function skip(dir) {
     if (mode === "dvd" && disc) return discStep(dir);
     if (mode !== "vcr" || !tape) return step(dir);
-    const list = getTracks().filter(t => isVideo(t) && block(t) === block(tape)); if (!list.length) return;   // a kids tape is followed by another kids tape
+    const list = (tape.early ? getAll : getTracks)().filter(t => isVideo(t) && block(t) === block(tape)); if (!list.length) return;   // a kids tape is followed by another kids tape
     const i = list.findIndex(t => t.id === tape.id);
     insert(list[(i + dir + list.length) % list.length]);
   }
@@ -768,12 +769,13 @@ export function createTV({ root, audio: songPlayer, getTracks, getAds = () => []
     markDisc();
   }
   /** One case per disc, for the shelf under the set and the DVD collection page. */
-  function discCases() {
-    return discs().map((d, i) => {
+  function discCases(everything = false) {
+    return discs(everything).map((d, i) => {
+      const early = d.episodes.filter(e => e.early);
       const n = d.episodes.length, all = Math.max(n, getSeasonSize(d.key)), mins = Math.round(d.episodes.reduce((s, e) => s + durOf(e), 0) / 60);
-      const count = !d.season ? "The whole movie" : all > n ? `${n} of ${all} episodes out so far` : n === 1 ? "1 episode so far" : `${n} episodes`;
+      const count = !d.season ? "The whole movie" : early.length ? `${n} episodes` : all > n ? `${n} of ${all} episodes out so far` : n === 1 ? "1 episode so far" : `${n} episodes`;
       const mark = marks[d.key], at = mark && d.episodes.find(e => e.id === mark.id), going = at && (mark.at > 5 || at !== d.episodes[0]);
-      return `<article class="dvd-case c${i % 5}" data-key="${esc(d.key)}"><i class="disc" aria-hidden="true"></i><div><h3>${esc(d.series)}</h3><p><b>${esc(d.part)}</b>${d.kids ? ' <span class="kids">KIDS SHOW</span>' : d.adult ? ' <span class="kids adult">FOR ADULTS</span>' : ""}</p><p>${count}${mins ? ` · ${mins} min` : ""}</p><button type="button" class="dvd-go" data-disc="${esc(d.key)}" aria-label="Play all of ${esc(d.series)}, ${esc(d.part)}, in order">▶ ${d.season ? "Play all" : "Play"}</button>${going ? `<button type="button" class="dvd-go more" data-disc="${esc(d.key)}" data-resume aria-label="Continue ${esc(d.series)}, ${esc(d.part)}, at ${at.season ? "episode " + at.episode : "the same spot"}">Continue${at.season ? ` Ep ${at.episode}` : ""}</button>` : ""}</div></article>`;
+      return `<article class="dvd-case c${i % 5}" data-key="${esc(d.key)}"><i class="disc" aria-hidden="true"></i><div><h3>${esc(d.series)}</h3><p><b>${esc(d.part)}</b>${d.kids ? ' <span class="kids">KIDS SHOW</span>' : d.adult ? ' <span class="kids adult">FOR ADULTS</span>' : ""}</p><p>${count}${mins ? ` · ${mins} min` : ""}</p>${early.length ? `<p class="early">ONLY YOU · ${early.map(e => `${e.episode ? `Ep ${e.episode}: ` : ""}${esc(e.early)}`).join("<br>")}</p>` : ""}<button type="button" class="dvd-go" data-disc="${esc(d.key)}" aria-label="Play all of ${esc(d.series)}, ${esc(d.part)}, in order">▶ ${d.season ? "Play all" : "Play"}</button>${going ? `<button type="button" class="dvd-go more" data-disc="${esc(d.key)}" data-resume aria-label="Continue ${esc(d.series)}, ${esc(d.part)}, at ${at.season ? "episode " + at.episode : "the same spot"}">Continue${at.season ? ` Ep ${at.episode}` : ""}</button>` : ""}</div></article>`;
     }).join("");
   }
   const position = () => deck === "play" || deck === "pause" ? (cur ? audio.currentTime : tapePos) : tapePos;

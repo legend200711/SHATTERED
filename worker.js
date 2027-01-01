@@ -262,7 +262,7 @@ async function handleAdmin(request, env, origin, action) {
     if (typeof id !== "string" || !/^[\w-]{1,128}$/.test(id) || id === "__proto__") return json({ error: "Invalid ID" }, 400, origin);
 
     if (body.action === "preview") {
-      if (!Object.hasOwn(HELD, id)) return json({ error: "That show is not locked" }, 400, origin);
+      if (!Object.hasOwn(HELD, id) && !(await upcoming()).some(s => s.id === id)) return json({ error: "That show is not locked" }, 400, origin);
       return json({ pass: await previewPass(env, id, Date.now() + PASS_MS) }, 200, origin);
     }
 
@@ -778,12 +778,31 @@ async function handleDelete(request, env, origin, key) {
 /**
  * The file of a show with needsApproval in programs.js is locked until it is released:
  * { [programId]: file name in video/programs/ }. Add new ones here too.
- * "Watch it first" in Station control asks for a pass that opens it for four hours.
+ * A show with a releaseAt is locked by itself until that time; the times come from the published programs.js.
+ * "Watch it first" and the administrator's VHS and DVD pages ask for a pass that opens one for four hours.
  */
 const HELD = { "station-lost-in-san-antonio": "lost-in-san-antonio" };
 const PASS_MS = 4 * 60 * 60 * 1000;
 
 const heldShow = key => Object.keys(HELD).find(id => new RegExp(`^video/programs/${HELD[id]}(-\\d+)?\\.mp4$`).test(key));
+
+/** Shows with a release time still ahead: { [programId]: file name }. */
+let schedule = { at: 0, shows: [] };
+async function upcoming() {
+  if (Date.now() - schedule.at > 60 * 1000) {
+    try {
+      const res = await fetch(`${SITE}/programs.js`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const shows = [...(await res.text()).matchAll(/\{ id: "([\w-]+)"[^\n]*?releaseAt: "([^"]+)"[^\n]*?episode\("([\w-]+)"\)/g)].map(([, id, time, name]) => ({ id, name, time: Date.parse(time) }));
+      schedule = { at: Date.now(), shows };
+    } catch (err) {
+      console.error("Release times:", err);      // keep the last ones; shows that are out must go on playing
+      schedule.at = Date.now() - 45 * 1000;
+    }
+  }
+  // Five minutes early, for viewers whose clock runs ahead
+  return schedule.shows.filter(s => s.time > Date.now() + 5 * 60 * 1000);
+}
 
 async function previewPass(env, id, expires) {
   if (!env.VAPID_KEY) throw new Error("Previews are not set up");
@@ -822,6 +841,11 @@ async function handleMedia(request, env, origin, key, pass) {
 
   const held = heldShow(key);
   let locked = false;
+  const soon = !held && key.startsWith("video/programs/") && (await upcoming()).find(s => key === `video/programs/${s.name}.mp4`);
+  if (soon) {
+    locked = true;
+    if (!await passFits(env, soon.id, pass)) return noStore(json({ error: "This show is not out yet." }, 403, origin));
+  }
   if (held) {
     try {
       locked = !(await readStation(env)).station.released[held];
