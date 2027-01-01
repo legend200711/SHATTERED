@@ -84,7 +84,7 @@ const sortT=L=>L.sort((a,b)=>a.t-b.t);
 function prep(o){for(const s of o.scenes)for(const a of Object.values(s.act))for(const k of['pose','face','look','dir','vis','item','flag','jump'])sortT(a[k]);sortT(o.vars);sortT(o.over);return o}
 const val=(k,T,d)=>{let r=null;for(const q of out.vars)if(q.k===k&&q.t<=T)r=q;return r?{v:r.v,t:T-r.t}:{v:d,t:1e9}};
 const blinkAt=(T,k)=>{let h=0;for(const c of k)h=(h*31+c.charCodeAt(0))%997;const p=(T+h*.37)%(3.1+h%5*.45);return p<.15?1-abs(p-.075)/.075:0};
-const says=(l,k)=>l.who===k||(l.who==='FIVE'&&CREW.includes(k))||(l.who==='FOUR'&&CREW.includes(k)&&k!=='MATEO')||(l.who==='HOLLOWS'&&!CREW.includes(k)&&!PUP[k])||(l.who==='LORDV'&&k==='LORD');
+const says=(l,k)=>l.who===k||(l.who==='FIVE'&&CREW.includes(k))||(l.who==='SIXA'&&(CREW.includes(k)||k==='ROWAN'))||(l.who==='FOUR'&&CREW.includes(k)&&k!=='MATEO')||(l.who==='HOLLOWS'&&!CREW.includes(k)&&!PUP[k])||(l.who==='LORDV'&&k==='LORD');
 function stateOf(sc,a,T,spk){const f=PUP[a.k]?0:Q.fem(a.k),pi=(()=>{let r=0;a.pos.forEach((q,i)=>{if(q.t0<=T)r=i});return a.pos[r]})();
  const mv=T<pi.t1,k=mv?(pi.m==='slide'?sm(seg(T,pi.t0,pi.t1)):seg(T,pi.t0,pi.t1)):1,x=lerp(pi.x0,pi.x1,k),z=lerp(pi.z0,pi.z1,k),s=a.s*(1-z*.0015);
  let i=0;a.pose.forEach((q,j)=>{if(q.t<=T)i=j});const pc=a.pose[i],pp=a.pose[max(0,i-1)],arg=(q)=>({...(q.seat||{}),...ACT.POSE[String(q.p).replace(/\(.*/,'')]});let o=ACT.pose(f,arg(pp),arg(pc),seg(T,pc.t,pc.t+pc.d));

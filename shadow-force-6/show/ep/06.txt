@@ -1,0 +1,2191 @@
+title The Seat at the End
+gap .42
+slow 1
+# ================================================================ COLD OPEN: THE DISHWASHER
+= kitchen | dim | lonely .5 | ROWAN 0 -10 wash plain
+! plant 0
+! nopot 1
+! ctime 7:50
+! lordsky 0
+! hum 0
+! kn 1
+! suds 1
+! nap 0
+! tower 0
+! tfall 0
+! sopen 0
+! sprint 0
+! dial 0
+! climb 0
+! gate 0
+! ropen 0
+! rlocks 0
+! lordsh 0
+! fest 0
+! fog 0
+! lights 0
+! tent 0
+! statue on
+! fadein 1.4
+% kitnight on .5
+% kpot on 400 1
+@ 4s 30 -350 1
+* drips .5
+. 3.4
+@ ROWAN
+> ROWAN look l
+. 1.4
+> ROWAN look r
+. 1.3
+> ROWAN look down
+. .8
+@ #sink face
+* drips .4
+. 2.4
+~ dread .8
+@ #sink lord
+* lowhum .9
+. 2.6
+LORDV: Good evening, dishwasher.
+. .2
+= kitchen | dim | | ROWAN 0 -10 wash shock
+! kn 1
+% kitnight on .5
+% kpot on 400 1
+% platefall on 240 440
+@ 130 -250 1.15
+* whoosh .4
+* vines .6 +.2
+. 1.9
+@ #sink lordup
+LORDV: Rowan. Sixteen. The last house on the street. You have a door with a key after all.
+. .3
+@ #sink neg
+* bubble .6
+* bubble .6 +.3
+* bubble .6 +.6
+. 2.6
+= kitchen | dim | | ROWAN 0 -10 wash worried
+! kn 1
+% kitnight on .5
+% kpot on 400 1
+@ 2s ROWAN x2.5
+> ROWAN look down
+LORDV: They save a seat, every night. But who is it for, Rowan? It's for a HERO. What will they say when they find out that it's only the boy with the plates?
+: ROWAN sad
+. 2
+@ #sink no
+LORDV: I'll put your face up in the sky, as big as the moon. Tomorrow night, when the clock strikes eight. Unless you come and stand with me.
+LORDV -: Then it stays our secret. I'm very good with secrets.
+~ off
+= kitchen | dim | off | ROWAN 0 -10 wash focus
+! kn 1
+% kitnight on .5
+% kpot on 400 1
+@ ROWAN
+> ROWAN look down
+. 1.2
+: ROWAN reach
+. .4
+ROWAN focus: No.
+. .2
+@ #sink drain
+* drain 1
+. .5
+LORDV ~.85: Everybody says that... once... and you've said it... twiiiice...
+. .7
+= kitchen | dim | lonely .6 | ROWAN 0 -10 idle plain
+! kn 1
+% kitnight on .5
+% kpot on 400 1
+@ 3s 40 -340 1.15
+* drips .4
+. 1.5
+> ROWAN shiver 1
+> ROWAN look down
+. 1.6
+@ 1.4s ROWAN x2.1
+: ROWAN belly worried
+* cloth .5
+. .8
+> ROWAN look 400,-500
+. 1.8
+! fadeout .6
+. .6
+# ================================================================ THE INTRO
+< intro06
+# ================================================================ SCENE 1: I'VE GOT PLATES
+~ slice .7
+= diner | warm | slice .7 | MATEO -400 sit happy, ZOE -240 sit grin, MALIK -60 sit focus, NAOMI 120 sit happy, ELI 280 sit happy
+! table x
+! booth 1
+! stars 1
+! tower 8
+! tfall 0
+! nap 0
+% cuptow on -60 -166
+% wallpic on -700 -560 .6
+% glassfl on 490 -182
+! fadein .7
+@ 3s -380 -430 .8
+* diner .5
+. 1.6
+@ 2.4s -700 -560 1.9
+. 2.2
+@ ZOE
+ZOE cheer grin !: My mom's home for three whole days! She snores! It's the best sound in the WORLD!
+@ NAOMI
+NAOMI happy: How loud?
+@ ZOE
+ZOE open laugh !: The windows rattle!
+@ -40 -350 .95
+: MATEO,NAOMI,ELI,MALIK laugh
+* laughs5 .6
+. 1.2
+@ #lastslice
+* slide .5
+. 2.4
+= diner | warm | | MATEO -400 sit happy >, ZOE -240 sit happy >, MALIK -60 sit plain >, NAOMI 120 sit happy, ELI 280 sit happy
+! table x
+! tower 8
+% cuptow on -60 -166
+% seatpl on 412 -176
+% glassfl on 490 -182
+@ MALIK
+> MALIK look 412,-176
+MALIK focus ~.88: I could eat that.
+@ MATEO
+MATEO smug: You could.
+@ MALIK
+> MALIK look 412,-176
+. 1.7
+: MALIK sad
+* breath .8
+. 1
+@ 300 -260 1.3
+! nap 1
+* cloth .5
+. 1.4
+~ lonely .4
+= diner | warm | lonely .4 | ROWAN 900 30 hold soft <, MATEO -400 sit happy, ZOE -240 sit happy, MALIK -60 sit happy, NAOMI 120 sit happy, ELI 280 sit happy
+! table x
+! tower 9
+% cuptow on -60 -166
+% seatpl on 412 -176
+% glassfl on 490 -182
+> ROWAN hold tubr
+@ 180 -350 .86
+> ROWAN walk 590 120
+. 2.8
+@ 560 -320 1.5
+: ROWAN soft
+* plink .4
+. 1.3
+* plink .4
+. 1.3
+@ ZOE
+ZOE happy !: Hey! Pepper guy! You want to hear about my mom's snoring?
+. .2
+= diner | warm | | ROWAN 590 30 hold plain <, MATEO -400 sit happy >, ZOE -240 sit happy >, MALIK -60 sit happy >, NAOMI 120 sit happy >, ELI 280 sit happy >
+! table x
+! tower 9
+% cuptow on -60 -166
+% seatpl on 412 -176
+% glassfl on 490 -182
+@ 560 -330 1.35
+* clunk .5
+. .8
+> ROWAN drop
+: ROWAN idle
+. .7
+@ 60 -350 1
+> ALL look ROWAN
+. 1.4
+~ promise .5
+@ 2.4s ROWAN x2.7
+. 2.4
+: ROWAN open
+. .6
+: ROWAN chest
+* heart .6
+. .9
+ROWAN chest: I...
+~ off
+= diner | warm | off | MATEO -400 sit shock, ZOE -240 sit shock, MALIK -60 halt shock, NAOMI 120 sit shock, ELI 280 sit huh, ROWAN 590 30 idle shock <
+! table x
+! tower 9
+! tfall 1
+% cuptow on -60 -166
+% seatpl on 412 -176
+% glassfl on 490 -182
+@ 20 -330 1
+* dishcrash 1
+! shake .4 8
+. .9
+: MATEO,ZOE,MALIK,NAOMI,ELI laugh
+* laughs5 .7
+. .9
+~ comic .5
+= diner | warm | comic .5 | ROWAN 590 30 idle plain <
+! table x
+! tower 0
+% seatpl on 412 -176
+% glassfl on 490 -182
+@ 100 -330 .95
+* rattle .5
+* giggle .6 +.3
+* plink .5 +.8
+. 1.6
+= diner | warm | | MATEO -400 sit laugh >, ZOE -240 sit laugh >, MALIK -60 sit laugh >, NAOMI 120 sit happy >, ELI 280 sit happy >, ROWAN 590 30 idle soft <
+! table x
+! tower 3
+! tfall 0
+% cuptow on -60 -166
+% seatpl on 412 -176
+% glassfl on 490 -182
+@ 80 -340 .95
+. .9
+@ MATEO
+MATEO happy: Sorry! What did you want to say?
+~ lonely .6
+@ 1.8s ROWAN x2.6
+> ROWAN look down
+. 2.4
+> ROWAN look MATEO
+ROWAN soft -: I've got plates.
+. .6
+= diner | warm | | MATEO -400 sit happy, ZOE -240 sit laugh, MALIK -60 sit happy, NAOMI 120 sit laugh, ELI 280 sit plain >, ROWAN 620 30 hold sad >
+! table x
+! tower 3
+% cuptow on -60 -166
+% seatpl on 412 -176
+% glassfl on 490 -182
+> ROWAN hold tubr
+@ 300 -350 .9
+> ROWAN walk 940 120
+> ELI look ROWAN
+. 2.2
+: ROWAN <
+> ROWAN look ELI
+@ 900 -340 1.5
+. 1.8
+@ ELI
+. 1
+ELI worried: He was going to say something else.
+. .8
+# the kitchen, later
+~ lonely .7
+= kitchen | warm | lonely .7 | ROWAN -440 -10 idle sad <
+! kn 0
+! fadein .6
+% kpot on 400 1
+@ -460 -380 1.15
+> ROWAN look l
+: ROWAN reachl
+. .5
+= kitchen | warm | | ROWAN -440 -10 reachl sad +noap +dry <
+% kpot on 400 1
+% hookap on -500 -470
+@ -460 -380 1.15
+* cloth .6
+. 1.3
+: ROWAN idle
+> ROWAN look down
+. 1
+@ -250 -330 1.05
+> ROWAN walk -190 150
+. .9
+: ROWAN hold
+. .8
+% towelf on -90 -262
+* pat .4
+. .9
+= kitchen | warm | | ROWAN 420 -10 reachl soft +noap +dry
+% kpot on 340 1
+% hookap on -500 -470
+@ 400 -420 1.25
+. .8
+= kitchen | warm | | ROWAN 400 -10 reach soft +noap +dry
+% kpot on 530 1
+% sunspot on 530
+@ 430 -420 1.25
+* slide .4
+* warmchime .3
+. 2
+@ 1.4s ROWAN x2.4
+> ROWAN look 530,-520
+. 1.8
+@ #boxnote
+* pencil .7
+* pencil .7 +1.6
+* pencil .6 +3.1
+. 6
+= kitchen | eve | lonely .6 | 
+% kpot on 530 1
+% sunspot on 530
+% hookap on -500 -470
+% towelf on -90 -262
+@ 3s 40 -350 .9
+* doorswing .3
+. 1.4
+* clunk .25
+. 2.4
+! fadeout .6
+. .6
+# ================================================================ SCENE 2: CLOSED
+~ dread .6
+= shed | night | dread .6 | BENNY -260 10 sit asleep +noshade >, S_BENNY -470 50 idle plain >
+! fadein .7
+! sopen 1
+! sprint 0
+! dial 0
+! climb 0
+% lchair on -260
+% slicech on -262 -196
+% safek on 190 20 .5
+@ 4s -80 -340 .9
+* snore .7
+. 2.6
+@ S_BENNY
+LORDV ~.9: If a boy wants to be alone, then let him.
+. .2
+= shed | night | | BENNY -60 10 sit asleep +noshade >, S_BENNY -250 50 reach plain >
+! sopen 1
+% lchair on -60
+% slicech on -62 -196
+% safek on 190 20 .5
+@ 80 -280 1.2
+* dialt .8
+. .7
+LORDV: Let's make it easy for him. Let's make it easy for EVERYBODY.
+. .3
+@ #safehand
+* snore .4
+* pat 1 +1.2
+* lowhum .8 +1.3
+* lockc 1 +2.8
+* metalgroan .4 +2.5
+. 2.9
+* dialt 1
+. 1.6
+~ mystery .8
+= shed | night | mystery .8 | BENNY -330 10 sit asleep +noshade >
+! sopen 0
+! dial 1
+% lchair on -330
+% slicech on -332 -196
+% safek on 190 20 .5
+@ 190 -230 1.7
+* dialt 1
+. 1.9
+! climb 1
+@ 1.2s 160 -290 1.15
+* keystorm .7
+! shake 1 3
+. 2.3
+= shed | night | | LOCKK 190 20 idle +shut
+@ 190 -300 1.25
+* metalgroan .6
+. .9
+: LOCKK -shut
+* keys 1
+. 1.2
+@ 190 -380 1.9
+. .8
+LOCKK: Good afternoon. Was that door... OPEN?
+. .8
+# ---------------------------------------- main street
+~ town .6
+= street | day | comic .6 | MAN -520 30 idle happy >, LADY2 -380 20 idle happy <, KID 330 30 idle happy <, LOCKK -1300 40 idle >
+% sunset on
+% duskt on
+! fadein .5
+@ 3s -60 -350 .8
+* birds .3
+> MAN walk -250 60
+. 1.8
+> LOCKK walk -760 190
+* keys .6
+* keys .6 +1.4
+> KID walk 640 90
+. 2.6
+= street | day | | LOCKK -300 30 idle +fret >
+% sunset on
+% duskt on
+> LOCKK walk 40 120
+@ -120 -360 1
+* keys .5
+. .5
+LOCKK +fret: Open. Open. OPEN. Oh dear, oh dear. Anybody could come in.
+. .2
+= street | day | | LOCKK 40 30 idle +throw >
+% sunset on
+% duskt on
+@ 40 -380 1.1
+% keyto .8 150 -520 900 -640
+* keys .7
+* whoosh .6
+. .6
+@ #click bakery
+* lockc 1 +.38
+. 1.3
+@ #click barber
+* lockc 1 +.38
+. 1.1
+@ #click mailbox
+* lockc 1 +.38
+. 1
+@ #click lunch
+* lockc 1 +.38
+. 1.1
+= street | day | | BAKER -160 20 hips mad >, LOCKK 240 40 idle <
+% sunset on
+% duskt on
+@ 30 -360 1
+. .5
+@ BAKER
+BAKER point mad !: Hey! That's my door!
+@ 240 -400 1.6
+LOCKK +happy: You too, sir? Oh, you're WIDE open.
+. .2
+= street | day | | BAKER -160 20 open huh >, LOCKK 240 40 idle +happy <
+% sunset on
+% duskt on
+% keyholes on
+@ -60 -330 1.3
+% keyto .7 180 -330 -160 -276
+* plink .5
+. .7
+~ off
+: BAKER +gray +lock cross flat
+* lockc 1.2
+* frostbreath .7
+. 1.6
+@ 1.6s BAKER x2.3
+. 1.6
+@ 240 -400 1.5
+LOCKK: There. Nobody gets in. Isn't that restful?
+~ dread .7
+= street | day | dread .7 | LADY2 -560 30 idle worried >, MAN -360 20 idle worried >, TUBA -120 30 idle worried >, LADY 130 20 idle worried >, DRIVER 370 30 idle worried >, KID 590 20 idle worried >
+% sunset on
+% duskt on
+% keyholes on
+@ 3.4s 60 -340 .78
+. .5
+% keyto .5 -1000 -500 -560 -280
+. .45
+: LADY2 +gray +lock cross flat <
+* lockc 1
+. .25
+: MAN +gray +lock cross flat >
+* lockc 1
+. .35
+: TUBA +gray +lock cross flat <
+* lockc 1
+. .35
+: LADY +gray +lock cross flat >
+* lockc 1
+. .3
+: DRIVER +gray +lock cross flat <
+* lockc 1
+. .3
+: KID +gray +lock cross flat >
+* lockc 1
+. 1.2
+* frostbreath .6
+@ 2.5s 480 -320 1.15
+. 2.6
+# ---------------------------------------- the road out of town
+~ hope .6
+= outroad | eve | hope .6 | MAIL -760 20 idle happy >
+! gate 0
+% bothcases on
+@ 3s -260 -360 .8
+* birds .4
+> MAIL walk -60 190
+. 3.6
+@ -230 -370 1.15
+> MAIL look -400,-420
+. 1.2
+@ MAIL
+: MAIL grin
+* breath .5
+. 1.6
+@ -40 -130 1.9
+> MAIL slide -20 60
+. .9
+~ off
+= outroad | eve | off | MAIL -20 20 halt shock >
+! gate 1
+% bothcases on
+% dustg 1.8
+@ 0 -470 .62
+* gatefall 1.3
+. .3
+! shake .8 18
+. 2.2
+@ 1.6s 0 -420 1
+: MAIL idle
+> MAIL look 0,-600
+. 2
+~ lonely .5
+@ MAIL
+: MAIL flat
+. 1.4
+> MAIL slide -60 60
+. .8
+MAIL /n flat: I was THIS close.
+. .5
+= outroad | eve | lonely .5 | MAIL -60 20 cross flat >
+! gate 1
+% bothcases on
+% keyholes on
+@ -40 -330 1.1
+. .5
+% keyto .5 -700 -500 -60 -280
+. .5
+: MAIL +gray +lock
+* lockc 1.2
+* frostbreath .6
+. 2.2
+! fadeout .7
+. .7
+# ================================================================ SCENE 3: THE NOTE
+~ lonely .6
+= diner | warm | lonely .6 | BENNY -1100 20 hold sad >, MATEO -350 sit happy <, ZOE -200 sit happy <, MALIK -50 sit happy <, NAOMI 130 sit happy <, ELI 290 sit plain <
+! table x
+! tower 0
+% seatpl on 420 -176
+% glassfl on 490 -182
+! nap 1
+> BENNY hold apronh
+! fadein .6
+@ 2.4s -380 -350 .84
+. .5
+> BENNY walk -560 170
+. 3.2
+@ BENNY
+. .8
+BENNY sad: He quit.
+@ MATEO
+: MATEO huh
+MATEO huh: Who?
+= diner | warm | | BENNY -560 20 hold sad >, MATEO -350 sit huh <, ZOE -200 sit huh <, MALIK -50 sit huh <
+! table x
+> BENNY hold boxp
+@ BENNY
+BENNY sad: Rowan.
+@ #boxnote all
+BENNY: "Thank you for the job. The plant needs water on Mondays."
+. .4
+@ BENNY
+> BENNY look down
+BENNY cry: That's all.
+@ -430 -340 1.1
+: BENNY sit
+* cloth .4
+. 1.2
+@ BENNY
+BENNY sad: He never broke one plate. I told him he was family. Did I not say it loud enough?
+~ promise .5
+= diner | warm | promise .5 | MATEO -350 sit worried, ZOE -200 sit worried, MALIK -50 sit worried, NAOMI 130 sit worried, ELI 290 sit sad
+! table x
+% seatpl on 420 -176
+% glassfl on 490 -182
+@ 0 -350 .95
+> MATEO look ZOE
+> ZOE look MATEO
+> MALIK look NAOMI
+. 1.8
+@ NAOMI
+NAOMI worried: Did he say where he was going?
+= diner | warm | | BENNY -560 20 sit worried >, MATEO -350 sit worried <, ZOE -200 sit worried <
+! table x
+@ BENNY
+BENNY open worried !: He doesn't say anything! I thought you kids knew him! He's your age!
+. .2
+= diner | warm | | MATEO -350 sit sad, ZOE -200 sit sad, MALIK -50 sit sad, NAOMI 130 sit sad, ELI 290 sit sad
+! table x
+% seatpl on 420 -176
+% glassfl on 490 -182
+@ 2s 0 -350 1
+> MATEO look down
+> MALIK look down
+> NAOMI look down
+. 2.2
+@ #apronp
+* cloth .6
+* paper .4 +.9
+. 3
+= diner | warm | | MATEO -350 sit sad, ZOE -200 sit plain, MALIK -50 sit sad, NAOMI 130 sit sad, ELI 290 sit sad
+! table x
+> ZOE hold pepc
+: ZOE hold
+@ ZOE
+> ZOE look down
+: ZOE happy
+. .8
+: ZOE sad
+. 1.6
+ZOE hold sad: He brought me these every day. And I called him "Pepper guy".
+@ MALIK
+MALIK worried: What's his last name?
+~ off
+@ 0 -350 1
+> MATEO look NAOMI
+> NAOMI look ELI
+> ELI look down
+. 2.4
+@ ELI
+ELI sad: He wanted to tell us something today. I saw it. And I didn't ask.
+ELI mad chest: ME. I know what that's like, and I didn't ask.
+~ promise .6
+@ 1.6s 340 -290 1.5
+. 2
+@ 1.5s MATEO x2.6
+> MATEO look 420,-176
+. .8
+MATEO sad: We saved a seat every night for somebody we never saw. And he was standing right next to it, with a tub.
+. 1
+~ mystery .7
+= diner | dim | mystery .7 | MATEO -350 hold worried, ZOE -200 hold worried, MALIK -50 hold worried, NAOMI 130 hold worried, ELI 290 hold worried
+! table x
+> MATEO hold plamp
+> ZOE hold plamp
+> MALIK hold plamp
+> NAOMI hold plamp
+> ELI hold plamp
+@ 0 -360 .95
+* hum .7
+. .9
+SENSEI /lan: Children. The town is locking up. Street by street. Three hundred lights, and every one of them has shut its door.
+@ NAOMI
+NAOMI focus: We have to go. All of us, right now.
+. .2
+= diner | dim | | MATEO -60 20 hold focus >, ZOE 150 20 idle worried <, MALIK 320 30 idle focus <, NAOMI -260 20 idle focus >, ELI -420 30 idle focus >
+! booth 0
+! table x
+> MATEO hold apronh
+@ MATEO
+> MATEO look down
+. .9
+MATEO focus: We will. And on the way, we're going to find Rowan.
+@ ZOE
+ZOE worried talkb: What about the green one? We need him!
+@ MATEO
+MATEO soft: He knows where we are. He always comes.
+. .2
+= diner | dim | | MATEO -60 20 idle focus >, ZOE 150 20 idle worried <, MALIK 320 30 idle focus <, NAOMI -260 20 idle focus >, ELI -420 30 idle focus >
+! booth 0
+! table x
+% apronsh on MATEO
+@ 20 -340 1.1
+* cloth .6
+. .6
+@ 1.4s MATEO x2.2
+MATEO focus: Nobody is looking for the dishwasher.
+. .9
+~ wonder .6
+= kitchen | dim | wonder .6 | ELI -700 20 idle plain >
+! kn 1
+% kitnight on .5
+% kpot on 530 1 1
+@ 470 -500 1.6
+* vines .5
+. 2.4
+@ -60 -360 .85
+> ELI walk -420 130
+. 2
+@ ELI
+> ELI look 600,-560
+: ELI focus
+. 1.3
+ELI focus -: I think I know which house it is.
+. .9
+! fadeout .6
+. .6
+# ================================================================ SCENE 4: BOTH SIDES OF THE DOOR
+~ dread .7
+= rdoor | night | dread .7 | GREEN 0 50 idle plain +arm +bow
+! gate 0
+! ctime 8:00
+! ropen 0
+! rlocks 0
+! fadein .9
+% winlt on
+@ 3.4s 0 -560 .58
+* fogwind .5
+* crickets .3
+. 3
+@ 1.6s 0 -330 1.1
+. 1.6
+= rdoor | night | | GREEN 0 50 idle plain +arm +bow
+% winlt on
+% roofl on
+@ 2.4s 0 -900 .62
+* lowhum 1
+. 2.4
+@ 1.6s 0 -1130 .95
+LORDV: Ten minutes to eight. Did you think it over?
+. .2
+= rdoor | night | | GREEN 0 50 aim plain +arm +bow +drawn
+% winlt on
+% roofl on full
+@ GREEN
+> GREEN look up
+* bowdraw .8
+. 1.5
+@ 0 -700 .6
+LORDV: Of course. Alone. As always.
+. .3
+LORDV: Then GO HOME, little leaf.
+~ off
+= rdoor | night | off | GREEN 0 50 aim plain +arm +bow +drawn, LOCKK 520 60 idle <
+% winlt on
+@ 250 -330 .95
+. .6
+* breath .5
+. .6
+: GREEN -drawn idle >
+> GREEN look LOCKK
+. .7
+@ 520 -420 1.5
+LOCKK: Excuse me, sir. Your door is open.
+~ fight .9
+= rdoor | night | fight .9 | GREEN -560 50 aim plain +arm +bow +drawn >, LOCKK 480 60 idle +throw <
+% winlt on
+! ropen 1
+@ 0 -360 .74
+* keystorm 1
+: GREEN aim
+. .25
+% garrow .2 -500 -330 330 -420
+* thwip 1
+. .3
+% garrow .2 -500 -330 430 -330
+* thwip 1
+. .3
+% garrow .2 -500 -330 540 -240
+* thwip 1
+. .25
+% petals 480 -330
+* flowers 1
+. 1.2
+= rdoor | night | | GREEN -60 60 brace plain +arm +bow >
+% winlt on
+! ropen 1
+@ -60 -330 1.05
+% keywave 2.4 -40
+: GREEN brace
+* keystorm 1.1
+! shake 2 6
+. .6
+> GREEN slide -130 90
+. 1.2
+= rdoor | night | | GREEN 0 30 brace plain +arm
+% winlt on
+! ropen 1
+@ .9s 0 -330 1.1
+
+> GREEN slide 10 40
+. .35
+> GREEN off
+! ropen 0
+* doorslam 1.3
+! shake .5 16
+. .5
+~ off
+@ 1.2s 0 -330 1.25
+! rlocks 3
+* lockc 1.1
+. .28
+! rlocks 5
+* lockc 1.1
+. .26
+! rlocks 7
+* lockc 1.1
+. .24
+! rlocks 9
+* lockc 1.1
+. .22
+! rlocks 11
+* lockc 1.2
+. 1
+= rdoor | night | off |
+% winlk on
+% winlt off
+@ 2.4s -240 -430 .9
+* lockc .7
+* lockc .6 +.3
+* switchoff .8 +.2
+. 2.4
+# ---------------------------------------- inside
+~ lonely .7
+= rhouse | night | lonely .7 | ROWAN -820 10 idle plain +arm >
+! rlocks 11
+% dimm on .45
+% inlk on full
+@ -430 -330 .95
+. .5
+: ROWAN push
+> ROWAN run -510 700
+. .3
+
+* clunk 1.2
+! shake .3 8
+. .9
+* scrape .5
+. .8
+= rhouse | night | | ROWAN -510 10 push plain +arm >
+% dimm on .45
+% inlk on full
+% rootdoor on
+@ -420 -330 1.1
+* vines .9
+. 1.4
+* crackle .7
+. 1.6
+% dimm on .3 1
+. 1
+= rhouse | night | | ROWAN -240 20 idle sad +arm +nohelm +wet <
+% dimm on .5
+% inlk on full
+% helmarm on ROWAN
+% wetd on
+@ 1.5s ROWAN
+* cloth .5
+> ROWAN look down
+. 2
+= rhouse | night | | ROWAN -500 10 push grit +arm +nohelm >
+% dimm on .5
+% inlk on full
+% wetd on
+% helmg on -40 40
+@ -420 -350 1.3
+* knock2 1.1
+. 1.1
+: ROWAN push sad
+. 1.5
+= rhouse | night | | ROWAN -405 -4 idle sad +arm +nohelm
+% dimm on .5
+% inlk on full
+% wetd on
+% helmg on -40 40
+@ 2s -320 -260 1.1
+: ROWAN knees
+* cloth .5
+> ROWAN look down
+. 2.6
+= rhouse | night | | ROWAN -405 -4 knees sad +arm +nohelm, ONYX 260 20 <
+% dimm on .5
+% inlk on full
+% helmg on -40 50
+@ -240 -250 1.05
+* flutter .2
+> ONYX walk -250 170
+. 3.1
+: ONYX idle
+> ROWAN look ONYX
+* mewsad .5
+. 1.1
+@ ROWAN
+> ROWAN look down
+ROWAN sad -: It needs somebody outside.
+: ROWAN soft
+. .8
+ROWAN soft -: There isn't anybody outside. I made sure of that.
+: ROWAN sad
+. 1.3
+# ---------------------------------------- five come running
+~ rise .7
+= rstreet | night | rise .7 | LADY -560 -10 cross flat +gray +lock >, DRIVER -190 -10 cross flat +gray +lock <, IMANI 420 -6 cross flat +gray +lock, MATEO -1500 50 idle worried >, ZOE -1350 70 idle worried >, MALIK -1650 60 idle worried >, NAOMI -1800 40 idle worried >, ELI -1950 60 idle worried >
+% keyholes on
+! lamp 0
+@ 2.6s -260 -380 .78
+> ZOE run 60 720
+> MATEO run -80 720
+> MALIK run -240 720
+> NAOMI run -400 720
+> ELI run -560 720
+. 2.7
+: MATEO,ZOE,NAOMI brace
+* breath .7
+> ALL look LADY
+. 1.1
+@ 1.4s -560 -330 1.4
+* frostbreath .5
+. 1.5
+@ 1.2s -190 -330 1.4
+. 1.4
+= rstreet | night | | IMANI 420 -6 cross flat +gray +lock, MALIK -60 40 idle shock >
+% keyholes on
+> IMANI hold crayon
+@ 1.4s 420 -230 1.7
+. 1.7
+~ off
+@ MALIK
+MALIK shock !!: IMANI!
+~ lonely .7
+= rstreet | night | lonely .7 | IMANI 420 -6 cross flat +gray +lock, MALIK 60 30 idle scared >, NAOMI -160 50 idle worried >, ZOE -330 30 idle worried >
+% keyholes on
+> IMANI hold crayon
+@ 340 -310 1.05
+> MALIK run 300 700
+. .5
+: MALIK pull
+> MALIK look IMANI
+. .6
+* cloth .6
+: MALIK pull
+! shake .6 3
+. 1
+@ MALIK
+: MALIK cheeks scared
+. 1.2
+@ NAOMI
+NAOMI halt !: Don't pull! Look at the keyhole. There's one on the front, and the light comes from BEHIND it. It has two sides!
+NAOMI finger wide ! ~1.1: It needs two! One outside, and one inside!
+@ MALIK
+MALIK scared: How do I get inside?
+@ NAOMI
+NAOMI soft: You don't. She has to do it.
+= rstreet | night | | IMANI 420 -6 cross flat +gray +lock <, MALIK 280 20 idle sad >
+% keyholes on
+> IMANI hold crayon
+@ 1.6s 360 -220 1.35
+: MALIK kneel
+* cloth .5
+. 1.4
+: MALIK reach
+. .6
+@ #holdh wait
+. 2
+= rstreet | night | | IMANI 420 -6 cross flat +gray +lock <, MALIK 280 20 kneel soft >
+% keyholes on
+> IMANI hold crayon
+@ MALIK
+MALIK kneel soft -: I'm here. You don't have to do anything. I've got all night.
+. .3
+@ 2.4s 360 -240 .9
+* fogwind .6
+. 2.8
+@ MALIK
+> MALIK look IMANI
+. 1.6
+@ #holdh grip
+. 1
+* cloth .5
+. .7
+* lockc 1
+* warmchime .8 +.2
+. 2
+~ promise .8
+= rstreet | night | promise .8 | IMANI 420 -6 idle plain <, MALIK 280 20 kneel sad >
+> IMANI hold crayon
+@ 360 -240 1.4
+* candleout .7
+. 1
+@ IMANI
+IMANI smug: I wasn't scared.
+@ MALIK
+MALIK cry -: I was.
+. .3
+= rstreet | night | | IMANI 420 -6 hug happy <, MALIK 310 10 kneel happy >, NAOMI 60 50 idle happy >, ZOE -90 30 idle happy >, MATEO 680 60 idle plain >, ELI 800 40 idle plain >
+@ 420 -330 .9
+: MALIK hug
+% around on MALIK IMANI
+* cloth .5
+. 1.6
+@ 1.8s 860 -380 .95
+> ALL look 980,-300
+. 2.2
+~ lonely .6
+= rdoor | night | lonely .6 | MATEO -700 90 idle worried >, ZOE -760 60 idle worried >, MALIK 680 60 idle worried <, NAOMI -560 50 idle worried >, ELI 540 50 idle worried <
+! ropen 0
+! rlocks 11
+% winlk on full
+@ 2.4s 0 -400 .74
+. .8
+> MATEO walk -40 200
+. 3
+@ 1.2s 0 -330 1.2
+: MATEO reach
+* knock2 .9
+. 1.5
+= rhouse | night | | ROWAN -405 -4 knees sad +arm +nohelm, ONYX -250 0 idle <
+% dimm on .5
+% inlk on full
+% helmg on -40 50
+@ ROWAN
+> ROWAN look down
+. .4
+: ROWAN shock
+> ROWAN look up
+* knock2 .5
+. 1.4
+= rdoor | night | | MATEO -60 50 reach worried >
+! rlocks 11
+@ MATEO
+MATEO reach worried: Rowan? It's Mateo. From booth four.
+. .2
+= rhouse | night | | ROWAN -405 -4 knees scared +arm +nohelm, ONYX -250 0 idle <
+% dimm on .5
+% inlk on full
+% helmg on -40 50
+@ ROWAN
+. 1
+
+: ROWAN knees sad
+> ROWAN look down
+. 1.3
+@ 1s -40 -60 2
+. 1.6
+@ -260 -260 1.1
+MATEO /thru: You quit. And we didn't even know your last name. That's really bad. So we came to say sorry.
+= rdoor | night | | ZOE 90 50 idle worried <, MATEO -120 60 idle sad >
+! rlocks 11
+@ ZOE
+ZOE open worried !: And I've got your peppers! I mean MY peppers! And my name for you was dumb!
+= rdoor | night | | MALIK 110 50 chest sad <, ZOE 300 60 idle sad <, MATEO -160 60 idle sad >
+! rlocks 11
+@ MALIK
+MALIK chest sad: I knocked over the cups. You were talking. I'm sorry, man.
+= rdoor | night | | NAOMI -100 50 chest sad >, MALIK 260 60 idle sad <
+! rlocks 11
+@ NAOMI
+NAOMI chest sad: I know how many bricks there are in our school. And I never asked you one question. I'm ashamed of that.
+~ off
+= rhouse | night | off | ROWAN -405 -4 knees cry +arm +nohelm, ONYX -250 0 idle <
+% dimm on .5
+% inlk on full
+% helmg on -40 50
+@ ROWAN
+> ROWAN look down
+. 1.8
+* cloth .5
+> ROWAN look l
+. .8
+~ promise .7
+@ #backback
+* cloth .4
+. 1.6
+ELI soft -: It's Eli. You don't have to say anything.
+. .7
+ELI sad -: I was new five times. I know how it is when everybody's nice, and nobody's asking.
+ELI soft -: I'm asking now.
+. 1
+= rhouse | night | | ROWAN -405 -4 knees cry +arm +nohelm, ONYX -310 0 idle <
+% dimm on .5
+% inlk on full
+% helmg on -40 50
+@ 1.6s ROWAN x1.9
+: ROWAN cover
+* sniff .6
+. 1.5
+* purr .5
+> ROWAN look ONYX
+. 1.8
+: ROWAN knees sad
+> ROWAN look up
+. .6
+ROWAN sad -: You came for the dishwasher.
+. .2
+= rdoor | night | | MATEO -160 60 reach soft >, ELI 20 20 knees soft, ZOE 190 50 idle soft <, MALIK 360 60 idle soft <, NAOMI -290 50 idle soft >
+! rlocks 11
+@ MATEO
+MATEO reach soft: Yeah. Of course.
+= rhouse | night | | ROWAN -405 -4 knees awe +arm +nohelm
+% dimm on .5
+% inlk on full
+@ 3s ROWAN x2.9
+. 1.2
+: ROWAN cry
+* heart .7
+. 2.2
+~ off
+# ---------------------------------------- eight o'clock
+= over | night | off |
+@ 0 -560 1.3
+* towerbell 1.1
+. 2.4
+~ giant .8
+= rdoor | night | giant .8 | MATEO -120 60 idle shock, ELI 20 50 idle shock, ZOE 190 50 idle shock, MALIK 360 60 idle shock, NAOMI -290 50 idle shock
+! rlocks 11
+% winlk on full
+% roofl on full
+@ 0 -700 .54
+> ALL look up
+LORDV !: How touching! Five heroes, at the wrong door! Your green friend has left you! Would you like to know WHO HE IS?
+* towerbell 1.1
+= rdoor | night | | 
+! rlocks 11
+% winlk on full
+% roofl on full neg
+@ 2.4s 160 -1160 1.05
+* slide .5
+. 2.4
+@ #skyb
+* beam .7
+* lowhum 1
+. 2.8
+* towerbell 1.1
+. .6
+LORDV !: He's been lying to you! Every single day! LOOK UP!
+* towerbell 1.1
+. .3
+= rdoor | night | | MATEO -120 60 idle scared, ELI 20 50 idle scared, ZOE 190 50 idle scared, MALIK 360 60 idle scared, NAOMI -290 50 idle scared
+! rlocks 11
+@ 20 -360 .95
+* beamhum .6
+. 1
+@ 1s ZOE x2.6
+. .6
+: ZOE shut
+. .6
+ZOE cover shut !!: NOBODY LOOK! Turn around!
+ZOE fist shut !: He didn't want to! It has to be HIM who tells us!
+= rdoor | night | | MATEO -60 60 idle shut, ELI 60 70 idle shut, ZOE 180 60 idle shut, MALIK 310 60 idle shut, NAOMI -190 60 idle shut
+! rlocks 11
+% bhead on MATEO ELI ZOE MALIK NAOMI
+@ 1.8s 40 -350 1
+* cloth .6
+. 1.8
+* towerbell 1.1
+. .6
+= rdoor | night | | 
+! rlocks 11
+% winlk on full
+% roofl on full neg
+@ 0 -1130 .95
+! shake 1 5
+LORDV !!: What are you DOING? It's right THERE! Don't you want to KNOW?
+= rdoor | night | | NAOMI -140 60 hug shut >, MATEO 20 50 hug shut <, ELI 180 60 hug shut <
+! rlocks 11
+@ NAOMI
+NAOMI hug shut !!: More than anything in the WORLD!
+@ ELI
+ELI hug shut: Not from you.
+~ promise .9
+= rhouse | night | promise .9 | ROWAN -405 10 lean awe +arm +nohelm <
+% dimm on .5
+% inlk on full
+@ -380 -380 1.5
+* towerbell .8
+. 1.2
+@ #skyface .95
+. 4.4
+= rhouse | night | | ROWAN -405 30 idle sad +arm +nohelm
+% dimm on .4
+% inlk on full
+% helmarm on ROWAN
+@ 2.4s ROWAN x2.2
+. 1.4
+: ROWAN focus
+. 1.4
+@ 1s -380 -330 1.35
+: ROWAN +bare
+* cloth .7
+. 1.2
+ROWAN focus: Mateo. Put your hand on the door.
+. .2
+= rdoor | night | | MATEO -80 50 idle shut >, ELI 120 60 idle shut <, ZOE 250 50 hug shut <, MALIK 390 60 hug shut <, NAOMI -250 60 hug shut >
+! rlocks 11
+@ MATEO
+* towerbell 1
+: MATEO reach
+. 1.6
+@ #twohands
+* pat .5
+. 1.9
+* towerbell 1.2
+. 1.2
+~ off
+= rdoor | night | off | MATEO -180 60 reach shut >, ELI 200 60 idle shut <, ZOE 330 50 hug shut <, MALIK 470 60 hug shut <, NAOMI -330 60 hug shut >
+! rlocks 11
+@ 20 -360 1
+. .4
+* lockc 1.2
+. .22
+* lockc 1.2
+. .22
+* lockc 1.2
+. .22
+* lockc 1.2
+. .22
+* lockc 1.2
+. .2
+! rlocks 0
+% lockfall on
+% winlk off
+* unlockall 1
+* rattle .8 +.3
+. 1.1
+~ green .9
+= rdoor | green | green .9 | ROWAN 0 10 idle worried +arm +nohelm +bare
+! rlocks 0
+! ropen 1
+% helmarm on ROWAN
+@ 2.8s 0 -330 .9
+* doorslow .6
+* flowers .8 +.4
+. 3.2
+@ ROWAN
+. 1.2
+ROWAN sad: You can look now.
+. .2
+~ off
+= rdoor | green | off | MATEO -180 60 idle shut, ELI 200 60 idle shut, ZOE 330 50 idle shut, MALIK 470 60 idle shut, NAOMI -330 60 idle shut
+! ropen 1
+@ 20 -350 .9
+. .6
+: MATEO,ELI,ZOE,MALIK,NAOMI wide
+* plink .4
+. 1.6
+@ MATEO NAOMI
+. 1.1
+@ ZOE MALIK
+. 1.1
+= rdoor | green | | ROWAN 0 10 idle worried +arm +nohelm +bare
+! ropen 1
+% helmarm on ROWAN
+@ ROWAN x2.3
+> ROWAN look l
+. 1.1
+> ROWAN look r
+. 1.1
+> ROWAN look cam
+. .5
+ROWAN worried -: ...Hi.
+. .6
+= rdoor | green | | ZOE 330 50 cheeks wide <
+! ropen 1
+@ ZOE x2.3
+. .7
+ZOE cheeks scream !!: PEPPER GUY?!
+~ hope 1
+= rdoor | green | hope 1 | ROWAN 0 20 open shock +arm +nohelm +bare >, ZOE 330 50 idle laugh <, MALIK 520 60 idle laugh <, MATEO -330 60 idle laugh >, ELI 430 40 idle laugh <, NAOMI -470 60 idle laugh >
+! ropen 1
+@ 0 -340 1
+> ZOE run 90 900
+. .3
+: ZOE hug
+% around on ZOE ROWAN
+> ROWAN slide -40 260
+* cloth .8
+* softland .6
+. .7
+> MALIK run 150 700
+. .35
+: MALIK hug
+* cloth .7
+> MATEO run -120 700
+> NAOMI run -200 700
+> ELI run 225 700
+. .35
+: MATEO,NAOMI,ELI hug
+% around on MATEO ROWAN ELI MALIK NAOMI MATEO
+* laughs5 .5
+. 1.2
+@ 1.6s ROWAN x1.9
+. 1.2
+: ROWAN shut
+: ROWAN hug
+* sniff .5
+. 1.6
+@ ELI
+ELI hug cry !: I KNEW I knew that "No."
+. .2
+~ promise .9
+= rdoor | green | promise .9 | ROWAN 0 20 idle sad +arm +nohelm +bare <, MATEO -210 50 idle soft >, NAOMI -400 60 idle soft >, ZOE 200 50 idle soft <, MALIK 350 60 idle happy <, ELI 490 50 idle soft <
+! ropen 1
+% apronsh on MATEO
+@ ROWAN
+ROWAN sad: You aren't...
+> ROWAN look down
+. .7
+ROWAN sad -: It's only me.
+. .2
+@ MATEO
+MATEO huh: "Only"?
+. .2
+= rdoor | green | | ROWAN 0 20 idle awe +arm +nohelm +bare <, MATEO -210 50 hold soft >, NAOMI -400 60 idle soft >, ZOE 200 50 idle soft <, MALIK 350 60 idle happy <, ELI 490 50 idle soft <
+! ropen 1
+> MATEO hold apronh
+@ -90 -330 1.25
+* cloth .5
+. .7
+MATEO hold soft: We already came for you. We just didn't know that it was twice.
+. .6
+@ ROWAN x2.3
+: ROWAN cry
+. 1.1
+: ROWAN happy
+. 1.6
+# ================================================================ SCENE 5: SIX
+~ off
+@ #skyb flick
+* scrape 1
+* crackle .8
+. 1.8
+~ dread .7
+= rdoor | night | dread .7 | 
+! ropen 1
+% roofl on full neg
+@ 0 -1130 .95
+! shake 1 5
+LORDV !!: That's the DISHWASHER! He washes PLATES!
+= rdoor | green | | MALIK 200 50 idle mad
+! ropen 1
+@ MALIK
+> MALIK look up
+MALIK fist mad !!: He's REALLY good at it!
+~ wonder .8
+= rdoor | night | wonder .8 | ROWAN 0 20 idle plain +arm +nohelm +bare
+! ropen 1
+@ 0 -350 .95
+> ROWAN walk 10 30
+> ROWAN look up
+. 1.6
+@ #skyb wave
+. 2
+= rdoor | night | | ROWAN 10 50 idle soft +arm +nohelm +bare
+! ropen 1
+> ROWAN look up
+@ 10 -380 1.3
+. .6
+: ROWAN wave
+. 2
+@ ROWAN
+ROWAN soft: It isn't a secret anymore.
+: ROWAN shrug
+. .6
+ROWAN shrug plain: So you can't do anything with it.
+~ off
+@ #skyb out
+* switchoff 1.2 +.4
+. 2.2
+= rdoor | night | off |
+! ropen 1
+% roofl on full
+@ 1.6s 0 -1140 1.15
+. 2.4
+LORDV !!: LOCKKEEPER! Shut them UP!
+~ comic .5
+= rstreet | night | comic .5 | LOCKK 1500 40 idle <
+@ 760 -360 .9
+> LOCKK walk 760 330
+* keys .8
+* keys .8 +1.1
+. 2.4
+@ 760 -420 1.4
+LOCKK +fret: So many open doors! Oh, this is a MESS!
+. .2
+~ promise .6
+= rstreet | night | promise .6 | MATEO -420 20 idle focus +band, ZOE -270 20 idle focus +band, MALIK -110 20 idle focus +band, NAOMI 60 20 idle focus +band, ELI 210 20 idle focus +band, ROWAN 370 20 idle plain +noap +dry
+@ MATEO
+MATEO fist !: Shadow Force!
+> MATEO look r
+. .7
+@ 2.2s -40 -350 .98
+. 1.2
+@ 1.2s ROWAN x2.1
+> ROWAN look MATEO
+. 1.7
+@ MATEO
+: MATEO soft
+. .8
+MATEO focus: Ready?
+~ rise 1
+= rstreet | night | rise 1 | MATEO -420 20 fist grit +band, ZOE -270 20 fist grit +band, MALIK -110 20 fist grit +band, NAOMI 60 20 fist grit +band, ELI 210 20 fist grit +band, ROWAN 370 20 idle plain +noap +dry
+@ -40 -350 .98
+* riseall .7
+. .9
+@ 320 -340 1.7
+: ROWAN fist awe +band +glow
+* charge .5
+* warmchime .7
+. 1.5
+: ROWAN grit
+@ -40 -350 .98
+SIXA !: Shadows, rise!
+~ force 1
+= trans ALL | c | force 1 | NAOMI -480 30 brace grit +band +glow, ZOE -290 10 brace grit +band +glow, MATEO -100 0 brace grit +band +glow, MALIK 100 10 brace grit +band +glow, ELI 290 10 brace grit +band +glow, ROWAN 480 20 brace grit +noap +dry +band +glow
+@ 0 -360 .72
+* riseall 1
+. .6
+@ 1.2s 0 -350 .8
+. 1
+= trans MATEO | c | | MATEO 0 0 brace grit +band +glow
+@ .9s 0 -300 1.05
+% change 1.1 MATEO
+* change .8
+. .5
+: MATEO fistup +arm -band
+. .9
+= trans ZOE | c | | ZOE 0 0 skate grit +band +glow
+@ .9s 0 -300 1.05
+% change 1.1 ZOE
+* change .8
+. .5
+: ZOE cheer +arm -band
+. .9
+= trans MALIK | c | | MALIK 0 0 brace grit +band +glow
+@ .9s 0 -300 1.05
+% change 1.1 MALIK
+* change .8
+. .5
+: MALIK strong +arm -band
+. .9
+= trans NAOMI | c | | NAOMI 0 0 brace grit +band +glow
+@ .9s 0 -300 1.05
+% change 1.1 NAOMI
+* change .8
+. .5
+: NAOMI halt +arm -band
+. .9
+= trans ELI | c | | ELI 0 0 brace grit +band +glow
+@ .9s 0 -300 1.05
+% change 1.1 ELI
+* change .8
+. .5
+: ELI cross +arm -band
+. .9
+= trans GREEN | c | | ROWAN 0 0 brace grit +noap +dry +band +glow
+@ 1.6s 0 -310 1
+% leafspin on 0 30
+* flutter .8
+* vines .6
+. 1.3
+% roots on 0 0
+* vines .8
+. 1.1
+% change 1.4 ROWAN
+* change 1
+. .6
+: ROWAN +arm -band
+. 1.1
+@ #belt
+* flowerpop 1 +.25
+* warmchime .8 +.3
+. 1.7
+= trans GREEN | c | | ROWAN 0 0 fistup plain +arm
+@ 1.6s 0 -320 1.12
+% leafspin on 0 30
+% roots on 0 0
+* riseall .6
+. 1.7
+= trans ALL | c | | NAOMI -560 20 halt plain +arm, ZOE -340 10 hips plain +arm, MATEO -115 0 fistup plain +arm, MALIK 120 10 fist plain +arm, ELI 345 10 cross plain +arm, ROWAN 565 20 brace plain +arm
+% sixsh on
+@ 2.4s 2 -400 .61
+* stompall 1
+* gongdeep .5
+. 3
+# ---------------------------------------- the roll call
+= rstreet | night | force .9 | MATEO -500 20 idle plain +arm +embers, ZOE -310 20 idle plain +arm, MALIK -110 20 idle plain +arm, NAOMI 90 20 idle plain +arm, ELI 270 20 idle plain +arm, ROWAN 460 20 idle plain +arm
+@ MATEO x1.5
+MATEO fist !: Red Shadow! Shadow fire!
+* flameup .5
+@ ZOE x1.5
+ZOE skate !: Pink Shadow! Catch me if you can!
+@ MALIK x1.5
+MALIK strong !: Yellow Shadow! Big heart, bigger hands!
+@ NAOMI x1.5
+NAOMI halt !: Blue Shadow! Now I have a plan!
+@ ELI x1.5
+ELI hips: Black Shadow. You see me now?
+: ELI hips
+~ off
+@ -20 -360 .88
+> ALL look ROWAN
+. 1.4
+@ ROWAN x1.5
+> ROWAN look l
+. .7
+> ROWAN look cam
+ROWAN plain: Green Shadow.
+. 1.1
+ROWAN shrug -: ...I've got plates.
+= rstreet | night | rise 1 | ZOE 220 20 idle plain +arm >, ELI 300 50 idle plain +arm >, ROWAN 460 20 brace plain +arm +shields
+~ rise 1
+@ 1s 460 -340 1.3
+* vines .8
+* catch 1
+. 1.7
+@ ZOE x1.5
+ZOE cheer !!: That's the best one! It's not FAIR!
+# ---------------------------------------- the fight
+~ fight 1
+= rstreet | night | fight 1 | LOCKK 700 40 idle +fret <, ZOE -1000 0 idle plain +arm +fast >
+% vroad on
+@ 0 -480 .62
+* keys .7
+% vinerun 1 ZOE
+* zip 1
+. 1.1
+> LOCKK look up
+. .5
+= rstreet | night | | LOCKK 700 40 idle +throw <, MALIK -560 20 lift plain +arm >
+@ 0 -480 .62
+. .3
+: MALIK push
+% toss 3 -500 -160 40 -560 300
+* whoosh 1
+. .8
+* bowdraw .5
+% garrow .2 70 -760 560 -480
+* thwip 1
+. .25
+% garrow .2 70 -760 660 -380
+* thwip 1
+. .25
+% garrow .2 70 -760 740 -280
+* thwip 1
+. .2
+% petals 680 -330
+* flowers .9
+. 1
+= rstreet | night | | NAOMI -60 20 hold plain +arm >, ROWAN 50 40 brace plain +arm +shields >
+> NAOMI hold shield
+@ 200 -380 .76
+* keystorm 1
+* hexon .8
+% keywave 2.4 120
+. .7
+* clang .6
+. .4
+* clang .5
+. .5
+* rattle .8
+. .8
+= rstreet | night | | MATEO -560 20 fist plain +arm +embers >, LOCKK 760 40 idle +fret <
+@ 60 -430 .66
+> MATEO hold staff
+: MATEO point
+% fvine 99
+* flamering .9
+* vines .7
+. 1.4
+* flowers .8
+* warmchime .7
+. 1.3
+@ 760 -400 1.1
+: LOCKK +fret
+* keys .6
+. .9
+# three keys from behind
+~ off
+= rstreet | night | off | ROWAN 120 30 aim plain +arm +bow +drawn >, LOCKK -700 50 idle +throw >
+@ 40 -360 .85
+. .4
+% keys3 .6 -620 -350 20 -330
+* whoosh .9
+. .3
+% gateb 1.6 20 10 130
+* sink .6
+. .3
+= rstreet | night | | ELI 10 30 hold plain +arm <, ROWAN 190 30 idle plain +arm +bow >
+@ 80 -340 1.25
+* clang 1.1
+! shake .3 8
+> ELI hold keysh
+. .8
+: ROWAN shock <
+> ROWAN look ELI
+. .9
+@ ELI x1.5
+ELI hold plain: Behind you.
+~ promise .7
+> ELI drop
+: ELI idle
+* rattle .5
+. .5
+> ELI look ROWAN
+: ELI >
+ELI plain: You can stop checking. That's my job now.
+@ ROWAN x1.5
+. 1.5
+# the safe shuts
+~ fight .8
+= rstreet | night | fight .8 | LOCKK 200 50 idle +fret, MATEO -520 20 idle plain +arm +embers >, ZOE -680 40 idle plain +arm >, MALIK -360 30 idle plain +arm >, NAOMI -820 20 idle plain +arm >, ELI 620 30 idle plain +arm <, ROWAN 760 40 idle plain +arm +bow <
+@ 120 -360 .86
+* keys .8
+! shake .8 3
+. 1.1
+~ off
+: LOCKK +shut -fret
+* doorslam 1.3
+! shake .4 14
+. .6
+* dialt .7
+. .8
+@ 200 -300 1.3
+LOCKK /muf !: We're CLOSED!
+= rstreet | night | | LOCKK 200 50 idle +shut, MALIK -150 30 idle plain +arm >
+@ 60 -340 1
+> MALIK hold hammer
+: MALIK smash
+> MALIK jump 120 .5
+. .5
+* bellbong 1.2
+* clang .6
+! shake .6 14
+% ringwave .9 200 -260
+. 1.2
+: MALIK idle
+> MALIK shiver .8
+. .9
+= rstreet | night | | LOCKK 200 50 idle +shut, NAOMI -160 40 halt plain +arm >, ROWAN 520 30 idle plain +arm +bow <, ELI 660 50 idle plain +arm <
+@ NAOMI x1.5
+NAOMI halt !: It's locked itself in! And the handprint isn't on the outside! It's INSIDE!
+~ lonely .5
+@ 500 -330 1.1
+. .9
+= rstreet | night | lonely .5 | LOCKK 200 50 idle +shut, ROWAN 500 30 idle plain +arm <, ELI 660 50 idle plain +arm <
+% bowdown on 620 40
+@ ROWAN x1.5
+* clunk .4
+. .9
+ROWAN plain: It needs two.
+. .2
+@ ELI x1.5
+> ELI look ROWAN
+. .8
+@ 480 -320 1
+% gateb 1.6 680 20 130
+* sink .7
+. .35
+> ELI off
+. 1
+> ROWAN walk 350 150
+. 1.1
+: ROWAN kneel
+* cloth .4
+. .6
+: ROWAN reachl
+@ 1.4s 260 -240 1.4
+* pat .5
+. 1.6
+@ #insafe
+* heart .5
+* tocktock .2
+. 2.6
+ELI /muf: I know. It's nice and quiet in here.
+ELI /muf: But it's nicer out there. Trust me.
+. .5
+= rstreet | night | | LOCKK 200 50 idle +shut, ROWAN 350 30 reachl plain +arm <
+@ 240 -260 1.3
+. .6
+~ off
+* lockc 1.4
+. .7
+~ wonder .9
+: LOCKK -shut +open +print
+* metalgroan .5
+* warmchime .8
+@ 1.6s 200 -300 1.05
+. 2.4
+~ rise 1
+= rstreet | night | rise 1 | MATEO -300 20 idle plain +arm +embers >, LOCKK 820 50 idle +open +print
+@ MATEO x1.5
+> MATEO hold staff
+MATEO fist !!: Everybody! NOW!
+= rstreet | night | | MATEO -340 30 idle plain +arm >, ZOE -1300 50 idle plain +arm +fast >, MALIK 900 40 idle plain +arm <, NAOMI -1100 30 idle plain +arm >, ELI 1000 60 idle plain +arm <
+@ -240 -350 .8
+> MATEO hold staff
+: MATEO lift
+> ZOE run -180 1300
+> NAOMI run -480 900
+> MALIK run -60 1300
+> ELI run -600 1700
+. 1.1
+@ #hands6 gap
+* hexon .4
+* pat .7 +.3
+* pat .7 +.6
+* pat .7 +.9
+* pat .7 +1.2
+. 1.8
+~ promise .8
+. 1
+= rstreet | night | | ROWAN 300 30 idle plain +arm <
+@ 1.8s ROWAN x1.6
+> ROWAN look l
+. 2
+@ 300 -330 1.1
+> ROWAN walk 90 130
+. 1.4
+~ rise 1
+@ #hands6 all
+* pat 1 +1
+* charge .7 +1.2
+. 1.4
+SIXA !!: SIX shadows, one light!
+. .2
+= rstreet | night | rise 1 | MATEO -340 30 lift plain +arm >, ZOE -180 50 brace plain +arm >, NAOMI -480 30 brace plain +arm >, MALIK -40 40 brace plain +arm >, ELI -620 50 brace plain +arm >, ROWAN 110 40 brace plain +arm +shields >, LOCKK 820 50 idle +open +print
+> MATEO hold staff
+@ 100 -430 .58
+% sixring 1.8 -240 -500
+* beam 1.2
+* explode .8 +.4
+! shake 1.8 14
+. 1.3
+! white .6
+. .6
+~ wonder .9
+= rstreet | night | wonder .9 |
+% stardie2 3.5 500 -400
+@ 2.4s 300 -420 .8
+* warmchime .9
+* cometquiet .7
+. 2.6
+= over | night | |
+% townlk 3
+@ 2.6s 0 -420 .74
+* unlockall 1.2
+. 2.8
+@ #click bakery open
+* lockc 1 +.2
+. .95
+@ #click window open
+* lockc 1 +.2
+. .95
+@ #click mailbox open
+* lockc 1 +.2
+. .95
+@ #click lunch open
+* lockc 1 +.2
+. 1
+# the chain
+~ promise .9
+= street | night | promise .9 | BAKER 60 20 cross flat +gray +lock <, MATEO -500 30 idle plain +arm +embers >
+% keyholes on
+@ -20 -340 1
+> MATEO run -70 700
+. .7
+: MATEO reach
+* lockc 1
+% holdon .9 0 -250
+. .5
+: BAKER -gray -lock shock
+* warmchime .5
+. .6
+: BAKER happy
+. .8
+= street | night | | BAKER -120 20 reach happy >, DRIVER 60 20 cross flat +gray +lock <, GRANDA 360 30 cross flat +gray +lock <, GRANDM 520 20 cross flat +gray +lock >, ROWAN -520 40 idle plain +arm >, ZOE -680 50 idle plain +arm >
+% keyholes on
+@ 2.6s 260 -340 .9
+* lockc .9
+% holdon .9 -30 -250
+. .35
+: DRIVER -gray -lock happy >
+. .4
+> DRIVER walk 230 200
+. .8
+: DRIVER reach
+* lockc .9
+% holdon .9 300 -250
+. .35
+: GRANDA -gray -lock happy >
+* warmchime .5
+. .4
+: GRANDA reach
+* lockc .9
+% holdon .9 440 -240
+. .3
+: GRANDM -gray -lock happy <
+. 1.6
+= over | night | |
+% chainl 4.2
+@ 4.4s 0 -330 .7
+* lightsup .7
+* warmchime .7 +.6
+* warmchime .7 +2
+. 4.6
+# the road out of town
+~ waltz .6
+= outroad | night | waltz .6 | MAIL 62 20 idle flat +gray +lock <, PRYCE -62 20 idle plain >
+! gate 0
+% keyholes on
+% joinh on
+% cases2 on 190 40
+@ 3s 0 -360 .9
+* crickets .3
+. 2.8
+@ #holdh mail
+* lockc 1 +.9
+* warmchime .6 +1.1
+. 2.6
+= outroad | night | | MAIL 62 20 idle huh <, PRYCE -62 20 idle plain >
+% joinh on
+% cases2 on 190 40
+@ 10 -360 1.35
+> MAIL look down
+. 1.1
+> MAIL look PRYCE
+. 1.1
+@ MAIL
+MAIL /n idle soft: The gate's open.
+@ PRYCE
+PRYCE idle proud: It is.
+@ 1.8s 10 -250 1.5
+. 2.2
+@ 10 -380 1.3
+> MAIL look cam
+> PRYCE look cam
+. .7
+MAIL /n idle shy: ...I could leave tomorrow.
+. .5
+@ PRYCE
+: PRYCE soft
+. 1.5
+! fadeout .7
+. .7
+# ================================================================ SCENE 6: THE SEAT
+~ town .6
+= diner | warm | town .6 | MATEO -1300 20 idle happy >, ZOE -1450 30 idle laugh >, MALIK -1560 20 idle happy >, NAOMI -1700 30 idle happy >, ELI -1850 20 idle happy >, ROWAN -2150 30 idle plain +noap +dry >
+! table x
+! booth 1
+! tower 3
+! nap 1
+% seatpl on 412 -176
+% glassfl on 490 -182
+! fadein .6
+@ 1.4s -560 -350 .84
+* ding .8
+* doorswing .4
+> MATEO run 0 800
+> ZOE run 0 900
+> MALIK run 0 800
+> NAOMI run 0 800
+> ELI run 0 800
+> ROWAN run -760 800
+. 2.3
+= diner | warm | | MATEO -420 sit happy >, ZOE -260 sit laugh >, MALIK -95 sit happy >, NAOMI 75 sit happy >, ELI 235 sit happy >, ROWAN -860 30 idle plain +noap +dry >
+! table x
+! tower 3
+! nap 1
+% cuptow on -140 -166
+% seatpl on 412 -176
+% glassfl on 490 -182
+@ 2s -180 -350 .84
+* laughs5 .4
+. 1.4
+: ROWAN reach
+> ROWAN look down
+* slide .4
+. 1.3
+@ ROWAN
+: ROWAN hold
+> ROWAN hold tubr
+. 1.5
+~ lonely .5
+= diner | warm | lonely .5 | MATEO 560 40 reachl soft <, ELI 235 sit soft >, NAOMI 75 sit soft >, MALIK -95 sit soft >, ZOE -260 sit soft >
+! table x
+! tower 3
+! nap 1
+% cuptow on -140 -166
+% seatpl on 412 -176
+% glassfl on 490 -182
+@ 430 -260 1.3
+. .9
+! nap 0
+* cloth .6
+. 1.5
+@ MATEO
+MATEO reachl soft: It's cold.
+= diner | warm | | ROWAN -420 40 idle plain +noap +dry >
+! table x
+@ ROWAN
+> ROWAN look 412,-176
+. 1.3
+= diner | warm | | ELI 235 sit soft >, NAOMI 75 sit soft >
+! table x
+% seatpl on 412 -176
+% glassfl on 490 -182
+@ 2.4s 440 -210 2
+* warmchime .3
+. 2.4
+~ promise .8
+= diner | warm | promise .8 | ROWAN -420 40 idle soft +noap +dry >
+! table x
+@ 1.6s ROWAN x2.6
+. 1.4
+ROWAN soft -: I like it cold.
+. .4
+= diner | warm | | MATEO -420 sit soft >, ZOE -260 sit soft >, MALIK -95 sit soft >, NAOMI 75 sit soft >, ELI 235 sit soft >, ROWAN 410 sit shy +noap +dry
+! table x
+! tower 3
+% cuptow on -140 -166
+% slicep on 400 -172
+% glassfl on 520 -182
+@ 2s 0 -350 .96
+* cloth .5
+> ALL look ROWAN
+. 2.4
+@ ROWAN
+> ROWAN look down
+. 1
+> ROWAN look ELI
+. 1.2
+= diner | warm | | MATEO -420 sit happy >, ZOE -260 sit happy >, MALIK -95 sit happy >, NAOMI 75 sit happy >, ELI 235 sit happy >, ROWAN 410 sit shy +noap +dry <
+! table x
+! tower 4
+% cuptow on 255 -166
+% slicep on 430 -172
+@ 2s 210 -320 1.2
+* slide .7
+. 1.2
+: ROWAN happy
+. 1.4
+~ comic .5
+= diner | warm | comic .5 | MATEO -420 sit happy >, ZOE -260 sit grin >, MALIK -95 sit happy >, NAOMI 75 sit happy >, ELI 235 sit happy >, ROWAN 410 sit happy +noap +dry <
+! table x
+! tower 0
+% slicep on 410 -172
+@ ZOE
+ZOE cheer laugh !: Okay! I have four hundred questions! Number one! Was it you with the corn maze?
+ZOE open huh !: Number two! WHY did you let me follow that PIGEON?
+@ ROWAN
+: ROWAN think
+. 1.4
+ROWAN plain: You were having fun.
+. .2
+@ 0 -350 .96
+: MATEO,MALIK,NAOMI,ELI laugh
+: ZOE shock
+* laughs5 .6
+. 1.2
+@ NAOMI
+NAOMI happy: What's your last name?
+@ ROWAN
+ROWAN soft: Reed.
+@ NAOMI
+> NAOMI hold pen1
+: NAOMI write
+* pencil .7
+. .9
+* pencil .5
+. .5
+* pencil .5
+. .7
+= diner | warm | | BENNY 1000 20 idle sad <, MATEO -420 sit happy >, ZOE -260 sit happy >, MALIK -95 sit happy >, NAOMI 75 sit happy >, ELI 235 sit happy >, ROWAN 410 sit plain +noap +dry >
+! table x
+% slicep on 410 -172
+@ 360 -350 .95
+* doorswing .5
+> BENNY walk 760 160
+. 1.8
+@ BENNY
+. 1
+BENNY cry !: You came BACK!
+= diner | warm | | BENNY 780 30 idle cry <, ROWAN 560 30 idle worried +noap +dry >, ELI 235 sit happy >, NAOMI 75 sit happy >
+! table x
+@ ROWAN
+ROWAN worried: Can I still have the job?
+@ BENNY
+BENNY cry: Can he still have...
+* hornin .5
+: BENNY cover
+. 1.1
+BENNY open laugh !: Family gets a discount! Ten percent!
+@ 660 -350 1.1
+> BENNY walk 650 200
+. .5
+: BENNY hug happy
+: ROWAN hug happy
+% around on BENNY ROWAN
+* cloth .7
+. .9
+BENNY hug happy: Ooh! My hands are like ice! Isn't that funny?
+~ off
+= diner | warm | off | BENNY 650 40 hug happy <, ROWAN 560 30 hug happy +noap +dry >
+! table x
+% around on BENNY ROWAN
+@ 1s ROWAN x2.4
+. .6
+: ROWAN hug worried
+> ROWAN shiver 1
+* frostbreath .5
+. 1.1
+= kitchen | dim | |
+! plant 0
+! kn 1
+% kitnight on .5
+% kpot on 400 1 -1
+@ 420 -500 1.5
+* vines .3
+* lowhum .3
+. 1.9
+~ town .6
+= diner | warm | town .6 | BENNY 760 40 idle happy <, ROWAN 560 30 idle soft +noap +dry >, ELI 235 sit happy >, NAOMI 75 sit happy >
+! table x
+@ 660 -350 1.1
+> BENNY walk 900 150
+. 1.6
+= diner | warm | | MATEO -420 sit happy >, MALIK -95 sit happy >, NAOMI 75 sit happy >, ELI 235 sit plain <, ROWAN 410 sit happy +noap +dry <, ZOE -560 30 hold happy >
+! table x
+> ZOE hold picf
+@ -420 -360 1
+* slide .4
+. .7
+@ ZOE
+ZOE hold happy !: We have to take a new one! You're not in it!
+~ off
+@ ELI
+ELI soft: Yes, he is.
+. .3
+~ promise .8
+@ #photo6 look
+* slide .3
+. 4.2
+@ ELI
+ELI soft: I found it last night. I just thought it was Benny's nephew.
+= diner | warm | | MATEO -420 sit awe >, ZOE -260 sit awe >, MALIK -95 sit awe >, NAOMI 75 sit awe >, ELI 235 sit soft >, ROWAN 410 sit awe +noap +dry <
+! table x
+@ 0 -350 .96
+> ALL look ROWAN
+. 1.7
+@ 2s ROWAN x2.5
+> ROWAN look down
+. 1.9
+: ROWAN soft
+. 1
+ROWAN soft -: I was already there.
+. .7
+@ #photo6 name
+* pencil .7 +.5
+* pencil .7 +1.3
+. 3.6
+= diner | warm | | MATEO -420 sit happy >, ZOE -260 sit happy >, MALIK -95 sit happy >, NAOMI 75 sit happy >, ELI 235 sit happy >, ROWAN 410 sit worried +noap +dry <
+! table x
+@ 200 -350 1.1
+: ROWAN wave worried
+. 1.6
+~ hope .9
+@ #high5
+* clap 1.5 +.95
+* warmchime .6 +1
+* laughs5 .6 +1.3
+. 2.9
+! fadeout .7
+. .7
+# ================================================================ THE LAST SHOT
+~ old .7
+= lroom | lamp | old .7 | SENSEI 560 130 idle soft <, ROWAN 330 130 idle awe +noap +dry <, MATEO -780 130 idle happy >, ONYX 820 40 sit <
+! table 1
+! tfront 0
+% wall6 on
+% cups6 on 60 -60
+! fadein .8
+@ 4s -20 -400 .72
+> ROWAN look l
+. 4.2
+@ ROWAN
+. 1.4
+= lroom | lamp | | SENSEI 260 130 hold soft >, ROWAN 480 130 idle soft +noap +dry <
+! table 1
+% wall6 on
+% cups6 on 60 -60
+> SENSEI hold teacup
+@ SENSEI
+SENSEI hold soft: I have been pouring one too many for weeks. It went cold every time.
+= lroom | lamp | | SENSEI 260 130 idle soft >, ROWAN 480 130 hold soft +noap +dry <
+! table 1
+% wall6 on
+> ROWAN hold teacup
+@ 370 -340 1.25
+* plink .4
+. .8
+@ SENSEI
+SENSEI stern: You're late.
+@ ROWAN
+ROWAN hold shy: I know. Sorry.
+@ SENSEI
+SENSEI happy: No, no. It's just right for drinking now.
+= lroom | lamp | | ONYX -500 140 >, ZOE -330 110 idle happy >, MALIK -160 100 idle happy >, SENSEI 260 130 idle plain <, ROWAN 480 130 idle plain +noap +dry <
+! table 1
+@ 2.4s 120 -330 .9
+* softland .4
+> ONYX walk 400 330
+> ALL look ONYX
+. 2.9
+= lroom | lamp | | SENSEI 260 130 idle huh >, ROWAN 480 130 hold happy +noap +dry <
+! table 1
+> ROWAN hold catarms
+@ 420 -340 1.4
+* purr .8
+. 1.6
+@ SENSEI
+SENSEI smug: So THAT'S where you have been eating.
+. .4
+~ mystery .8
+@ #swords6
+* hum .6
+* warmchime .8 +1.3
+* metalgroan .2 +1.6
+. 4.4
+= lroom | lamp | | NAOMI 20 130 idle awe >, ROWAN 480 130 hold awe +noap +dry <, SENSEI 260 130 idle stern
+! table 1
+! tfront 1
+> ROWAN hold catarms
+% blue on
+@ NAOMI
+NAOMI awe: It's answering. It was waiting for all six of us.
+@ 1.8s SENSEI x2.5
+. 1.8
+~ dread .5
+SENSEI stern -: Then something else is coming that needs all six of you.
+. .7
+! fadeout .7
+. .7
+# the attic
+~ dread .8
+= attic | night | dread .8 | BENNY -330 20 idle asleep +pj +noshade >, S_BENNY 60 60 sit plain >
+! sheet 1
+! camprint 0
+% oldcam on -700 30 .42
+! fadein .8
+@ 3s -60 -370 .9
+* snore .5
+. 2.6
+@ #boxsix blanket0
+* lowhum .5
+. 2.4
+= attic | night | | BENNY -330 20 idle asleep +pj +noshade >, S_BENNY 60 60 sit plain >
+% oldcam on -700 30 .42
+@ 1.6s S_BENNY x2.4
+LORDV -: He said no. Three times.
+. .5
+LORDV -: Keep him, children. I don't need the boy anymore.
+. .2
+@ #negative
+* warmchime .2
+. 1.6
+LORDV -: I have him backward.
+. .4
+@ #boxsix lay
+* paper .5 +1
+. 2.9
+@ #boxsix blanket
+* cloth .8 +.3
+. 1.9
+@ #boxsix wake
+* metalgroan .3
+* heart .8 +.8
+. 2.2
+* sixth .7
+. 1.3
+LORDV: Good evening... SIX.
+. .3
+~ off
+@ #boxsix close
+* boxclose 1 +.7
+* lockc 1.2 +.95
+. 1.9
+% dark on .1 1
+* cutblack .6
+. .9
+% card 6 TO_BE_CONTINUED
+* logohit .9
+~ tag 1
+. 6.2

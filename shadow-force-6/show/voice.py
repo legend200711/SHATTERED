@@ -29,6 +29,10 @@ def fx(a,k):
         for i in r.integers(0,n-400,int(n/SR*18)): d[i:i+60]+=r.uniform(-.5,.5)*np.exp(-np.arange(60)/12)
         return level(echo(w,[(.013,.24),(.17,.1)])+.026*np.pad(d+bnd(r.normal(size=n),1500,6000)*.12,(0,len(echo(w,[(.17,.1)]))-n)),.12)
     if k=='horn': return level(a+.35*bnd(a,700,2600)+.12*np.pad(a,(int(.018*SR),0))[:len(a)],.12)   # bright, out of a wooden box
+    if k=='hush':                                            # a very polite whisper out of an iron box
+        b=world(a,lambda f,s,p:(f*0,s*(np.linspace(.5,1.4,s.shape[1])**2),np.ones_like(p))); n=min(len(a),len(b)); y=a[:n]*.62+level(bnd(b,700,8000),.06)[:n]; y=y+.5*bnd(y,1500,4200); return level(echo(y,[(.006,.34),(.0125,.26),(.021,.18),(.09,.08)]),.12)
+    if k=='muf': return level(bnd(a,120,1500)+.25*bnd(a,1500,3200),.11)   # from inside, behind a thick door
+    if k=='thru': return level(bnd(a,110,2300)+.2*bnd(a,2300,5000),.1)   # through a wooden door
     if k=='tinyv': return level(a,.05)
     if k=='icy': b=world(a,lambda f,s,p:(f*.93,s,np.clip(p*1.3+.12,0,1))); return level(echo(bnd(b,200,7000),[(.05,.3),(.13,.22),(.3,.14)]),.085)
     if k=='far': return level(echo(bnd(a,200,3600),[(.16,.35),(.33,.2)]),.08)
@@ -47,10 +51,10 @@ def speak(V,l):
     who=l['who']; who=who+'_N' if 'n' in l['fx'].split('+') else who; who=next((q[3:] for q in l['fx'].split('+') if q.startswith('as_')),who); c=CAST[who]; x=SAY.get(l['x'],l['x']).lstrip('. ')
     if 'all' in c:
         L=[V.say(w,x,l['pace']) for w in c['all']]
-        if who in('FIVE','FOUR'):                                     # they shout together: everybody as long as the middle one
+        if who in('FIVE','FOUR','SIXA'):                                     # they shout together: everybody as long as the middle one
             m=int(np.median([len(b) for b in L])); L=[stretch(b,m) for b in L]
         n=max(map(len,L))+4000; a=np.zeros(n)
-        for i,b in enumerate(L): j=i*120 if who in('FIVE','FOUR') else i*5200%9000; b=b[:n-j]; a[j:j+len(b)]+=b*.55
+        for i,b in enumerate(L): j=i*120 if who in('FIVE','FOUR','SIXA') else i*5200%9000; b=b[:n-j]; a[j:j+len(b)]+=b*.55
         a=level(a,.13)
     else: a=V.say(who,x,l['pace'])
     for k in l['fx'].split('+'):

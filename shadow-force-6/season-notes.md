@@ -34,3 +34,9 @@ Episode 5, "Picture Day": the script in `ep05-script.md` the designs and the fin
 must remember: the Picture Taker (a monster made from an old camera); Zoe's mom drives a truck and comes home; the back of the heroes' half page
 shows swords, one of them cut off by the tear; Zoe gave Rowan his photograph back, but Lord Hollow has the negative, so he knows who the green hero is;
 the team still does not. Eli crossed Benny off his list, wrongly.
+
+Episode 6, "The Seat at the End": the script in `ep06-script.md` and the designs are approved; the finished film still needs the owner's yes. What later
+episodes must remember: the Lockkeeper (a monster made from an old safe) and its rule that a lock needs two, one on each side; the five found out that Rowan Reed is the green
+hero because he opened the door himself, and he joined; he sits at the end of booth four and still works for Benny; he shivered at Benny's hug, but nobody suspects Benny;
+all six swords on the page answered, the sixth tip is green; Ms. Pryce and the mail carrier held hands; Lord Hollow laid the negative of Rowan in the sewing box, so the
+evil six are complete (the sixth is made from the negative; the real Rowan stays good). The five scraps are almost as big as children.

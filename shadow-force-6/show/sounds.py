@@ -418,3 +418,20 @@ def truck():
 def tocktock(): return seq((0,thud(240,.1),1),(0,click(1300,.03),.6),(.24,thud(240,.1),1),(.24,click(1300,.03),.6))
 @D
 def develop(): return seq((0,shimmer(1.6),.6),*[(i*.34,bell(k,.9,.3),.35) for i,k in enumerate(['B5','D6','F#6','A6'])])
+
+@D
+def lockc(): return seq((0,click(2400,.05),1.2),(.05,thud(190,.16),1.1),(.06,click(900,.07),1.1),(.07,bell('B6',.35,.25),.3))
+@D
+def keys(): return seq(*[(rng.uniform(0,1.1),bell(['B6','D7','F#7','A7','E7'][i%5],rng.uniform(.15,.4),.35),.4) for i in range(26)],*[(rng.uniform(0,1.1),click(rng.uniform(3500,8000),.03),.5) for i in range(20)])
+@D
+def keystorm(): return seq(*[(rng.uniform(0,2.2),bell(['B6','D7','F#7','A7','E7'][i%5],rng.uniform(.1,.3),.35),.35) for i in range(80)],*[(rng.uniform(0,2.2),click(rng.uniform(3000,8000),.03),.5) for i in range(70)],(0,wh(2.6,600,2600),1.1))
+@D
+def gatefall(): return seq((0,wh(.32,3000,300),.8),(.3,S['clang'],1),(.3,thud(44,1.1),1.6),(.72,S['clang'],.35),(1.0,S['rattle'],.4))
+@D
+def drain(): return seq((0,band(nz(T(2.6)),300,1500)*np.linspace(.3,1,int(2.6*SR))*.25,1),*[(i*.16+.1,sweep(.13,260+i*14,120),.5) for i in range(15)],(2.6,sweep(.22,170,420)*np.exp(-T(.22)/.1),1.3))
+@D
+def dialt(): return seq(*[(i*.07,click(2600 if i%5 else 1700,.025),.8) for i in range(26)],(1.95,thud(150,.2),.9))
+@D
+def unlockall(): return seq(*[(.1+rng.uniform(0,2.1),S['lockc'],rng.uniform(.25,.7)) for i in range(30)],(.2,shimmer(2.4),.7))
+@D
+def muffdong(): return band(S['towerbell'],80,700)
