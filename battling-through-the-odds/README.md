@@ -16,6 +16,7 @@ blended for this show; `../studio/README.md` explains how to get the model.
 - `story.js` works out the timing and explains the script format; `ep01.js`, `ep02.js`, `ep03.js`, `ep04.js`, `ep05.js` are the episodes
 - `spirits.js` the wolf, the black cat, the samurai swords, Razor the tiger and the grocery things. From episode 2 on use `opening2`
 - `team.js` the team of five from episode 3 on: Diego, Jade and Marcus, their powers, the snake, the Legend Links and King Sting the scorpion
+- `anthony.js` the friend under the mask
 - `fang.js` Night Fang (mask, sword, dark fire), the shadows of his five animals and the old photo
 - `fusion.js` the two giants of episode 4: Scorpodrake (Lord Scorch and King Sting in one body) and the Legend Beast (the five spirit animals in one); `kit.js` shared helpers for episodes with the whole team
 
