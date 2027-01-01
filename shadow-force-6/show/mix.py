@@ -11,7 +11,7 @@ def add(b,t,y,g=1,p=0):
     if i<0: y=y[-i:]; i=0
     y=np.stack([y*(1-max(0,p)),y*(1+min(0,p))],1) if y.ndim==1 else y; j=min(len(b),i+len(y))
     if j>i: b[i:j]+=(y[:j-i]*g).astype(np.float32)
-ROOM={'square':.05,'street':.06,'alley':.12,'school':.06,'woods':.04,'stream':.04,'hall':.17,'class':.12,'diner':.09,'cabin':.07,'trans':.22,'front':.05}
+ROOM={'square':.05,'street':.06,'alley':.12,'school':.06,'woods':.04,'stream':.04,'hall':.17,'class':.12,'diner':.09,'cabin':.07,'trans':.22,'front':.05,'shed':.14,'lroom':.2,'shaft':.18,'under':.07,'mill':.09,'milltop':.07,'roof':.05,'sky':.12,'pstreet':.1}
 talk=np.zeros(N+SR*8,np.float32)
 for l in J['lines']:
     a=Z[l['key']]; add(vo,l['t'],a,l['vol']); add(rv,l['t'],a,l['vol']*ROOM.get(l['set'],.08)); i=int(l['t']*SR); talk[i:i+len(a)]=1.2 if l['x'] in('Black Shadow. You see me now?','...Warm.','Was that us?','Together this time.') else 1
@@ -29,7 +29,7 @@ M=[]
 for q in J['music']:
     if M and M[-1]['n']==q['n'] and q['n'] not in('tag','endsting'): M[-1]['v'].append((q['t'],q['f']))
     else: M.append({'n':q['n'],'t':q['t'],'v':[(q['t'],q['f'])]})
-LEVEL={'theme':.14,'force':.12,'fight':.115,'giant':.13,'chase':.15,'tag':.16,'dawn':.15,'rise':.14}
+LEVEL={'theme':.14,'force':.12,'training':.13,'fight':.115,'giant':.13,'chase':.15,'tag':.16,'dawn':.15,'rise':.14}
 for i,q in enumerate(M):
     e=M[i+1]['t'] if i+1<len(M) else LEN; d=e-q['t']
     if q['n']=='off' or d<.3: continue

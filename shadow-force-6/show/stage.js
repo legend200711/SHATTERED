@@ -26,7 +26,7 @@ function compile(txt){
  const names=s=>s==='ALL'?Object.keys(sc.act):s==='CREW'?CREW.filter(k=>sc.act[k]):s.split(',');
  const cam=(s,T,d,o={})=>put(sc.cam,{t:T,d,...o,...(s[0]==='#'?{k:'ins',n:s.slice(1).split(' ')[0],a:s.split(' ').slice(1)}:/^-?[\d.]/.test(s)?{k:'pt',p:s.split(/\s+/).map(Number)}:s==='wide'?{k:'wide'}:s==='all'?{k:'fit',n:'ALL',pad:150}:sc.set.spots?.[s]?{k:'pt',p:sc.set.spots[s]}:(()=>{const q=s.split(/\s+/),z=/^x?[\d.]+$/.test(q.at(-1))?+q.pop():0,big=/!$/.test(q[0]);return q.length>1?{k:'fit',n:q,pad:z||130}:{k:'face',n:q[0].replace('!',''),z:z||(big?4.6:2.7)}})())});
  // slow 1: quiet scenes take their time, action keeps its speed (which it is: the music knows)
- const SL=()=>{if(!out.slow)return 1;const n=(music.at(-1)||{}).n;return 1+out.slow*(/^(theme|force|rise|fight|giant|chase|tag)$/.test(n)?(/^(theme|force)$/.test(n)?0:.1):/^(comic|town|school|slice|off)$/.test(n)?.28:.4)};
+ const SL=()=>{if(!out.slow)return 1;const n=(music.at(-1)||{}).n;return 1+out.slow*(/^(theme|force|rise|fight|giant|chase|tag)$/.test(n)?(/^(theme|force)$/.test(n)?0:/^(fight|giant)$/.test(n)?.3:.1):/^(comic|training|town|school|slice|off)$/.test(n)?.28:.4)};
  for(const raw of txt.split('\n')){n++;const l=raw.trim();if(!l||l[0]==='#')continue;const c=l[0],r=l.slice(1).trim();let m;
   if(c==='='){const [a,b='',mu='',ca='']=r.split('|').map(q=>q.trim()),[name,...args]=a.split(/\s+/);if(!SETS[name])throw Error('No place called '+name+' (line '+n+')');if(sc)sc.t1=t;
    sc=put(scenes,{name,args,set:typeof SETS[name]==='function'?SETS[name](args):SETS[name],t0:t,act:{},cam:[],light:[{t:-1,n:b||'work',d:.01}],fx:[],ord:0});put(sc.cam,{t:t-.001,d:0,k:'wide'});last=0;
