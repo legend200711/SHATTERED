@@ -7,9 +7,9 @@ H.ROWAN={back:'M-78 30C-106 14-108-22-94-44C-108-78-84-112-52-112C-34-138 14-140
  front:'M-72 22C-96 16-102-10-88-28C-104-46-98-76-76-80C-84-104-56-126-34-114C-22-136 12-138 22-120C44-134 76-116 72-92C96-86 102-56 86-40C102-22 94 12 72 22C76 6 72-8 62-14C66-30 54-44 40-42C36-58 16-62 6-50C-6-64-26-60-30-44C-46-50-60-36-56-20C-70-12-76 6-72 22Z',
  shine:['M-80-38C-88-50-82-68-68-70','M-66-86C-66-102-46-112-34-100','M-20-108C-10-124 10-124 16-108','M34-106C48-118 64-108 62-92','M76-76C90-66 88-50 78-44','M-40-62C-34-78-16-78-12-66','M18-66C28-78 46-72 46-58']};
 Q.SCALE.ROWAN=.4;X.COL.ROWAN=COL.GREEN;
-D.ROWAN=o=>{o.wear='sweater';o.apron=1;const sk=L.ROWAN.skin;o.armFx=(a,j,e,Wd,sd,fa)=>{const P=(u)=>[lerp(j[0],e[0],u),lerp(j[1],e[1],u)],p=P(.34),q=P(.98);pen(`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`,INK,Wd*.74+6);pen(`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`,sk,Wd*.74);at(p[0],p[1],()=>box(-Wd*.52,-16,Wd*1.04,28,'#8fac80',10,3,INK),1,fa);
+D.ROWAN=o=>{o.wear='sweater';o.apron=fl(o,'noap')?0:1;const sk=L.ROWAN.skin;o.armFx=(a,j,e,Wd,sd,fa)=>{const P=(u)=>[lerp(j[0],e[0],u),lerp(j[1],e[1],u)],p=P(.34),q=P(.98);pen(`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`,INK,Wd*.74+6);pen(`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`,sk,Wd*.74);at(p[0],p[1],()=>box(-Wd*.52,-16,Wd*1.04,28,'#8fac80',10,3,INK),1,fa);
   if(!fl(o,'dry'))for(const[u,x,r]of[[.7,-.3,11],[.84,.24,14],[.96,-.2,13],[.98,.3,10],[.6,.3,7]]){const b=P(u);oval(b[0]+x*Wd,b[1],r,r,al('#f4fbff',.92),0,2,'#8fb4cc');oval(b[0]+x*Wd-r*.3,b[1]-r*.3,r*.26,r*.26,'#fff')}};
- o.chest=()=>{pen('M-54-4L-62 76M54-4L62 76','#f3efe4',11);at(0,160,()=>{const s=[];for(let i=0;i<10;i++){const r=i%2?13:30,a=-PI/2+i*PI/5;s.push([cos(a)*r,sin(a)*r])}poly(s,'#ffb52e',2.6,INK)})}};
+ o.chest=()=>{if(fl(o,'noap'))return;pen('M-54-4L-62 76M54-4L62 76','#f3efe4',11);at(0,160,()=>{const s=[];for(let i=0;i<10;i++){const r=i%2?13:30,a=-PI/2+i*PI/5;s.push([cos(a)*r,sin(a)*r])}poly(s,'#ffb52e',2.6,INK)})}};
 // ── the green hero: nobody knows who he is
 L.GREEN={...L.ROWAN};H.GREEN=H.ROWAN;Q.SCALE.GREEN=.41;D.GREEN=o=>{};
 const leaf=(x,y,r,a,c='#3fbf5a')=>at(x,y,()=>{fill(`M0 0C${r*.5} ${-r*.5} ${r*1.3} ${-r*.5} ${r*1.9} 0C${r*1.3} ${r*.5} ${r*.5} ${r*.5} 0 0Z`,c,2.6,INK);pen(`M${r*.2} 0H${r*1.6}`,'#d8ffc8',2.4)},1,a);X.leaf=leaf;

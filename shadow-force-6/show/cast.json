@@ -314,5 +314,32 @@
   },
   "pitch": 1.0,
   "pace": 0.9
+ },
+ "LOCKK": {
+  "mix": {
+   "bm_daniel": 0.5,
+   "bm_fable": 0.5
+  },
+  "pitch": 1.0,
+  "pace": 0.84,
+  "fx": "hush"
+ },
+ "BAKER": {
+  "mix": {
+   "am_santa": 0.45,
+   "am_eric": 0.55
+  },
+  "pitch": 0.98,
+  "pace": 0.92
+ },
+ "SIXA": {
+  "all": [
+   "MATEO",
+   "ZOE",
+   "MALIK",
+   "NAOMI",
+   "ELI",
+   "ROWAN"
+  ]
  }
 }
