@@ -29,3 +29,14 @@ Work in a copy outside the repository. `places.js`, `lora.woff2`, `lora-italic.w
     python voice.py MODEL_DIR && python music.py       # needs about 9 GB of memory
     ./build.sh && ./make.sh                            # c1/movie.mp4, must stay under 50 MB
     python flash.py c1/movie.mp4                       # must list nothing
+
+## The trailers
+
+Three, 30 seconds each, made of real shots of the movie: 1 "Stay Away from the Woods", 2 "Don't Knock Back", 3 "Don't Let It See You".
+No announcer: every spoken word is from the approved script. Never on the kids channels (`kids: false` in `ADS` in `programs.js`).
+They air only after the owner says yes to them.
+
+- `ads.js` the shots of each trailer; the last card is `adCard` in `pz.js`; `admusic.py` the sound; `adhear.py` can the words be followed?
+- After `voice.py`, save the voices and sounds of the movie without its music: in a copy of `music.py`, before the line `mix=(music+fx*...`, add
+  `np.save('c1/stem.npy',((fx*(.45+.55*duck[:,None])+vr*1.12)[:N]*1.45).astype(np.float32))`, and run it
+- `AD=1 python admusic.py && ./ads.sh 1` makes `c1/ad1.mp4`; then check it with `flash.py` and `AD=1 python adhear.py`

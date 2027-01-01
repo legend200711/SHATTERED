@@ -13,4 +13,8 @@ function paint(t){let i=SHOTS.findIndex(s=>t<s.b);if(i<0)i=SHOTS.length-1;const 
  if(!cut&&u<.9)fill('#0c0f1a',1-ez(u/.9));const n=SHOTS[i+1],e=s.b-t;if((!n||n.mood!==s.mood)&&e<.9)fill('#0c0f1a',1-ez(e/.9));
  for(const l of s.L)if(t>=l.t-.05&&t<l.t+l.dur+.7){const v=l.who==='V',w=wrap(l.x,33,v),a=min(cl((t-l.t+.05)/.2),cl((l.t+l.dur+.7-t)/.3));const nx=s.L[s.L.indexOf(l)+1];if(nx&&t>=nx.t-.05)continue;al(a,()=>{const y=662-(w.length-1)*42;const q=g.createLinearGradient(0,y-90,0,H);q.addColorStop(0,'#0c0f1a00');q.addColorStop(1,'#0c0f1acc');g.fillStyle=q;g.fillRect(0,y-90,W,H-y+90);w.forEach((x,j)=>text(x,480,y+j*42,33,{V:'#e9e2cf',A:'#fff',U:'#c9d6e8',Q:'#c9d6e8',H:'#fff',T:'#b9c4b0',G:'#ffd9b8',O:'#ffc9b0',F:'#c5d2ea',I:'#ffe9a8',M:'#bfe0f0',D:'#ffe08a',K:'#d3e3a4',J:'#cfe0f2',B:'#d5e8d4',R:'#d8d0f0',W:'#e9d6bf',N:'#e2cdf0',L:'#bfeae0',X:'#ffe9a8'}[l.who]||'#fff',{ink:'#0c0f1add',w:7,i:v}))})}
  return C1}
-module.exports={paint,LEN,SHOTS};
+// the last card of a trailer, see ads.js
+const adCard=(u,big)=>{const c=C1;g=c.getContext('2d');L.use(g);g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';fill('#000');g.save();const k={t:u+20,u,q:cl(u/7),lines:[],on:()=>-99,off:()=>-99,m:()=>0,saying:()=>false};
+ cam(480,360,1+k.q*.07,()=>{woods(k,'night',{mid(){man(592,612,.62,.95*ez((u-1.2)/2))}});weeds(k,-140,1100,740,120,'#060912',70)});mul('#8f9cc8',.35);
+ const a=i=>ez((u-.15-i*.55)/.6),o={ink:'#05070ecc',w:12};al(a(0),()=>{text('The Man in the Woods',480,200,82,'#f2ead8',o);text('by Legend',480,252,34,'#c9b98f',{...o,i:1,w:8})});al(a(1),()=>text(big,480,372,46,'#f2ead8',{...o,i:1}));al(a(2),()=>text('CHANNEL 11',480,520,92,'#fff',o));al(a(3),()=>text('Not for kids.',480,600,34,'#c5cde0',{...o,w:8}));g.restore();if(u<.25)fill('#000',1-u/.25);return c};
+module.exports={adCard,paint,LEN,SHOTS};

@@ -78,7 +78,7 @@ export const ADS = [
   { id: "station-ad-legend-meet-the-guys", series: "Legend & Fallen Angel", title: "Meet the Guys", downloadURL: episode("ad-legend-meet-the-guys"), backupURL: cloudinary("ad-legend-meet-the-guys") },
   { id: "station-ad-legend-who-wants-peanut-butter", series: "Legend & Fallen Angel", title: "Who Wants Peanut Butter?", downloadURL: episode("ad-legend-who-wants-peanut-butter"), backupURL: cloudinary("ad-legend-who-wants-peanut-butter") },
   { id: "station-ad-legend-one-hundred-reasons", series: "Legend & Fallen Angel", title: "One Hundred Reasons", downloadURL: episode("ad-legend-one-hundred-reasons"), backupURL: cloudinary("ad-legend-one-hundred-reasons") },
-].map(a => ({ ...a, artist: `${a.series} commercial`, genre: "Commercial", kids: true, ad: true, program: true, durationSec: 30, mediaType: "video", publicationStatus: "published" }));
+].map(a => ({ kids: true, ...a, artist: `${a.series} commercial`, genre: "Commercial", ad: true, program: true, durationSec: 30, mediaType: "video", publicationStatus: "published" }));
 
 /** Has its release time come, and has the owner released it if it needs that? `released` is the station's list of released ids. */
 export const isReleased = (p, released = []) => (!p.needsApproval || released.includes(p.id)) && (!p.releaseAt || Date.parse(p.releaseAt) <= Date.now());
