@@ -51,19 +51,21 @@ const HAL={c:'#15121f',d:'#08060f',h:'#1f1a2e',ink:'#04030a',
 D.EGIANT=o=>gdress(o,ECL);D.HGIANT=o=>gdress(o,HAL);
 const TEAR=(()=>{let d='M-900-1100H30',y=-1100,i=0;while(y<1100){y+=52;d+=`L${[54,4,70,24,50,-12,76][i%7]} ${y}`;i++}return d+'L30 1100H-900Z'})(),TL=TEAR.slice(TEAR.indexOf('H30')).replace('H30','M30-1100').replace('L30 1100H-900Z','');
 // kind E | H, feet at x y, size s, the way it looks (1 right, -1 left)
-X.giant=(kind,x,y,s,pose='idle',o2={})=>{const who=kind==='H'?'HGIANT':'EGIANT',P={...ACT.POSE[pose]},o={...ACT.pose(0,P,P,1),who,x:0,y:0,s:1,e:{...ACT.FACE.plain},fl:()=>0,a:{flag:[],pos:[],jump:[],pose:[]},...o2};o.breath=sin(T()*1.1)*.9;D[who](o);if(o2.sword)o[kind==='H'?'lItem':'rItem']={draw:()=>X.upright(()=>o2.sword(),o2.sa??.35),behind:0};if(o2.noLegs)o.noLegs=1;
+X.giant=(kind,x,y,s,pose='idle',o2={})=>{const who=kind==='M'?'MGIANT':kind==='H'?'HGIANT':'EGIANT',P={...ACT.POSE[pose]},o={...ACT.pose(0,P,P,1),who,x:0,y:0,s:1,e:{...ACT.FACE.plain},fl:()=>0,a:{flag:[],pos:[],jump:[],pose:[]},...o2};o.breath=sin(T()*1.1)*.9;D[who](o);if(o2.sword)o[kind!=='E'?'lItem':'rItem']={draw:()=>X.upright(()=>o2.sword(),o2.sa??.35),behind:0};if(o2.noLegs)o.noLegs=1;
  const M=K.g.getTransform(),cv=K.g.canvas,{c,x:q}=K.layer('giant',cv.width,cv.height),g0=K.g,dir=o2.dir||1;q.setTransform(M);q.translate(x,y);q.scale(s*dir,s);q.save();K.use(q);if(kind==='H')q.clip(new K.Path2D(TEAR));Q.human(o);q.restore();
  if(kind==='H')clip(TEAR,()=>{q.globalCompositeOperation='source-atop';pen(TL,'#8a7fb8',26);pen(TL,'#e9e2ff',9);q.globalCompositeOperation='source-over'});
+ else if(kind==='M')X.mseam&&X.mseam(q);
  else{q.globalCompositeOperation='source-atop';for(let i=0;i<150;i++){const a=.25+.7*R(i+T()*0),r=1.4+R(i+5)*2.6;q.globalAlpha=a*(.7+.3*sin(T()*2+i));q.fillStyle='#dfe6ff';q.beginPath();q.arc((R(i+9)-.5)*760,-R(i+77)*1750,r,0,7);q.fill()}q.globalAlpha=1;q.globalCompositeOperation='source-over'}
  // the light around its edges
- const rim=kind==='H'?'#6a5aa8':'#fff0c4',{c:c2,x:q2}=K.layer('giant2',cv.width,cv.height);q2.drawImage(c,0,0);q2.globalCompositeOperation='source-in';q2.fillStyle=rim;q2.fillRect(0,0,cv.width,cv.height);K.use(g0);
- const k=Math.hypot(M.a,M.b),w=(kind==='H'?5:11)*s*k;g0.save();g0.setTransform(1,0,0,1,0,0);if(kind!=='H'){for(const[m,a]of[[5,.05],[3,.09],[1.8,.16]])for(let i=0;i<12;i++){g0.globalAlpha=a;g0.drawImage(c2,cos(i*PI/6)*w*m,sin(i*PI/6)*w*m)}}g0.globalAlpha=1;const full=(dx,a)=>{g0.globalAlpha=a;for(let i=0;i<16;i++)g0.drawImage(c2,cos(i*PI/8)*w*.62+dx,sin(i*PI/8)*w*.62);g0.drawImage(c,dx,0)};
+ const rim=kind==='H'?'#6a5aa8':kind==='M'?'#8a5cff':'#fff0c4',{c:c2,x:q2}=K.layer('giant2',cv.width,cv.height);q2.drawImage(c,0,0);q2.globalCompositeOperation='source-in';q2.fillStyle=rim;q2.fillRect(0,0,cv.width,cv.height);K.use(g0);
+ const k=Math.hypot(M.a,M.b),w=(kind==='H'?5:kind==='M'?8:11)*s*k;g0.save();g0.setTransform(1,0,0,1,0,0);if(kind!=='H'){for(const[m,a]of[[5,.05],[3,.09],[1.8,.16]])for(let i=0;i<12;i++){g0.globalAlpha=a;g0.drawImage(c2,cos(i*PI/6)*w*m,sin(i*PI/6)*w*m)}}g0.globalAlpha=1;const full=(dx,a)=>{g0.globalAlpha=a;for(let i=0;i<16;i++)g0.drawImage(c2,cos(i*PI/8)*w*.62+dx,sin(i*PI/8)*w*.62);g0.drawImage(c,dx,0)};
  if(o2.split>0){const v=o2.split,y0=M.b*x+M.d*y+M.f,hh=1150*s*k/6;for(let i=0;i<6;i++){g0.save();g0.beginPath();g0.rect(0,y0-(6-i)*hh+(i-3)*v*40*k,cv.width,hh);g0.clip();g0.translate(0,(i-3)*v*40*k);full((i%2?1:-1)*v*90*k,clamp(1.3-v*1.1));g0.restore()}}else full(0,1);g0.restore()};
 // its sword: the six in one. and the other one, broken
 X.bigsword=()=>at(0,0,()=>{fill('M-26 20C-96-150-84-420 84-660C112-420 100-150 40 20Z','#f4e4b0',9,'#c8922e');for(let i=0;i<6;i++){K.g.save();K.g.globalAlpha=.8;pen(`M${-16+i*9} 0C${-66+i*25}-160 ${-54+i*24}-400 ${78} -620`,LN[i],13);K.g.restore()}glow(30,-320,300,'#fff0c0',.05);box(-16,10,38,120,'#1b1b46',10,6,'#12102e');oval(2,16,56,20,'#ffd76a',0,6,'#12102e')},.62);
 X.halfbig=()=>{fill('M-40 20L-56-420L-20-360L-4-440L26-380L40-430L44 20Z','#0c0a14',8,'#04030a');gl('M-56-420L-20-360L-4-440L26-380L40-430','#b9a8ff',5);box(-18,14,40,120,'#1f1a2e',8,6,'#04030a');box(-64,4,128,24,'#2a2440',8,6,'#04030a')};
 // % giant E|H x y s pose [dir]   (behind the people)   ! gup 0..1 how far it has come up
-const hg=(g,e)=>{const[k,x,y,s,p,d]=e.a;X.giant(k,+x,+y,+s,p||'idle',{dir:+(d||1),sword:/s$/.test(e.a[6]||'')?(k==='H'?X.halfbig:X.bigsword):null,sa:e.a[7]?+e.a[7]:.35})};
+X.TL9=TL;X.gdress=gdress;X.LN9=LN;X.untone=untone;
+const hg=(g,e)=>{const[k,x,y,s,p,d]=e.a;X.giant(k,+x,+y,+s,p||'idle',{dir:+(d||1),sword:/s$/.test(e.a[6]||'')?(k==='H'?X.halfbig:k==='M'?X.midsword:X.bigsword):null,sa:e.a[7]?+e.a[7]:.35})};
 FX.giant9={back:hg};FX.giantm={mid:hg};
 // ── THE FIELD behind the last houses: grass, the old mill, the river, the town small in the distance
 const hill=(y,c,k,a)=>{let d=`M-1700 ${y}`;for(let i=0;i<=17;i++)d+=`L${-1700+i*200} ${y-a*(.5+.5*sin(i*1.3+k))}`;fill(d+'V400H-1700Z',c,5,drk(c,.5))};

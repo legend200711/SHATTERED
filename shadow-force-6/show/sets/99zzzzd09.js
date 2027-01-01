@@ -11,7 +11,7 @@ const gi=(g,e)=>{const k=e.a[0],o={x:0,y:420,s:1.4,p:'idle',dir:1,sw:0,sa:.3,at:
  if(o.legs==='x')q.legs={l:[60,0],r:[-70,18],side:1};
  if(o.sway){q.lean=(q.lean||0)+sin(e.T*2.6)*.06*o.sway;q.lh=[q.lh[0]+sin(e.T*5)*50*o.sway,q.lh[1]+cos(e.T*4)*40*o.sway];q.rh=[q.rh[0]-sin(e.T*4.4)*50*o.sway,q.rh[1]+sin(e.T*5)*40*o.sway]}
  if(o.split!==undefined)q.split=clamp((e.k-o.split)/1.5);ACT.elbows(q);
- X.giant(k,x,y,s,o.p,{...q,sword:o.sw&&!(q.split>0)?(k==='H'?X.halfbig:X.bigsword):null,sa:L('sa','sa2')})};
+ X.giant(k,x,y,s,o.p,{...q,sword:o.sw&&!(q.split>0)?(k==='H'?X.halfbig:k==='M'?X.midsword:X.bigsword):null,sa:L('sa','sa2')})};
 FX.gi={back:gi};FX.gi2={back:gi};
 // ── FOUR HILLS behind the roofs at the end of Main Street.  ! nh 3|4   ! hb 1 (the fourth breathes)   ! fg 1|0 (fog, and the wind takes it)
 const SK={fog:['#7f8ca4','#a3aebc','#c2c8cc'],day:['#4f86b4','#7fb0c8','#a8ccc8'],eve:['#3a2a6a','#c0567a','#ffb060'],night:['#0a0c2c','#1c2258','#3a3a80']};
