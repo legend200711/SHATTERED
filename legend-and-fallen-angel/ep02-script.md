@@ -2,8 +2,8 @@
 
 The owner's story: Legend and Fallen Angel leave Peanut Butter Island with a jar of peanut butter. On Jelly Volcano Island they
 meet Monkey Lips, literally a monkey with big lips. He asks if they brought the peanut butter, Legend says yes, he sends
-Fallen Angel to get the jelly, and he has the bread. It must follow from episode 1 and have the same look and theme.
-Added, for the owner to decide: the jar in the front seat, the wait "since Tuesday", Fallen Angel falling in, the milk ending.
+Fallen Angel to get the jelly, and he has the bread. Fallen Angel falls into the jelly volcano and comes up covered in jelly. It must follow from episode 1 and have the same look and theme.
+Added, for the owner to decide: the jar in the front seat, the wait "since Tuesday", the milk ending.
 
 Same as the pilot: art, voices, music style, the Toaster, Captain Quack, the towel, the goggles, the list, the title song, captions,
 the peanut allergy card. New: Monkey Lips, the island, the jar. The jelly is cool and wobbly, never hot; nobody gets hurt.
@@ -89,8 +89,9 @@ FALLEN ANGEL: THAT IS MY LINE!
 *He falls in. Plop. Everything is quiet. One bubble.*
 LEGEND: Fallen Angel?
 MONKEY LIPS: Is he… jelly?
-*The volcano erupts. Jelly rains on the whole island. Fallen Angel flies out on top of it, all purple, arms out.*
-FALLEN ANGEL: IT IS SO MUCH FUN!
+*Pop! He comes up covered in jelly from his halo to his shoes, just like Legend came up in the peanut butter. He blinks. A slow, big smile.*
+FALLEN ANGEL: It is SO MUCH FUN!
+*The volcano erupts. Jelly rains on the whole island, and he rides down on top of it, arms out.*
 
 ## 7. The biggest sandwich in the world
 *Party music, like the peanut butter bath: Fallen Angel slides down the jelly, Legend spreads peanut butter on skis, Monkey Lips
@@ -109,7 +110,7 @@ LEGEND: Best friends always stick together.
 MONKEY LIPS: I had the bread. But I never had anybody to share it with.
 LEGEND: Now you do!
 FALLEN ANGEL: So… you heard nothing about me and the jelly. Nobody saw it.
-*Legend holds up his phone. It is the video: Fallen Angel, all purple. "IT IS SO MUCH FUN!"*
+*Legend holds up his phone. It is the video: Fallen Angel, all purple. "It is SO MUCH FUN!"*
 LEGEND: I can't get the image out of my head!
 FALLEN ANGEL: THAT IS ALSO MY LINE!
 *Quiet. All three chew. Their mouths are stuck together.*
