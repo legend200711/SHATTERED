@@ -86,7 +86,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - "Make it feel like a real TV show" (the owner's wish): every episode opens with the titles that show the characters' names, and has over-the-shoulder shots, looks at the people listening, and end credits. Whoever walks toward something is seen from behind, and people walk the way they face and knock facing the door, never backwards.
 - The look is painted and realistic (the owner's "Keep this look"), a little more animated since the second version of episode 1: dark outlines, brighter colors, thicker legs. The code and drawings are not in this repository, because it is public and the owner hasn't said yes to that: ask them for shadows-of-legends-1-code.zip. Their photos stay private: never here, never on the website.
 - The owner approves the script first, then the finished episode; only then does it air, on the release schedule.
-- It airs only on its own channel, 17 (the owner's choice). Episode 1, "Stop Running" (15 minutes), is approved and comes on by itself on January 6, 2027 at 6:00 AM Central in its second version, `shadows-of-legends-stop-running-2` (no `backupURL` yet); never air the first file, `shadows-of-legends-stop-running`. Make no new episode without the owner's yes.
+- The owner had channel 17 and episode 1, "Stop Running", taken off the station on January 2, 2027, before it aired. The show has no channel now. Don't put it back, and make or air nothing of it without the owner asking. The two finished files are kept private in R2 under `admin/retired/`.
 
 ## The Man in the Woods
 
