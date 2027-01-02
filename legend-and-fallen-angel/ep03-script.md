@@ -1,7 +1,7 @@
 # Episode 3, "6 7 Island": the script (draft, waiting for the owner's yes)
 
 The owner's story: they pack up all the peanut butter and jelly sandwiches. The next adventure is 6 7 Island, where the ocean of milk is.
-There they meet the 6 7 King, Rob, the keeper of the milk, who loves to say "6 7". That is the main focus. At the end: is this the last
+There they meet the 6 7 King, Rob, the keeper of the milk, who loves to say "6 7". He is a human, and his crown says 67. That is the main focus. At the end: is this the last
 of the adventures? The episode is exactly 6 minutes and 7 seconds long (6:07).
 Added, for the owner to decide: Monkey Lips comes along, the three "tests", Captain Quack gets the bath this time, the last joke.
 
@@ -56,7 +56,7 @@ FALLEN ANGEL: Who puts sixty-seven steps on a beach?
 *They climb. Drums at every step. At the top, two giant doors, one with a 6 and one with a 7.*
 
 ## 5. The 6 7 King
-*The doors open. Trumpets. A throne. On it sits King Rob: a big gold crown with a 6 and a 7, a white robe like spilled milk.*
+*The doors open. Trumpets. A throne. On it sits King Rob. He is a human, with a big gold crown that says 67 and a white robe like spilled milk.*
 KING ROB: Who comes to my island?
 LEGEND: I am Legend! This is Fallen Angel, and that is Monkey Lips!
 KING ROB: I am Rob. The 6 7 King. Keeper of the milk!
