@@ -88,6 +88,17 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - The owner approves the script first, then the finished episode; only then does it air, on the release schedule.
 - The owner had channel 17 and episode 1, "Stop Running", taken off the station on January 2, 2027, before it aired. The show has no channel now. Don't put it back, and make or air nothing of it without the owner asking. The two finished files are kept private in R2 under `admin/retired/`.
 
+## Never Alone in Our Shadows
+
+- The owner's team-of-heroes show with mental health as its theme, for young adults and adults: never `kids: true`, never on KIDS TV. It is its own show: nothing from Power Rangers, and never share voices, world or music with the others. Don't mix it up with Shadows of Legends, The Legend of Shadows or Shadow Force 6.
+- Five strangers in their 20s, all human, in dragonfly uniforms. Each battles a demon of their own, a voice that lies to them: Legend (green, leader; depression and shame), Elena (pink; trust), Nia (yellow; anxiety), Claire (blue; perfectionism), Dominic (black; loneliness). They look like people from The Legend of Shadows (the owner's wish). Shadow, an alien, is their mentor, in a cave full of dragonflies. They call "We summon the ancient powers!"
+- The villain is Lord Exotic (dragon, scorpion and alligator) with crow minions. He took six people in their 20s and put them under a spell ("nobody cared about you, you won't be missed"): Adrian (red, the leader, a man), Paige (pink), Mason (yellow), Theo (blue), Kira (black), Simone (purple). The evil team never appears in costume before episode 4 (the owner's choice).
+- Never show self-harm, and nobody is cured by a superpower. Every episode ends with the 988 card.
+- Like a real TV show: titles with the names, over-the-shoulder shots, end credits. Whoever walks toward something is seen from behind, and people walk the way they face, never backwards.
+- The code and drawings are not in this repository, because it is public and the owner hasn't said yes to that: ask them for never-alone-in-our-shadows-1-code.zip.
+- The owner approves the script first, then the finished episode; only then does it air, on the release schedule. Make no new episode without the owner's yes.
+- It airs only on its own channel, 17 (the owner's choice). Episode 1, "The Strangers" (18 minutes), is approved and comes on by itself on January 6, 2027 at 6:00 AM Central (no `backupURL` yet).
+
 ## The Man in the Woods
 
 - The owner's horror movie, in `the-man-in-the-woods/`, 22 minutes: one story made of three of theirs, with the people from The Legend of Shadows. It is its own story: no mental-health theme, no heads-up card, no 988, no other show's title.
