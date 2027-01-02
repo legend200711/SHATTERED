@@ -44,7 +44,7 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 
 - The owner's comedy anime, in `legend-and-fallen-angel/`. It is its own show: never share looks, voices, world or music with the others. Legend and Fallen Angel are guys.
 - The story is the owner's; add only about 10% to it. Safe for kids: Legend keeps his clothes on in the peanut butter.
-- It airs only on its own channel, 10 (the owner's choice), not on KIDS TV. The pilot, "Journey to Peanut Butter", is approved and on the air. A new episode is made and aired only after the owner's yes.
+- It airs only on its own channel, 10 (the owner's choice), not on KIDS TV. The pilot, "Journey to Peanut Butter", is approved and on the air. Episode 2, "Jelly Volcano" (5 minutes), is approved and comes on by itself on January 6, 2027 at 6:00 AM Central (no `backupURL` yet): Monkey Lips, literally a monkey with big lips, has the bread, and Fallen Angel falls into the jelly volcano. It ends with a tease for a Milk Ocean. A new episode is made and aired only after the owner's yes.
 
 ## The Legend of Shadows
 
