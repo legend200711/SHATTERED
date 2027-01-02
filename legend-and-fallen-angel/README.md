@@ -25,7 +25,7 @@ in them except the announcer. They are on the air as `ad-legend-...`.
 
     AD=1 python voice.py MODEL_DIR && AD=1 python music.py && ./ads.sh 1      # ad1.mp4
 
-Episode 2, "Jelly Volcano", is approved and comes on by itself on January 6, 2027 at 6:00 AM Central. Same looks, voices and music. The story is in
+Episode 2, "Jelly Volcano", and episode 3, "6 7 Island", are approved and on the air since the evening of January 1, 2027. Same looks, voices and music. The story is in
 `ep02-script.md` (approved), its timing in `ep02.js`, the new places, the jelly and Monkey Lips in `film02.js`. `EP=2` picks it:
 
     EP=2 python voice.py MODEL_DIR && EP=2 python music.py && EP=2 ./make.sh      # episode02.mp4
