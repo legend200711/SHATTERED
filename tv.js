@@ -2,7 +2,7 @@
  * tv.js — the SHATTERED television set.
  *
  * Owns everything about playback:
- *   - a wooden TV with channels 2–16, drawn on a canvas "picture tube"
+ *   - a wooden TV with channels 2–17, drawn on a canvas "picture tube"
  *   - live broadcast channels: videos run on a clock-based schedule, so anyone
  *     tuned to the same channel joins the same video at the same point
  *   - a VCR: any video can be inserted as a VHS tape and played, paused,
@@ -47,6 +47,7 @@ export const CHANNELS = [
   { n: 14, name: "TEST PATTERN",    kind: "bars" },
   { n: 15, name: "SHADOW FORCE 6", kind: "music", pick: LINEUPS.all, series: "Shadow Force 6", slogan: "Shadows, rise!", empty: "The next episode is coming soon." },
   { n: 16, name: "WHAT'S HAPPENING, CHRIS?", kind: "music", pick: LINEUPS.all, series: "What's Happening, Chris?", slogan: "We were going out to eat.", empty: "The first episode is coming soon!" },
+  { n: 17, name: "SHADOWS OF LEGENDS", kind: "music", pick: LINEUPS.all, series: "Shadows of Legends", slogan: "We summon the ancient powers!", empty: "The first episode is coming soon!" },
 ];
 
 const LAST = CHANNELS.at(-1).n;
@@ -790,7 +791,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAll = getTrack
   }
 
   // ── Drawing ────────────────────────────────────────────────────────────────
-  const GUIDE_TOP = 78, GUIDE_ROW = 22, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 2;
+  const GUIDE_TOP = 73, GUIDE_ROW = 20, GUIDE_PROMO = GUIDE_TOP + CHANNELS.length * GUIDE_ROW + 2;
   const noise = document.createElement("canvas"); noise.width = 160; noise.height = 120;
   const ng = noise.getContext("2d"), nImg = ng.createImageData(160, 120), nPix = new Uint32Array(nImg.data.buffer);
   const low = document.createElement("canvas"); low.width = 64; low.height = 48;

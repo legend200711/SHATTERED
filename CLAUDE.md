@@ -79,6 +79,14 @@ A retro TV station (static site plus a Cloudflare Worker). See README.md.
 - For the whole family. The owner approves the script first, then the finished episode; only then does it air, on the release schedule.
 - It airs only on its own channel, 16 (the owner's choice), not on KIDS TV. The pilot, "We Were Going Out to Eat" (5 minutes), is approved and comes on by itself on January 3, 2027 at 6:00 AM Central. Episode 2, "Game Day" (5 minutes), is approved and comes on by itself on January 4, 2027 at 6:00 AM Central. Episode 3, "Laid-Back Day" (10 minutes), is approved and comes on by itself on January 5, 2027 at 6:00 AM Central. The games in it are our own made-up ones: never use real game names, characters or consoles. Make no new episode without the owner's yes.
 
+## Shadows of Legends
+
+- The owner's team-of-heroes show, for teenagers and adults: never `kids: true`, never on KIDS TV. It is its own show: nothing from Power Rangers, and never share people, looks, voices, world or music with the others. Don't mix it up with The Legend of Shadows or Shadow Force 6.
+- Legend (green) leads and is the only human on the team; Roxy (pink, strong), Danny (yellow, energetic), Tasha (blue, athletic) and Victor (black, smart) are aliens from different worlds. Shadow, an alien, is their mentor, in a cave lit by dragonflies. The villain is Lord Exotic (dragon, scorpion and alligator), his minions are ninja crows. They call "We summon the ancient powers!" and wear helmets when transformed. On this Earth aliens and humans get along.
+- The look is painted and realistic (the owner's "Keep this look"). The code and drawings are not in this repository, because it is public and the owner hasn't said yes to that: ask them for shadows-of-legends-1-code.zip. Their photos stay private: never here, never on the website.
+- The owner approves the script first, then the finished episode; only then does it air, on the release schedule.
+- It airs only on its own channel, 17 (the owner's choice). Episode 1, "Stop Running" (15 minutes), is approved and comes on by itself on January 6, 2027 at 6:00 AM Central (no `backupURL` yet). Make no new episode without the owner's yes.
+
 ## The Man in the Woods
 
 - The owner's horror movie, in `the-man-in-the-woods/`, 22 minutes: one story made of three of theirs, with the people from The Legend of Shadows. It is its own story: no mental-health theme, no heads-up card, no 988, no other show's title.
