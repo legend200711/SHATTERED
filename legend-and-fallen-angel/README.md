@@ -24,3 +24,11 @@ The commercials are `ads.js`: real scenes from the pilot and an end card, exactl
 in them except the announcer. They are on the air as `ad-legend-...`.
 
     AD=1 python voice.py MODEL_DIR && AD=1 python music.py && ./ads.sh 1      # ad1.mp4
+
+Episode 2, "Jelly Volcano", and episode 3, "6 7 Island", are approved and on the air since the evening of January 1, 2027. Same looks, voices and music. The story is in
+`ep02-script.md` (approved), its timing in `ep02.js`, the new places, the jelly and Monkey Lips in `film02.js`. `EP=2` picks it:
+
+    EP=2 python voice.py MODEL_DIR && EP=2 python music.py && EP=2 ./make.sh      # episode02.mp4
+
+Episode 3, "6 7 Island": script `ep03-script.md` (approved), timing `ep03.js`, new places, the milk and King Rob `film03.js`, the same commands with `EP=3`
+(-> `episode03.mp4`). It is exactly 367 seconds (6:07) long: the credits take what is left (`story.js`). Encode it again with `-crf 24 -tune animation` to stay under 50 MB.
