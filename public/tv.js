@@ -207,7 +207,7 @@ function markup() {
       </div>
       <div class="vcr">
         <div class="vcr-slot" id="vcrSlot"><div class="vcr-tape" id="vcrTape" hidden></div><span>VHS</span></div>
-        <div class="vcr-display" id="vcrDisplay" aria-hidden="true">12:00</div>
+        <div class="vcr-display" id="vcrDisplay" aria-hidden="true"></div>
         <div class="vcr-buttons">
           ${btn("rew", "◀◀", "Rewind")}${btn("play", "▶", "Play tape")}${btn("ff", "▶▶", "Fast forward")}${btn("pause", "❚❚", "Pause tape")}${btn("stop", "■", "Stop tape")}${btn("eject", "⏏", "Eject tape")}
         </div>
@@ -710,7 +710,7 @@ export function createTV({ root, audio: songPlayer, getTracks, getAll = getTrack
 
   // ── Broadcast loop: keeps the live channels on schedule ────────────────────
   function tick() {
-    if (!power) return;
+    if (!power) return updateDeck();        // the VCR clock runs while the TV is off
     if (mode === "tv" && ready && performance.now() >= staticUntil && live(channel())) {
       if (!(cur && !audio.ended)) {
         const air = onAir();
@@ -750,8 +750,9 @@ export function createTV({ root, audio: songPlayer, getTracks, getAll = getTrack
   function markShelf() { const id = (flight?.track || tape)?.id; for (const t of root.querySelectorAll("[data-tape]")) t.classList.toggle("out", t.dataset.tape === id); }
   function updateDeck() {
     const d = $("#vcrDisplay"), running = power && mode === "vcr" && tape;
-    d.textContent = running ? counter(position()) : "12:00";
-    d.classList.toggle("blink", !running);
+    // No tape running: the time of day, taken from the viewer's own device, so it is right in every time zone
+    const html = running ? counter(position()) : new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(":", "<i>:</i>");
+    if (d.dataset.html !== html) d.innerHTML = d.dataset.html = html;
     const on = power && mode === "dvd" && disc && ep;
     $("#dvdDisplay").textContent = !disc ? "NO DISC" : !on || dvd === "stop" || dvd === "end" ? (dvd === "end" ? "THE END" : "STOP") : `${ep.season ? `E${ep.episode} ` : ""}${counter(cur?.id === ep.id ? audio.currentTime : dvdPos).replace(/^0:/, "")}`;
   }

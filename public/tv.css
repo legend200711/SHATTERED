@@ -55,7 +55,8 @@
 .tape.tape-flying{position:fixed;left:0;top:0;z-index:120;pointer-events:none;transition:none;will-change:transform,opacity;box-shadow:0 18px 30px #000b}
 .tape.out{opacity:.3;box-shadow:none}
 .vcr-display{min-width:92px;padding:5px 10px;border-radius:4px;background:#02100a;color:#4dffb0;font:30px/1.1 VT323,monospace;text-align:center;text-shadow:0 0 9px #4dffb0aa}
-.vcr-display.blink{animation:vcr-blink 1.2s steps(2,jump-none) infinite}
+#vcrDisplay{min-width:118px;white-space:nowrap}
+.vcr-display i{font-style:normal;animation:vcr-blink 2s steps(2,jump-none) infinite}
 @keyframes vcr-blink{to{color:#0b3a28;text-shadow:none}}
 .vcr-buttons{display:flex;gap:5px}
 .vcr-buttons button{min-width:38px;height:38px;border:1px solid #000;border-radius:4px;background:linear-gradient(#57534f,#2b2927);color:#f3e7cf;font-size:12px;box-shadow:inset 0 1px #ffffff30}
@@ -132,7 +133,7 @@
   .remote-top{grid-column:1/-1;grid-template-columns:repeat(3,1fr)}.remote .r-power{grid-column:auto}
   .remote-rock button{min-height:56px}
 }
-@media(prefers-reduced-motion:reduce){.vcr-display.blink,.vcr-tape.in,.dvd-tray .disc.in{animation:none}.tape:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.vcr-display i,.vcr-tape.in,.dvd-tray .disc.in{animation:none}.tape:hover{transform:none}}
 .kids{display:inline-block;padding:3px 7px 2px;border-radius:4px;background:#ffd34d;color:#2a1b11;font:16px/1 VT323,monospace;letter-spacing:.04em;vertical-align:middle;white-space:nowrap}
 .dvd-case p.early,.track-card p.early{margin:6px 0;color:#ffd34d;font:17px/1.15 VT323,monospace;letter-spacing:.03em;white-space:normal}
 .tape em.kids{right:7px;bottom:7px;padding:2px 4px 1px;font-size:14px;letter-spacing:0;color:#2a1b11}
