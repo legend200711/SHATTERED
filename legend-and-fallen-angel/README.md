@@ -24,3 +24,8 @@ The commercials are `ads.js`: real scenes from the pilot and an end card, exactl
 in them except the announcer. They are on the air as `ad-legend-...`.
 
     AD=1 python voice.py MODEL_DIR && AD=1 python music.py && ./ads.sh 1      # ad1.mp4
+
+Episode 2, "Jelly Volcano", is finished but waits for the owner's yes: it is not on the air. Same looks, voices and music. The story is in
+`ep02-script.md` (approved), its timing in `ep02.js`, the new places, the jelly and Monkey Lips in `film02.js`. `EP=2` picks it:
+
+    EP=2 python voice.py MODEL_DIR && EP=2 python music.py && EP=2 ./make.sh      # episode02.mp4

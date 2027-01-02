@@ -1,4 +1,4 @@
-# Episode 2, "Jelly Volcano": the script (draft, waiting for the owner's yes)
+# Episode 2, "Jelly Volcano": the script (approved by the owner)
 
 The owner's story: Legend and Fallen Angel leave Peanut Butter Island with a jar of peanut butter. On Jelly Volcano Island they
 meet Monkey Lips, literally a monkey with big lips. He asks if they brought the peanut butter, Legend says yes, he sends

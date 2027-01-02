@@ -5,7 +5,7 @@
 //   0.6                                   a pause
 const fs=require('fs');
 const say=(w,x,o='')=>({w,x,o}),act=(n,d,fx='',o='')=>({n,d,fx,o});
-const S=[
+const EP2=process.env.EP==='2',PILOT=[
 ['dream','dream',[act('sea',1.6,'sea@0'),say('N','Far out in the middle of the ocean, there is an island.'),act('far',.5),say('N','It has no gold. It has no treasure chest.'),say('N','It has something much better.'),
   act('reveal',4.6,'goo@0 shine@1.2'),say('N','A giant waterfall… made of peanut butter.'),1.4]],
 ['title','title',[act('op',24,'whoosh@0 plane@0.4 boom@16.2 shine@16.4')]],
@@ -33,13 +33,15 @@ const S=[
 ['end','cruise',[say('L','Look! I made a peanut butter angel!','c=L L=happy F=flat f=towel'),say('F','I am standing right here.','c=F F=flat'),.3,say('F','And now I have two images stuck in my head!','c=F F=weep f=head'),act('drop',2.2,'fall@0.1 plop@0.9','c=F F=doubt f=stand'),act('lick',1.2,'ding@0.8','c=F F=taste'),
   say('F','Hm.','c=F F=taste'),say('L','Well?','c=L L=star'),.5,say('F','It needs jelly.','c=F F=shy'),.5,say('L','You know… I heard about a Jelly Volcano.','c=L L=smug'),say('F','Legend, no.','c=F F=doom'),say('L','Legend, YES!','c=L L=star l=cheer'),say('F','LEGEND, NO!','c=W F=rage f=drama'),.6]],
 ['credits','title2',[act('roll',13,'shine@0.3 squeak@6.5')]]];
-const V=fs.existsSync(__dirname+'/voice.json')?JSON.parse(fs.readFileSync(__dirname+'/voice.json')):{},r=v=>+v.toFixed(3);
+// EP=2 is the second episode, ep02.js
+const S=EP2?require('./ep02.js')(say,act):PILOT,VF=__dirname+(EP2?'/voice-ep02.json':'/voice.json');
+const V=fs.existsSync(VF)?JSON.parse(fs.readFileSync(VF)):{},r=v=>+v.toFixed(3);
 let t=0;const LINES=[],FX=[],SCENES=[];
-for(const[id,mood,items]of S){const s={id,mood,a:r(t),B:{},cues:[]},st={c:'W',L:'smile',F:'worry',l:'stand',f:'stand'};if(!['title','map','jump'].includes(id))t+=.25;
+for(const[id,mood,items]of S){const s={id,mood,a:r(t),B:{},cues:[]},st={c:'W',L:'smile',F:'worry',l:'stand',f:'stand',...(EP2?{M:'smile',m:'stand'}:{})};if(!['recap','title','map','jump'].includes(id))t+=.25;
   for(const i of items){if(typeof i==='number'){t+=i;continue}
     for(const q of i.o.split(' ').filter(Boolean)){const[k,v]=q.split('=');st[k]=v}
     const cue={t:r(t),st:{...st},w:i.w||null,n:i.n||null};s.cues.push(cue);
-    if(i.w){const v=V[i.w+'|'+i.x],d=v?v.dur:i.x.length*.062+.35,l={w:i.w,x:i.x,t:r(t),d,m:v?v.mouth:null};LINES.push(l);cue.line=l;t+=d+(id==='jump'?.05:.52)}
+    if(i.w){const v=V[i.w+'|'+i.x],d=v?v.dur:i.x.length*.062+.35,l={w:i.w,x:i.x,t:r(t),d,m:v?v.mouth:null};LINES.push(l);if(st.also==='M')LINES.push({...l,w:'M'});cue.line=l;t+=d+(id==='jump'?.05:.52)}
     else{s.B[i.n]={a:r(t),b:r(t+i.d)};for(const q of i.fx.split(' ').filter(Boolean)){const[n,o]=q.split('@');FX.push({n,t:r(t+ +o)})}t+=i.d}}
   t+=['jump','title','map','tiktok'].includes(id)?0:.25;s.b=r(t);SCENES.push(s)}
 module.exports={LINES,FX,SCENES,LEN:r(t)};
