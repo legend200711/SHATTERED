@@ -1,4 +1,4 @@
-# Episode 3, "6 7 Island": the script (draft, waiting for the owner's yes)
+# Episode 3, "6 7 Island": the script (approved by the owner)
 
 The owner's story: they pack up all the peanut butter and jelly sandwiches. The next adventure is 6 7 Island, where the ocean of milk is.
 There they meet the 6 7 King, Rob, the keeper of the milk, who loves to say "6 7". He is a human, and his crown says 67. That is the main focus. At the end: is this the last

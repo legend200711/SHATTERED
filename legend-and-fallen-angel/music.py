@@ -2,7 +2,7 @@
 import os,numpy as np,json,subprocess
 from scipy.signal import butter,sosfilt,fftconvolve,lfilter
 from scipy.io import wavfile
-ADV=os.environ.get('AD','');EP2=os.environ.get('EP')=='2';AD=ADV or ('-ep02' if EP2 else '')                                 # 1 to 3: a commercial, see ads.js
+ADV=os.environ.get('AD','');EP=int(os.environ.get('EP') or 1);AD=ADV or (f'-ep0{EP}' if EP>1 else '')                                 # 1 to 3: a commercial, see ads.js
 st=json.loads(subprocess.check_output(['node','ads.js' if ADV else 'story.js']));SR=44100;N=int(st['len']*SR);rng=np.random.default_rng(21)
 mus,fx,vox=(np.zeros((2,N+SR*4),np.float32) for _ in range(3));T=lambda d:np.arange(int(d*SR))/SR;hz=lambda m:440*2**((m-69)/12)
 def flt(x,c,k='low',o=2):return sosfilt(butter(o,c,k,fs=SR,output='sos'),x)
@@ -104,6 +104,7 @@ def score(m,a,b,B):
         for i,s in enumerate(np.arange(l,e-.4,.8)):c=CH[['F','G','Am','G'][i%4]];[add(mus,tone('pad',q,1),s,1.5) for q in c];add(mus,tim,s,.7);[add(mus,tone('brs',q,.7),s,.28) for q in c[1:]]
         d=e-.05-(B['dive']['a']);add(mus,crs,e+.1,.9)
     elif m=='party':band(a,b,.33,PR,1.0,2,1,1,.2,.6);tune('srf',a,b,.33,.6,0,-.1);tune('mar',a,b,.33,.4,12,.3)
+    elif m=='royal':band(a,b,.4,['C','F','G','C','Am','F','G','C'],.7,2,0,1,.35,.7)        # episode 3: the King's march
     elif m=='tense':                                     # episode 2: a slow heartbeat and low strings
         for i,s in enumerate(np.arange(a,b-.3,1.4)):
             add(mus,tim,s,.55);add(mus,tim,s+.28,.35);[add(mus,tone('pad',q,min(1.7,b-s)),s,1) for q in((45,52,57) if i%4<2 else (44,51,56))];add(mus,tone('mar',(69,72,68,71)[i%4],.5),s+.7,.3,.3*(-1)**i)
@@ -122,6 +123,7 @@ for q in st['fx']:
     if q['n'] in('doom',):i=int((q['t']-.05)*SR);k=int(1.7*SR);whole[:,i:i+k]*=.0
 def hush(a,b,v):i,j=int(a*SR),int(b*SR);whole[:,i:j]*=v
 if not AD:bb=[s for s in st['scenes'] if s['id']=='beach'][0]['B']['goggles'];hush(bb['a'],bb['b'],0)
+if EP==3:hush(0,14.1,.5)                                      # the narrator is the star of "last time"
 E=lambda q,x,g,p=0:add(fx,x,q,g,p)
 def swp(a,b,d,k=.4):t=T(d);return np.sin(2*np.pi*np.cumsum(a*(b/a)**(t/d))/SR)*ad(d,.008,d*k)
 def air(d,a,b):return nz(d,a,b)*np.sin(np.pi*T(d)/d)**1.6
@@ -135,11 +137,18 @@ FXS={'sea':lambda q:[E(q+i*2.6,air(3.2,200,1400),.22,(-1)**i*.3) for i in range(
 'splash':lambda q:E(q,nz(1.2,400,6000)*dec(1.2,4),.5),'snap':lambda q:(E(q,clp,1),E(q,swp(1400,500,.06),.4)),'run':lambda q:[E(q+i*.13,nz(.07,150,900)*dec(.07,40),.8) for i in range(19)],'fall':lambda q:E(q,swp(1500,320,1.0,.1),.16),'blub':lambda q:[E(q+i*.14,swp(160,420,.09),.4) for i in range(3)],'plop':lambda q:E(q,swp(700,240,.09),.5),
 # episode 2
 'smack':lambda q:(E(q,swp(260,620,.05),.5),E(q+.05,nz(.09,700,3800)*dec(.09,45),1),E(q+.06,swp(900,260,.07),.4)),'rustle':lambda q:[E(q+i*.06,nz(.09,1800,8000)*dec(.09,30),.45,.3*(-1)**i) for i in range(8)],'step':lambda q:E(q,nz(.12,90,700)*dec(.12,28),1),
-'rumble':lambda q:E(q,flt(rng.normal(0,1,int(1.9*SR)),[35,160],'band')*ad(1.9,.3,.7)*(1+.5*np.sin(2*np.pi*9*T(1.9))),1.1),'munch':lambda q:[E(q+i*.17,nz(.09,500,3500)*dec(.09,35),.6) for i in range(3)],
+'rumble':lambda q:E(q,flt(rng.normal(0,1,int(1.9*SR)),[35,160],'band')*ad(1.9,.3,.7)*(1+.5*np.sin(2*np.pi*9*T(1.9))),1.1),# episode 3
+'fanfare':lambda q:[E(q+o,tone('brs',m+j,d),.34,(j-4)*.05) for o,m,d in((0,60,.13),(.16,60,.13),(.32,60,.13),(.48,64,.3),(.8,62,.13),(.96,67,.8)) for j in(0,7,12)],'drum':lambda q:(E(q,tim,.9),E(q+.02,kick,.5)),'tick':lambda q:E(q,nz(.03,2000,7000)*dec(.03,90),.9),'bong':lambda q:(E(q,tone('bel',60,2.2),.9),E(q,tone('bel',67,2.2),.4)),
+'slurp':lambda q:E(q,nz(1.7,500,2600)*ad(1.7,.2,.2)*(1+.9*np.sin(2*np.pi*np.cumsum(14+10*T(1.7))/SR)),.5),'clink':lambda q:[E(q+i*.07,tone('bel',m,1.1),.35,(-1)**i*.3) for i,m in enumerate((96,98,103))],
+'munch':lambda q:[E(q+i*.17,nz(.09,500,3500)*dec(.09,35),.6) for i in range(3)],
 'choir':lambda q:[E(q,flt(sum(np.sin(2*np.pi*hz(m)*h*T(3.2)*(1+.0009*j)+.25*np.sin(2*np.pi*5*T(3.2)+j))/h for h in range(1,7)),[300,2600],'band')*ad(3.2,.35,1)*.22,.9,(j-2)*.3) for j,m in enumerate((60,64,67,72,76))]}
 for e in st['fx']:FXS[e['n']](e['t'])
 V=np.load(f'voice{AD}.npz')
-for l in st['lines']:add(vox,V[l['w']+'|'+l['x']],l['t'],1.05)
+for l in st['lines']:
+    v=V[l['w']+'|'+l['x']]
+    if l['x']=='6 7…':                                         # far away, on the wind, with an echo
+        for d,g in((0,.75),(.34,.3),(.68,.15)):add(vox,v,l['t']+d,g)
+    else:add(vox,v,l['t'],1.05)
 e=fftconvolve(np.abs(vox[0]),np.ones(5000)/5000,'same');dk=fftconvolve(1-.76*np.clip(e/.05,0,1),np.ones(7000)/7000,'same')
 rms=lambda x:float(np.sqrt((x**2).mean()));print('music %.3f sounds %.3f voices %.3f'%(rms(whole),rms(fx),rms(vox)))
 mg=.062/max(rms(whole),1e-6);out=whole*mg*dk+fx*.42*(.35+.65*dk)+vox*1.3;out=out[:,:N];out=np.tanh(out*1.25)/1.12;out*=.93/np.abs(out).max();out[:,-SR//2:]*=np.linspace(1,0,SR//2)
