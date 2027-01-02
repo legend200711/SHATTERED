@@ -18,6 +18,7 @@ blended for this show; `../studio/README.md` explains how to get the model.
 - `team.js` the team of five from episode 3 on: Diego, Jade and Marcus, their powers, the snake, the Legend Links and King Sting the scorpion
 - `ep06.js` episode 6, Behind the Mask
 - `ep07.js` episode 7, Do You Remember?; `fangbeast.js` the Fang Beast, his five animals forced into one
+- `ep08.js` episode 8, Break the Sword
 - `anthony.js` the friend under the mask
 - `fang.js` Night Fang (mask, sword, dark fire), the shadows of his five animals and the old photo
 - `fusion.js` the two giants of episode 4: Scorpodrake (Lord Scorch and King Sting in one body) and the Legend Beast (the five spirit animals in one); `kit.js` shared helpers for episodes with the whole team
